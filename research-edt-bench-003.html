@@ -99,7 +99,7 @@
   <div class="container-wide">
     <div class="section-label">Section 1 &middot; Primary Comparative Table</div>
     <h2>Matched-Model Results on LongMemEval-S (n = 500)</h2>
-    <p style="max-width:820px;">All three arms evaluated the identical 500 questions on <code>vanguard-pro</code> (<code>Qwen/Qwen2.5-14B-Instruct-AWQ</code>, <code>temperature=0.0</code>, <code>max_tokens=512</code>) in cyclically interleaved batches, scored by blinded <code>vanguard-ultra</code> (<code>Qwen/Qwen2.5-32B-Instruct-AWQ</code>).</p>
+    <p style="max-width:820px;">The governed experimental arm uses ExergyNet's published persistent-context integration to prepare question-specific context, followed by inference through the same Vanguard Pro (<code>Qwen/Qwen2.5-14B-Instruct-AWQ</code>, <code>temperature=0.0</code>, <code>max_tokens=512</code>) serving interface used by the conventional comparison arm across all 500 questions in cyclically interleaved batches, scored by blinded <code>vanguard-ultra</code> (<code>Qwen/Qwen2.5-32B-Instruct-AWQ</code>).</p>
     <table class="data-table">
       <thead>
         <tr><th>Metric</th><th>Conventional BM25 (Top-5)</th><th>ExergyNet xLMP</th><th>Oracle Reference</th></tr>
@@ -145,10 +145,11 @@
     <div class="fig-grid">
       <div class="fig-card"><img src="assets/bench003/fig1_accuracy_comparison.svg" alt="Accuracy comparison on LongMemEval-S (n=500)"></div>
       <div class="fig-card"><img src="assets/bench003/fig2_prompt_tokens.svg" alt="Prompt token consumption per question (n=500)"></div>
+      <div class="fig-card"><img src="assets/bench003/fig3_tokens_per_correct.svg" alt="Prompt tokens per correct answer (n=500)"></div>
       <div class="fig-card"><img src="assets/bench003/fig4_latency_median_p95.svg" alt="Median and P95 end-to-end latency"></div>
       <div class="fig-card"><img src="assets/bench003/fig5_cost_per_correct.svg" alt="Attributed cost per correct answer"></div>
       <div class="fig-card"><img src="assets/bench003/fig6_category_accuracy.svg" alt="Category-level accuracy breakdown"></div>
-      <div class="fig-card"><img src="assets/bench003/fig7_paired_outcomes.svg" alt="Paired McNemar correctness outcomes"></div>
+      <div class="fig-card" style="grid-column:1 / -1;"><img src="assets/bench003/fig7_paired_outcomes.svg" alt="Paired McNemar correctness outcomes"></div>
     </div>
   </div>
 </section>
@@ -164,7 +165,7 @@
       <p><strong>xLMP vs Conventional BM25:</strong> Paired delta = <code>+2.00 pp</code> (95% CI <code>[-1.99, +5.99] pp</code>), exact two-tailed McNemar <code>p = 0.377584</code> (Both correct: 242, xLMP-only: 57, Conv-only: 47, Both wrong: 154).</p>
       <p><strong>xLMP vs Evidence-Only Oracle:</strong> Paired delta = <code>-9.40 pp</code> (95% CI <code>[-13.70, -5.10] pp</code>), exact two-tailed McNemar <code>p = 0.000032</code>.</p>
     </div>
-    <div class="limit-card"><strong>Granularity Attribution &amp; One-Time Ingestion:</strong> Conventional Arm A retrieves full sessions (top-5), whereas ExergyNet xLMP retrieves bounded per-turn evidence windows (top-10) after one-time per-corpus ingestion (36,468.3 ms mean on local CPU). Both differences are explicitly reported.</div>
+    <div class="limit-card"><strong>Granularity Attribution &amp; One-Time Ingestion:</strong> Conventional Arm A retrieves full sessions (top-5), whereas ExergyNet xLMP prepares bounded question-specific context after one-time local corpus ingestion (36,468.3 ms mean on local CPU). Both differences are explicitly reported.</div>
     <div class="limit-card"><strong>Model-Family Judge &amp; Third-Party Boundary:</strong> Blinded judge <code>vanguard-ultra</code> (32B) shares the Qwen2.5 family with generation model <code>vanguard-pro</code> (14B). Neither Google DeepMind nor Hugging Face endorsed or independently audited this benchmark.</div>
     <div class="limit-card"><strong>Economics &amp; Energy Boundaries:</strong> Attributed API tariff reflects existing promotional research credit ($0.00 cash settlement). Direct GPU electrical energy was not metered and is not inferred from prompt token reduction.</div>
 
@@ -177,7 +178,7 @@
       <a href="benchmarks.html" class="btn btn-secondary" style="font-size:12px;">All Benchmarks</a>
       <a href="mailto:ai@exergynet.org" class="btn btn-secondary" style="font-size:12px;">ai@exergynet.org</a>
     </div>
-    <p style="font-size:12px;color:var(--text-faint);margin-top:1.25rem;">EDT-BENCH-003-GBENCH &middot; 2026-11-29 &middot; EDT INC / ai@exergynet.org &middot; Internal numerical audit: 48/48 PASS</p>
+    <p style="font-size:12px;color:var(--text-faint);margin-top:1.25rem;">EDT-BENCH-003-GBENCH &middot; 2026-11-29 &middot; EDT INC / ai@exergynet.org &middot; Internal numerical audit: 60/60 PASS</p>
   </div>
 </section>
 
