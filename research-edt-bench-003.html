@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-003: Controlled Evaluation of Context Delivery Through gBench | ExergyNet Research</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="EDT-BENCH-003: Controlled matched-model evaluation of ExergyNet xLMP vs conventional BM25 across all 500 LongMemEval-S questions through gBench. Published by EDT INC.">
+<link rel="canonical" href="https://exergynet.org/research-edt-bench-003.html">
+<meta property="og:title" content="EDT-BENCH-003: Controlled Evaluation of Context Delivery Through gBench">
+<meta property="og:description" content="Matched-model LongMemEval-S (n=500) benchmark via gBench: accuracy, prompt token reduction, latency, and attributed cost per correct answer.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research-edt-bench-003.html">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var t = localStorage.getItem('exg-theme');
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  .bench-hero{position:relative;overflow:hidden;padding:6rem 0 4rem;}
+  .bench-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .result-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border-mid);background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:2rem;}
+  .result-cell{background:var(--bg-card);padding:1.35rem;}
+  .result-value{font-family:var(--display);font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:.95;font-weight:900;color:var(--accent);margin-bottom:.5rem;}
+  .result-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);line-height:1.45;}
+  .result-scope{font-size:12px;color:var(--text-soft);line-height:1.45;margin-top:.5rem;}
+  .data-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:1rem;}
+  .data-table th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft);padding:.6rem .75rem;border-bottom:1px solid var(--border-mid);text-align:left;}
+  .data-table th:not(:first-child){text-align:right;}
+  .data-table td{padding:.55rem .75rem;border-bottom:1px solid var(--border);color:var(--text);}
+  .data-table td:not(:first-child){text-align:right;font-family:var(--mono);font-size:13px;}
+  .data-table tr.highlight td{color:var(--accent);font-weight:600;}
+  .data-table tr.oracle-row td{color:var(--blue);}
+  .data-table .delta-pos{color:var(--accent);}
+  .data-table .delta-neg{color:var(--amber);}
+  .data-table .delta-tie{color:var(--text-soft);}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;}
+  .stat-box p{font-size:14px;color:var(--text-soft);line-height:1.65;margin-top:.5rem;}
+  .fig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;}
+  .fig-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:.85rem;}
+  .fig-card img{width:100%;height:auto;display:block;border-radius:6px;}
+  .limit-card{border:1px solid var(--border-mid);background:var(--bg-card);border-radius:var(--radius);padding:1.15rem;margin-bottom:.75rem;}
+  .limit-card strong{color:var(--amber);}
+  .section-divider{border:none;border-top:1px solid var(--border);margin:2.75rem 0;}
+  @media(max-width:900px){.result-strip,.fig-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="circuit-canvas"></canvas>
+<div class="site-wrap">
+<div id="site-header"></div>
+<main class="page">
+
+<section class="bench-hero">
+  <div class="glow-accent" style="width:560px;height:460px;top:-130px;left:-190px;"></div>
+  <div class="glow-blue" style="width:600px;height:420px;top:-80px;right:-220px;"></div>
+  <div class="container-wide">
+    <div class="bench-kicker">EDT-BENCH-003-GBENCH &middot; EXERGYNET RESEARCH &middot; 2026-11-29</div>
+    <h1 style="max-width:900px;">ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench</h1>
+    <p class="hero-sub" style="max-width:820px;">A matched-model empirical evaluation across all 500 LongMemEval-S questions executed through Google DeepMind's open-source <code>gbench==0.5.0.post1</code> framework using published PyPI packages <code>exergynet==0.1.0</code> and <code>exergynet-gbench==0.1.0</code>. Published by EDT INC.</p>
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-003" target="_blank" rel="noopener" class="btn btn-primary">GitHub Benchmark &amp; Verifier &rarr;</a>
+      <a href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset</a>
+      <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer</a>
+    </div>
+
+    <div class="result-strip">
+      <div class="result-cell">
+        <div class="result-value">59.80%</div>
+        <div class="result-label">xLMP Accuracy (299/500)</div>
+        <div class="result-scope">vs 57.80% Conventional BM25 (+2.00 pp, McNemar p=0.3776)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-88.1%</div>
+        <div class="result-label">Prompt Token Reduction</div>
+        <div class="result-scope">1,716.2 vs 14,372.5 mean tokens/query (8.37&times;)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-72.3%</div>
+        <div class="result-label">Median Latency Reduction</div>
+        <div class="result-scope">4,673 ms vs 16,854 ms end-to-end query latency</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-87.63%</div>
+        <div class="result-label">Cost / Correct Reduction</div>
+        <div class="result-scope">$0.01245771 vs $0.10066956 attributed API tariff</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:1.5rem 0;">
+  <div class="container-wide">
+    <div class="section-label">Section 1 &middot; Primary Comparative Table</div>
+    <h2>Matched-Model Results on LongMemEval-S (n = 500)</h2>
+    <p style="max-width:820px;">All three arms evaluated the identical 500 questions on <code>vanguard-pro</code> (<code>Qwen/Qwen2.5-14B-Instruct-AWQ</code>, <code>temperature=0.0</code>, <code>max_tokens=512</code>) in cyclically interleaved batches, scored by blinded <code>vanguard-ultra</code> (<code>Qwen/Qwen2.5-32B-Instruct-AWQ</code>).</p>
+    <table class="data-table">
+      <thead>
+        <tr><th>Metric</th><th>Conventional BM25 (Top-5)</th><th>ExergyNet xLMP</th><th>Oracle Reference</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Evaluated questions</td><td>500</td><td>500</td><td>500</td></tr>
+        <tr class="highlight"><td>Correct answers</td><td>289</td><td>299</td><td>346</td></tr>
+        <tr class="highlight"><td>Accuracy (95% Wilson CI)</td><td>57.80% (53.4–62.1%)</td><td>59.80% (55.4–64.0%)</td><td>69.20% (65.0–73.1%)</td></tr>
+        <tr><td>Mean prompt tokens (provider-reported)</td><td>14,372.5</td><td>1,716.2</td><td>5,892.3</td></tr>
+        <tr><td>Total prompt tokens</td><td>7,186,268</td><td>858,094</td><td>2,946,165</td></tr>
+        <tr><td>Total output tokens</td><td>21,777</td><td>18,280</td><td>20,638</td></tr>
+        <tr><td>Median end-to-end query latency</td><td>16,854.2 ms</td><td>4,673.0 ms</td><td>9,477.8 ms</td></tr>
+        <tr><td>P95 end-to-end query latency</td><td>29,536.2 ms</td><td>16,773.9 ms</td><td>23,677.8 ms</td></tr>
+        <tr><td>Attributed inference cost (promo credit)</td><td>$29.093504</td><td>$3.724856</td><td>$12.114868</td></tr>
+        <tr class="highlight"><td>Cost per correct answer</td><td>$0.10066956</td><td>$0.01245771</td><td>$0.03501407</td></tr>
+        <tr><td>Failed requests</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:2rem;">Category-Level Accuracy Breakdown</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Category</th><th>n</th><th>Conventional BM25</th><th>ExergyNet xLMP</th><th>Oracle Reference</th><th>xLMP vs Conv</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>Single-Session User (SSU)</td><td>70</td><td>94.3% (66)</td><td>91.4% (64)</td><td>97.1% (68)</td><td class='delta-neg'>-2.9 pp</td></tr>
+          <tr><td>Single-Session Assistant (SSA)</td><td>56</td><td>96.4% (54)</td><td>69.6% (39)</td><td>100.0% (56)</td><td class='delta-neg'>-26.8 pp</td></tr>
+          <tr><td>Knowledge Update (KU)</td><td>78</td><td>79.5% (62)</td><td>88.5% (69)</td><td>85.9% (67)</td><td class='delta-pos'>+9.0 pp</td></tr>
+          <tr><td>Multi-Session (MS)</td><td>133</td><td>37.6% (50)</td><td>40.6% (54)</td><td>51.9% (69)</td><td class='delta-pos'>+3.0 pp</td></tr>
+          <tr><td>Temporal Reasoning (TR)</td><td>133</td><td>39.1% (52)</td><td>49.6% (66)</td><td>58.6% (78)</td><td class='delta-pos'>+10.5 pp</td></tr>
+          <tr><td>Single-Session Preference (SSP)</td><td>30</td><td>16.7% (5)</td><td>23.3% (7)</td><td>26.7% (8)</td><td class='delta-pos'>+6.7 pp</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section style="padding:1rem 0;">
+  <div class="container-wide">
+    <div class="section-label">Section 2 &middot; Verified Figures</div>
+    <h2>Empirical Measurements &amp; Paired Outcomes</h2>
+    <div class="fig-grid">
+      <div class="fig-card"><img src="assets/bench003/fig1_accuracy_comparison.svg" alt="Accuracy comparison on LongMemEval-S (n=500)"></div>
+      <div class="fig-card"><img src="assets/bench003/fig2_prompt_tokens.svg" alt="Prompt token consumption per question (n=500)"></div>
+      <div class="fig-card"><img src="assets/bench003/fig4_latency_median_p95.svg" alt="Median and P95 end-to-end latency"></div>
+      <div class="fig-card"><img src="assets/bench003/fig5_cost_per_correct.svg" alt="Attributed cost per correct answer"></div>
+      <div class="fig-card"><img src="assets/bench003/fig6_category_accuracy.svg" alt="Category-level accuracy breakdown"></div>
+      <div class="fig-card"><img src="assets/bench003/fig7_paired_outcomes.svg" alt="Paired McNemar correctness outcomes"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section style="padding:1rem 0 3.5rem;">
+  <div class="container-wide">
+    <div class="section-label">Section 3 &middot; Statistical Qualification &amp; Limitations</div>
+    <h2>Scope, Controls &amp; Disclosure Boundaries</h2>
+    <div class="stat-box">
+      <strong>Paired Statistical Tests (n = 500)</strong>
+      <p><strong>xLMP vs Conventional BM25:</strong> Paired delta = <code>+2.00 pp</code> (95% CI <code>[-1.99, +5.99] pp</code>), exact two-tailed McNemar <code>p = 0.377584</code> (Both correct: 242, xLMP-only: 57, Conv-only: 47, Both wrong: 154).</p>
+      <p><strong>xLMP vs Evidence-Only Oracle:</strong> Paired delta = <code>-9.40 pp</code> (95% CI <code>[-13.70, -5.10] pp</code>), exact two-tailed McNemar <code>p = 0.000032</code>.</p>
+    </div>
+    <div class="limit-card"><strong>Granularity Attribution &amp; One-Time Ingestion:</strong> Conventional Arm A retrieves full sessions (top-5), whereas ExergyNet xLMP retrieves bounded per-turn evidence windows (top-10) after one-time per-corpus ingestion (36,468.3 ms mean on local CPU). Both differences are explicitly reported.</div>
+    <div class="limit-card"><strong>Model-Family Judge &amp; Third-Party Boundary:</strong> Blinded judge <code>vanguard-ultra</code> (32B) shares the Qwen2.5 family with generation model <code>vanguard-pro</code> (14B). Neither Google DeepMind nor Hugging Face endorsed or independently audited this benchmark.</div>
+    <div class="limit-card"><strong>Economics &amp; Energy Boundaries:</strong> Attributed API tariff reflects existing promotional research credit ($0.00 cash settlement). Direct GPU electrical energy was not metered and is not inferred from prompt token reduction.</div>
+
+    <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-003" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:12px;">GitHub Repository &rarr;</a>
+      <a href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:12px;">Hugging Face Dataset</a>
+      <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:12px;">Evidence Explorer</a>
+      <a href="sdk.html" class="btn btn-secondary" style="font-size:12px;">SDK &amp; gBench Guide</a>
+      <a href="research.html" class="btn btn-secondary" style="font-size:12px;">All Research</a>
+      <a href="benchmarks.html" class="btn btn-secondary" style="font-size:12px;">All Benchmarks</a>
+      <a href="mailto:ai@exergynet.org" class="btn btn-secondary" style="font-size:12px;">ai@exergynet.org</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-faint);margin-top:1.25rem;">EDT-BENCH-003-GBENCH &middot; 2026-11-29 &middot; EDT INC / ai@exergynet.org &middot; Internal numerical audit: 48/48 PASS</p>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+</div>
+<script src="app.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

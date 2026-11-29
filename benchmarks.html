@@ -100,6 +100,16 @@
 
     <div class="bench-grid">
       <article class="bench-card accent-border">
+        <h3>EDT-BENCH-003: Matched-Model gBench Study (LongMemEval-S, n=500)</h3>
+        <p>Executed via <code>gbench==0.5.0.post1</code> on matched model <code>vanguard-pro</code> (blinded <code>vanguard-ultra</code> judge): ExergyNet xLMP achieved <strong>59.80% accuracy (299/500)</strong> vs <strong>57.80% (289/500)</strong> for conventional session-level BM25 Top-5 (<code>+2.00 pp</code>, McNemar <code>p = 0.3776</code>; Oracle reference <code>69.20%</code>), with <strong>88.06% fewer prompt tokens</strong> (1,716.2 vs 14,372.5 mean), <strong>72.27% lower median latency</strong> (4,673 vs 16,854 ms), and <strong>87.63% lower attributed cost per correct answer</strong> ($0.01246 vs $0.10067). <a href="research-edt-bench-003.html">Read full report &rarr;</a></p>
+        <div class="claim-meta">
+          <span><strong>Envelope</strong>500 LongMemEval-S questions, vanguard-pro L4, interleaved A/B/C.</span>
+          <span><strong>Meaning</strong>Substantial token, latency, and tariff reduction at matched model.</span>
+          <span><strong>Limit</strong>Turn vs session granularity; local one-time ingest reported separately; GPU energy unmeasured.</span>
+        </div>
+      </article>
+
+      <article class="bench-card accent-border">
         <h3>xLMP / Accelerator Efficiency</h3>
         <p><strong>11.3&times; more correct-task throughput</strong> than full-context replay at each method's highest tested SLA-compliant operating point on the documented H200 workload. The same evidence package reports a bounded 660-820 active-token xLMP prompt range as stored memory grew past the model context window.</p>
         <div class="claim-meta">
