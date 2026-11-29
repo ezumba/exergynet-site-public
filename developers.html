@@ -70,7 +70,7 @@
   fetch('developer-guide.md')
     .then(function(r){ return r.text(); })
     .then(function(md){ document.getElementById('guide').innerHTML = window.marked.parse(md); })
-    .catch(function(){ document.getElementById('guide').innerHTML = '<p>Could not load the guide. View it on <a href="https://github.com/ezumba/exergynet-site/blob/main/developer-guide.md">GitHub</a>.</p>'; });
+    .catch(function(){ document.getElementById('guide').innerHTML = '<p>Could not load the guide. View it on <a href="https://github.com/ezumba/exergynet-site-public/blob/main/developer-guide.md">GitHub</a>.</p>'; });
 </script>
 <script src="main.js"></script>
 </body>
