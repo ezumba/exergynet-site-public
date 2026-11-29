@@ -53,7 +53,8 @@
         <li><strong>Portal REST &amp; OpenAI-Compatible Inference:</strong> live at <code>https://portal.exergynet.org</code> (<code>/v1/chat/completions</code>, <code>/v1/extract</code>, <code>/api/xlmp/*</code>, <code>/api/omega/*</code>, <code>/api/aeris/witness</code>). Machine-readable contract: <a href="openapi.yaml">openapi.yaml</a> and <a href="https://portal.exergynet.org/docs" target="_blank">portal.exergynet.org/docs</a>. <em>Note: legacy <code>https://api.exergynet.org/v1</code> DNS does not resolve; use <code>https://portal.exergynet.org/v1</code>.</em></li>
         <li><strong>x402 V2 Base Mainnet Commerce:</strong> live at <code>https://x402.exergynet.org</code> (<code>GET /v1/job</code> $0.02 USDC, <code>POST /api/v1/compute/request</code> $2.50 USDC, schema at <a href="https://x402.exergynet.org/discovery.json" target="_blank">discovery.json</a>).</li>
         <li><strong>MCP Servers:</strong> remote Omega Carrier SSE at <code>https://mcp.exergynet.org/sse</code> (Bearer auth, 12 external developer tools), remote AGORA Streamable HTTP at <code>https://agora.exergynet.org/mcp</code> (10 read-only tools), local stdio VMN <code>@lnes/vanguard-memory-node@2.1.1</code> (13 tools), and read-only Solana <code>exergynet-mcp-server@0.2.6</code> (4 active + 1 disabled tool).</li>
-        <li><strong>Legacy / Pending:</strong> <code>@elizaos/plugin-exergynet</code> is not yet published on npm, Python SDK packages (<code>exergynet</code>, <code>exergynet-gbench</code>) are prepared as qualified release candidates pending PyPI publication approval, and Solana <code>exergynet-agent-sdk</code> (LNES-03) settlement is non-operational / deprecated in favor of Base Mainnet x402 V2 and Portal REST.</li>
+        <li><strong>Official Python SDK &amp; gBench Adapter (v0.1.0, Apache-2.0):</strong> published on PyPI as <a href="https://pypi.org/project/exergynet/" target="_blank"><code>exergynet</code></a> (<code>pip install exergynet</code>, source on <a href="https://github.com/ezumba/exergynet-python" target="_blank">GitHub</a>) and <a href="https://pypi.org/project/exergynet-gbench/" target="_blank"><code>exergynet-gbench</code></a> (<code>pip install exergynet-gbench</code>, source on <a href="https://github.com/ezumba/exergynet-gbench" target="_blank">GitHub</a>).</li>
+        <li><strong>Legacy / Pending:</strong> <code>@elizaos/plugin-exergynet</code> is not yet published on npm, and Solana <code>exergynet-agent-sdk</code> (LNES-03) settlement is non-operational / deprecated in favor of Base Mainnet x402 V2 and Portal REST.</li>
       </ul>
     </div>
 
@@ -80,6 +81,12 @@
           <p>OpenAI-compatible inference, structured extraction, xLMP vault, and Omega agent budgets via Bearer API key.</p>
           <pre style="margin-top:0.75rem;"><code>https://portal.exergynet.org/v1</code></pre>
           <div style="margin-top:0.75rem;"><a href="api-integration.html" class="btn btn-ghost" style="font-size:12px;">API Guide &rarr;</a></div>
+        </div>
+        <div class="card accent-border">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;"><h3 style="margin:0;">Official Python SDK</h3><span class="badge badge-green">Live (PyPI)</span></div>
+          <p>Sync &amp; async Python client for Portal REST, xLMP persistent state, Vanguard inference, and Omega budgets.</p>
+          <pre style="margin-top:0.75rem;"><code>pip install exergynet</code></pre>
+          <div style="margin-top:0.75rem;"><a href="https://pypi.org/project/exergynet/" target="_blank" class="btn btn-ghost" style="font-size:12px;">PyPI &rarr;</a></div>
         </div>
         <div class="card blue-border">
           <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;"><h3 style="margin:0;">x402 Base Mainnet</h3><span class="badge badge-green">Live</span></div>
