@@ -6,7 +6,20 @@
 <meta name="theme-color" content="#080b12" id="meta-theme-color">
 <meta name="robots" content="index,follow">
 <title>ExergyNet — Persistent machine infrastructure</title>
-<meta name="description" content="ExergyNet provides persistent state, bounded context delivery, and independent execution authority for machine intelligence systems.">
+<meta name="description" content="ExergyNet provides persistent state, bounded context delivery, and independent execution authority for machine intelligence systems. Latest benchmark: EDT-BENCH-003 on LongMemEval-S via gBench.">
+<link rel="canonical" href="https://exergynet.org/">
+<meta property="og:title" content="ExergyNet — Persistent Machine Infrastructure">
+<meta property="og:description" content="Persistent state, bounded context delivery, and independent authority. EDT-BENCH-003 (LongMemEval-S, n=500 via gBench): 59.80% accuracy vs 57.80% BM25 (+2.00 pp, p=0.3776 NS) with 88.06% fewer prompt tokens and 72.27% lower median latency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="EDT-BENCH-003-GBENCH controlled evaluation summary by EDT INC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ExergyNet — Persistent Machine Infrastructure">
+<meta name="twitter:description" content="EDT-BENCH-003 (LongMemEval-S, n=500 via gBench): 88.06% fewer prompt tokens, 72.27% lower median latency, and 87.63% lower attributed inference cost per correct answer at matched model.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="exergynet-ui.css">
 <style>
@@ -614,6 +627,42 @@
       </div>
     </div>
   </div>
+
+  <!-- LATEST BENCHMARK: EDT-BENCH-003 -->
+  <section class="section section-alt" id="edt-bench-003" aria-labelledby="bench003-heading">
+    <div class="wrap">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Latest Benchmark · EDT-BENCH-003 · LongMemEval-S (n = 500)</div>
+        <h2 id="bench003-heading">Controlled context delivery<br>through gBench.</h2>
+        <p>Published by EDT INC. Executed live across all 500 LongMemEval-S questions via <code>gbench==0.5.0.post1</code> on matched model <code>vanguard-pro</code> with a blinded <code>vanguard-ultra</code> judge. The governed experimental arm uses ExergyNet's published persistent-context integration to prepare question-specific context, followed by inference through the same Vanguard Pro serving interface used by the conventional comparison arm.</p>
+      </div>
+      <div class="rk-metrics" aria-label="EDT-BENCH-003 approved public metrics">
+        <div class="rk-metric">
+          <strong>59.80%</strong>
+          <span>Accuracy (299/500) vs 57.80% BM25 (+2.00 pp, McNemar p = 0.3776 NS; 69.20% Oracle ref)</span>
+        </div>
+        <div class="rk-metric">
+          <strong>-88.06%</strong>
+          <span>Mean prompt tokens/query (1,716.2 vs 14,372.5; 8.37× compression; -88.46% / correct)</span>
+        </div>
+        <div class="rk-metric">
+          <strong>-72.27%</strong>
+          <span>Median end-to-end query latency (4,673 vs 16,854 ms; P95 -43.21%)</span>
+        </div>
+        <div class="rk-metric">
+          <strong>-87.63%</strong>
+          <span>Attributed inference cost/correct ($0.01246 vs $0.10067; promo credit, $0.00 cash)</span>
+        </div>
+      </div>
+      <p class="fine-note" style="margin-bottom:var(--s-6)">Scope: Matched-model evaluation comparing session-level BM25 Top-5 against bounded question-specific context delivery. One-time local CPU corpus ingestion (36.5 s mean xLMP vs 21.8 ms BM25) is reported separately; hardware GPU electrical energy was not instrumented. Neither Google DeepMind nor Hugging Face endorsed, certified, or independently audited these results.</p>
+      <div style="display:flex;gap:var(--s-3);flex-wrap:wrap">
+        <a class="btn btn-primary" href="research-edt-bench-003.html">Read EDT-BENCH-003 Full Report <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="research.html">All Research Publications <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-003" target="_blank" rel="noopener">GitHub &amp; Verifier <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench" target="_blank" rel="noopener">Hugging Face Dataset <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- THREE PILLARS -->
   <section class="section" id="pillars" aria-labelledby="pillars-heading">
