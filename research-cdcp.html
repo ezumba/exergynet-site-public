@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Computational Demand Control Plane | ExergyNet Research</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="Foundational scientific preprint introducing the Computational Demand Control Plane (CDCP): conditional computational necessity, computational surplus, resource conservation, and substrate-independent intelligence. DOI: 10.5281/zenodo.24728558.">
+<link rel="canonical" href="https://exergynet.org/research-cdcp.html">
+<meta property="og:title" content="The Computational Demand Control Plane — ExergyNet Foundational Research">
+<meta property="og:description" content="Computational capacity determines what a system can execute. Computational necessity determines what it should execute. Scientific preprint by Seven Ezumba (ExergyNet Research / EDT INC, DOI: 10.5281/zenodo.24728558, CC BY 4.0).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research-cdcp.html">
+<meta property="og:image" content="https://exergynet.org/assets/cdcp/og-cdcp-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="The Computational Demand Control Plane scientific preprint by Seven Ezumba, ExergyNet Research">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Computational Demand Control Plane — ExergyNet Research">
+<meta name="twitter:description" content="Foundational scientific preprint establishing computational demand as an independently governed state variable upstream of inference scheduling and hardware execution. DOI: 10.5281/zenodo.24728558.">
+<meta name="twitter:image" content="https://exergynet.org/assets/cdcp/og-cdcp-2026.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Computational Demand Control Plane: Computational Necessity, Resource Conservation, and Substrate-Independent Intelligence",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@type": "Person",
+    "name": "Seven Ezumba",
+    "sameAs": "https://orcid.org/0009-0008-4212-1739",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "ExergyNet Research / EDT INC",
+      "url": "https://exergynet.org"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "url": "https://exergynet.org/research-cdcp.html",
+  "identifier": "https://doi.org/10.5281/zenodo.24728558",
+  "sameAs": "https://doi.org/10.5281/zenodo.24728558",
+  "image": "https://exergynet.org/assets/cdcp/og-cdcp-2026.png",
+  "description": "Foundational substrate-independent infrastructure framework establishing conditional computational necessity, computational surplus, policy-conditioned context sufficiency frontiers, and full-boundary thermodynamic resource accounting."
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var t = localStorage.getItem('exg-theme');
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  .bench-hero{position:relative;overflow:hidden;padding:6rem 0 4rem;}
+  .bench-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .result-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border-mid);background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:2rem;}
+  .result-cell{background:var(--bg-card);padding:1.35rem;}
+  .result-value{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.05;font-weight:900;color:var(--accent);margin-bottom:.5rem;}
+  .result-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);line-height:1.45;}
+  .result-scope{font-size:12px;color:var(--text-soft);line-height:1.45;margin-top:.5rem;}
+  .data-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:1rem;}
+  .data-table th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft);padding:.6rem .75rem;border-bottom:1px solid var(--border-mid);text-align:left;}
+  .data-table td{padding:.6rem .75rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.35rem;margin-bottom:1rem;}
+  .stat-box p{font-size:14px;color:var(--text-soft);line-height:1.7;margin-top:.5rem;}
+  .fig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;}
+  .fig-card{border:1px solid var(--border);background:#ffffff;border-radius:var(--radius);padding:.85rem;}
+  .fig-card img{width:100%;height:auto;display:block;border-radius:4px;}
+  .limit-card{border:1px solid var(--border-mid);background:var(--bg-card);border-radius:var(--radius);padding:1.15rem;margin-bottom:.75rem;font-size:14px;color:var(--text-soft);line-height:1.6;}
+  .limit-card strong{color:var(--amber);}
+  .section-divider{border:none;border-top:1px solid var(--border);margin:2.75rem 0;}
+  .epigraph-card{border-left:3px solid var(--accent);background:var(--bg-card);padding:1rem 1.35rem;border-radius:0 var(--radius) var(--radius) 0;font-style:italic;color:var(--text);margin:1.5rem 0;max-width:780px;}
+  @media(max-width:900px){.result-strip,.fig-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="circuit-canvas"></canvas>
+<div class="site-wrap">
+<div id="site-header"></div>
+<main class="page">
+
+<section class="bench-hero">
+  <div class="glow-accent" style="width:560px;height:460px;top:-130px;left:-190px;"></div>
+  <div class="glow-blue" style="width:600px;height:420px;top:-80px;right:-220px;"></div>
+  <div class="container-wide">
+    <div class="bench-kicker">FOUNDATIONAL PREPRINT &middot; EXERGYNET RESEARCH &middot; 2026-12-01 &middot; CC BY 4.0 &middot; DOI 10.5281/ZENODO.24728558</div>
+    <h1 style="max-width:920px;">The Computational Demand Control Plane</h1>
+    <p class="hero-sub" style="max-width:840px;">Computational Necessity, Resource Conservation, and Substrate-Independent Intelligence &mdash; by Seven Ezumba (<a href="https://orcid.org/0009-0008-4212-1739" target="_blank" rel="noopener" style="color:var(--accent);">ORCID: 0009-0008-4212-1739</a>), ExergyNet Research / EDT INC.</p>
+    <div class="epigraph-card">&ldquo;Computational capacity determines what a system can execute. Computational necessity determines what it should execute.&rdquo;</div>
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a href="https://doi.org/10.5281/zenodo.24728558" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.24728558 &rarr;</a>
+      <a href="downloads/CDCP_PUBLIC_PAPER_FINAL.pdf" download class="btn btn-secondary">Download PDF (13 pp) &darr;</a>
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/CDCP-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Source &amp; BibTeX</a>
+      <a href="research.html" class="btn btn-secondary">All Research Publications</a>
+    </div>
+
+    <div class="result-strip">
+      <div class="result-cell">
+        <div class="result-value">Layer 01</div>
+        <div class="result-label">Demand Control Plane</div>
+        <div class="result-scope">Governs conditional necessity N_q = (&pi;*, W*) upstream of scheduling &amp; silicon execution</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">&Sigma;<sub>J</sub>(q, &pi;)</div>
+        <div class="result-label">Computational Surplus</div>
+        <div class="result-scope">Pairwise surplus reduction &Delta;&Sigma;_J = J(&pi;_B) &minus; J(&pi;_D) without claiming global infimum</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-88.06%</div>
+        <div class="result-label">Prompt Token Demand</div>
+        <div class="result-scope">EDT-BENCH-003 matched-model LongMemEval-S (n=500; -72.27% median latency)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">CC BY 4.0</div>
+        <div class="result-label">Open Preprint Deposit</div>
+        <div class="result-scope">26 verified bibliographic records &middot; 4 vector figures &middot; 8 falsification tracks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:1.5rem 0;">
+  <div class="container-wide">
+    <div class="section-label">Section 1 &middot; Abstract &amp; Core Formalism</div>
+    <h2>Computational Demand as a Governed State Variable</h2>
+    <div class="stat-box" style="margin-top:1rem;">
+      <strong>Abstract</strong>
+      <p>Contemporary computational infrastructure predominantly optimizes the execution of supplied workloads through accelerator specialization, kernel-level parallelism, key-value (KV) cache management, inference scheduling, and hardware disaggregation. These techniques operate downstream of a prior architectural decision: determining which feasible execution policy and multidimensional workload must enter active computation to produce an authorized, quality-sufficient outcome.</p>
+      <p>This paper introduces the <strong>Computational Demand Control Plane (CDCP)</strong>, operationalizing <strong>conditional computational necessity</strong> <code>N_q = (&pi;*, W*)</code> over a non-empty feasible policy set <code>F(q)</code> with finite constrained infimum <code>J*(q) &isin; R</code> and multidimensional workload vector <code>W(&pi;*) = (K(&pi;*), O(&pi;*), D_IO(&pi;*), &hellip;)</code>. Relative to <code>J*(q)</code>, we define <strong>computational surplus</strong> <code>&Sigma;_J(q, &pi;) = J(&pi;) &minus; J*(q) &ge; 0</code> alongside a non-overlapping six-component lifecycle expenditure decomposition (<code>J_init + J_persist + J_select + J_transport + J_execute + J_verify</code>) and generalized selection-cost admissibility <code>J_select(&pi;_D) &minus; J_select(&pi;_B) &lt; J_other(&pi;_B) &minus; J_other(&pi;_D)</code>.</p>
+      <p>Integrating Shannon source coding, Blackwell sufficiency, the Information Bottleneck, Howard's value of information, Russell and Wefald's rational metareasoning, and First/Second Law thermodynamic boundaries (distinguishing closed, open, and isolated systems) yields a substrate-independent framework compatible with both conventional Type-I dissipative silicon and prospective Type-II exergonic architectures via <code>max U_net(&pi;)</code>.</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Governing Principle</th><th>Architectural Statement</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>I. Computational Necessity</strong></td><td>Workload admission is conditioned on objective, persistent state, substrate, fidelity, and operational authority.</td></tr>
+        <tr><td><strong>II. State-Execution Separation</strong></td><td>Persistent information volume <code>N(t)</code> need not equal active multidimensional workload <code>W(&pi;)</code>.</td></tr>
+        <tr><td><strong>III. Demand Precedence</strong></td><td>Workload admission logically precedes placement, KV-cache routing, and hardware execution.</td></tr>
+        <tr><td><strong>IV. Resource Conservation</strong></td><td>Avoided downstream expenditure must be reconciled across the full six-stage lifecycle cost <code>J(&pi;)</code>.</td></tr>
+        <tr><td><strong>V. Outcome Sufficiency</strong></td><td>Demand minimization is admissible only within feasible policies <code>F(q)</code> preserving <code>Q(&pi;) &ge; Q_min</code>.</td></tr>
+        <tr><td><strong>VI. Substrate Independence</strong></td><td>Demand governance remains separable from specific model weights and Type-I / Type-II execution substrates.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section style="padding:1rem 0;">
+  <div class="container-wide">
+    <div class="section-label">Section 2 &middot; Architecture, Causal Chain &amp; Empirical Figures</div>
+    <h2>Publication Figures</h2>
+    <div class="fig-grid">
+      <div class="fig-card" style="grid-column:1 / -1;"><img src="assets/cdcp/fig1_cdcp_architecture.svg" alt="Figure 1: Four-layer computational infrastructure architecture and closed-loop governance"></div>
+      <div class="fig-card" style="grid-column:1 / -1;"><img src="assets/cdcp/fig2_causal_chain.svg" alt="Figure 2: Causal chain separating bits, tokens, operations, bytes, joules, and verified outcomes"></div>
+      <div class="fig-card"><img src="assets/cdcp/fig3_context_sufficiency_frontier.svg" alt="Figure 3: Policy-conditioned context sufficiency frontier (conceptual illustration)"></div>
+      <div class="fig-card"><img src="assets/cdcp/fig4_edt_bench_003_empirical.svg" alt="Figure 4: Verified empirical profile from EDT-BENCH-003-GBENCH"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<section style="padding:1rem 0 3.5rem;">
+  <div class="container-wide">
+    <div class="section-label">Section 3 &middot; Empirical Lineage &amp; Disclosure Scope</div>
+    <h2>Supporting Public Records &amp; Boundaries</h2>
+    <div class="limit-card"><strong>EDT-BENCH-003-GBENCH (<a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener" style="color:var(--accent);">doi:10.5281/zenodo.24685204</a>):</strong> Matched-model LongMemEval-S evaluation (n = 500 via Google DeepMind's open-source <code>gbench==0.5.0.post1</code>): 59.80% accuracy vs 57.80% BM25 Top-5 (+2.00 pp, exact McNemar p = 0.377584, exploratory -3.0 pp non-inferiority met, confirmatory equivalence not claimed; 69.20% Oracle, p = 0.000032), -88.06% prompt tokens, -72.27% median query latency (excluding separate 36.5 s mean local CPU ingestion), and -87.63% attributed inference tariff per correct answer. <a href="research-edt-bench-003.html" style="color:var(--accent);">Read full benchmark report &rarr;</a></div>
+    <div class="limit-card"><strong>EDT-BENCH-001 (<a href="https://doi.org/10.5281/zenodo.24544305" target="_blank" rel="noopener" style="color:var(--accent);">doi:10.5281/zenodo.24544305</a>) &amp; ExergyNet V5 (<a href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener" style="color:var(--accent);">doi:10.5281/zenodo.24021817</a>):</strong> Preserved as strictly separate experimental envelopes documenting 76.20% LongMemEval-S accuracy on <code>gemini-3.8-flash</code> (-91.6% prompt tokens vs session BM25) and synthetic scaling up to 100M nominal tokens alongside documented truncation (<code>single-session-assistant</code> Holm p_adj = 0.000366) and adversarial 10M <code>Q_BEND</code> (39.5%) failure boundaries.</div>
+    <div class="limit-card"><strong>Physical &amp; Disclosure Boundaries:</strong> Direct CPU+GPU electrical joule consumption was not instrumented and is never inferred from token or tariff counts. Distributed under <strong>CC BY 4.0</strong> in accordance with EDT INC's <code>WHAT-not-HOW</code> public disclosure standard.</div>
+
+    <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+      <a href="https://doi.org/10.5281/zenodo.24728558" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:12px;">Zenodo DOI (10.5281/zenodo.24728558) &rarr;</a>
+      <a href="downloads/CDCP_PUBLIC_PAPER_FINAL.pdf" download class="btn btn-secondary" style="font-size:12px;">Download PDF</a>
+      <a href="downloads/CDCP_PUBLIC_PAPER_FINAL.sha256" class="btn btn-secondary" style="font-size:12px;">SHA-256</a>
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/CDCP-2026" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:12px;">GitHub &amp; BibTeX</a>
+      <a href="research-edt-bench-003.html" class="btn btn-secondary" style="font-size:12px;">EDT-BENCH-003</a>
+      <a href="research-edt-bench-001.html" class="btn btn-secondary" style="font-size:12px;">EDT-BENCH-001</a>
+      <a href="whitepaper.html" class="btn btn-secondary" style="font-size:12px;">ExergyNet V5</a>
+      <a href="research.html" class="btn btn-secondary" style="font-size:12px;">All Research</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-faint);margin-top:1.25rem;">CDCP-2026 &middot; 2026-12-01 &middot; Version DOI: 10.5281/zenodo.24728558 &middot; Concept DOI: 10.5281/zenodo.24728557 &middot; CC BY 4.0 &middot; ExergyNet Research / EDT INC (ai@exergynet.org)</p>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+</div>
+<script src="app.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

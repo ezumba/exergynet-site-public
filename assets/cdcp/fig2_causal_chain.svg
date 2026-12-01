@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 350" width="1040" height="350" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="350" fill="#ffffff"/>
+  <text x="520" y="30" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Figure 2. Causal Chain Separating Information, Multidimensional Workload, Physical Execution, and Outcome</text>
+  <text x="520" y="50" text-anchor="middle" font-size="11" fill="#475569">No universal conversion factor links bits, tokens, operations, bytes, joules, or currency; each stage carries distinct units inside the full boundary.</text>
+
+  <!-- Box 1 -->
+  <rect x="24" y="76" width="174" height="174" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <rect x="24" y="76" width="174" height="34" rx="7" fill="#475569"/>
+  <text x="111" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1. Available Information</text>
+  <text x="111" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Domain D &amp; State M</text>
+  <text x="111" y="151" text-anchor="middle" font-size="10" fill="#334155">Persistent knowledge,</text>
+  <text x="111" y="165" text-anchor="middle" font-size="10" fill="#334155">ledgers, telemetry,</text>
+  <text x="111" y="179" text-anchor="middle" font-size="10" fill="#334155">archived state</text>
+  <line x1="38" y1="197" x2="184" y2="197" stroke="#cbd5e1"/>
+  <text x="111" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Measured Unit:</text>
+  <text x="111" y="231" text-anchor="middle" font-size="10.5" fill="#1e293b">Bits / Entropy H(X)</text>
+
+  <line x1="198" y1="163" x2="224" y2="163" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <!-- Box 2 -->
+  <rect x="228" y="76" width="174" height="174" rx="7" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+  <rect x="228" y="76" width="174" height="34" rx="7" fill="#0f766e"/>
+  <text x="315" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2. CDCP Policy Selection</text>
+  <text x="315" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">N_q = (pi*, W*)</text>
+  <text x="315" y="151" text-anchor="middle" font-size="10" fill="#334155">Conditioned on</text>
+  <text x="315" y="165" text-anchor="middle" font-size="10" fill="#334155">(q, D, M, h, Q_min, A)</text>
+  <text x="315" y="179" text-anchor="middle" font-size="10" fill="#334155">Value-of-compute gate</text>
+  <line x1="242" y1="197" x2="388" y2="197" stroke="#a7f3d0"/>
+  <text x="315" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Selection Cost:</text>
+  <text x="315" y="231" text-anchor="middle" font-size="10.5" fill="#1e293b">J_select(pi) [J, ms, $]</text>
+
+  <line x1="402" y1="163" x2="428" y2="163" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <!-- Box 3 -->
+  <rect x="432" y="76" width="174" height="174" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="432" y="76" width="174" height="34" rx="7" fill="#1d4ed8"/>
+  <text x="519" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3. Workload Vector</text>
+  <text x="519" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">W(pi) = (K, O, D_IO, ...)</text>
+  <text x="519" y="151" text-anchor="middle" font-size="10" fill="#334155">Active representation,</text>
+  <text x="519" y="165" text-anchor="middle" font-size="10" fill="#334155">arithmetic operations,</text>
+  <text x="519" y="179" text-anchor="middle" font-size="10" fill="#334155">bus/memory movement</text>
+  <line x1="446" y1="197" x2="592" y2="197" stroke="#bfdbfe"/>
+  <text x="519" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Measured Units:</text>
+  <text x="519" y="231" text-anchor="middle" font-size="10.5" fill="#1e293b">Tokens · FLOPs · Bytes</text>
+
+  <line x1="606" y1="163" x2="632" y2="163" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <!-- Box 4 -->
+  <rect x="636" y="76" width="174" height="174" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <rect x="636" y="76" width="174" height="34" rx="7" fill="#334155"/>
+  <text x="723" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4. Physical Commitment</text>
+  <text x="723" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Boundary Transfer (h)</text>
+  <text x="723" y="151" text-anchor="middle" font-size="10" fill="#334155">Boundary energy flow,</text>
+  <text x="723" y="165" text-anchor="middle" font-size="10" fill="#334155">exergy loss T_0 S_gen,</text>
+  <text x="723" y="179" text-anchor="middle" font-size="10" fill="#334155">wall time &amp; HBM occupancy</text>
+  <line x1="650" y1="197" x2="796" y2="197" stroke="#cbd5e1"/>
+  <text x="723" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Measured Units:</text>
+  <text x="723" y="231" text-anchor="middle" font-size="10.5" fill="#1e293b">Joules · Seconds · Capacity</text>
+
+  <line x1="810" y1="163" x2="836" y2="163" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <!-- Box 5 -->
+  <rect x="840" y="76" width="176" height="174" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+  <rect x="840" y="76" width="176" height="34" rx="7" fill="#b45309"/>
+  <text x="928" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5. Verified Outcome</text>
+  <text x="928" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Accepted Intelligence</text>
+  <text x="928" y="151" text-anchor="middle" font-size="10" fill="#334155">Quality Q &gt;= Q_min,</text>
+  <text x="928" y="165" text-anchor="middle" font-size="10" fill="#334155">net utility U_net(pi),</text>
+  <text x="928" y="179" text-anchor="middle" font-size="10" fill="#334155">surplus Delta Sigma_J</text>
+  <line x1="854" y1="197" x2="1002" y2="197" stroke="#fde68a"/>
+  <text x="928" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Measured Units:</text>
+  <text x="928" y="231" text-anchor="middle" font-size="10.5" fill="#1e293b">Correct Outcomes · USD</text>
+
+  <!-- Bottom Boundary Bar -->
+  <rect x="24" y="270" width="992" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="520" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Reconciled Policy Cost Decomposition:  J(pi) = J_init(pi) + J_persist(pi) + J_select(pi) + J_transport(pi) + J_execute(pi) + J_verify(pi)</text>
+  <text x="520" y="312" text-anchor="middle" font-size="10" fill="#475569">Physical energy reductions require direct Stage 4 instrumentation across the closed boundary; token or tariff reductions at Stages 3 and 5 do not substitute for joule telemetry.</text>
+</svg>
