@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIES-001-v1.1-RC1: Persistent Intelligence Standard &amp; Developer Onboarding | ExergyNet</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="Install exergynet-gbench==0.2.0, verify EPIES-001-v1.1-RC1 evidence bundles, reconstruct published competitive metrics, connect to the ExergyNet Portal, and submit independent architecture evaluations.">
+<link rel="canonical" href="https://exergynet.org/epies-001-onboarding.html">
+<meta property="og:title" content="EPIES-001-v1.1-RC1: Persistent Intelligence Standard &amp; Developer Onboarding">
+<meta property="og:description" content="Install exergynet-epies, independently verify LongMemEval-S evidence bundles, evaluate your memory architecture, and submit results to the open EPIES-001 leaderboards.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/epies-001-onboarding.html">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EPIES-001-v1.1-RC1 Persistent Intelligence Standard &amp; Onboarding">
+<meta name="twitter:description" content="Independently verifiable persistent memory evaluation across five orthogonal axes with open CLI validator and self-serve developer onboarding.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "EPIES-001-v1.1-RC1: Persistent Intelligence Standard & Developer Onboarding",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "publisher": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "url": "https://exergynet.org/epies-001-onboarding.html",
+  "description": "Developer quickstart, standalone evidence verification, bounded evaluation runner, and open submission guide for EPIES-001-v1.1-RC1."
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var t = localStorage.getItem('exg-theme');
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  .bench-hero{position:relative;overflow:hidden;padding:6rem 0 3.5rem;}
+  .bench-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem;}
+  .data-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);padding:.6rem .65rem;border-bottom:1px solid var(--border-mid);text-align:left;}
+  .data-table td{padding:.55rem .65rem;border-bottom:1px solid var(--border);color:var(--text);}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;overflow-x:auto;}
+  pre.code-block{background:rgba(0,0,0,.35);border:1px solid var(--border-mid);border-radius:var(--radius);padding:1rem;overflow-x:auto;font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.55;}
+</style>
+</head>
+<body>
+<canvas id="circuit-canvas"></canvas>
+<div class="site-wrap">
+<div id="site-header"></div>
+<main class="page">
+
+<section class="bench-hero">
+  <div class="glow-accent" style="width:560px;height:460px;top:-130px;left:-190px;"></div>
+  <div class="glow-blue" style="width:600px;height:420px;top:-80px;right:-220px;"></div>
+  <div class="container-wide">
+    <div class="bench-kicker">EPIES-001-V1.1-RC1 &middot; DEVELOPER ONBOARDING &amp; INDEPENDENT VERIFICATION</div>
+    <h1>Verify the Evidence. Evaluate Your Architecture.</h1>
+    <p class="hero-sub" style="max-width:860px;"><code>EPIES-001-v1.1-RC1</code> evaluates persistent memory systems across five orthogonal axes without synthetic composite scores. You can independently verify published evidence bundles locally in under 15 seconds at <code>$0.00</code> cost, run bounded evaluations, or connect directly to the live ExergyNet Developer Portal with self-serve signup and an automatic <code>$2.00</code> introductory credit.</p>
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a href="research-edt-bench-005-piq.html" class="btn btn-primary">View Competitive Results &rarr;</a>
+      <a href="https://portal.exergynet.org/?mode=register" target="_blank" rel="noopener" class="btn btn-secondary">Try ExergyNet Portal ($2.00 Credit)</a>
+      <a href="https://pypi.org/project/exergynet-gbench/0.2.0/" target="_blank" rel="noopener" class="btn btn-secondary">PyPI: exergynet-gbench 0.2.0</a>
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/standards/EPIES-001" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Standard &amp; Validator</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding:1.5rem 0 4rem;">
+  <div class="container-wide">
+
+    <h2>1. Three Distinct Operational Scopes &amp; Honest Runtimes</h2>
+    <div class="stat-box">
+      <table class="data-table">
+        <thead>
+          <tr><th>Scope</th><th>What Runs</th><th>Expected Runtime</th><th>API Spend</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A. Evidence Verification</strong></td><td>Install <code>exergynet-gbench==0.2.0</code>, validate E3 positive controls, confirm <code>EPIES-VAL-001</code> negative-control rejection, reconstruct metrics.</td><td><strong>&lt; 15 seconds</strong></td><td><code>$0.00</code></td></tr>
+          <tr><td><strong>B. Quickstart Demonstration</strong></td><td><code>exergynet-epies eval-demo</code> (offline deterministic) or 6-task Portal/BYOK bounded evaluation.</td><td><strong>10 &ndash; 45 seconds</strong></td><td><code>$0.00</code> (offline) or <code>&lt; $0.05</code> (live)</td></tr>
+          <tr><td><strong>C. Complete Benchmark Reproduction</strong></td><td>Full 500-question LongMemEval-S evaluation across architectures via upstream <code>longmemeval_s_cleaned.json</code>.</td><td><strong>10 &ndash; 90 minutes</strong></td><td>Provider BYOK or Portal tariff</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:.75rem;font-size:13px;color:var(--text-soft);"><em>Scope Note:</em> A complete 500-question LongMemEval-S reproduction is NOT claimed to finish within the 60-second quickstart window.</p>
+    </div>
+
+    <h2>2. Executable Developer Workflow (Verified End-to-End)</h2>
+<pre class="code-block"># 1. Install published developer packages from PyPI
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install exergynet exergynet-gbench==0.2.0
+
+# 2. Clone the public ExergyNet research repository (standard, validator, examples)
+git clone https://github.com/ezumba/exergynet-research.git
+cd exergynet-research/standards/EPIES-001
+
+# 3. Verify the included 500-question E3 positive-control submission bundle
+exergynet-epies verify ./examples/xlmp_rc_v2_gemini38_n500 --min-level E3 --json
+
+# 4. Confirm adversarial negative-control rejection (EPIES-VAL-001 must exit non-zero)
+exergynet-epies verify ./fixtures/negative_controls/epies_val_001 --min-level E1 --json || echo "Rejected as expected"
+
+# 5. Independently reconstruct accuracy, prompt tokens, latency, and separated lifecycle costs
+exergynet-epies reconstruct ./examples/xlmp_rc_v2_gemini38_n500 --output reconstructed.json
+
+# 6. Run a bounded local evaluation and emit a verifiable EPIES-001-v1.1-RC1 bundle (&lt; 15s, $0.00)
+exergynet-epies eval-demo --out /tmp/my_epies_demo --architecture my-memory-arch
+exergynet-epies report /tmp/my_epies_demo --format text
+
+# 7. Run a live bounded evaluation against ExergyNet Portal or BYOK OpenAI-compatible endpoint
+export EXERGYNET_API_KEY="&lt;your-portal-api-key&gt;"
+python3 ./runners/run_bounded_epies_eval.py --model vanguard-pro --out /tmp/my_live_bundle
+exergynet-epies verify /tmp/my_live_bundle --min-level E2 --json</pre>
+
+    <h2>3. Live ExergyNet Developer &amp; Evaluation Infrastructure</h2>
+    <div class="stat-box">
+      <table class="data-table">
+        <thead>
+          <tr><th>Surface</th><th>Live Endpoint / Package</th><th>Current Verified Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Developer Portal Registration</strong></td><td><a href="https://portal.exergynet.org/?mode=register" target="_blank" rel="noopener"><code>https://portal.exergynet.org/?mode=register</code></a></td><td>Live self-serve registration (Google OAuth + verification); automatic <code>$2.00</code> introductory credit (<code>SIGNUP_PROMO_2026_11</code>, promo-first spending) within active campaign caps; Stripe Checkout replenishment (<code>$5.00</code> min).</td></tr>
+          <tr><td><strong>API Documentation &amp; OpenAPI</strong></td><td><a href="https://portal.exergynet.org/docs" target="_blank" rel="noopener"><code>https://portal.exergynet.org/docs</code></a> &middot; <a href="https://portal.exergynet.org/openapi.yaml" target="_blank" rel="noopener"><code>openapi.yaml</code></a></td><td>Live HTTP 200. OpenAI-compatible <code>/v1/chat/completions</code> and Bearer-authenticated model discovery at <code>/v1/models</code> (<code>vanguard-pro</code> $4/$16 per 1M, <code>vanguard-ultra</code> $8/$32 per 1M).</td></tr>
+          <tr><td><strong>Evaluation Portal</strong></td><td><a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener"><code>https://eval.exergynet.org/evaluator</code></a></td><td>Live evaluation interface alongside local <code>exergynet-epies</code> CLI and Hugging Face Evidence Explorer.</td></tr>
+          <tr><td><strong>BYOK Support</strong></td><td><code>--base-url</code> &amp; <code>EXERGYNET_API_KEY</code> / <code>OPENAI_API_KEY</code></td><td>Run EPIES-001 evaluations against any OpenAI-compatible endpoint (Google AI Studio, OpenAI, Anthropic gateway, or ExergyNet Portal).</td></tr>
+          <tr><td><strong>Python SDK &amp; CLI</strong></td><td><code>pip install exergynet exergynet-gbench==0.2.0</code></td><td>Live on PyPI (Apache-2.0): <code>exergynet==0.1.0</code>, <code>exergynet-gbench==0.2.0</code> (<code>exergynet-epies</code> + <code>exergynet-gbench-adapter</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="submit">4. Submit Your Independent Architecture Evaluation</h2>
+    <div class="stat-box">
+      <p style="font-size:14px;color:var(--text-soft);line-height:1.65;">
+        <code>EPIES-001-v1.1-RC1</code> is open to any persistent memory, retrieval, or context-management system. Competing architectures that outperform ExergyNet on accuracy, latency, token consumption, or lifecycle cost are recorded transparently under identical validation gates:
+      </p>
+      <ol style="font-size:14px;color:var(--text-soft);line-height:1.75;padding-left:1.25rem;">
+        <li>Package your run with all 9 required artifacts (<code>submission_manifest.json</code>, <code>dataset_question_ids.json</code>, <code>retrieval_contexts.jsonl</code>, <code>generations.jsonl</code>, <code>judgments.jsonl</code>, <code>resource_accounting.json</code>, <code>execution_events.jsonl</code>, <code>statistical_analysis.json</code>, <code>SHA256SUMS</code>).</li>
+        <li>Validate locally with <code>exergynet-epies verify ./my_bundle --min-level E3 --json</code>.</li>
+        <li>Open a Pull Request or Issue on <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener"><code>ezumba/exergynet-research</code></a> following <a href="https://github.com/ezumba/exergynet-research/blob/main/standards/EPIES-001/SUBMISSION_GUIDE.md" target="_blank" rel="noopener"><code>SUBMISSION_GUIDE.md</code></a>. Independent third-party reproduction campaigns qualify for <code>E4: INDEPENDENTLY_REPRODUCED</code>.</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

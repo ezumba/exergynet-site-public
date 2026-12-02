@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-005-PIQ &amp; EPIES-001-v1.1-RC1: Competitive Persistent Memory Evaluation | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="EDT-BENCH-005-PIQ &amp; EPIES-001-v1.1-RC1: Controlled LongMemEval-S (n=500) competitive memory evaluation, symmetrical lifecycle economics, orthogonal leaderboards, and independent verification tooling by EDT INC.">
+<link rel="canonical" href="https://exergynet.org/research-edt-bench-005-piq.html">
+<meta property="og:title" content="ExergyNet Persistent Intelligence: Competitive Memory Evaluation &amp; EPIES-001-v1.1-RC1">
+<meta property="og:description" content="LongMemEval-S (n=500): 80.80% on gemini-4-argon, 78.80% on gemini-3.8-flash (-81.92% prompt tokens, 5.05x correct/$ vs BM25), 67.80% vs 61.20% EverMemOS OSS (+6.60 pp, McNemar p=0.00683, Holm p=0.04781). Open validator &amp; symmetrical economics.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research-edt-bench-005-piq.html">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-005-PIQ &amp; EPIES-001-v1.1-RC1 Competitive Memory Evaluation">
+<meta name="twitter:description" content="Independently verifiable persistent memory benchmarks across five orthogonal axes with symmetrical lifecycle cost accounting and open EPIES-001 validator.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "ExergyNet Persistent Intelligence: Competitive Memory Architecture Evaluation and EPIES-001 Candidate Standard",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "version": "EPIES-001-v1.1-RC1",
+  "author": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "url": "https://exergynet.org/research-edt-bench-005-piq.html",
+  "sameAs": [
+    "https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-005-PIQ",
+    "https://huggingface.co/datasets/exergynet/ExergyNet-EPIES-001-EDT-BENCH-005-PIQ"
+  ],
+  "description": "Controlled competitive evaluation of persistent memory architectures on LongMemEval-S (n=500) and auxiliary domains with the hardened EPIES-001-v1.1-RC1 open evaluation standard and validator."
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var t = localStorage.getItem('exg-theme');
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  .bench-hero{position:relative;overflow:hidden;padding:6rem 0 4rem;}
+  .bench-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .result-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border-mid);background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:2rem;}
+  .result-cell{background:var(--bg-card);padding:1.35rem;}
+  .result-value{font-family:var(--display);font-size:clamp(1.7rem,4vw,2.6rem);line-height:.95;font-weight:900;color:var(--accent);margin-bottom:.5rem;}
+  .result-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);line-height:1.45;}
+  .result-scope{font-size:12px;color:var(--text-soft);line-height:1.45;margin-top:.5rem;}
+  .data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem;}
+  .data-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);padding:.6rem .65rem;border-bottom:1px solid var(--border-mid);text-align:left;white-space:nowrap;}
+  .data-table th:not(:first-child){text-align:right;}
+  .data-table td{padding:.55rem .65rem;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap;}
+  .data-table td:not(:first-child){text-align:right;font-family:var(--mono);font-size:12px;}
+  .data-table tr.highlight td{color:var(--accent);font-weight:600;}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;overflow-x:auto;}
+  .stat-box p{font-size:14px;color:var(--text-soft);line-height:1.65;margin-top:.5rem;}
+  .limit-card{border:1px solid var(--border-mid);background:var(--bg-card);border-radius:var(--radius);padding:1.15rem;margin-bottom:.75rem;}
+  .limit-card strong{color:var(--amber);}
+  .axis-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1rem;}
+  .axis-btn{background:var(--bg-card);color:var(--text-soft);border:1px solid var(--border-mid);border-radius:6px;padding:.45rem .85rem;font-family:var(--mono);font-size:11px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;}
+  .axis-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);font-weight:700;}
+  .axis-panel{display:none;}
+  .axis-panel.active{display:block;}
+  .section-divider{border:none;border-top:1px solid var(--border);margin:2.5rem 0;}
+  @media(max-width:900px){.result-strip{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.result-strip{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="circuit-canvas"></canvas>
+<div class="site-wrap">
+<div id="site-header"></div>
+<main class="page">
+
+<section class="bench-hero">
+  <div class="glow-accent" style="width:560px;height:460px;top:-130px;left:-190px;"></div>
+  <div class="glow-blue" style="width:600px;height:420px;top:-80px;right:-220px;"></div>
+  <div class="container-wide">
+    <div class="bench-kicker">EDT-BENCH-005-PIQ &middot; EPIES-001-V1.1-RC1 &middot; 2026-12-02 &middot; PUBLISHED BY EDT INC</div>
+    <h1 style="max-width:920px;">ExergyNet Persistent Intelligence: Competitive Memory Architecture Evaluation &amp; EPIES-001 Candidate Standard</h1>
+    <p class="hero-sub" style="max-width:860px;">Controlled matched-model evaluation across all 500 LongMemEval-S questions and auxiliary domains, paired with the hardened <code>EPIES-001-v1.1-RC1</code> open evaluation standard, Draft 2020-12 JSON Schema, and independent verification tooling (<code>20/20</code> qualification tests PASS). Every claim is reconstructed from per-question evidence with symmetrical lifecycle cost accounting and explicit measurement boundaries.</p>
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a href="epies-001-onboarding.html" class="btn btn-primary">Developer Onboarding &amp; CLI &rarr;</a>
+      <a href="https://github.com/ezumba/exergynet-research/releases/tag/epies-001-v1.1-rc1" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Release &amp; Validator</a>
+      <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EPIES-001-EDT-BENCH-005-PIQ" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset</a>
+      <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer</a>
+      <a href="https://pypi.org/project/exergynet-gbench/0.2.0/" target="_blank" rel="noopener" class="btn btn-secondary">PyPI: exergynet-gbench 0.2.0</a>
+    </div>
+
+    <div class="result-strip" aria-label="Qualified competitive headline metrics">
+      <div class="result-cell">
+        <div class="result-value">80.80%</div>
+        <div class="result-label">Frontier Accuracy (404/500)</div>
+        <div class="result-scope">ExergyNet xLMP RC v2 on <code>gemini-4-argon</code> (78.80% on <code>3.8-flash</code>; 67.80% on <code>3.5-flash-lite</code>)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">+6.60 pp</div>
+        <div class="result-label">vs EverMemOS OSS (n=500)</div>
+        <div class="result-scope">67.80% vs 61.20% matched <code>3.5-flash-lite</code> (95% CI [+2.00, +11.20] pp, McNemar p=0.00683, Holm p=0.04781)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-81.92%</div>
+        <div class="result-label">Prompt Tokens vs BM25 (3.8-flash)</div>
+        <div class="result-scope">2,673.3 vs 14,782.5 mean PT; -80.18% gen cost/correct; 5.05&times; correct/$ (-1.80 pp acc; NI at -3pp not established)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">5 Axes</div>
+        <div class="result-label">Zero Synthetic Composite Score</div>
+        <div class="result-scope">Open EPIES-001-v1.1-RC1 leaderboards recording any competitor outperforming ExergyNet on any axis (E4 count: 0)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboards" style="padding:2rem 0 4rem;">
+  <div class="container-wide">
+    <div class="section-label">Public Competitive Leaderboards (EPIES-001-v1.1-RC1)</div>
+    <h2>Five Orthogonal Views &mdash; No Arbitrary Composite Score</h2>
+    <p style="max-width:860px;color:var(--text-soft);">Every entry discloses architecture and version, answering model, judge configuration (<code>gemini-3.5-flash-lite</code>, <code>temp=0.0</code>), track, dataset &amp; exact sample size, accounting boundary, failure count, verification level (<code>E0</code>&ndash;<code>E4</code>), and evidence source. Open-source self-hosted libraries are explicitly distinguished from hosted commercial SaaS platforms (none evaluated here). Full <code>n=500</code> runs are never blended with bounded <code>n=100</code> or <code>n=50</code> subsets.</p>
+
+    <div class="axis-tabs" role="tablist">
+      <button class="axis-btn active" onclick="showAxis('ax-acc', this)">1. Accuracy</button>
+      <button class="axis-btn" onclick="showAxis('ax-comp', this)">2. Computational Efficiency</button>
+      <button class="axis-btn" onclick="showAxis('ax-econ', this)">3. Economic Efficiency</button>
+      <button class="axis-btn" onclick="showAxis('ax-lat', this)">4. Latency</button>
+      <button class="axis-btn" onclick="showAxis('ax-scale', this)">5. Lifecycle &amp; Scaling</button>
+      <button class="axis-btn" onclick="showAxis('ax-trackc', this)">6. Resource-Constrained (Track C)</button>
+      <button class="axis-btn" onclick="showAxis('ax-pareto', this)">7. Pareto Frontier</button>
+    </div>
+
+    <!-- VIEW 1: ACCURACY -->
+    <div id="ax-acc" class="axis-panel active">
+      <div class="stat-box">
+        <h3>Full-Dataset Evaluation (LongMemEval-S, n = 500, Track A Controlled)</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Architecture &amp; Version</th>
+              <th>Class</th>
+              <th>Model</th>
+              <th>N</th>
+              <th>Correct</th>
+              <th>Accuracy</th>
+              <th>95% Wilson CI</th>
+              <th>Failures</th>
+              <th>Verif</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Evidence Oracle (<code>longmemeval_oracle.json</code>)</td><td>Diagnostic Ref</td><td><code>gemini-3.8-flash</code></td><td>500</td><td>444</td><td>88.80%</td><td>[85.74, 91.27]%</td><td>0</td><td><code>E2</code></td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>vmn-rc-v2.2.0</code>)</td><td>Local RC</td><td><code>gemini-4-argon</code></td><td>500</td><td>404</td><td>80.80%</td><td>[77.12, 84.01]%</td><td>0</td><td><code>E2</code></td></tr>
+            <tr><td>BM25 Top-5 (<code>rank-bm25==0.2.2</code>)</td><td>Local Baseline</td><td><code>gemini-3.8-flash</code></td><td>500</td><td>403</td><td>80.60%</td><td>[76.92, 83.82]%</td><td>0</td><td><code>E2</code></td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>vmn-rc-v2.2.0</code>)</td><td>Local RC</td><td><code>gemini-3.8-flash</code></td><td>500</td><td>394</td><td>78.80%</td><td>[75.01, 82.15]%</td><td>0</td><td><code>E3</code></td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>vmn-rc-v2.2.0</code>)</td><td>Local RC</td><td><code>gemini-3.5-flash-lite</code></td><td>500</td><td>339</td><td>67.80%</td><td>[63.59, 71.74]%</td><td>0</td><td><code>E2</code></td></tr>
+            <tr><td>EverMemOS OSS (<code>806ad055</code>)</td><td>OSS Self-Hosted</td><td><code>gemini-3.5-flash-lite</code></td><td>500</td><td>306</td><td>61.20%</td><td>[56.87, 65.36]%</td><td>0</td><td><code>E3</code></td></tr>
+            <tr><td>Hindsight OSS (<code>v1.3.0 + pg0</code>)<sup>1</sup></td><td>OSS Self-Hosted</td><td><code>gemini-3.5-flash-lite</code></td><td>500</td><td>274</td><td>54.80%</td><td>[50.43, 59.10]%</td><td>18 (3.6%)</td><td><code>E2</code></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;"><sup>1</sup>Hindsight OSS experienced 91 initial pre-retry timeouts/errors; after bounded retry recovery, 18/500 remained terminal failures and are retained in the 500-question denominator as incorrect. Phase 1's 6 OpenAI <code>429</code> failures on the 20Q smoke test are preserved separately.</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Bounded Open-Source Subsets (Strictly Separated &mdash; NOT 500-Question Evaluations)</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Open-Source Architecture &amp; Version</th>
+              <th>Model</th>
+              <th>Actual N</th>
+              <th>Correct</th>
+              <th>Accuracy</th>
+              <th>95% Wilson CI</th>
+              <th>Paired xLMP (n=N)</th>
+              <th>McNemar p</th>
+              <th>Verif</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>MemOS OSS (<code>MemoryOS==2.0.33 + Qdrant</code>)</td><td><code>gemini-3.5-flash-lite</code></td><td>100</td><td>62</td><td>62.00%</td><td>[52.30, 70.81]%</td><td>63.00% (63/100)</td><td>1.0000</td><td><code>E2</code></td></tr>
+            <tr><td>Mem0 OSS (<code>mem0ai==2.2.1 + Qdrant</code>)</td><td><code>gemini-3.5-flash-lite</code></td><td>100</td><td>55</td><td>55.00%</td><td>[45.33, 64.30]%</td><td>63.00% (63/100)</td><td>0.1849</td><td><code>E2</code></td></tr>
+            <tr><td>Graphiti OSS (<code>graphiti-core==0.32.1 + FalkorDB</code>)</td><td><code>gemini-3.5-flash-lite</code></td><td>50</td><td>17</td><td>34.00%</td><td>[22.68, 47.60]%</td><td>64.00% (32/50)</td><td>0.0015</td><td><code>E2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 2: COMPUTATIONAL EFFICIENCY -->
+    <div id="ax-comp" class="axis-panel">
+      <div class="stat-box">
+        <h3>Computational Efficiency (Mean Prompt Tokens &amp; Prompt Tokens per Correct Answer, Full n = 500)</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Architecture &amp; Model</th><th>N</th><th>Correct</th><th>Mean Prompt Tok</th><th>Mean Compl. Tok</th><th>Prompt Tok / Correct</th><th>Token Delta vs BM25 (3.8-f)</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>gemini-4-argon</code>)</td><td>500</td><td>404</td><td>2,697.4</td><td>57.1</td><td>3,338.4</td><td>-81.75%</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>gemini-3.8-flash</code>)</td><td>500</td><td>394</td><td>2,673.3</td><td>45.0</td><td>3,392.5</td><td>-81.92%</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>gemini-3.5-flash-lite</code>)</td><td>500</td><td>339</td><td>2,673.3</td><td>39.5</td><td>3,942.9</td><td>-81.92%</td></tr>
+            <tr><td>EverMemOS OSS (<code>gemini-3.5-flash-lite</code>)</td><td>500</td><td>306</td><td>3,267.6</td><td>32.2</td><td>5,339.2</td><td>&mdash;</td></tr>
+            <tr><td>Hindsight OSS (<code>gemini-3.5-flash-lite</code>)</td><td>500</td><td>274</td><td>4,310.4</td><td>29.4</td><td>7,865.7</td><td>&mdash;</td></tr>
+            <tr><td>BM25 Top-5 (<code>gemini-3.8-flash</code>)</td><td>500</td><td>403</td><td>14,782.5</td><td>34.4</td><td>18,340.6</td><td>0.00% (baseline)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 3: ECONOMIC EFFICIENCY -->
+    <div id="ax-econ" class="axis-panel">
+      <div class="stat-box">
+        <h3>Symmetrical Economic Accounting (All Lifecycle Cost Components Separated)</h3>
+        <p>Local host CPU (<code>$0.04/vCPU-hr</code>), RAM (<code>$0.005/GiB-hr</code>), and SSD (<code>$0.10/GB-mo</code>) are explicitly metered. Physical hardware energy is <code>ENERGY_NOT_OBSERVABLE</code>.</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Architecture &amp; Model</th><th>N</th><th>Ingest API ($)</th><th>Gen ($)</th><th>Judge ($)</th><th>Local ($)</th><th>Gen / Corr ($)</th><th>Correct / Gen $</th><th>Lifecycle / Corr ($)</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>3.5-flash-lite</code>)</td><td>500</td><td>$0.0000</td><td>$0.4504</td><td>$0.0296</td><td>$0.0171</td><td>$0.001329</td><td>752.70</td><td>$0.001466</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>3.8-flash</code>)</td><td>500</td><td>$0.0000</td><td>$1.0868</td><td>$0.0304</td><td>$0.0171</td><td>$0.002758</td><td>362.54</td><td>$0.002879</td></tr>
+            <tr><td>BM25 Top-5 (<code>3.8-flash</code>)</td><td>500</td><td>$0.0000</td><td>$5.6078</td><td>$0.0288</td><td>$0.0166</td><td>$0.013915</td><td>71.86</td><td>$0.014028</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>4-argon</code>)</td><td>500</td><td>$0.0000</td><td>$6.1572</td><td>$0.0345</td><td>$0.0171</td><td>$0.015241</td><td>65.61</td><td>$0.015369</td></tr>
+            <tr><td>EverMemOS OSS (<code>3.5-flash-lite</code>)</td><td>500</td><td>$43.4720</td><td>$0.5303</td><td>$0.0285</td><td>$0.6193</td><td>$0.001733</td><td>576.98</td><td>$0.145916</td></tr>
+            <tr><td>Hindsight OSS (<code>3.5-flash-lite</code>)<sup>*</sup></td><td>500</td><td>$51.2266</td><td>$0.6833</td><td>$0.0269</td><td>$0.9492</td><td>$0.002494</td><td>401.02</td><td>$0.193015</td></tr>
+            <tr><td>MemOS OSS (<code>3.5-flash-lite</code>, n=100)</td><td>100</td><td>$11.6524</td><td>$0.0409</td><td>$0.0057</td><td>$0.0709</td><td>$0.000660</td><td>1,515.26</td><td>$0.189838</td></tr>
+            <tr><td>Mem0 OSS (<code>3.5-flash-lite</code>, n=100)</td><td>100</td><td>$19.0182</td><td>$0.0436</td><td>$0.0059</td><td>$0.2789</td><td>$0.000793</td><td>1,260.83</td><td>$0.351756</td></tr>
+            <tr><td>Graphiti OSS (<code>3.5-flash-lite</code>, n=50)</td><td>50</td><td>$26.2298</td><td>$0.0117</td><td>$0.0027</td><td>$0.0988</td><td>$0.000687</td><td>1,455.98</td><td>$1.549591</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;"><sup>*</sup>Hindsight ingestion API spend is <code>ESTIMATED_FROM_TOKENS</code>; all other OSS arms use <code>MEASURED_PROVIDER_USAGE</code>. Under matched <code>gemini-3.8-flash</code>, ExergyNet reduced generation cost per correct answer by <strong>80.18%</strong> (<strong>5.05&times;</strong> more correct answers per generation dollar).</p>
+      </div>
+    </div>
+
+    <!-- VIEW 4: LATENCY -->
+    <div id="ax-lat" class="axis-panel">
+      <div class="stat-box">
+        <h3>End-to-End Query Latency (Full n = 500)</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Architecture &amp; Model</th><th>N</th><th>Median E2E Latency</th><th>P95 E2E Latency</th><th>Retrieval P50</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>gemini-3.5-flash-lite</code>)</td><td>500</td><td>678.1 ms</td><td>967.3 ms</td><td>1.39 ms</td></tr>
+            <tr><td>EverMemOS OSS (<code>gemini-3.5-flash-lite</code>)</td><td>500</td><td>791.6 ms</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Hindsight OSS (<code>gemini-3.5-flash-lite</code>)</td><td>500</td><td>1,828.8 ms</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>BM25 Top-5 (<code>gemini-3.8-flash</code>)</td><td>500</td><td>4,368.7 ms</td><td>13,461.2 ms</td><td>&mdash;</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>gemini-3.8-flash</code>)</td><td>500</td><td>4,520.0 ms</td><td>13,050.7 ms</td><td>1.39 ms</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2 (<code>gemini-4-argon</code>)</td><td>500</td><td>6,351.7 ms</td><td>18,900+ ms</td><td>1.39 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 5: SCALING & LIFECYCLE -->
+    <div id="ax-scale" class="axis-panel">
+      <div class="stat-box">
+        <h3>Persistent Intelligence Scaling &amp; Lifecycle (Four Strictly Separated Qualification Classes)</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Qualification Class</th><th>Corpus / Metric Basis</th><th>Demonstrated Scale</th><th>Retrieval P50</th><th>Peak RSS / Disk</th><th>Demonstrated Boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>Class 1: Synthetic Compact-Index</td><td>Synthetic needles, estimated tokens (<code>bytes // 4</code>)</td><td>104.86M est. tok (2.00M recs)</td><td>0.476 ms</td><td>3,461.5 MB RSS</td><td>100/100 needle recall (NOT general QA accuracy)</td></tr>
+            <tr><td>Class 2: Production VMN</td><td>Conversational turns (actual tokens)</td><td>100K &ndash; 10M tok</td><td>0.494 ms @100K</td><td>0.53 MB @100K</td><td>Measured separately from synthetic compact-index</td></tr>
+            <tr><td>Class 3: Persistent Lifecycle</td><td>Cold restart + delete/update + model swap</td><td>78.25 MB store</td><td>259.48 ms</td><td>1,030.5 ms cold start</td><td>1:1..1:1000 amortization is <code>MODELED_ESTIMATE</code></td></tr>
+            <tr><td>Class 4: 100M Synthetic E2E QA</td><td><code>gemini-3.5-flash-lite</code> over 104.86M index</td><td>104.86M est. tok</td><td>1.245 ms (583.8 ms E2E)</td><td>3,446.3 MB RSS</td><td>99/100 (99.0%) &amp; 30/30 (100.0%), 151 PT</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 6: TRACK C -->
+    <div id="ax-trackc" class="axis-panel">
+      <div class="stat-box">
+        <h3>Resource-Constrained Curves (Track C: Evidence-Token Budget vs Total Provider Prompt Expenditure)</h3>
+        <p>Budgets below constrain <strong>evidence-context tokens</strong> (<code>cl100k_base</code>), NOT total provider prompt tokens. Because system instructions and question text add ~85&ndash;130 tokens, the <code>512</code>-evidence-token configuration consumed <strong><code>595.1</code> mean total prompt tokens</strong> and is never described as a hard 512-total-prompt-token limit.</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Architecture (Matched Cohort)</th><th>N</th><th>@512 Evid (Total PT)</th><th>@1024 Evid</th><th>@2048 Evid</th><th>@4096 Evid</th><th>@8192 Evid</th><th>@16384 Evid</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>xLMP RC v2 Rank-Compact (Local)</td><td>60</td><td>48.33% (595.1)</td><td>53.33% (1,143.6)</td><td>55.00% (2,098.4)</td><td>56.67% (2,419.6)</td><td>60.00% (2,419.6)</td><td>53.33% (2,419.6)</td></tr>
+            <tr><td>BM25 Okapi Budgeted (Local)</td><td>60</td><td>28.33% (639.5)</td><td>36.67% (1,165.7)</td><td>38.33% (2,229.8)</td><td>45.00% (4,359.4)</td><td>50.00% (8,615.0)</td><td>60.00% (17,105.0)</td></tr>
+            <tr><td>Dense RAG Budgeted (Local)</td><td>60</td><td>25.00% (640.3)</td><td>31.67% (1,166.9)</td><td>33.33% (2,227.6)</td><td>40.00% (4,358.5)</td><td>43.33% (8,608.5)</td><td>48.33% (17,090.6)</td></tr>
+            <tr><td>Mem0 OSS v2.2.1 (Bounded)</td><td>20</td><td>70.00% (604)</td><td>75.00% (1,092)</td><td>80.00% (1,102)</td><td>75.00% (1,102)</td><td>75.00% (1,102)</td><td>75.00% (1,102)</td></tr>
+            <tr><td>MemOS OSS v2.0.33 (Bounded)</td><td>20</td><td>60.00% (556)</td><td>65.00% (1,068)</td><td>65.00% (1,149)</td><td>65.00% (1,149)</td><td>65.00% (1,149)</td><td>65.00% (1,149)</td></tr>
+            <tr><td>EverMemOS OSS (Bounded)</td><td>20</td><td>25.00% (558)</td><td>35.00% (1,100)</td><td>35.00% (2,183)</td><td>60.00% (3,160)</td><td>65.00% (3,160)</td><td>65.00% (3,160)</td></tr>
+            <tr><td>Hindsight OSS (Valid Subset)</td><td>14</td><td>64.29% (535)</td><td>64.29% (1,056)</td><td>71.43% (2,096)</td><td>64.29% (4,104)</td><td>78.57% (4,481)</td><td>78.57% (4,481)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 7: PARETO FRONTIER -->
+    <div id="ax-pareto" class="axis-panel">
+      <div class="stat-box">
+        <h3>Empirical Accuracy vs. Lifecycle Cost Pareto Frontier (Full n = 500 Non-Oracle Arms)</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Pareto-Optimal Configuration</th><th>Model</th><th>Accuracy (n=500)</th><th>Mean Prompt Tok</th><th>Lifecycle Cost / Correct</th><th>Marginal Cost / Correct</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2</td><td><code>gemini-3.5-flash-lite</code></td><td>67.80%</td><td>2,673.3</td><td>$0.001466</td><td>$0.001416</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2</td><td><code>gemini-3.8-flash</code></td><td>78.80%</td><td>2,673.3</td><td>$0.002879</td><td>$0.002835</td></tr>
+            <tr><td>BM25 Top-5 Baseline</td><td><code>gemini-3.8-flash</code></td><td>80.60%</td><td>14,782.5</td><td>$0.014028</td><td>$0.013987</td></tr>
+            <tr class="highlight"><td>ExergyNet xLMP RC v2</td><td><code>gemini-4-argon</code></td><td>80.80%</td><td>2,697.4</td><td>$0.015369</td><td>$0.015326</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Unfavorable Results, Statistical Boundaries &amp; Scientific Integrity</h2>
+    <div class="limit-card">
+      <strong>Matched <code>gemini-3.8-flash</code> Non-Inferiority Not Established:</strong> ExergyNet (<code>78.80%</code>) vs BM25 Top-5 (<code>80.60%</code>) showed a <code>-1.80 pp</code> observed difference (95% CI <code>[-5.00, +1.40] pp</code>, exact McNemar <code>p = 0.328432</code>). Because the lower CI bound crosses <code>-3.00 pp</code>, accuracy non-inferiority at <code>-3.00 pp</code> was not statistically established, while prompt tokens fell 81.92% and generation cost/correct fell 80.18% (5.05&times; correct/$).
+    </div>
+    <div class="limit-card">
+      <strong>Secondary Domain Outcomes Disclosed Transparently:</strong> On bounded <code>LoCoMo</code> (<code>n=60</code>, <code>gemini-3.5-flash-lite</code>), BM25 Top-5 (<code>51.67%</code>) outperformed ExergyNet (<code>45.00%</code>; Dense RAG <code>43.33%</code>). On <code>LongMemEval-V2</code> (<code>n=50</code>), Dense RAG led at <code>20.00%</code> vs ExergyNet <code>18.00%</code> and BM25 <code>16.00%</code>. On <code>BEAM 100K</code> (<code>n=40</code>), ExergyNet led at <code>60.00%</code> vs Dense RAG <code>40.00%</code> and BM25 <code>37.50%</code>.
+    </div>
+    <div class="limit-card">
+      <strong>Explicit Non-Claims:</strong> No unrestricted industry-wide accuracy leadership is claimed. No universal superiority over hosted commercial memory platforms is claimed. No physical joule energy savings are claimed (<code>ENERGY_NOT_OBSERVABLE</code>). Zero <code>E4: INDEPENDENTLY_REPRODUCED</code> submissions exist to date. <code>EPIES-001-v1.1-RC1</code> is an open candidate standard; industry adoption is not claimed.
+    </div>
+    <div class="limit-card">
+      <strong>Model Identifier &amp; Research Lineage Provenance:</strong> <code>gemini-4-argon</code>, <code>gemini-3.8-flash</code>, and <code>gemini-3.5-flash-lite</code> are the exact model identifiers transmitted to Google AI Studio's OpenAI-compatible API (<code>generativelanguage.googleapis.com/v1beta/openai</code>; endpoint does not expose immutable checkpoint digest headers). Historical publications remain preserved independently: <a href="research-edt-bench-003.html">EDT-BENCH-003 (DOI 10.5281/zenodo.24685204)</a>, <a href="research-edt-bench-001.html">EDT-BENCH-001 (DOI 10.5281/zenodo.24544305)</a>, <a href="whitepaper.html">ExergyNet V5 (DOI 10.5281/zenodo.24021817)</a>, and <a href="research-cdcp.html">CDCP-2026 (DOI 10.5281/zenodo.24728558)</a>.
+    </div>
+
+    <div class="btn-row" style="margin-top:2rem;">
+      <a href="epies-001-onboarding.html" class="btn btn-primary">Verify Evidence &amp; Install CLI &rarr;</a>
+      <a href="epies-001-onboarding.html#submit" class="btn btn-secondary">Submit Your Own Architecture</a>
+      <a href="https://portal.exergynet.org/?mode=register" target="_blank" rel="noopener" class="btn btn-secondary">Try ExergyNet Portal ($2.00 Intro Credit)</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+</div>
+<script>
+function showAxis(id, btn){
+  document.querySelectorAll('.axis-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.axis-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>
