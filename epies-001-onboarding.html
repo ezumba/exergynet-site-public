@@ -29,6 +29,7 @@
   "dateModified": "2026-12-02",
   "author": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
   "publisher": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "identifier": "https://doi.org/10.5281/zenodo.24763046",
   "url": "https://exergynet.org/epies-001-onboarding.html",
   "description": "Developer quickstart, standalone evidence verification, bounded evaluation runner, and open submission guide for EPIES-001-v1.1-RC1."
 }
@@ -61,11 +62,12 @@
   <div class="glow-accent" style="width:560px;height:460px;top:-130px;left:-190px;"></div>
   <div class="glow-blue" style="width:600px;height:420px;top:-80px;right:-220px;"></div>
   <div class="container-wide">
-    <div class="bench-kicker">EPIES-001-V1.1-RC1 &middot; DEVELOPER ONBOARDING &amp; INDEPENDENT VERIFICATION</div>
+    <div class="bench-kicker">EPIES-001-V1.1-RC1 &middot; DOI 10.5281/zenodo.24763046 &middot; DEVELOPER ONBOARDING &amp; INDEPENDENT E4 REPRODUCTION</div>
     <h1>Verify the Evidence. Evaluate Your Architecture.</h1>
     <p class="hero-sub" style="max-width:860px;"><code>EPIES-001-v1.1-RC1</code> evaluates persistent memory systems across five orthogonal axes without synthetic composite scores. You can independently verify published evidence bundles locally in under 15 seconds at <code>$0.00</code> cost, run bounded evaluations, or connect directly to the live ExergyNet Developer Portal with self-serve signup and an automatic <code>$2.00</code> introductory credit.</p>
     <div class="btn-row" style="margin-top:1.5rem;">
       <a href="research-edt-bench-005-piq.html" class="btn btn-primary">View Competitive Results &rarr;</a>
+      <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo DOI: 10.5281/zenodo.24763046</a>
       <a href="https://portal.exergynet.org/?mode=register" target="_blank" rel="noopener" class="btn btn-secondary">Try ExergyNet Portal ($2.00 Credit)</a>
       <a href="https://pypi.org/project/exergynet-gbench/0.2.0/" target="_blank" rel="noopener" class="btn btn-secondary">PyPI: exergynet-gbench 0.2.0</a>
       <a href="https://github.com/ezumba/exergynet-research/tree/main/standards/EPIES-001" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Standard &amp; Validator</a>
@@ -142,7 +144,7 @@ exergynet-epies verify /tmp/my_live_bundle --min-level E2 --json</pre>
       <ol style="font-size:14px;color:var(--text-soft);line-height:1.75;padding-left:1.25rem;">
         <li>Package your run with all 9 required artifacts (<code>submission_manifest.json</code>, <code>dataset_question_ids.json</code>, <code>retrieval_contexts.jsonl</code>, <code>generations.jsonl</code>, <code>judgments.jsonl</code>, <code>resource_accounting.json</code>, <code>execution_events.jsonl</code>, <code>statistical_analysis.json</code>, <code>SHA256SUMS</code>).</li>
         <li>Validate locally with <code>exergynet-epies verify ./my_bundle --min-level E3 --json</code>.</li>
-        <li>Open a Pull Request or Issue on <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener"><code>ezumba/exergynet-research</code></a> following <a href="https://github.com/ezumba/exergynet-research/blob/main/standards/EPIES-001/SUBMISSION_GUIDE.md" target="_blank" rel="noopener"><code>SUBMISSION_GUIDE.md</code></a>. Independent third-party reproduction campaigns qualify for <code>E4: INDEPENDENTLY_REPRODUCED</code>.</li>
+        <li>Open a Pull Request or Issue on <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener"><code>ezumba/exergynet-research</code></a> following <a href="https://github.com/ezumba/exergynet-research/blob/main/standards/EPIES-001/SUBMISSION_GUIDE.md" target="_blank" rel="noopener"><code>SUBMISSION_GUIDE.md</code></a>. Independent third-party reproduction campaigns outside EDT INC infrastructure qualify for <code>E4: INDEPENDENTLY_REPRODUCED</code> (0 E4 reproductions exist yet; ExergyNet never self-certifies E4). See the full <a href="https://github.com/ezumba/exergynet-research/blob/main/standards/EPIES-001/E4_INDEPENDENT_REPRODUCTION_INVITATION.md" target="_blank" rel="noopener">Public E4 Independent Reproduction Invitation</a> and permanent Zenodo archive <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener"><code>10.5281/zenodo.24763046</code></a>.</li>
       </ol>
     </div>
 
