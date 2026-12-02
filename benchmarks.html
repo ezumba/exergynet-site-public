@@ -100,6 +100,16 @@
 
     <div class="bench-grid">
       <article class="bench-card accent-border">
+        <h3>EDT-BENCH-005-PIQ &amp; EPIES-001-v1.1-RC1: Competitive Memory Evaluation (LongMemEval-S, n=500)</h3>
+        <p>Matched-model competitive evaluation across all 500 LongMemEval-S questions paired with the open <code>EPIES-001-v1.1-RC1</code> standard and validator (<code>pip install exergynet-gbench==0.2.0</code>). ExergyNet <code>xLMP RC v2</code> achieved <strong>80.80%</strong> (<code>gemini-4-argon</code>), <strong>78.80%</strong> (<code>gemini-3.8-flash</code>; <code>-81.92%</code> prompt tokens, <code>-80.18%</code> gen cost/correct, <code>5.05&times;</code> correct/$ vs BM25; observed <code>-1.80 pp</code> accuracy delta, non-inferiority at <code>-3 pp</code> not established), and <strong>67.80%</strong> (<code>gemini-3.5-flash-lite</code>) vs <strong>61.20%</strong> EverMemOS OSS (<code>+6.60 pp</code>, 95% CI <code>[+2.00, +11.20] pp</code>, McNemar <code>p=0.00683</code>, Holm <code>p=0.04781</code>) and <strong>54.80%</strong> Hindsight OSS (18/500 final failures). Bounded OSS subsets (MemOS 62/100, Mem0 55/100, Graphiti 17/50) and unfavorable domains (LoCoMo, LongMemEval-V2) reported separately. <a href="research-edt-bench-005-piq.html">Full report &amp; 5-axis leaderboards &rarr;</a> &middot; <a href="epies-001-onboarding.html">Verify &amp; submit &rarr;</a></p>
+        <div class="claim-meta">
+          <span><strong>Envelope</strong>500 LongMemEval-S questions, Google AI Studio models, symmetrical 8-component lifecycle costs.</span>
+          <span><strong>Meaning</strong>Independently verifiable accuracy, token, and lifecycle-cost trade-offs across architectures.</span>
+          <span><strong>Limit</strong>OSS self-hosted only (no hosted SaaS); ENERGY_NOT_OBSERVABLE; 0 external E4 reproductions yet.</span>
+        </div>
+      </article>
+
+      <article class="bench-card accent-border">
         <h3>EDT-BENCH-003: Matched-Model gBench Study (LongMemEval-S, n=500)</h3>
         <p>Executed via <code>gbench==0.5.0.post1</code> on matched model <code>vanguard-pro</code> (blinded <code>vanguard-ultra</code> judge). The governed experimental arm uses ExergyNet's published persistent-context integration to prepare question-specific context, followed by inference through the same Vanguard Pro serving interface used by the conventional comparison arm: ExergyNet xLMP achieved <strong>59.80% accuracy (299/500)</strong> vs <strong>57.80% (289/500)</strong> for conventional session-level BM25 Top-5 (<code>+2.00 pp</code>, McNemar <code>p = 0.3776</code>, NS; Oracle reference <code>69.20%</code>), with <strong>88.06% fewer prompt tokens</strong> (1,716.2 vs 14,372.5 mean), <strong>72.27% lower median latency</strong> (4,673 vs 16,854 ms), and <strong>87.63% lower attributed inference cost per correct answer</strong> ($0.01246 vs $0.10067). <a href="research-edt-bench-003.html">Read full report &rarr;</a> &middot; <a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24685204 &rarr;</a></p>
         <div class="claim-meta">
