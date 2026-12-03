@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify-design-system:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
       - name: Install Playwright Chromium in isolated CI directory
         run: |
           mkdir -p /tmp/pw-ci
-          npm --prefix /tmp/pw-ci install --no-audit --no-fund playwright@1.52.0
+          npm --prefix /tmp/pw-ci install --no-audit --no-fund playwright@latest
           /tmp/pw-ci/node_modules/.bin/playwright install --with-deps chromium
       - name: Run 72-page mobile (320px/390px), desktop (1440px), and mobile UX acceptance gate
         env:
