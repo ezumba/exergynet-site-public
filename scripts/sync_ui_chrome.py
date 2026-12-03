@@ -59,6 +59,13 @@ PAGES: dict[str, str] = {
     "security.html": "index.html#platform",
     "token.html": "research.html",
     "x402-security-brief.html": "docs.html",
+    # Neocloud Compute Impact Simulator & personalized assessments (EDT-NEOCLOUD-001)
+    "neocloud/index.html": "enterprise.html",
+    "neocloud/coreweave.html": "enterprise.html",
+    "neocloud/nebius.html": "enterprise.html",
+    "neocloud/crusoe.html": "enterprise.html",
+    "neocloud/lambda.html": "enterprise.html",
+    "neocloud/fluidstack.html": "enterprise.html",
 }
 
 # Explicitly documented standalone operational SPAs / custom interactive interfaces
@@ -119,12 +126,27 @@ def render_header(template: str, active_href: str) -> str:
     return nav_pattern.sub(_replace_nav, template, count=1)
 
 
+def prefix_relative_urls(partial_text: str, prefix: str) -> str:
+    if not prefix:
+        return partial_text
+
+    def _rewrite(match: re.Match[str]) -> str:
+        attr, quote, val = match.group(1), match.group(2), match.group(3)
+        if val.startswith(("http://", "https://", "mailto:", "tel:", "#", "/", "data:", "javascript:")):
+            return match.group(0)
+        return f"{attr}={quote}{prefix}{val}{quote}"
+
+    return re.sub(r'\b(href|src)=(["\'])([^"\']+)\2', _rewrite, partial_text)
+
+
 def check_design_system(page_name: str, content: str) -> list[str]:
+    depth = len(Path(page_name).parts) - 1
+    prefix = "../" * depth
     errs: list[str] = []
-    if 'href="exergynet-ui.css"' not in content:
-        errs.append("missing exergynet-ui.css link")
-    if 'src="app.js"' not in content:
-        errs.append("missing app.js script")
+    if f'href="{prefix}exergynet-ui.css"' not in content:
+        errs.append(f"missing {prefix}exergynet-ui.css link")
+    if f'src="{prefix}app.js"' not in content:
+        errs.append(f"missing {prefix}app.js script")
     if "exg-theme" not in content:
         errs.append("missing exg-theme persistence script")
     for pat in LEGACY_PATTERNS:
@@ -141,11 +163,15 @@ def sync_file(page_name: str, active_href: str, check_only: bool) -> bool:
     raw = page_path.read_text(encoding="utf-8")
     content = raw.replace("\r\n", "\n")
 
+    depth = len(Path(page_name).parts) - 1
+    prefix = "../" * depth
+
     updated = content
     for tag, partial_name in BLOCKS:
         partial_text = (PARTIALS / partial_name).read_text(encoding="utf-8").replace("\r\n", "\n").strip("\n")
         if tag == "HEADER":
             partial_text = render_header(partial_text, active_href)
+        partial_text = prefix_relative_urls(partial_text, prefix)
 
         start_marker = f"<!-- CANONICAL:{tag}:START -->"
         end_marker = f"<!-- CANONICAL:{tag}:END -->"
