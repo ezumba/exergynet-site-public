@@ -66,6 +66,9 @@ PAGES: dict[str, str] = {
     "neocloud/crusoe.html": "enterprise.html",
     "neocloud/lambda.html": "enterprise.html",
     "neocloud/fluidstack.html": "enterprise.html",
+    # Infrastructure Partner Vertical (EDT-INFRASTRUCTURE-001)
+    "infrastructure/index.html": "enterprise.html",
+    "infrastructure/liqid.html": "enterprise.html",
 }
 
 # Explicitly documented standalone operational SPAs / custom interactive interfaces
