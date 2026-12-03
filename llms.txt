@@ -116,11 +116,19 @@ journal 364 bytes); replay is rejected on-chain.
   Settlement tx: 0xc3cb476d77868437a4a01aed223c0604a71a437f37970fe7f0e7ea880399382c
   Distribution (2.000000 USDC total): Drone 0.600000; five treasury recipients
   0.266000 each; RHO Reserve 0.070000.
-Scope: single-job verification only. This does NOT establish continuous
-autonomous operation, ongoing revenue, generalized public proof verification,
-or a production-wide security guarantee. The older Base Mainnet LNES-04 v5
-contract remains mock-only; Solana LNES-03 remains under investigation;
-MCP write settlement remains disabled pending verified production migration.
+## Commercial & Financial Authorization State (2026-12-03)
+
+- Developer Onboarding (portal.exergynet.org): LIVE & AUTHORIZED ($2.00 introductory credit via SIGNUP_PROMO_2026_11 + Stripe live cash checkout).
+- Funded Inference (vanguard-pro, vanguard-ultra) & VMN: LIVE & AUTHORIZED.
+- x402 Base Mainnet Commerce (https://x402.exergynet.org -> LNES16_BiotechMembrane_V3 0x42dfA2Df54D7f7685dC363C64C23Cb6b2be8cabD):
+  LIVE_GOVERNED_COMMERCIAL under Trustee standing policy pol-commercial-v3-002 ($10.00/24h rolling cap, $2.00/job escrow, $2.50 USDC request price).
+  Active risc0-zkvm 3.1.0 verifier selector: 0xe71e6620 (0x5144A37e65fd032F628663Cb21E16490378a8630); active IMAGE_ID: 0x01568c10bbb9792f10cf26533a9237e32451c4e9137fc2d805dac2216071dc88.
+  x402 Revenue Receiver (X402_REVENUE_01): 0xD266542c0c0db02BbF6Bb2C4D792Ef1a72AD4857.
+- Direct Web3 USDC Deposits (PORTAL_DEPOSIT_01 0x4dDE002A...): SUSPENDED / HELD (HTTP 503 NEW_DEPOSIT_INTENTS_SUSPENDED).
+- Governed Disbursement Vault: NOT DEPLOYED (pending separate Trustee authorization).
+- RHO Mainnet Minting (0x660e3E51...): DISABLED (MINT_ENABLED=false, totalSupply=0, minter revoked).
+- Autonomous / Unbounded Financial Execution (LNES-22.R / xISA / ExergyCode / VA-01..03): HARD_DISABLED / NOT AUTHORIZED.
+- Legacy LNES-04 v5 (0xbb14956a...): remains mock-only; Solana LNES-03: remains under investigation.
 
 ## Current Benchmark Evidence (LNES-82C)
 

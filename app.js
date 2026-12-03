@@ -122,6 +122,60 @@ const SEARCH_INDEX = [
     url: 'whitepaper.html#citation',
     keywords: 'citation bibtex SHA256 checksum download verify PDF',
   },
+  {
+    title: 'Research & Evidence Center',
+    description: 'Published preprints, controlled benchmarks, EPIES-001 standard, and Zenodo/HuggingFace evidence.',
+    url: 'research.html',
+    keywords: 'research publications CDCP EPIES benchmarks Zenodo HuggingFace',
+  },
+  {
+    title: 'The Computational Demand Control Plane (CDCP)',
+    description: 'Foundational preprint on conditional computational necessity and resource conservation.',
+    url: 'research-cdcp.html',
+    keywords: 'CDCP computational demand control plane preprint zenodo 24728558',
+  },
+  {
+    title: 'EPIES-001 Standard',
+    description: 'Persistent Intelligence Evaluation Standard — verifiable benchmark schema and CLI.',
+    url: 'epies.html',
+    keywords: 'EPIES-001 standard evaluation benchmark validator exergynet-gbench',
+  },
+  {
+    title: 'EDT-BENCH-005-PIQ Competitive Results',
+    description: 'Matched-model LongMemEval-S evaluation and 11-arm persistent intelligence comparison.',
+    url: 'research-edt-bench-005-piq.html',
+    keywords: 'EDT-BENCH-005-PIQ LongMemEval benchmark Mem0 EverMemOS EPIES',
+  },
+  {
+    title: 'Benchmarks Overview',
+    description: 'Controlled scaling, throughput, latency, and cost-per-correct-task evidence.',
+    url: 'benchmarks.html',
+    keywords: 'benchmarks LNES-82C EDT-BENCH-001 EDT-BENCH-003 EDT-BENCH-005',
+  },
+  {
+    title: 'API Integration Reference',
+    description: 'Portal REST endpoints, x402 Base Mainnet commerce, and MCP integration.',
+    url: 'api-integration.html',
+    keywords: 'API REST OpenAI x402 Base Mainnet portal endpoints',
+  },
+  {
+    title: 'SDK & CLI Reference',
+    description: 'exergynet Python SDK, exergynet-gbench, VMN MCP, and Omega Carrier SSE.',
+    url: 'sdk.html',
+    keywords: 'SDK Python pip exergynet gbench MCP VMN',
+  },
+  {
+    title: 'Verification & Proof Status',
+    description: 'Verified Base Mainnet contracts, Groth16 V3 receipts, and legacy boundaries.',
+    url: 'proof.html',
+    keywords: 'proof verification contracts Base Mainnet V3 Groth16 x402',
+  },
+  {
+    title: 'Enterprise & Strategic Licensing',
+    description: 'EDT INC enterprise architecture, sovereign deployment, and custom evaluations.',
+    url: 'enterprise.html',
+    keywords: 'enterprise EDT INC licensing evaluation sovereign',
+  },
 ];
 
 /* ─── Search ──────────────────────────────────────────────────────────────── */
@@ -241,7 +295,9 @@ function initOsTabs() {
         });
         const container = group.closest('.doc-section') || document;
         container.querySelectorAll('.tab-pane').forEach(pane => {
-          pane.hidden = pane.id !== ('tab-' + os);
+          const match = pane.id === ('tab-' + os);
+          pane.hidden = !match;
+          pane.classList.toggle('active', match);
         });
       });
     });
