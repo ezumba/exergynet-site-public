@@ -522,7 +522,7 @@ function tagChips(tags, max) {
 function featuredCard(a) {
   var hasCover = !!a.cover_url;
   return '<a href="https://portal.exergynet.org/blog/' + a.slug + '" class="journal-featured-card' + (hasCover ? '' : ' no-cover') + '" target="_blank" rel="noopener">' +
-    (hasCover ? '<div class="journal-featured-img"><img src="' + coverSrc(a.cover_url) + '" alt="' + esc(a.title) + '" loading="lazy"></div>' : '') +
+    (hasCover ? '<div class="journal-featured-img"><img src="' + coverSrc(a.cover_url) + '" alt="' + esc(a.title) + '" decoding="async"></div>' : '') +
     '<div class="journal-featured-body">' +
       '<div class="journal-tag-chips">' + tagChips(a.tags, 3) + '</div>' +
       '<h2 class="journal-featured-title">' + esc(a.title) + '</h2>' +
@@ -543,7 +543,7 @@ function articleCard(a) {
   var hasCover = !!a.cover_url;
   return '<a href="https://portal.exergynet.org/blog/' + a.slug + '" class="journal-card" target="_blank" rel="noopener">' +
     (hasCover
-      ? '<div class="journal-card-img"><img src="' + coverSrc(a.cover_url) + '" alt="' + esc(a.title) + '" loading="lazy"></div>'
+      ? '<div class="journal-card-img"><img src="' + coverSrc(a.cover_url) + '" alt="' + esc(a.title) + '" decoding="async"></div>'
       : '<div class="journal-card-placeholder"><div class="journal-card-placeholder-icon">◈</div></div>'
     ) +
     '<div class="journal-card-body">' +

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AERIS">
+  <!-- Solid flat icon: atmospheric horizon + entropy resolution mark -->
+  <rect width="512" height="512" rx="112" fill="#0B1E3B"/>
+  <!-- planet / horizon disc -->
+  <circle cx="256" cy="300" r="150" fill="#12325C"/>
+  <!-- atmosphere arcs -->
+  <path d="M106 300a150 150 0 0 1 300 0" fill="none" stroke="#3D7BD9" stroke-width="14" stroke-linecap="round"/>
+  <path d="M140 250a116 116 0 0 1 232 0" fill="none" stroke="#5FA8FF" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+  <!-- entropy resolution bars rising to a settled peak -->
+  <g fill="#7FE3C0">
+    <rect x="196" y="300" width="22" height="60" rx="6"/>
+    <rect x="234" y="270" width="22" height="90" rx="6"/>
+    <rect x="272" y="232" width="22" height="128" rx="6"/>
+    <rect x="310" y="288" width="22" height="72" rx="6"/>
+  </g>
+  <!-- settlement point -->
+  <circle cx="283" cy="214" r="16" fill="#FFFFFF"/>
+</svg>
