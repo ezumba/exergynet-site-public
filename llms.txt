@@ -14,6 +14,10 @@
   Matched-model gBench evaluation on vanguard-pro (Qwen2.5-14B, n=500): 59.80% vs 57.80% BM25 (+2.00pp, McNemar p=0.3776 NS; 69.20% Oracle), -88.06% prompt tokens, -72.27% median latency, -87.63% cost/correct. Page: https://exergynet.org/research-edt-bench-003.html
 - **EDT-BENCH-001 (2026-11-25, DOI: 10.5281/zenodo.24544305):**
   Historical LongMemEval-S run on gemini-3.8-flash (n=500): 76.20% vs 56.40% session-BM25 (+19.8pp, -91.6% tokens; vs 74.40% Oracle p=0.4744 NS). Page: https://exergynet.org/research-edt-bench-001.html
+- **EDT-BENCH-002 & LNES-22.R (2026-12-03 Sanitized Overview):**
+  Organizational intelligence qualification: 8/8 operational categories passed post-remediation (initial stub 16/27 rejections preserved), 17/17 consequence vectors verified with 0 unauthorized side effects, 0 accounting imbalance, 0 spurious dormant inference calls, and single-host LNES-22.R qualification (20/22 gates; multi-node federation open). Page: https://exergynet.org/research-edt-bench-002.html
+- **EDT-BENCH-004 (2026-12-03 Bounded Analytical & Protocol Overview):**
+  Computational energetics mathematical accounting framework (orthogonal substrate/regime separation, mutually exclusive auxiliary power, causal attribution) and prepared accelerator evaluation protocols. Physical hardware energetics runs remain unexecuted; remote API evaluations report ENERGY_NOT_OBSERVABLE. Page: https://exergynet.org/research-edt-bench-004.html
 - **ExergyNet V5 Whitepaper (2026-11-06, DOI: 10.5281/zenodo.24021817):**
   LNES-82C N->K scaling up to 101M tokens (K=800 median, 220.5x retrieval speedup) and separate H200 EVD-001 (~11.3x correct-task throughput vs H200 full-context replay on the same GPU, NOT vs A100). Regulatory scope: FAA Exemption No. 26214 (Docket FAA-2025-5731) is an authorization for KTX's VSG HL 01 Bolt UAS, NOT an FAA evaluation of ExergyNet. Page: https://exergynet.org/whitepaper.html
 
