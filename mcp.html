@@ -20,6 +20,16 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
+  <link rel="canonical" href="https://exergynet.org/mcp.html">
+  <meta property="og:title" content="MCP Gateway | ExergyNet">
+  <meta property="og:description" content="ExergyNet MCP Gateway — Model Context Protocol access to persistent memory, bounded evidence, and authority-scoped tools for autonomous AI agents. Ed25519-authenticated.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exergynet.org/mcp.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP Gateway | ExergyNet">
+  <meta name="twitter:description" content="ExergyNet MCP Gateway — Model Context Protocol access to persistent memory, bounded evidence, and authority-scoped tools for autonomous AI agents. Ed25519-authenticated.">
+  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 </head>
 <body>
 
@@ -148,14 +158,15 @@ const nonce = crypto.randomBytes(8).toString('hex');</code></pre>
       </div>
     </section>
 
-    <!-- ELIZAOS PLUGIN -->
+    <!-- REMOTE OMEGA CARRIER & EPIES -->
     <section>
-      <div class="section-label">ElizaOS Plugin</div>
-      <h2>Native Plugin Integration</h2>
-      <p style="max-width:640px;">For ElizaOS agents, the official plugin handles the full MCP handshake automatically.</p>
+      <div class="section-label">Remote SSE &amp; Evaluation CLI</div>
+      <h2>Authenticated Gateway &amp; Open Standard CLI</h2>
+      <p style="max-width:640px;">Connect to Omega Carrier SSE with your Portal API key or install the EPIES-001 verification suite directly from PyPI.</p>
       <div class="card">
-        <pre><code>pnpm install @elizaos/plugin-exergynet</code></pre>
-        <p style="font-size:12px;color:var(--text-soft);margin:0.5rem 0 0;">Package publication pending — not yet on npm (verified 2026-11-12). Retained for when the package is released.</p>
+        <pre><code>curl -N -H "Authorization: Bearer $EXERGYNET_API_KEY" https://mcp.exergynet.org/sse
+pip install exergynet-gbench==0.2.1 &amp;&amp; exergynet-epies --help</code></pre>
+        <p style="font-size:12px;color:var(--text-soft);margin:0.5rem 0 0;">Note: Unauthenticated requests to <code>https://mcp.exergynet.org/sse</code> return HTTP 401 by design; obtain a key at <a href="https://portal.exergynet.org/" style="color:var(--accent);">portal.exergynet.org</a>. (A previously planned <code>@elizaos/plugin-exergynet</code> wrapper is not published on npm.)</p>
       </div>
     </section>
 

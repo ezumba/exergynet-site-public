@@ -8,6 +8,16 @@
 <meta name="description" content="V5 research: ExergyNet at the 100M-token development operating point. Persistent state, bounded context delivery, retrieval performance, accelerator findings, and a live authority-layer result.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="exgn-web006.css">
+  <link rel="canonical" href="https://exergynet.org/whitepaper.html">
+  <meta property="og:title" content="Memory Grows. Context Does Not Have To. — ExergyNet V5">
+  <meta property="og:description" content="V5 research: ExergyNet at the 100M-token development operating point. Persistent state, bounded context delivery, retrieval performance, accelerator findings, and a live authority-layer result.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exergynet.org/whitepaper.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Memory Grows. Context Does Not Have To. — ExergyNet V5">
+  <meta name="twitter:description" content="V5 research: ExergyNet at the 100M-token development operating point. Persistent state, bounded context delivery, retrieval performance, accelerator findings, and a live authority-layer result.">
+  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,9 +29,13 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
       <a href="docs.html">Developers</a>
-      <a href="whitepaper.html" aria-current="page">Research</a>
-      <a href="index.html#company">Company</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
     </nav>
     <div class="header-actions">
       <button class="search-trigger" aria-label="Search" id="search-btn">
@@ -83,7 +97,7 @@
         </div>
         <div class="rm">
           <strong>11.3×</strong>
-          <span>H200 correct-task throughput vs. A100 baseline</span>
+          <span>H200 correct-task throughput vs. H200 full-context</span>
         </div>
       </div>
     </div>
@@ -225,23 +239,23 @@
           <p>The 415.9× figure is the <strong>P95</strong> of the paired retrieval-speedup distribution and substantially exceeds the median (220.5×), indicating a long right tail: some queries exhibit very high speedup due to query specificity. The median provides a more conservative and representative estimate. This matches the aggregation stated in the published V5 white paper (DOI 10.5281/zenodo.24021817).</p>
 
           <h3>2.3 Accelerator infrastructure — H200 findings</h3>
-          <p>At the 100M development operating point, ExergyNet was characterized on NVIDIA H200 infrastructure alongside an NVIDIA A100 baseline. The H200 environment demonstrated 11.3× correct-task throughput relative to the A100 baseline.</p>
+          <p>In a separate dedicated NVIDIA H200 study (EVD-001, 100 10-step memory tasks across 8K–285K corpus tokens at concurrency 50), ExergyNet xLMP delivered approximately <strong>11.3×</strong> the correct-task throughput of H200 full-context replay (~1,081 vs. ~96 tasks/min at SLA ceiling; K=659–822). This measures xLMP vs. full-context replay on the same H200 GPU, not an H200-vs.-A100 cross-hardware comparison.</p>
 
           <div class="table-scroll">
             <table>
-              <caption>Table 3 — H200 vs. A100 at 100M development operating point</caption>
+              <caption>Table 3 — Dedicated NVIDIA H200 xLMP vs. H200 full-context replay (EVD-001)</caption>
               <thead>
                 <tr>
                   <th>Metric</th>
-                  <th>H200</th>
-                  <th>A100 (baseline)</th>
+                  <th>H200 xLMP</th>
+                  <th>H200 Full-Context (baseline)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Correct-task throughput</td>
-                  <td>11.3× (vs. A100)</td>
-                  <td>1.0× (baseline)</td>
+                  <td>~11.3× (~1,081 tasks/min)</td>
+                  <td>1.0× (~96 tasks/min)</td>
                 </tr>
                 <tr>
                   <td>Baseline answer accuracy (development cohort)</td>
@@ -335,7 +349,7 @@
                 <tr>
                   <td>11.3× H200 throughput</td>
                   <td>Development operating point · correct-task metric</td>
-                  <td>H200 vs. A100; correct-task throughput, not raw token throughput</td>
+                  <td>H200 xLMP vs. H200 full-context replay on same GPU (EVD-001 tested floor); not H200 vs. A100</td>
                 </tr>
                 <tr>
                   <td>45.3% baseline accuracy</td>
@@ -354,6 +368,10 @@
           <h3>4.1 What V5 does not claim</h3>
           <div class="callout warning" role="note">
             V5 does not claim that the results generalize to arbitrary workloads, models, or infrastructure configurations. The 100M token operating point is a development characterization, not a production specification. ExergyNet is infrastructure — its properties depend on correct configuration and integration.
+          </div>
+          <h3>4.2 Affiliation &amp; Regulatory Scope (FAA Exemption No. 26214)</h3>
+          <div class="callout" role="note">
+            <strong>Entity &amp; Regulatory Boundary (matching V5 PDF p. 6):</strong> Seven Ezumba is also CEO of Kunfirm Innovative Services LLC (KTX), holder of <strong>FAA Exemption No. 26214</strong> (Regulatory Docket No. <code>FAA-2025-5731</code>) for the VSG HL 01 &ldquo;Bolt&rdquo; UAS (275 lbs MTOW). KTX and ExergyNet are separate entities; Exemption No. 26214 is a regulatory authorization for KTX UAS operations and is <strong>not</strong> an FAA evaluation, certification, or physical validation of ExergyNet.
           </div>
         </section>
 
@@ -420,7 +438,7 @@
             <a class="btn btn-primary" href="downloads/EXERGYNET_WHITEPAPER_PUBLIC_V5.pdf" download>Download V5 PDF <span aria-hidden="true">↓</span></a>
             <a class="btn btn-outline" href="downloads/EXERGYNET_WHITEPAPER_PUBLIC_V5.sha256" download>Download checksum <span aria-hidden="true">↓</span></a>
             <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener">Cite via DOI <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline" href="https://github.com/ezumba/exergynet-whitepaper" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://zenodo.org/records/24021817" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
@@ -449,13 +467,15 @@
       <div class="foot-col">
         <strong>Build</strong>
         <a href="docs.html">Documentation</a>
-        <a href="https://github.com/ezumba/vanguard-memory-node">Open source ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research">Open source ↗</a>
         <a href="https://exergynet.org/api-integration.html">API reference ↗</a>
         <a href="https://exergynet.org/proof.html">Verification status ↗</a>
       </div>
       <div class="foot-col">
         <strong>Research</strong>
+        <a href="research.html">Research Center</a>
         <a href="whitepaper.html">White paper V5</a>
+        <a href="epies.html">EPIES-001 Standard</a>
         <a href="https://exergynet.org/benchmarks.html">Benchmarks ↗</a>
         <a href="https://exergynet.org/vanguard.html">Vanguard ↗</a>
         <a href="https://x.com/ExergyNet">Follow ExergyNet ↗</a>

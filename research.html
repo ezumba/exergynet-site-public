@@ -3,55 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research — Measured Performance, Verified Evidence | ExergyNet</title>
+<title>Research &amp; Evidence Center | ExergyNet</title>
+<meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="description" content="ExergyNet research publications document measured performance, computational efficiency, and experimental methodology under defined evaluation conditions. Published by EDT INC.">
-<meta name="keywords" content="ExergyNet research, benchmark results, LongMemEval, computational efficiency, context reduction, persistent memory, xLMP, AI infrastructure">
+<meta name="description" content="Unified ExergyNet Research and Evidence Center: peer-accessible preprints, matched-model LongMemEval-S benchmarks, EPIES-001 evaluation standard, permanent Zenodo DOIs, and explicit limitations.">
 <link rel="canonical" href="https://exergynet.org/research.html">
-<meta property="og:title" content="ExergyNet Research — EDT-BENCH-003 Controlled gBench Evaluation">
-<meta property="og:description" content="Latest benchmark (EDT-BENCH-003, LongMemEval-S n=500 via gBench): ExergyNet xLMP delivered 59.80% accuracy vs 57.80% BM25 (+2.00 pp, McNemar p=0.3776 NS) with 88.06% fewer prompt tokens, 72.27% lower median latency, and 87.63% lower attributed cost per correct answer. Published by EDT INC.">
+<meta property="og:title" content="Research &amp; Evidence Center | ExergyNet">
+<meta property="og:description" content="Explore ExergyNet's six-domain research progression, permanent Zenodo publications, competitive benchmarks, and EPIES-001 reproducibility bundles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exergynet.org/research.html">
 <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="EDT-BENCH-003-GBENCH controlled evaluation summary by EDT INC">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ExergyNet Research — EDT-BENCH-003 Controlled gBench Evaluation">
-<meta name="twitter:description" content="Matched-model LongMemEval-S (n=500) via gBench: 59.80% vs 57.80% BM25 (p=0.3776 NS), -88.06% prompt tokens, -72.27% median latency, -87.63% attributed cost/correct. Published by EDT INC.">
+<meta name="twitter:title" content="Research &amp; Evidence Center | ExergyNet">
+<meta name="twitter:description" content="Measured computational demand control, competitive persistent memory, permanent DOIs, and EPIES-001 open evaluation.">
 <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 <link rel="stylesheet" href="style.css">
 <script>
 (function(){
   var t = localStorage.getItem('exg-theme');
-  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
 <style>
-  .research-hero{position:relative;overflow:hidden;padding:6rem 0 4rem;}
-  .research-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
-  .kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border-mid);background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:2.5rem;}
-  .kpi-cell{background:var(--bg-card);padding:1.5rem 1.25rem;}
-  .kpi-value{font-family:var(--display);font-size:clamp(2rem,5vw,3rem);line-height:.9;font-weight:900;color:var(--accent);margin-bottom:.5rem;}
-  .kpi-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);line-height:1.45;}
-  .kpi-scope{font-size:12px;color:var(--text-soft);line-height:1.45;margin-top:.5rem;}
-  .pub-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.5rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;}
-  .pub-card:hover{border-color:var(--border-mid);}
-  .pub-meta{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft);margin-bottom:.5rem;}
-  .pub-meta span{color:var(--accent);margin-right:.75rem;}
-  .pub-title{font-family:var(--display);font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:.5rem;line-height:1.2;}
-  .pub-abstract{font-size:14px;color:var(--text-soft);line-height:1.65;margin-bottom:.85rem;}
-  .pub-links{display:flex;gap:.5rem;flex-wrap:wrap;}
-  .pub-links a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;border:1px solid var(--border-mid);border-radius:4px;padding:.35rem .75rem;color:var(--text-soft);transition:border-color .15s,color .15s;}
+  .research-hero{position:relative;overflow:hidden;padding:6rem 0 3.5rem;}
+  .research-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;}
+  .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.25rem;}
+  .kpi-cell{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;min-width:0;}
+  .kpi-value{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--accent);line-height:1.1;}
+  .kpi-label{font-size:12px;color:var(--text-soft);margin-top:.35rem;line-height:1.4;}
+  .kpi-scope{font-family:var(--mono);font-size:10px;color:var(--text-faint);margin-top:.3rem;}
+  .prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.25rem;}
+  .prog-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;min-width:0;}
+  .prog-card h3{font-size:1rem;margin:.5rem 0 .45rem;}
+  .prog-card p{font-size:13px;color:var(--text-soft);line-height:1.6;}
+  .pub-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.75rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;}
+  .pub-card.accent-border{border-left:3px solid var(--accent);}
+  .pub-meta{font-family:var(--mono);font-size:11px;color:var(--text-faint);margin-bottom:.65rem;display:flex;flex-wrap:wrap;gap:.5rem;}
+  .pub-meta span{background:var(--bg-card-2);border:1px solid var(--border);padding:.15rem .55rem;border-radius:4px;}
+  .pub-title{font-family:var(--display);font-size:clamp(1.25rem,2.5vw,1.6rem);font-weight:800;margin-bottom:.6rem;line-height:1.25;}
+  .pub-abstract{font-size:14px;color:var(--text-soft);line-height:1.7;max-width:860px;}
+  .pub-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.15rem;}
+  .pub-links a{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--accent);text-decoration:none;border:1px solid var(--border-mid);padding:.35rem .8rem;border-radius:4px;transition:all .2s;}
   .pub-links a:hover{border-color:var(--accent);color:var(--accent);}
   .pub-badge{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .65rem;border-radius:4px;white-space:nowrap;align-self:flex-start;}
   .badge-active{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,232,135,.25);}
-  .badge-pending{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,184,48,.25);}
+  .badge-gated{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,184,48,.25);}
   .pub-grid{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;}
+  .table-wrap{overflow-x:auto;margin-top:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);}
+  table.doi-table{width:100%;border-collapse:collapse;font-size:13px;}
+  table.doi-table th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-soft);padding:.65rem .75rem;border-bottom:1px solid var(--border-mid);text-align:left;}
+  table.doi-table td{padding:.6rem .75rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
   .research-cta{border:1px solid var(--border-mid);background:var(--bg-card-2);border-radius:var(--radius-lg);padding:2.5rem;text-align:center;margin-top:3rem;}
   .research-cta h2{font-family:var(--display);font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;margin-bottom:1rem;}
   @media(max-width:900px){.kpi-strip{grid-template-columns:repeat(2,1fr)}.pub-card{grid-template-columns:1fr}}
@@ -61,8 +66,8 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "ExergyNet Research",
-  "description": "Official ExergyNet research publications and validated benchmark results. Published by EDT INC.",
+  "name": "ExergyNet Research & Evidence Center",
+  "description": "Official ExergyNet research publications, competitive benchmarks, permanent DOIs, and EPIES-001 evaluation resources. Published by EDT INC.",
   "url": "https://exergynet.org/research.html",
   "publisher": {
     "@type": "Organization",
@@ -82,198 +87,222 @@
   <div class="glow-accent" style="width:560px;height:400px;top:-130px;left:-180px;"></div>
   <div class="glow-blue" style="width:600px;height:380px;top:-80px;right:-200px;"></div>
   <div class="container-wide">
-    <div class="research-kicker">EXERGYNET RESEARCH &middot; VALIDATED BENCHMARK RESULTS</div>
-    <h1>Higher Accuracy.<br>Lower Computational Demand.</h1>
-    <p class="hero-sub" style="max-width:760px;">ExergyNet delivers persistent intelligence through an architecture designed to reduce unnecessary context consumption while maintaining access to relevant historical information. Our research publications document measured performance, experimental methodology, and the computational efficiency of ExergyNet under defined evaluation conditions.</p>
+    <div class="research-kicker">EXERGYNET RESEARCH &amp; EVIDENCE CENTER &middot; CONTROLLED DISCLOSURE &middot; WHAT-NOT-HOW</div>
+    <h1>Measured Demand Control.<br>Verifiable Intelligence.</h1>
+    <p class="hero-sub" style="max-width:820px;">ExergyNet investigates how persistent memory, computational demand control, and governed execution reduce active computation while preserving verifiable accuracy. Every published finding is strictly bounded to its tested experimental envelope, paired statistics, and explicit limitations.</p>
     <div class="btn-row" style="margin-top:1.5rem;">
-      <a href="#publications" class="btn btn-primary">View Benchmark Results</a>
-      <a href="whitepaper.html" class="btn btn-secondary">Explore Research Publications</a>
+      <a href="#publications" class="btn btn-primary">Explore Publications</a>
+      <a href="benchmarks.html" class="btn btn-secondary">Competitive Benchmark Tables</a>
+      <a href="epies.html" class="btn btn-secondary">EPIES-001 Standard</a>
+      <a href="whitepaper.html" class="btn btn-secondary">V5 Whitepaper</a>
     </div>
 
-    <div class="kpi-strip" aria-label="Featured benchmark results">
+    <div class="kpi-strip" aria-label="Headline research metrics across separate envelopes">
       <div class="kpi-cell">
-        <div class="kpi-value">76.2%</div>
-        <div class="kpi-label">Benchmark accuracy</div>
-        <div class="kpi-scope">LongMemEval-S &middot; 500 questions</div>
+        <div class="kpi-value">80.80%</div>
+        <div class="kpi-label">Frontier LongMemEval-S accuracy</div>
+        <div class="kpi-scope">BENCH-005-PIQ (404/500, gemini-4-argon) &middot; +6.60 pp vs EverMemOS on 3.5-flash-lite</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-value">91.6%</div>
-        <div class="kpi-label">Prompt token reduction</div>
-        <div class="kpi-scope">Provider-reported vs BM25 baseline</div>
+        <div class="kpi-value">&minus;88.06%</div>
+        <div class="kpi-label">Prompt tokens &amp; &minus;87.63% cost/correct</div>
+        <div class="kpi-scope">BENCH-003 matched vanguard-pro (n=500; acc +2.00 pp NS, p=0.3776)</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-value">+19.8pp</div>
-        <div class="kpi-label">Accuracy improvement</div>
-        <div class="kpi-scope">Above session-level BM25 (56.4%)</div>
+        <div class="kpi-value">K = 800</div>
+        <div class="kpi-label">Median active context at 101M tokens</div>
+        <div class="kpi-scope">V5 LNES-82C 100M dev point (190 queries, 220.5&times; retrieval speedup)</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-value">2,456</div>
-        <div class="kpi-label">Mean prompt tokens</div>
-        <div class="kpi-scope">vs 29,382 for BM25 &middot; same query set</div>
+        <div class="kpi-value">5 Axes</div>
+        <div class="kpi-label">EPIES-001-v1.1-RC1 open validator</div>
+        <div class="kpi-scope">Zero synthetic composite score &middot; pip install exergynet-gbench==0.2.1</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="publications" style="padding:3rem 0;">
+<section id="progression" style="padding:2rem 0 2.5rem;border-top:1px solid var(--border);">
   <div class="container-wide">
-    <div class="section-label">Research Publications</div>
-    <h2>Measured performance.<br>Controlled disclosure. Permanent provenance.</h2>
-    <p style="max-width:800px;margin-top:.75rem;">ExergyNet research establishes that high-accuracy persistent memory performance can be achieved within a substantially reduced prompt context budget. Each publication documents results bounded to their tested conditions, with stated limitations and open research questions.</p>
+    <div class="section-label">Six-Domain Research Progression</div>
+    <h2>How the Research Portfolio Connects</h2>
+    <p style="max-width:820px;color:var(--text-soft);margin-top:.5rem;">Each domain addresses a distinct layer of the computational stack. Published domains carry full open artifacts and DOIs; internal or hardware-gated domains are labeled explicitly and never extrapolated into public claims.</p>
+    <div class="prog-grid">
+      <article class="prog-card">
+        <span class="pub-badge badge-active">BENCH-001 &middot; Published</span>
+        <h3>1. Persistent Intelligence</h3>
+        <p>Turn-level memory retrieval achieved 76.2% on LongMemEval-S (gemini-3.8-flash) with 91.6% fewer tokens vs session-BM25 (p=0.474 vs Oracle).</p>
+        <p style="margin-top:.5rem;"><a href="research-edt-bench-001.html" style="color:var(--accent);">Report &rarr;</a></p>
+      </article>
+      <article class="prog-card">
+        <span class="pub-badge badge-gated">BENCH-002 &middot; Internal Only</span>
+        <h3>2. Organizational Intelligence</h3>
+        <p>Investigates multi-agent coordination, zero-inference dormant idle, and cryptographic authority gates. Internal qualification sealed; public release requires separate Trustee authorization.</p>
+      </article>
+      <article class="prog-card">
+        <span class="pub-badge badge-active">BENCH-003 &amp; CDCP &middot; Published</span>
+        <h3>3. Computational Demand Control</h3>
+        <p>Formalizes upstream demand governance (CDCP) and verifies &minus;88.06% prompt tokens, &minus;72.27% median latency, and &minus;87.63% cost/correct on matched vanguard-pro.</p>
+        <p style="margin-top:.5rem;"><a href="research-edt-bench-003.html" style="color:var(--accent);">BENCH-003</a> &middot; <a href="research-cdcp.html" style="color:var(--accent);">CDCP &rarr;</a></p>
+      </article>
+      <article class="prog-card">
+        <span class="pub-badge badge-gated">BENCH-004 &middot; Gated / Unexecuted</span>
+        <h3>4. Computational Energetics</h3>
+        <p>Investigates physical energy and electrical accounting boundaries across accelerators and prospective substrates. Physical hardware runs remain unexecuted; remote API runs report <code>ENERGY_NOT_OBSERVABLE</code>.</p>
+      </article>
+      <article class="prog-card">
+        <span class="pub-badge badge-active">BENCH-005-PIQ &middot; Published</span>
+        <h3>5. Competitive Productivity</h3>
+        <p>Matched-model LongMemEval-S evaluation against EverMemOS, Hindsight, Mem0, MemOS, Graphiti, Dense RAG, and BM25 Top-5 with 8-component lifecycle costs (internal execution trials remain non-public).</p>
+        <p style="margin-top:.5rem;"><a href="research-edt-bench-005-piq.html" style="color:var(--accent);">Leaderboards &rarr;</a></p>
+      </article>
+      <article class="prog-card">
+        <span class="pub-badge badge-active">EPIES-001 &middot; Candidate Standard</span>
+        <h3>6. Standardized Evaluation</h3>
+        <p>Open Draft 2020-12 schema and deterministic CLI validator (<code>exergynet-epies</code>) allowing any third party to verify or submit memory benchmarks independently of ExergyNet.</p>
+        <p style="margin-top:.5rem;"><a href="epies.html" style="color:var(--accent);">Standard</a> &middot; <a href="epies-001-onboarding.html" style="color:var(--accent);">Onboarding &rarr;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="publications" style="padding:2.5rem 0;">
+  <div class="container-wide">
+    <div class="section-label">Published Scientific Archive</div>
+    <h2>Permanent Publications, Benchmarks &amp; Tooling</h2>
+    <p style="max-width:800px;margin-top:.75rem;">Every authorized public report links directly to its archival deposit, open repository, and reproducibility artifacts.</p>
 
     <div class="pub-grid">
-
-      <!-- EDT-BENCH-005-PIQ & EPIES-001-v1.1-RC1 -->
       <article class="pub-card accent-border">
         <div>
           <div class="pub-meta">
             <span>EDT-BENCH-005-PIQ</span>
-            <span>EPIES-001-v1.1-RC1 Candidate Standard</span>
+            <span>EPIES-001-v1.1-RC1</span>
             <span>DOI: 10.5281/zenodo.24763046</span>
             2026-12-02 &middot; EDT INC &middot; CC BY 4.0 / Apache-2.0 &middot; LongMemEval-S (n=500) + Auxiliary Domains
           </div>
           <div class="pub-title">ExergyNet Persistent Intelligence: Competitive Memory Architecture Evaluation and EPIES-001 Candidate Standard</div>
-          <div class="pub-abstract">Controlled matched-model evaluation comparing ExergyNet <code>xLMP RC v2</code> against conventional baselines and open-source self-hosted memory architectures (<code>EverMemOS OSS</code>, <code>Hindsight OSS</code>, and bounded <code>MemOS</code>/<code>Mem0</code>/<code>Graphiti</code> subsets), paired with the hardened <code>EPIES-001-v1.1-RC1</code> open standard and validator (<code>20/20</code> qualification tests PASS). Frontier accuracy: <code>80.80%</code> (<code>gemini-4-argon</code>), <code>78.80%</code> (<code>gemini-3.8-flash</code>; <code>-81.92%</code> prompt tokens and <code>5.05&times;</code> correct/$ vs BM25; <code>-1.80 pp</code> acc delta, non-inferiority at <code>-3.00 pp</code> not established), <code>67.80%</code> (<code>gemini-3.5-flash-lite</code> vs <code>61.20%</code> EverMemOS OSS, <code>+6.60 pp</code>, McNemar <code>p=0.00683</code>, Holm <code>p=0.04781</code>). Symmetrical 8-component lifecycle accounting and unfavorable domain results disclosed alongside favorable findings.</div>
+          <div class="pub-abstract">Controlled matched-model evaluation comparing ExergyNet <code>xLMP RC v2</code> against conventional baselines and self-hosted open-source memory architectures (<code>EverMemOS OSS</code>, <code>Hindsight OSS</code>, and bounded <code>MemOS</code>/<code>Mem0</code>/<code>Graphiti</code> subsets), paired with the hardened <code>EPIES-001-v1.1-RC1</code> open standard and validator (<code>20/20</code> tests PASS). Frontier accuracy: <code>80.80%</code> (<code>gemini-4-argon</code>), <code>78.80%</code> (<code>gemini-3.8-flash</code>; <code>-81.92%</code> prompt tokens &amp; <code>5.05&times;</code> correct/$ vs BM25; <code>-1.80 pp</code> acc delta, non-inferiority at <code>-3.00 pp</code> not established), <code>67.80%</code> (<code>gemini-3.5-flash-lite</code> vs <code>61.20%</code> EverMemOS OSS, <code>+6.60 pp</code>, McNemar <code>p=0.00683</code>, Holm <code>p=0.04781</code>). Unfavorable secondary domains (<code>LoCoMo</code>, <code>LongMemEval-V2</code>) and 8-component lifecycle costs disclosed in full.</div>
           <div class="pub-links">
             <a href="research-edt-bench-005-piq.html">Full Report &amp; Leaderboards &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener">Zenodo DOI (10.5281/zenodo.24763046)</a>
-            <a href="epies-001-onboarding.html">Developer Onboarding &amp; CLI &rarr;</a>
-            <a href="https://github.com/ezumba/exergynet-research/releases/tag/epies-001-v1.1-rc1" target="_blank" rel="noopener">GitHub Release &amp; Validator</a>
-            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EPIES-001-EDT-BENCH-005-PIQ" target="_blank" rel="noopener">Hugging Face Dataset</a>
+            <a href="epies.html">EPIES-001 Methodology</a>
+            <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener">DOI 10.5281/zenodo.24763046</a>
+            <a href="epies-001-onboarding.html">Onboarding &amp; CLI &rarr;</a>
+            <a href="https://github.com/ezumba/exergynet-research/releases/tag/epies-001-v1.1-rc1" target="_blank" rel="noopener">GitHub Release</a>
+            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EPIES-001-EDT-BENCH-005-PIQ" target="_blank" rel="noopener">HF Dataset</a>
             <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener">Evidence Explorer</a>
-            <a href="https://pypi.org/project/exergynet-gbench/0.2.0/" target="_blank" rel="noopener">PyPI 0.2.0</a>
+            <a href="https://pypi.org/project/exergynet-gbench/0.2.1/" target="_blank" rel="noopener">PyPI 0.2.1</a>
           </div>
         </div>
         <span class="pub-badge badge-active">Published</span>
       </article>
 
-      <!-- CDCP-2026 Foundational Preprint -->
       <article class="pub-card accent-border">
         <div>
           <div class="pub-meta">
             <span>CDCP-2026</span>
             <span>Foundational Scientific Preprint</span>
-            2026-12-01 &middot; Seven Ezumba (ORCID 0009-0008-4212-1739) &middot; CC BY 4.0 &middot; DOI 10.5281/zenodo.24728558
+            2026-12-01 &middot; Seven Ezumba (ORCID 0009-0008-4212-1739) &middot; CC BY 4.0 &middot; Zenodo 24728558
           </div>
           <div class="pub-title">The Computational Demand Control Plane: Computational Necessity, Resource Conservation, and Substrate-Independent Intelligence</div>
-          <div class="pub-abstract">Establishes computational demand as an independently governed multidimensional variable (<code>N_q = (&pi;*, W*)</code>) upstream of inference scheduling and hardware execution. Formalizes computational surplus <code>&Sigma;_J(q, &pi;) = J(&pi;) &minus; J*(q) &ge; 0</code> with non-overlapping six-stage lifecycle accounting, generalized selection-cost admissibility, policy-conditioned context sufficiency frontiers (<code>K_q</code>), rational metareasoning, and First/Second Law thermodynamic boundaries across Type-I dissipative and prospective Type-II substrates, grounded in published empirical records (<code>EDT-BENCH-003</code>, <code>EDT-BENCH-001</code>, and <code>ExergyNet V5</code>).</div>
+          <div class="pub-abstract">Establishes computational demand as an independently governed multidimensional variable (<code>N_q = (&pi;*, W*)</code>) upstream of inference scheduling and hardware execution. Formalizes computational surplus <code>&Sigma;_J(q, &pi;) = J(&pi;) &minus; J*(q) &ge; 0</code> with non-overlapping six-stage lifecycle accounting, generalized selection-cost admissibility, policy-conditioned context sufficiency frontiers (<code>K_q</code>), rational metareasoning, and First/Second Law thermodynamic boundaries across Type-I dissipative and prospective Type-II substrates.</div>
           <div class="pub-links">
             <a href="research-cdcp.html">Read Paper &rarr;</a>
             <a href="downloads/CDCP_PUBLIC_PAPER_FINAL.pdf" download>PDF (13 pp) &darr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24728558" target="_blank" rel="noopener">DOI &rarr;</a>
+            <a href="https://zenodo.org/records/24728558" target="_blank" rel="noopener">Zenodo 24728558 (DOI sync pending)</a>
             <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/CDCP-2026" target="_blank" rel="noopener">GitHub &amp; BibTeX</a>
           </div>
         </div>
-        <div>
-          <div class="pub-badge badge-active">Published</div>
-        </div>
+        <span class="pub-badge badge-active">Published (DOI Sync Pending)</span>
       </article>
 
-      <!-- EDT-BENCH-003 -->
       <article class="pub-card accent-border">
         <div>
           <div class="pub-meta">
             <span>EDT-BENCH-003</span>
             <span>Controlled gBench Study</span>
-            2026-11-29 &middot; LongMemEval-S &middot; 500 Questions &middot; vanguard-pro &middot; DOI 10.5281/zenodo.24685204
+            2026-11-29 &middot; LongMemEval-S &middot; n=500 &middot; vanguard-pro &middot; DOI 10.5281/zenodo.24685204
           </div>
           <div class="pub-title">ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench</div>
-          <div class="pub-abstract">Controlled matched-model evaluation across all 500 LongMemEval-S questions executed via Google DeepMind <code>gbench==0.5.0.post1</code>, <code>exergynet==0.1.0</code>, and <code>exergynet-gbench==0.1.0</code> on <code>vanguard-pro</code> (blinded <code>vanguard-ultra</code> judge). The governed experimental arm uses ExergyNet's published persistent-context integration to prepare question-specific context, followed by inference through the same Vanguard Pro serving interface used by the conventional comparison arm. ExergyNet xLMP delivered 59.80% accuracy (299/500) vs 57.80% (289/500) for conventional BM25 Top-5 (+2.00 pp, exact McNemar p = 0.3776, NS; 69.20% Oracle reference), while reducing provider-reported prompt tokens by 88.06% (1,716.2 vs 14,372.5 mean), median end-to-end query latency by 72.27% (4,673 vs 16,854 ms), and attributed inference API cost per correct answer by 87.63% ($0.01246 vs $0.10067).</div>
+          <div class="pub-abstract">Matched-model evaluation across all 500 LongMemEval-S questions via <code>gbench==0.5.0.post1</code> on <code>vanguard-pro</code> (blinded <code>vanguard-ultra</code> judge). ExergyNet xLMP delivered 59.80% accuracy (299/500) vs 57.80% (289/500) conventional BM25 Top-5 (+2.00 pp, exact McNemar p = 0.3776 NS; 69.20% Oracle), while reducing prompt tokens by 88.06%, median E2E query latency by 72.27%, and attributed inference cost/correct by 87.63% ($0.01246 vs $0.10067).</div>
           <div class="pub-links">
             <a href="research-edt-bench-003.html">Full Report &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener">DOI &rarr;</a>
+            <a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener">DOI 10.5281/zenodo.24685204</a>
             <a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-003" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench" target="_blank" rel="noopener">Hugging Face</a>
+            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench" target="_blank" rel="noopener">HF Dataset</a>
             <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener">Evidence Explorer</a>
-            <a href="benchmarks.html">All Benchmarks</a>
           </div>
         </div>
-        <div>
-          <div class="pub-badge badge-active">Published</div>
-        </div>
+        <span class="pub-badge badge-active">Published</span>
       </article>
 
-      <!-- EDT-BENCH-001 -->
       <article class="pub-card accent-border">
         <div>
           <div class="pub-meta">
             <span>EDT-BENCH-001</span>
-            <span>Benchmark Report</span>
-            2026-11-25 &middot; LongMemEval-S &middot; 500 Questions
+            <span>Historical Benchmark Report</span>
+            2026-11-25 &middot; LongMemEval-S &middot; n=500 &middot; DOI 10.5281/zenodo.24544305
           </div>
           <div class="pub-title">ExergyNet Achieves 76.2% Accuracy on LongMemEval-S with 91.6% Lower Context Consumption</div>
-          <div class="pub-abstract">Across 500 standardized conversational memory questions, ExergyNet's xLMP Semantic Router delivered 381 correct answers — 35.1% more than session-level BM25 (282 correct) — while consuming 91.6% fewer provider-reported prompt tokens. The 1.8 pp observed advantage over the evidence-only Oracle was not statistically significant (McNemar p = 0.474). Evaluation used gemini-3.8-flash; a turn-level BM25 granularity control (B4) has not been conducted.</div>
+          <div class="pub-abstract">Evaluated on <code>gemini-3.8-flash</code> across 500 LongMemEval-S questions: 76.20% accuracy (381/500) vs 56.40% session-BM25 (282/500) and 74.40% Oracle (McNemar p = 0.4744 NS; 91.64% token reduction). Turn-level vs session-level granularity was later resolved in <code>EDT-BENCH-005-PIQ</code>.</div>
           <div class="pub-links">
             <a href="research-edt-bench-001.html">Full Report &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24544305" target="_blank" rel="noopener">DOI &rarr;</a>
+            <a href="https://doi.org/10.5281/zenodo.24544305" target="_blank" rel="noopener">DOI 10.5281/zenodo.24544305</a>
             <a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-001" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-001" target="_blank" rel="noopener">Hugging Face</a>
-            <a href="benchmarks.html">All Benchmarks</a>
+            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-001" target="_blank" rel="noopener">HF Dataset</a>
           </div>
         </div>
-        <div>
-          <div class="pub-badge badge-active">Published</div>
-        </div>
+        <span class="pub-badge badge-active">Published</span>
       </article>
 
-      <!-- V5 Whitepaper -->
       <article class="pub-card">
         <div>
           <div class="pub-meta">
             <span>ExergyNet V5</span>
-            <span>Research Paper</span>
+            <span>Foundational Whitepaper</span>
             2026-11-06 &middot; Zenodo &middot; DOI 10.5281/zenodo.24021817
           </div>
           <div class="pub-title">Memory Grows. Context Does Not Have To.</div>
-          <div class="pub-abstract">ExergyNet V5 characterizes the relationship between persistent stored state and delivered active context at a development operating point. As stored memory scales toward and beyond 100 million tokens, delivered context per query remains bounded — by design. Reports retrieval performance from a live environment, accelerator infrastructure behavior, and a live authority-layer result from a production-adjacent environment.</div>
+          <div class="pub-abstract">Characterizes the N&rarr;K relationship up to ~101M synthetic tokens (K=800 median, 220.5&times; retrieval speedup, 45.3% adversarial accuracy), separate H200 EVD-001 (~11.3&times; correct-task throughput vs H200 full-context replay), and authority-gate separation. Includes explicit KTX FAA Exemption No. 26214 entity-separation disclosure.</div>
           <div class="pub-links">
             <a href="whitepaper.html">View Whitepaper &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener">DOI &rarr;</a>
-            <a href="https://github.com/ezumba/exergynet-whitepaper" target="_blank" rel="noopener">GitHub</a>
+            <a href="downloads/EXERGYNET_WHITEPAPER_PUBLIC_V5.pdf" download>Download V5 PDF</a>
+            <a href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener">DOI 10.5281/zenodo.24021817</a>
+            <a href="lnes82c.html">LNES-82C Scaling</a>
           </div>
         </div>
-        <div>
-          <div class="pub-badge badge-active">Published</div>
-        </div>
+        <span class="pub-badge badge-active">Published</span>
       </article>
+    </div>
 
+    <h2 style="margin-top:2.75rem;">Permanent DOI &amp; Citation Registry</h2>
+    <div class="table-wrap">
+      <table class="doi-table">
+        <thead>
+          <tr><th>Initiative</th><th>Date</th><th>Version DOI / Identifier</th><th>Concept DOI</th><th>Resolver Status (2026-12-03)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ExergyNet V5 Whitepaper</strong></td><td>2026-11-06</td><td><a href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24021817</a></td><td>&mdash;</td><td>Active HTTP 200</td></tr>
+          <tr><td><strong>EDT-BENCH-001</strong></td><td>2026-11-25</td><td><a href="https://doi.org/10.5281/zenodo.24544305" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24544305</a></td><td>&mdash;</td><td>Active HTTP 200</td></tr>
+          <tr><td><strong>EDT-BENCH-003</strong></td><td>2026-11-30</td><td><a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24685204</a></td><td><code>24685203</code></td><td>Active HTTP 200</td></tr>
+          <tr><td><strong>CDCP-2026 Preprint</strong></td><td>2026-12-01</td><td><a href="https://zenodo.org/records/24728558" target="_blank" rel="noopener" style="color:var(--accent);">zenodo.org/records/24728558</a> (<code>10.5281/zenodo.24728558</code>)</td><td><code>24728557</code></td><td>Zenodo 200; doi.org 404 pending Zenodo sync</td></tr>
+          <tr><td><strong>EDT-BENCH-005-PIQ &amp; EPIES-001</strong></td><td>2026-12-02</td><td><a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24763046</a></td><td><code>24763045</code></td><td>Active HTTP 200</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<section style="padding:3rem 0;border-top:1px solid var(--border);">
-  <div class="container-wide">
-    <div class="section-label">Research Focus</div>
-    <h2>What ExergyNet research investigates</h2>
-    <div class="bench-grid" style="margin-top:1.5rem;">
-      <div class="bench-card">
-        <h3>Persistent Intelligence</h3>
-        <p>How AI systems maintain relevant historical state across extended interactions without proportional growth in active context requirements.</p>
-      </div>
-      <div class="bench-card">
-        <h3>Computational Efficiency</h3>
-        <p>Measuring the relationship between memory scale, retrieval architecture, and prompt token consumption under standardized evaluation conditions.</p>
-      </div>
-      <div class="bench-card">
-        <h3>Model-Independent Memory</h3>
-        <p>Memory infrastructure that operates across model families without requiring model fine-tuning, context window expansion, or architectural modification.</p>
-      </div>
-      <div class="bench-card">
-        <h3>Bounded Context Delivery</h3>
-        <p>Architectures that deliver relevant evidence from large persistent stores within bounded context budgets, preserving accuracy while reducing computational overhead.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="padding:3rem 0 5rem;">
+<section style="padding:2rem 0 5rem;">
   <div class="container-wide">
     <div class="research-cta">
-      <div class="research-kicker">Enterprise Evaluation</div>
-      <h2>Evaluate ExergyNet Against Your Own Workload</h2>
-      <p style="max-width:600px;margin:0 auto 1.5rem;color:var(--text-soft);">EDT INC welcomes controlled technical evaluations with enterprise organizations, research institutions, and strategic development partners seeking to assess persistent memory and computational efficiency within their own environments.</p>
+      <div class="research-kicker">Independent Evaluation &amp; Enterprise Engagement</div>
+      <h2>Reproduce Independently or Evaluate on Your Workload</h2>
+      <p style="max-width:640px;margin:0 auto 1.5rem;color:var(--text-soft);">Verify any published bundle locally with <code>exergynet-epies</code>, test your own system via <code>exergynet-gbench==0.2.1</code>, or engage EDT INC for controlled enterprise workload benchmarking.</p>
       <div class="btn-row" style="justify-content:center;">
-        <a href="design-partner.html" class="btn btn-primary">Design Partnership</a>
+        <a href="epies-001-onboarding.html" class="btn btn-primary">EPIES-001 Quickstart</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener" class="btn btn-secondary">Evaluator Console</a>
+        <a href="design-partner.html" class="btn btn-secondary">Design Partnership</a>
         <a href="mailto:ai@exergynet.org" class="btn btn-secondary">ai@exergynet.org</a>
       </div>
     </div>

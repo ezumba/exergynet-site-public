@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIES-001-v1.1-RC1: Persistent Intelligence Evaluation Standard | ExergyNet</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="EPIES-001-v1.1-RC1 is an architecture-agnostic, open candidate evaluation standard for persistent AI memory across five orthogonal axes and E0-E4 evidence certification tiers.">
+<link rel="canonical" href="https://exergynet.org/epies.html">
+<meta property="og:title" content="EPIES-001-v1.1-RC1: Persistent Intelligence Evaluation Standard">
+<meta property="og:description" content="Five orthogonal axes, eight separated lifecycle cost categories, Draft 2020-12 JSON Schema, and open validator CLI requiring zero adoption of ExergyNet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/epies.html">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EPIES-001-v1.1-RC1: Open Persistent Intelligence Evaluation Standard">
+<meta name="twitter:description" content="Independently reconstruct accuracy, prompt tokens, latency, and 8-component lifecycle costs from raw per-question evidence.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "EPIES-001-v1.1-RC1: ExergyNet Persistent Intelligence Evaluation Standard",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-03",
+  "author": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "publisher": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "identifier": "https://doi.org/10.5281/zenodo.24763046",
+  "url": "https://exergynet.org/epies.html",
+  "description": "Architecture-agnostic candidate evaluation standard for persistent AI memory across five orthogonal axes and E0-E4 certification tiers."
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var t = localStorage.getItem('exg-theme');
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  .epies-hero{position:relative;overflow:hidden;padding:6rem 0 3rem;}
+  .epies-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .epies-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.25rem;}
+  .epies-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;min-width:0;}
+  .epies-card h3{margin-bottom:.5rem;font-size:1.05rem;}
+  .epies-card p{font-size:13.5px;color:var(--text-soft);line-height:1.6;}
+  .data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem;}
+  .data-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);padding:.6rem .65rem;border-bottom:1px solid var(--border-mid);text-align:left;}
+  .data-table td{padding:.55rem .65rem;border-bottom:1px solid var(--border);color:var(--text);}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;overflow-x:auto;}
+  pre.code-block{background:rgba(0,0,0,.35);border:1px solid var(--border-mid);border-radius:var(--radius);padding:1rem;overflow-x:auto;font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.55;}
+</style>
+</head>
+<body>
+<canvas id="circuit-canvas"></canvas>
+<div class="site-wrap">
+<div id="site-header"></div>
+<main class="page">
+
+<section class="epies-hero">
+  <div class="glow-accent" style="width:560px;height:460px;top:-130px;left:-190px;"></div>
+  <div class="glow-blue" style="width:600px;height:420px;top:-80px;right:-220px;"></div>
+  <div class="container-wide">
+    <div class="epies-kicker">EPIES-001-V1.1-RC1 &middot; CANDIDATE EVALUATION STANDARD &middot; DOI 10.5281/ZENODO.24763046</div>
+    <h1>ExergyNet Persistent Intelligence<br><span class="accent">Evaluation Standard (EPIES-001)</span></h1>
+    <p class="hero-sub" style="max-width:860px;"><code>EPIES-001-v1.1-RC1</code> is an open, architecture-agnostic <strong>candidate evaluation standard</strong> for persistent AI memory systems. It requires <strong>zero adoption of ExergyNet</strong>, prohibits synthetic composite rankings, separates all eight lifecycle cost components, and enables anyone to reconstruct published metrics locally from raw per-question evidence.</p>
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a href="epies-001-onboarding.html" class="btn btn-primary">Developer Onboarding &amp; CLI &rarr;</a>
+      <a href="research-edt-bench-005-piq.html" class="btn btn-secondary">EDT-BENCH-005-PIQ Results</a>
+      <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo DOI: 10.5281/zenodo.24763046</a>
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/standards/EPIES-001" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Spec &amp; Validator</a>
+      <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer</a>
+      <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener" class="btn btn-secondary">Evaluator Console &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding:1rem 0 3.5rem;">
+  <div class="container-wide">
+    <div class="section-label">1. Five Orthogonal Evaluation Axes</div>
+    <h2>No Synthetic Composite Scores</h2>
+    <p style="max-width:840px;color:var(--text-soft);">Combining accuracy, token consumption, latency, and lifecycle USD into one weighted score hides architectural trade-offs. EPIES-001 reports five orthogonal axes independently and requires explicit statistical qualification for every comparison.</p>
+    <div class="epies-grid">
+      <article class="epies-card"><h3>Axis 1 &middot; Accuracy</h3><p>Overall, answerable, abstention, and category accuracy with 95% Wilson CI, exact two-tailed McNemar <em>p</em>, paired bootstrap CI (&ge;1,000 resamples), Holm-Bonferroni correction, and predeclared &minus;3.00 pp non-inferiority bounds (<code>equivalence_proven_from_nonsignificant_p=false</code>).</p></article>
+      <article class="epies-card"><h3>Axis 2 &middot; Computational Efficiency</h3><p>Mean prompt tokens per query, completion tokens per query, and prompt tokens per correct answer reconstructed directly from per-question generation JSONLs.</p></article>
+      <article class="epies-card"><h3>Axis 3 &middot; Economic Efficiency</h3><p>Eight non-overlapping cost categories (initial ingestion, incremental writes, maintenance, retrieval, answer generation, independent judging, retries/failures, and metered local compute/RAM/storage at $0.04/vCPU-hr, $0.005/GiB-hr, $0.10/GB-mo), separated into marginal vs. lifecycle totals.</p></article>
+      <article class="epies-card"><h3>Axis 4 &middot; Latency</h3><p>Retrieval P50/P95/P99, end-to-end query P50/P95/P99, and separate one-time ingestion latency across tested concurrency.</p></article>
+      <article class="epies-card"><h3>Axis 5 &middot; Lifecycle &amp; Scaling</h3><p>Corpus mutation/deletion latency, cold-restart fidelity, model substitution, OLS scaling slope <em>b</em>, and hard failure/timeout counts retained in the denominator.</p></article>
+    </div>
+
+    <h2 style="margin-top:2.5rem;">2. Evidence Certification Tiers (E0&ndash;E4) &amp; Adoption Status</h2>
+    <div class="stat-box">
+      <table class="data-table">
+        <thead><tr><th>Tier</th><th>Certification Name</th><th>Verification Requirement</th></tr></thead>
+        <tbody>
+          <tr><td><strong>E0</strong></td><td><code>SELF_REPORTED</code></td><td>Summary metrics without raw per-question bundle verification.</td></tr>
+          <tr><td><strong>E1</strong></td><td><code>INTEGRITY_VERIFIED</code></td><td>Manifest SHA-256 seals verified (v1.0 legacy ceiling).</td></tr>
+          <tr><td><strong>E2</strong></td><td><code>METRICS_RECONSTRUCTED</code></td><td>Automated validator deterministically reconstructs accuracy, tokens, latencies, and 8-category costs from all 9 mandatory bundle artifacts.</td></tr>
+          <tr><td><strong>E3</strong></td><td><code>PROTOCOL_QUALIFIED</code></td><td>E2 plus paired statistical governance and Track C/D/E compliance (automated validator ceiling; e.g., <code>EDT-BENCH-005-PIQ</code>).</td></tr>
+          <tr><td><strong>E4</strong></td><td><code>INDEPENDENTLY_REPRODUCED</code></td><td>Reproduced externally outside EDT INC infrastructure. <strong>Current external E4 count: 0</strong> (ExergyNet never self-certifies E4; candidate industry standard status).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Quickstart: Verify or Evaluate Without Using ExergyNet</h2>
+<pre class="code-block">pip install exergynet-gbench==0.2.1
+git clone https://github.com/ezumba/exergynet-research.git
+cd exergynet-research/standards/EPIES-001
+
+# Reconstruct &amp; verify published E3 bundle (&lt; 15s, $0.00)
+exergynet-epies verify ./examples/xlmp_rc_v2_gemini38_n500 --min-level E3 --json
+
+# Confirm negative control rejection (EPIES-VAL-001)
+exergynet-epies verify ./fixtures/negative_controls/epies_val_001 --min-level E1 --json || echo "Rejected as expected"
+
+# Evaluate your own architecture (offline or any OpenAI-compatible --base-url)
+exergynet-epies eval-demo --out /tmp/my_epies_demo --architecture my-memory-arch</pre>
+    <p style="margin-top:1rem;font-size:13.5px;color:var(--text-soft);">Ready to submit an independent reproduction or competing architecture? Follow the <a href="epies-001-onboarding.html#submit" style="color:var(--accent);">9-Artifact Submission Guide</a> or open a PR on <a href="https://github.com/ezumba/exergynet-research/blob/main/standards/EPIES-001/E4_INDEPENDENT_REPRODUCTION_INVITATION.md" target="_blank" rel="noopener" style="color:var(--accent);"><code>ezumba/exergynet-research</code></a>.</p>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

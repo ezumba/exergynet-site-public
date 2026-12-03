@@ -100,6 +100,7 @@
 /* 2. RESET + BASE */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { max-width: 100%; overflow-x: clip; }
 body {
   font-family: var(--sans);
   font-size: var(--t-base);
@@ -1805,4 +1806,20 @@ dialog:focus { outline: none; }
     line-height: 1.8;
     border-radius: var(--r-lg);
   }
+}
+
+/* ── Audit Remediation: Strict Mobile Containment for whitepaper.html & docs.html ── */
+.paper-layout > *, .paper-body > *, .paper-toc > *, .docs-layout > *, .docs-body > * { min-width: 0; max-width: 100%; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+pre, .code-block, .cite-box { max-width: 100%; overflow-x: auto; }
+code { overflow-wrap: anywhere; }
+@media (max-width: 960px) {
+  .paper-layout, .docs-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .paper-toc { position: static !important; }
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  .hero-metrics { grid-template-columns: minmax(0, 1fr) !important; }
+  .container, .wrap { padding-inline: 16px; }
+  h1 { font-size: clamp(1.75rem, 7.6vw, 2.5rem); overflow-wrap: break-word; }
 }

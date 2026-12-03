@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="description" content="Install exergynet-gbench==0.2.0, verify EPIES-001-v1.1-RC1 evidence bundles, reconstruct published competitive metrics, connect to the ExergyNet Portal, and submit independent architecture evaluations.">
+<meta name="description" content="Install exergynet-gbench==0.2.1, verify EPIES-001-v1.1-RC1 evidence bundles, reconstruct published competitive metrics, connect to the ExergyNet Portal, and submit independent architecture evaluations.">
 <link rel="canonical" href="https://exergynet.org/epies-001-onboarding.html">
 <meta property="og:title" content="EPIES-001-v1.1-RC1: Persistent Intelligence Standard &amp; Developer Onboarding">
 <meta property="og:description" content="Install exergynet-epies, independently verify LongMemEval-S evidence bundles, evaluate your memory architecture, and submit results to the open EPIES-001 leaderboards.">
@@ -69,7 +69,7 @@
       <a href="research-edt-bench-005-piq.html" class="btn btn-primary">View Competitive Results &rarr;</a>
       <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo DOI: 10.5281/zenodo.24763046</a>
       <a href="https://portal.exergynet.org/?mode=register" target="_blank" rel="noopener" class="btn btn-secondary">Try ExergyNet Portal ($2.00 Credit)</a>
-      <a href="https://pypi.org/project/exergynet-gbench/0.2.0/" target="_blank" rel="noopener" class="btn btn-secondary">PyPI: exergynet-gbench 0.2.0</a>
+      <a href="https://pypi.org/project/exergynet-gbench/0.2.1/" target="_blank" rel="noopener" class="btn btn-secondary">PyPI: exergynet-gbench 0.2.1</a>
       <a href="https://github.com/ezumba/exergynet-research/tree/main/standards/EPIES-001" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Standard &amp; Validator</a>
     </div>
   </div>
@@ -85,7 +85,7 @@
           <tr><th>Scope</th><th>What Runs</th><th>Expected Runtime</th><th>API Spend</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>A. Evidence Verification</strong></td><td>Install <code>exergynet-gbench==0.2.0</code>, validate E3 positive controls, confirm <code>EPIES-VAL-001</code> negative-control rejection, reconstruct metrics.</td><td><strong>&lt; 15 seconds</strong></td><td><code>$0.00</code></td></tr>
+          <tr><td><strong>A. Evidence Verification</strong></td><td>Install <code>exergynet-gbench==0.2.1</code>, validate E3 positive controls, confirm <code>EPIES-VAL-001</code> negative-control rejection, reconstruct metrics.</td><td><strong>&lt; 15 seconds</strong></td><td><code>$0.00</code></td></tr>
           <tr><td><strong>B. Quickstart Demonstration</strong></td><td><code>exergynet-epies eval-demo</code> (offline deterministic) or 6-task Portal/BYOK bounded evaluation.</td><td><strong>10 &ndash; 45 seconds</strong></td><td><code>$0.00</code> (offline) or <code>&lt; $0.05</code> (live)</td></tr>
           <tr><td><strong>C. Complete Benchmark Reproduction</strong></td><td>Full 500-question LongMemEval-S evaluation across architectures via upstream <code>longmemeval_s_cleaned.json</code>.</td><td><strong>10 &ndash; 90 minutes</strong></td><td>Provider BYOK or Portal tariff</td></tr>
         </tbody>
@@ -96,7 +96,7 @@
     <h2>2. Executable Developer Workflow (Verified End-to-End)</h2>
 <pre class="code-block"># 1. Install published developer packages from PyPI
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install exergynet exergynet-gbench==0.2.0
+pip install exergynet exergynet-gbench==0.2.1
 
 # 2. Clone the public ExergyNet research repository (standard, validator, examples)
 git clone https://github.com/ezumba/exergynet-research.git
@@ -131,7 +131,7 @@ exergynet-epies verify /tmp/my_live_bundle --min-level E2 --json</pre>
           <tr><td><strong>API Documentation &amp; OpenAPI</strong></td><td><a href="https://portal.exergynet.org/docs" target="_blank" rel="noopener"><code>https://portal.exergynet.org/docs</code></a> &middot; <a href="https://portal.exergynet.org/openapi.yaml" target="_blank" rel="noopener"><code>openapi.yaml</code></a></td><td>Live HTTP 200. OpenAI-compatible <code>/v1/chat/completions</code> and Bearer-authenticated model discovery at <code>/v1/models</code> (<code>vanguard-pro</code> $4/$16 per 1M, <code>vanguard-ultra</code> $8/$32 per 1M).</td></tr>
           <tr><td><strong>Evaluation Portal</strong></td><td><a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener"><code>https://eval.exergynet.org/evaluator</code></a></td><td>Live evaluation interface alongside local <code>exergynet-epies</code> CLI and Hugging Face Evidence Explorer.</td></tr>
           <tr><td><strong>BYOK Support</strong></td><td><code>--base-url</code> &amp; <code>EXERGYNET_API_KEY</code> / <code>OPENAI_API_KEY</code></td><td>Run EPIES-001 evaluations against any OpenAI-compatible endpoint (Google AI Studio, OpenAI, Anthropic gateway, or ExergyNet Portal).</td></tr>
-          <tr><td><strong>Python SDK &amp; CLI</strong></td><td><code>pip install exergynet exergynet-gbench==0.2.0</code></td><td>Live on PyPI (Apache-2.0): <code>exergynet==0.1.0</code>, <code>exergynet-gbench==0.2.0</code> (<code>exergynet-epies</code> + <code>exergynet-gbench-adapter</code>).</td></tr>
+          <tr><td><strong>Python SDK &amp; CLI</strong></td><td><code>pip install exergynet exergynet-gbench==0.2.1</code></td><td>Live on PyPI (Apache-2.0): <code>exergynet==0.1.0</code>, <code>exergynet-gbench==0.2.1</code> (<code>exergynet-epies</code> + <code>exergynet-gbench-adapter</code>).</td></tr>
         </tbody>
       </table>
     </div>

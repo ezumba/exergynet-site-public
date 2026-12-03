@@ -145,6 +145,16 @@
   .docs-main { padding:32px 20px; }
 }
 </style>
+  <link rel="canonical" href="https://exergynet.org/api-integration.html">
+  <meta property="og:title" content="API Integration Docs — ExergyNet Developer Portal">
+  <meta property="og:description" content="ExergyNet API integration reference: Portal REST (xLMP memory, Vanguard inference, structured extraction, AERIS witness, Omega agent budgets), Base Mainnet x402 V2 commerce, L0 Explorer reads, and live MCP endpoints.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exergynet.org/api-integration.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API Integration Docs — ExergyNet Developer Portal">
+  <meta name="twitter:description" content="ExergyNet API integration reference: Portal REST (xLMP memory, Vanguard inference, structured extraction, AERIS witness, Omega agent budgets), Base Mainnet x402 V2 commerce, L0 Explorer reads, and live MCP endpoints.">
+  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 </head>
 <body>
 <canvas id="circuit-canvas"></canvas>
@@ -329,7 +339,7 @@ curl "https://explorer-api.exergynet.org/api/v1/state"</pre></div>
         <ul style="margin:8px 0 0; padding-left:18px;">
           <li><code>https://explorer-api.exergynet.org/api/v1/estimate</code>, <code>/api/v1/compute/upload</code>, <code>/api/v1/jobs</code>, <code>/api/v1/jobs/{id}/proof</code> &rarr; <strong>HTTP 404</strong> (replaced by <code>https://x402.exergynet.org/api/v1/compute/request</code> &amp; <code>/v1/job</code>).</li>
           <li><code>https://explorer-api.exergynet.org/v1/chat/completions</code> &rarr; <strong>HTTP 502</strong> (moved to <code>https://portal.exergynet.org/v1/chat/completions</code>).</li>
-          <li><code>https://api.exergynet.org/v1</code> &rarr; <strong>DNS does not resolve</strong> (use <code>https://portal.exergynet.org/v1</code>).</li>
+          <li><code>https://portal.exergynet.org/v1</code> &rarr; <strong>DNS does not resolve</strong> (use <code>https://portal.exergynet.org/v1</code>).</li>
           <li><code>https://portal.exergynet.org/api/vision/describe</code> &rarr; <strong>HTTP 404</strong> (removed).</li>
           <li><code>https://portal.exergynet.org/api/billing/rho-sump</code> &rarr; <strong>HTTP 503</strong> (quarantined pending verified task pipeline).</li>
         </ul>
