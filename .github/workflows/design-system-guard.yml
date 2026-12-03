@@ -16,3 +16,15 @@ jobs:
           python-version: '3.12'
       - name: Verify canonical chrome sync and zero legacy CSS/JS divergence
         run: python3 scripts/sync_ui_chrome.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium in isolated CI directory
+        run: |
+          mkdir -p /tmp/pw-ci
+          npm --prefix /tmp/pw-ci install --no-audit --no-fund playwright@1.52.0
+          /tmp/pw-ci/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run 72-page mobile (320px/390px), desktop (1440px), and mobile UX acceptance gate
+        env:
+          NODE_PATH: /tmp/pw-ci/node_modules
+        run: node scripts/verify_responsive_bounds.js --mobile-ux
