@@ -196,7 +196,10 @@ function priceBadge(a){
   if(a.tier==='metered') return (Number(a.usage_price_usd)>0?'$'+a.usage_price_usd+'/use':'Pay-per-use');
   return 'Free';
 }
-function iconHtml(a){ return a.icon_url ? '<img src="'+esc(a.icon_url)+'" alt="">' : esc(a.icon||'▦'); }
+function iconHtml(a){
+  var fallback = esc(a.icon_emoji || a.icon || '▦');
+  return a.icon_url ? '<img src="'+esc(a.icon_url)+'" alt="'+esc(a.name||'App')+'" decoding="async">' : fallback;
+}
 
 function render(){
   const grid = document.getElementById('grid');
