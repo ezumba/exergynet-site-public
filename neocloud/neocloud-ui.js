@@ -42,9 +42,9 @@
     var derive = $('inp-derive-eligible') ? $('inp-derive-eligible').checked : false;
     return {
       fleetGpus: getNum('inp-fleet-gpus', defaultOp.modeledGpus || 100000),
-      eligibleSharePct: getNum('inp-eligible-pct', 30),
-      penetrationPct: getNum('inp-penetration-pct', 50),
-      gpuTimeReductionPct: getNum('inp-reduction-pct', 40),
+      eligibleSharePct: getNum('inp-eligible-pct', 15),
+      penetrationPct: getNum('inp-penetration-pct', 30),
+      gpuTimeReductionPct: getNum('inp-reduction-pct', 30),
       baselineUtilizationPct: getNum('inp-util-pct', 75),
       avoidablePowerKw: getNum('inp-power-kw', 1.5),
       electricityPriceUsdPerKwh: getNum('inp-elec-usd', 0.08),
@@ -53,9 +53,9 @@
       inferenceSharePct: getNum('inp-inf-share', 60),
       persistentOfInferencePct: getNum('inp-persist-share', 50),
       prefillSharePct: getNum('inp-prefill-share', 65),
-      concurrencyEfficiencyFactor: getNum('inp-concurrency', 1.0),
+      concurrencyEfficiencyFactor: getNum('inp-concurrency', 0.90),
       pueFactor: getNum('inp-pue', 1.0),
-      integrationCostUsdPerReleasedHr: getNum('inp-integ-cost', 0.0),
+      integrationCostUsdPerReleasedHr: getNum('inp-integ-cost', 0.20),
       capexPerGpuUsd: getNum('inp-capex-gpu', 40000),
       archMix: {
         hopper: getNum('inp-arch-hopper', defaultOp.defaultArchMix ? defaultOp.defaultArchMix.hopper : 45),
@@ -90,16 +90,110 @@
     }
   }
 
+  function initEvaluationConfigurator(defaultOrgSlug, defaultOrgName) {
+    var form = $('eval-request-form');
+    if (!form) return;
+
+    var selectedScale = 64;
+
+    function getFormState() {
+      return {
+        organization: $('eval-org') ? $('eval-org').value : (defaultOrgName || ''),
+        contact: $('eval-contact') ? $('eval-contact').value : '',
+        gpuArch: $('eval-arch') ? $('eval-arch').value : 'NVIDIA H100 / H200 SXM',
+        workload: $('eval-workload') ? $('eval-workload').value : 'Long-context persistent agent memory',
+        scaleGpus: selectedScale,
+        executionEnv: $('eval-env') ? $('eval-env').value : 'Operator VPC / Cluster (Customer-Controlled Telemetry)',
+        hasTelemetry: $('eval-chk-telemetry') ? $('eval-chk-telemetry').checked : true,
+        hasMatchedArmA: $('eval-chk-arma') ? $('eval-chk-arma').checked : true,
+        nonConfidentialOk: $('eval-chk-nonconf') ? $('eval-chk-nonconf').checked : true
+      };
+    }
+
+    function refreshEval() {
+      var st = getFormState();
+      var res = E.validateEvaluationRequest(st);
+      setText('eval-nodes-label', res.scaleGpus + ' GPUs (' + res.plan.nodes8x + ' x 8-GPU node' + (res.plan.nodes8x > 1 ? 's' : '') + ')');
+
+      var box = $('eval-feasibility-status');
+      if (box) {
+        box.className = 'nc-feasibility-box ' + (res.eligibleFor48HourTarget ? 'nc-feasibility-pass' : 'nc-feasibility-warn');
+        var msg = res.timelineStatement;
+        if (res.blockers.length > 0) {
+          msg += ' Open gates: ' + res.blockers.join(' ');
+        }
+        box.textContent = msg;
+      }
+
+      var cta = $('eval-portal-link');
+      if (cta) {
+        cta.href = 'https://eval.exergynet.org/evaluator?src=neocloud&operator=' +
+          encodeURIComponent(defaultOrgSlug || 'operator') +
+          '&gpus=' + res.scaleGpus +
+          '&arch=' + encodeURIComponent(res.gpuArch);
+      }
+
+      var mailBtn = $('eval-mailto-link');
+      if (mailBtn) {
+        var subject = 'Independent Workload Evaluation Request - ' + res.organization + ' (' + res.scaleGpus + ' GPUs)';
+        var body = [
+          'Organization: ' + res.organization,
+          'Technical Contact: ' + res.contact,
+          'GPU Architecture: ' + res.gpuArch,
+          'Proposed Workload: ' + res.workload,
+          'Evaluation Scale: ' + res.scaleGpus + ' GPUs (' + res.plan.nodes8x + ' x 8-GPU nodes)',
+          'Preferred Execution Environment: ' + res.executionEnv,
+          'Customer-Controlled Telemetry (NVML/DCGM): ' + (res.hasTelemetry ? 'Confirmed' : 'Pending'),
+          'Matched Arm A Baseline Available: ' + (res.hasMatchedArmA ? 'Confirmed' : 'Pending'),
+          'Non-Confidential Test Corpus Confirmed: ' + (res.nonConfidentialOk ? 'Yes' : 'No'),
+          'Operational Feasibility Check: ' + res.timelineStatement
+        ].join('\n');
+        mailBtn.href = 'mailto:ai@exergynet.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      return res;
+    }
+
+    document.querySelectorAll('.nc-tier-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedScale = Number(btn.getAttribute('data-gpus')) || 64;
+        document.querySelectorAll('.nc-tier-btn').forEach(function (b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-gpus')) === selectedScale);
+        });
+        refreshEval();
+      });
+    });
+
+    ['eval-org', 'eval-contact', 'eval-arch', 'eval-workload', 'eval-env', 'eval-chk-telemetry', 'eval-chk-arma', 'eval-chk-nonconf'].forEach(function (id) {
+      var el = $(id);
+      if (el) {
+        el.addEventListener('input', refreshEval);
+        el.addEventListener('change', refreshEval);
+      }
+    });
+
+    var dlEvalBtn = $('btn-eval-dl-json');
+    if (dlEvalBtn) {
+      dlEvalBtn.addEventListener('click', function () {
+        var res = refreshEval();
+        downloadBlob(
+          (defaultOrgSlug || 'neocloud') + '-evaluation-brief-' + res.scaleGpus + 'gpus.json',
+          JSON.stringify(res, null, 2),
+          'application/json;charset=utf-8'
+        );
+        showToast('Downloaded evaluation specification (.json)');
+      });
+    }
+
+    refreshEval();
+  }
+
   function renderOperatorSimulator(opSlug) {
     var op = E.getOperator(opSlug);
     if (!op) return;
 
-    var activePreset = 'reference';
-    var activeEvalGpus = 64;
     var lastResult = null;
 
     function applyPreset(presetId) {
-      activePreset = presetId;
       var preset = E.SCENARIO_PRESETS[presetId];
       if (presetId === 'zero') {
         if ($('inp-penetration-pct')) $('inp-penetration-pct').value = '0';
@@ -122,19 +216,6 @@
       update();
     }
 
-    function updateEvalTier(gpus) {
-      activeEvalGpus = gpus;
-      var plan = E.buildEvaluationPlan(gpus);
-      setText('eval-nodes-label', plan.gpus + ' GPUs (' + plan.nodes8x + ' x 8-GPU node' + (plan.nodes8x > 1 ? 's' : '') + ')');
-      var cta = $('eval-portal-link');
-      if (cta) {
-        cta.href = 'https://eval.exergynet.org/evaluator?src=neocloud&operator=' + encodeURIComponent(op.slug) + '&gpus=' + plan.gpus;
-      }
-      document.querySelectorAll('.nc-tier-btn').forEach(function (b) {
-        b.classList.toggle('active', Number(b.getAttribute('data-gpus')) === plan.gpus);
-      });
-    }
-
     function update() {
       var inputs = readSimInputs(op);
       var res = E.simulate(inputs);
@@ -154,7 +235,6 @@
         eligRng.disabled = false;
       }
 
-      // Main simulator dashboard readouts
       setText('out-fleet-gpus', E.formatInt(inp.fleetGpus));
       setText('out-fleet-released-pct', o.fleetTimeReleasedPct.toFixed(2) + '%');
       setText('out-gpu-equiv', E.formatInt(o.gpuEquivalentsReleased));
@@ -167,7 +247,6 @@
       setText('out-opt-b-mw', o.optionB.avoidableContinuousPowerMw.toFixed(1) + ' MW continuous avg');
       setText('out-deferred-capex', E.formatCompactUsd(o.deferredCapexReference.potentialDeferredCapexUsd));
 
-      // Capacity bar
       var retPct = Math.max(0, Math.min(100, o.retainedDemandPct));
       var relPct = Math.max(0, Math.min(100, o.fleetTimeReleasedPct));
       var barRet = $('bar-retained');
@@ -177,7 +256,6 @@
       setText('bar-retained-label', 'Retained workload demand: ' + retPct.toFixed(2) + '%');
       setText('bar-released-label', 'Released capacity: ' + relPct.toFixed(2) + '%');
 
-      // Warnings
       var wBox = $('nc-warnings');
       if (wBox) {
         wBox.innerHTML = '';
@@ -189,34 +267,6 @@
         });
       }
 
-      // 3-scenario table
-      var cmp = E.buildScenarioComparison(inputs);
-      var tbody = $('scenario-table-body');
-      if (tbody) {
-        tbody.innerHTML = '';
-        ['conservative', 'reference', 'high_adoption'].forEach(function (k) {
-          var item = cmp[k];
-          var s = item.simulation;
-          var tr = document.createElement('tr');
-          var cells = [
-            item.preset.label,
-            s.inputs.eligibleSharePct.toFixed(0) + '% / ' + s.inputs.penetrationPct.toFixed(0) + '% / ' + s.inputs.gpuTimeReductionPct.toFixed(0) + '%',
-            s.outputs.fleetTimeReleasedPct.toFixed(2) + '%',
-            E.formatInt(s.outputs.gpuEquivalentsReleased),
-            E.formatMillions(s.outputs.annualGpuHoursReleased),
-            E.formatCompactUsd(s.outputs.optionA.grossRentalValueUsd),
-            E.formatInt(s.outputs.optionB.annualEnergyAvoidedMwh) + ' MWh'
-          ];
-          cells.forEach(function (txt) {
-            var td = document.createElement('td');
-            td.textContent = txt;
-            tr.appendChild(td);
-          });
-          tbody.appendChild(tr);
-        });
-      }
-
-      // Sensitivity Matrix
       var sens = E.buildSensitivityMatrix(inputs);
       var sensBody = $('sensitivity-table-body');
       if (sensBody) {
@@ -236,7 +286,6 @@
       }
     }
 
-    // Bind controls
     bindPair('inp-fleet-gpus', 'rng-fleet-gpus', update);
     bindPair('inp-eligible-pct', 'rng-eligible-pct', update);
     bindPair('inp-penetration-pct', 'rng-penetration-pct', update);
@@ -260,12 +309,6 @@
     document.querySelectorAll('.nc-preset-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyPreset(btn.getAttribute('data-preset'));
-      });
-    });
-
-    document.querySelectorAll('.nc-tier-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        updateEvalTier(Number(btn.getAttribute('data-gpus')));
       });
     });
 
@@ -306,8 +349,7 @@
           generatedAtUtc: new Date().toISOString(),
           sourceClassification: 'SIMULATED — Operator-local browser computation',
           simulation: lastResult,
-          benchmarkAnchors: E.BENCHMARK_ANCHORS,
-          evaluationPlan: E.buildEvaluationPlan(activeEvalGpus)
+          benchmarkAnchors: E.BENCHMARK_ANCHORS
         };
         downloadBlob(op.slug + '-exergynet-simulation-2026-12-03.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
         showToast('Downloaded scenario JSON');
@@ -319,17 +361,15 @@
       printBtn.addEventListener('click', function () { window.print(); });
     }
 
-    updateEvalTier(64);
-    applyPreset('reference');
+    initEvaluationConfigurator(op.slug, op.name);
+    applyPreset(E.DEFAULT_SCENARIO_ID || 'conservative');
   }
 
   function renderHub() {
     var targetSlugs = ['coreweave', 'crusoe', 'nebius', 'lambda', 'fluidstack'];
-    var activePreset = 'reference';
 
     function renderComparative(presetKey) {
-      activePreset = presetKey;
-      var preset = E.SCENARIO_PRESETS[presetKey] || E.SCENARIO_PRESETS.reference;
+      var preset = E.SCENARIO_PRESETS[presetKey] || E.SCENARIO_PRESETS.conservative;
       document.querySelectorAll('.nc-hub-preset').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-preset') === presetKey);
       });
@@ -382,7 +422,7 @@
           '<td><strong>' + E.formatInt(totGpus) + '</strong></td>' +
           '<td><strong>' + E.formatMillions(totHrs) + '</strong></td>' +
           '<td><strong>' + E.formatCompactUsd(totUsd) + '</strong></td>' +
-          '<td><strong>See note</strong></td>';
+          '<td><strong>Alternative capacity lens</strong></td>';
         tbody.appendChild(trTot);
       }
 
@@ -401,7 +441,7 @@
           bars.appendChild(div);
         });
       }
-      setText('hub-scenario-note', preset.note + ' Combined totals are illustrative and non-additive without colocation deduplication.');
+      setText('hub-scenario-note', preset.note + ' Gross capacity value is an economic sensitivity only—not guaranteed revenue or operating profit. Combined totals are non-additive without colocation deduplication.');
     }
 
     document.querySelectorAll('.nc-hub-preset').forEach(function (b) {
@@ -410,31 +450,8 @@
       });
     });
 
-    // Render full 16-operator register
-    var regBody = $('register-table-body');
-    if (regBody) {
-      regBody.innerHTML = '';
-      E.REGISTER_OPERATORS.forEach(function (op) {
-        var tr = document.createElement('tr');
-        var linkHtml = op.hasPersonalizedPage
-          ? '<a href="' + op.slug + '" class="text-link"><strong>' + op.name + '</strong></a>'
-          : '<strong>' + op.name + '</strong>';
-        var srcHtml = op.primarySources.map(function (s) {
-          return '<a href="' + s.url + '" target="_blank" rel="noopener" class="text-link">' + s.label + '</a> (' + s.date + ')';
-        }).join('<br>');
-        var gpuBadge = op.gpuBaselineStatus === 'ESTIMATED' ? 'prov-estimated' : 'prov-unknown';
-        var pwrBadge = op.powerStatus === 'REPORTED' ? 'prov-reported' : 'prov-unknown';
-        tr.innerHTML =
-          '<td>' + linkHtml + '<div class="fine-note">' + op.commercialEntryPoint + '</div></td>' +
-          '<td>' + (op.modeledGpus ? E.formatInt(op.modeledGpus) : 'Not modeled') + ' <span class="prov-badge ' + gpuBadge + '">' + op.gpuBaselineStatus + '</span></td>' +
-          '<td>' + op.activePowerLabel + '<br><span class="fine-note">' + op.contractedPowerLabel + '</span> <span class="prov-badge ' + pwrBadge + '">' + op.powerStatus + '</span></td>' +
-          '<td>' + op.accelerators + ' <span class="prov-badge prov-reported">' + op.acceleratorStatus + '</span></td>' +
-          '<td>' + srcHtml + '<div class="fine-note">' + op.overlapRisk + '</div></td>';
-        regBody.appendChild(tr);
-      });
-    }
-
-    renderComparative(activePreset);
+    initEvaluationConfigurator('neocloud-hub', '');
+    renderComparative(E.DEFAULT_SCENARIO_ID || 'conservative');
   }
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -485,12 +485,88 @@
   cursor: pointer;
 }
 
+/* 6-Pillar Evidence Architecture & Evaluation Request Configurator (001A) */
+.nc-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1.5rem 0;
+}
+.nc-pillar-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.nc-pillar-card:hover { border-color: var(--feature-hover); }
+.nc-pillar-kicker {
+  font: 700 10.5px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--cyan);
+}
+.nc-pillar-stat {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.nc-eval-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.nc-input-group {
+  display: grid;
+  gap: 5px;
+}
+.nc-input-group label {
+  font: 600 12px var(--mono);
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.nc-text-input, .nc-select-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-alt);
+  color: var(--ink);
+  font: 13.5px var(--sans);
+}
+.nc-feasibility-box {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.nc-feasibility-pass {
+  background: var(--accent-dim);
+  border: 1px solid var(--border-hi);
+  color: var(--ink);
+}
+.nc-feasibility-warn {
+  background: var(--amber-dim);
+  border: 1px solid rgba(255, 184, 48, 0.35);
+  color: var(--ink);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .nc-hero-grid,
   .nc-sim-grid,
   .nc-options-grid,
-  .nc-out-hero-grid {
+  .nc-out-hero-grid,
+  .nc-evidence-grid,
+  .nc-eval-form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

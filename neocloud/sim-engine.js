@@ -7,8 +7,9 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var ENGINE_VERSION = 'EDT-NEOCLOUD-001-v1.0.0';
+  var ENGINE_VERSION = 'EDT-NEOCLOUD-001A-v1.1.0';
   var HOURS_PER_YEAR = 8760;
+  var DEFAULT_SCENARIO_ID = 'conservative';
 
   var BENCHMARK_ANCHORS = {
     'EDT-BENCH-003-GBENCH': {
@@ -93,6 +94,38 @@
       energyMeasured: false,
       accountingSimulationStatus: 'NEGATIVE_LOAD_SIMULATION_QUALIFIED (004D SIMULATED ONLY)',
       classification: 'SIMULATED_BOUNDARY_ONLY'
+    },
+    'EDT-BENCH-001': {
+      id: 'EDT-BENCH-001',
+      doi: '10.5281/zenodo.24544305',
+      date: '2026-11-25',
+      dataset: 'LongMemEval-S (n=500)',
+      xlmpAccuracyPct: 76.20,
+      xlmpCorrectCount: 381,
+      baselineBm25AccuracyPct: 56.40,
+      promptTokenReductionPct: 91.60,
+      xlmpMeanTokens: 2456,
+      bm25MeanTokens: 29382,
+      classification: 'MEASURED'
+    },
+    'EDT-BENCH-002': {
+      id: 'EDT-BENCH-002',
+      date: '2026-12-03',
+      categoriesPassed: '8/8',
+      consequenceVectorsVerified: '17/17 (0 unauthorized side effects)',
+      accountingImbalance: 0,
+      spuriousDormantCalls: 0,
+      singleHostLnes22rGates: '20/22 (2 multi-node/external gates open)',
+      classification: 'MEASURED'
+    },
+    'EPIES-001': {
+      id: 'EPIES-001-v1.1-RC1',
+      doi: '10.5281/zenodo.24763046',
+      package: 'exergynet-gbench==0.2.1',
+      validatorSuite: '20/20 PASS',
+      externalE4Submissions: 0,
+      evaluatorPortal: 'https://eval.exergynet.org/evaluator',
+      classification: 'STANDARD'
     }
   };
 
@@ -557,33 +590,33 @@
   var SCENARIO_PRESETS = {
     conservative: {
       id: 'conservative',
-      label: 'Conservative',
+      label: 'Conservative (Default)',
       eligibleSharePct: 15,
       penetrationPct: 30,
       gpuTimeReductionPct: 30,
       concurrencyEfficiencyFactor: 0.90,
       integrationCostUsdPerReleasedHr: 0.20,
-      note: '15% eligible fleet share, 30% rollout, 30% raw time savings with 0.90 batching derate (1.22% fleet release).'
+      note: 'Conservative baseline: 15% eligible share x 30% rollout x 30% time reduction x 0.90 concurrency derate = 1.22% fleet release.'
     },
     reference: {
       id: 'reference',
-      label: 'Reference',
+      label: 'Reference (6%)',
       eligibleSharePct: 30,
       penetrationPct: 50,
       gpuTimeReductionPct: 40,
       concurrencyEfficiencyFactor: 1.00,
       integrationCostUsdPerReleasedHr: 0.00,
-      note: 'Planning reference: 30% eligible share x 50% penetration x 40% realized GPU-time reduction = 6.00% fleet release.'
+      note: 'Reference sensitivity case: 30% eligible share x 50% penetration x 40% realized GPU-time reduction = 6.00% fleet release.'
     },
     high_adoption: {
       id: 'high_adoption',
-      label: 'High Adoption',
+      label: 'High Adoption (16.03%)',
       eligibleSharePct: 45,
       penetrationPct: 75,
       gpuTimeReductionPct: 50,
       concurrencyEfficiencyFactor: 0.95,
       integrationCostUsdPerReleasedHr: 0.15,
-      note: '45% eligible inference share, 75% rollout, 50% time reduction with 0.95 concurrency factor (16.03% fleet release).'
+      note: 'High-adoption sensitivity case: 45% eligible inference share x 75% rollout x 50% time reduction x 0.95 concurrency = 16.03% fleet release.'
     }
   };
 
@@ -898,9 +931,56 @@
     return lines.join('\n');
   }
 
+  function validateEvaluationRequest(req) {
+    var r = req || {};
+    var org = String(r.organization || '').trim();
+    var contact = String(r.contact || '').trim();
+    var gpuArch = String(r.gpuArch || 'NVIDIA H100 / H200 SXM');
+    var workload = String(r.workload || 'Long-context persistent agent memory');
+    var scale = [8, 64, 256].indexOf(Number(r.scaleGpus)) >= 0 ? Number(r.scaleGpus) : 64;
+    var execEnv = String(r.executionEnv || 'Operator VPC / Cluster (Customer-Controlled Telemetry)');
+    var hasTelemetry = Boolean(r.hasTelemetry);
+    var hasMatchedArmA = Boolean(r.hasMatchedArmA);
+    var nonConfidentialOk = Boolean(r.nonConfidentialOk);
+
+    var blockers = [];
+    if (!org) blockers.push('Organization name is required.');
+    if (!contact) blockers.push('Technical contact email or role is required.');
+    if (!hasTelemetry) blockers.push('Customer-controlled NVML/DCGM telemetry or wall-clock instrumentation must be confirmed.');
+    if (!hasMatchedArmA) blockers.push('Matched baseline Arm A endpoint/SLA target must be available for side-by-side comparison.');
+    if (!nonConfidentialOk) blockers.push('Confirm evaluation uses synthetic/authorized test workloads (no confidential customer data submitted publicly).');
+
+    var isExperimentalArch = /AMD|MI300|MI355|Rubin/i.test(gpuArch);
+    if (isExperimentalArch) {
+      blockers.push('Selected accelerator (' + gpuArch + ') requires architecture pre-qualification beyond NVIDIA Hopper/Blackwell baseline.');
+    }
+
+    var eligibleFor48HourTarget = (blockers.length === 0) && (scale <= 64) && !isExperimentalArch;
+    var timelineStatement = eligibleFor48HourTarget
+      ? 'Operational feasibility checks PASS for 48-hour initial paired qualification kickoff (' + scale + ' GPUs on ' + gpuArch + ').'
+      : 'Custom scoping timeline required (' + (blockers.length > 0 ? blockers.length + ' readiness gate(s) open' : '256-GPU multi-node scheduling') + '); 48-hour target applies only after pre-check clearance.';
+
+    return {
+      organization: org || 'Unspecified Operator',
+      contact: contact || 'Unspecified Technical Contact',
+      gpuArch: gpuArch,
+      workload: workload,
+      scaleGpus: scale,
+      executionEnv: execEnv,
+      hasTelemetry: hasTelemetry,
+      hasMatchedArmA: hasMatchedArmA,
+      nonConfidentialOk: nonConfidentialOk,
+      eligibleFor48HourTarget: eligibleFor48HourTarget,
+      blockers: blockers,
+      timelineStatement: timelineStatement,
+      plan: buildEvaluationPlan(scale)
+    };
+  }
+
   return {
     ENGINE_VERSION: ENGINE_VERSION,
     HOURS_PER_YEAR: HOURS_PER_YEAR,
+    DEFAULT_SCENARIO_ID: DEFAULT_SCENARIO_ID,
     BENCHMARK_ANCHORS: BENCHMARK_ANCHORS,
     REGISTER_OPERATORS: REGISTER_OPERATORS,
     SCENARIO_PRESETS: SCENARIO_PRESETS,
@@ -908,6 +988,7 @@
     buildScenarioComparison: buildScenarioComparison,
     buildSensitivityMatrix: buildSensitivityMatrix,
     buildEvaluationPlan: buildEvaluationPlan,
+    validateEvaluationRequest: validateEvaluationRequest,
     getOperator: getOperator,
     buildAssessmentText: buildAssessmentText,
     formatInt: formatInt,
