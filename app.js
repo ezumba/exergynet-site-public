@@ -224,6 +224,60 @@ const SEARCH_INDEX = [
     url: 'infrastructure/liqid',
     keywords: 'liqid ultrastack mi350p matrix cxl composable infrastructure rocm',
   },
+  {
+    title: 'AMD Instinct & ROCm Infrastructure Assessment',
+    description: 'AMD Instinct MI350-series & ROCm cross-architecture persistent intelligence assessment.',
+    url: 'infrastructure/amd',
+    keywords: 'amd instinct mi350p mi355x rocm vllm amdsmi',
+  },
+  {
+    title: 'NVIDIA Hopper, Blackwell & Rubin Assessment',
+    description: 'ExergyNet NIM/TensorRT-LLM productivity assessment incorporating H200 EVD-001 evidence.',
+    url: 'infrastructure/nvidia',
+    keywords: 'nvidia h200 blackwell rubin nim tensorrt-llm dcgm',
+  },
+  {
+    title: 'GigaIO FabreX & Gryf Edge Assessment',
+    description: 'Composable FabreX and Gryf edge AI inference productivity assessment.',
+    url: 'infrastructure/gigaio',
+    keywords: 'gigaio fabrex gryf edge composable',
+  },
+  {
+    title: 'Supermicro DCBBS OEM Infrastructure Assessment',
+    description: 'Turnkey OEM inference productivity across Supermicro AMD and NVIDIA racks.',
+    url: 'infrastructure/supermicro',
+    keywords: 'supermicro dcbbs oem server rack',
+  },
+  {
+    title: 'Dell Technologies AI Factory Assessment',
+    description: 'Private enterprise AI and PowerEdge lifecycle economics with persistent state.',
+    url: 'infrastructure/dell',
+    keywords: 'dell poweredge ai factory private ai',
+  },
+  {
+    title: 'HPE Private Cloud AI Assessment',
+    description: 'Customer-controlled persistent intelligence for HPE Private Cloud AI and sovereign HPC.',
+    url: 'infrastructure/hpe',
+    keywords: 'hpe private cloud ai proliant cray sovereign',
+  },
+  {
+    title: 'Cisco UCS & Silicon One AI Assessment',
+    description: 'Prompt payload reduction across Cisco UCS AI pods (network physics kept separate).',
+    url: 'infrastructure/cisco',
+    keywords: 'cisco ucs silicon one nexus ai networking',
+  },
+  {
+    title: 'Lenovo ThinkSystem & ThinkEdge Assessment',
+    description: 'Unified persistent intelligence across ThinkSystem and ThinkEdge AI platforms.',
+    url: 'infrastructure/lenovo',
+    keywords: 'lenovo thinksystem thinkedge neptune ai',
+  },
+  {
+    title: 'MemVerge CXL & MemMachine Assessment',
+    description: 'Physical CXL memory tiering vs logical persistent-state overlap and boundaries.',
+    url: 'infrastructure/memverge',
+    keywords: 'memverge memory machine x cxl memmachine',
+  },
 ];
 
 function resolveRootHref(url) {

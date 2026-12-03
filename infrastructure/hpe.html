@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../exergynet-ui.css">
+<link rel="stylesheet" href="../neocloud/neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<title>Hewlett Packard Enterprise &times; ExergyNet Infrastructure Assessment | EDT-INFRASTRUCTURE-002</title>
+<meta name="description" content="Independent ExergyNet infrastructure productivity assessment for Hewlett Packard Enterprise: Customer-controlled persistent intelligence for HPE Private Cloud AI and sovereign HPC. Neutral 1.00x hardware baseline; conditional browser-local simulator and 4-arm qualification protocol.">
+<link rel="canonical" href="https://exergynet.org/infrastructure/hpe">
+<meta property="og:title" content="Hewlett Packard Enterprise x ExergyNet | Infrastructure Productivity Assessment">
+<meta property="og:description" content="Customer-controlled persistent intelligence for HPE Private Cloud AI and sovereign HPC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/infrastructure/hpe">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Hewlett Packard Enterprise — Customer-controlled persistent intelligence for HPE Private Cloud AI and sovereign HPC.",
+  "url": "https://exergynet.org/infrastructure/hpe",
+  "publisher": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="ExergyNet home">
+      <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../index.html#platform">Platform</a>
+      <a href="../exergycode.html">Products</a>
+      <a href="../research.html">Research</a>
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../epies.html">EPIES</a>
+      <a href="../docs.html">Developers</a>
+      <a href="../intellectual-property.html">IP</a>
+      <a href="../enterprise.html" aria-current="page">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+<div id="infra-app" data-mode="company" data-company="hpe">
+
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb">
+      <a href="../index.html">ExergyNet</a><span>/</span>
+      <a href="./">Infrastructure Partners</a><span>/</span>
+      <span>Hewlett Packard Enterprise</span>
+    </div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> Independent Conceptual Assessment &middot; Hewlett Packard Enterprise (Sovereign &amp; enterprise private cloud integration)</div>
+        <h1>Customer-controlled persistent intelligence for HPE Private Cloud AI and sovereign HPC.</h1>
+        <p class="nc-hero-lead">HPE delivers turnkey Private Cloud AI, ProLiant Gen11/Gen12 accelerated compute, and sovereign Cray HPC systems. ExergyNet adds deterministic, auditable memory and context bounds designed for regulated enterprise and government custody.</p>
+        <div class="btn-row">
+          <a href="#evaluation-delivery" class="btn btn-primary">Request Joint Technical Qualification</a>
+          <a href="#simulator" class="btn btn-secondary">Model Infrastructure Productivity</a>
+        </div>
+        <nav class="nc-pill-nav" aria-label="Infrastructure partner assessments">
+<a class="nc-pill-link" href="./">All Infrastructure (10)</a>
+<a class="nc-pill-link" href="liqid">LIQID</a>
+<a class="nc-pill-link" href="amd">AMD</a>
+<a class="nc-pill-link" href="nvidia">NVIDIA</a>
+<a class="nc-pill-link" href="gigaio">GigaIO</a>
+<a class="nc-pill-link" href="supermicro">Supermicro</a>
+<a class="nc-pill-link" href="dell">Dell</a>
+<a class="nc-pill-link active" href="hpe">HPE</a>
+<a class="nc-pill-link" href="cisco">Cisco</a>
+<a class="nc-pill-link" href="lenovo">Lenovo</a>
+<a class="nc-pill-link" href="memverge">MemVerge</a>
+<a class="nc-pill-link" href="../neocloud/">Neocloud Vertical &rarr;</a>
+</nav>
+      </div>
+
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">Conservative Scenario (16 GPUs, Neutral 1.00&times; HW) <span class="prov-badge prov-assumed">ASSUMED</span></div>
+        <div class="nc-hero-kpi-row">
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Capacity Released</div>
+            <div class="nc-kpi-val accent">6.30%</div>
+            <div class="nc-kpi-sub">1.0 GPU-equiv (6,181 hrs/yr)</div>
+          </div>
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Combined Productivity</div>
+            <div class="nc-kpi-val green">1.04&times;</div>
+            <div class="nc-kpi-sub">138.7 vs 130.0 tasks/GPU-hr</div>
+          </div>
+        </div>
+        <div class="fine-note"><strong>Disclosure Guard:</strong> Independent ExergyNet simulation by EDT INC. No commercial partnership, endorsement, or joint validation with Hewlett Packard Enterprise exists or is implied.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="simulator">
+  <div class="container-wide">
+    <div class="section-label">Order 4 &middot; Personalized Infrastructure Productivity Simulator (Hewlett Packard Enterprise)</div>
+    <h2>Model Infrastructure Productivity</h2>
+    <p style="max-width:860px;">Defaults to a neutral 1.00x hardware baseline rather than inventing an unverified hardware gain. Governed, air-gapped sovereign persistent intelligence inside customer-controlled Private Cloud AI &amp; HPC environments Never substitutes prompt-token compression for physical GPU-time, energy, or network bandwidth.</p>
+
+    <div class="nc-sim-shell">
+      <div class="nc-sim-header">
+        <div>
+          <div class="nc-kpi-label">System Profile: HPE Private Cloud AI Sovereign Pod (19 kW)</div>
+          <div class="fine-note">All inputs execute locally in your browser. Zero prospect parameters are transmitted.</div>
+        </div>
+        <div class="nc-preset-bar">
+          <button type="button" id="btn-infra-reset" class="nc-preset-btn active">Reset Conservative Defaults</button>
+        </div>
+      </div>
+
+      <div class="nc-sim-grid">
+        <div class="nc-controls-col">
+          <div class="nc-control-group">
+            <h3>1. System &amp; Workload Assumptions</h3>
+            <div class="nc-field">
+              <div class="nc-field-head"><label for="inp-gpu-count">Accelerator Count</label><span class="nc-num-wrap"><input id="inp-gpu-count" class="nc-num-input" type="number" min="0" max="10000" step="1" value="16"><span class="nc-num-unit">GPUs</span></span></div>
+              <input id="rng-gpu-count" class="nc-range" type="range" min="1" max="128" step="1" value="16">
+            </div>
+            <div class="nc-field">
+              <div class="nc-field-head"><label for="inp-eligible-pct">Eligible Persistent-State Workload Share</label><span class="nc-num-wrap"><input id="inp-eligible-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="40"><span class="nc-num-unit">%</span></span></div>
+              <input id="rng-eligible-pct" class="nc-range" type="range" min="0" max="100" step="1" value="40">
+            </div>
+            <div class="nc-field">
+              <div class="nc-field-head"><label for="inp-pen-pct">ExergyNet Deployment Penetration</label><span class="nc-num-wrap"><input id="inp-pen-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="50"><span class="nc-num-unit">%</span></span></div>
+              <input id="rng-pen-pct" class="nc-range" type="range" min="0" max="100" step="1" value="50">
+            </div>
+            <div class="nc-field">
+              <div class="nc-field-head"><label for="inp-demand-red">Assumed Compute Demand Reduction (on Eligible)</label><span class="nc-num-wrap"><input id="inp-demand-red" class="nc-num-input" type="number" min="0" max="88" step="1" value="35"><span class="nc-num-unit">%</span></span></div>
+              <input id="rng-demand-red" class="nc-range" type="range" min="0" max="80" step="1" value="35">
+            </div>
+            <div class="nc-field">
+              <div class="nc-field-head"><label for="inp-task-energy-red">Assumed Energy Reduction / Correct Task</label><span class="nc-num-wrap"><input id="inp-task-energy-red" class="nc-num-input" type="number" min="0" max="88" step="1" value="20"><span class="nc-num-unit">%</span></span></div>
+              <input id="rng-task-energy-red" class="nc-range" type="range" min="0" max="80" step="1" value="20">
+            </div>
+            <div class="nc-field">
+              <div class="nc-field-head"><label for="inp-util-pct">Baseline GPU Utilization</label><span class="nc-num-wrap"><input id="inp-util-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="70"><span class="nc-num-unit">%</span></span></div>
+              <input id="rng-util-pct" class="nc-range" type="range" min="0" max="100" step="1" value="70">
+            </div>
+          </div>
+
+          <details class="nc-advanced-details">
+            <summary>Hardware, Power, Acquisition &amp; Cost Parameters</summary>
+            <div class="nc-advanced-body">
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-hw-mult">Hardware Energy Multiplier (1.00 = Neutral)</label><span class="nc-num-wrap"><input id="inp-hw-mult" class="nc-num-input" type="number" min="1.0" max="4.0" step="0.05" value="1.00"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-hw-tput">Hardware Throughput Multiplier (1.00 = Neutral)</label><span class="nc-num-wrap"><input id="inp-hw-tput" class="nc-num-input" type="number" min="1.0" max="5.0" step="0.05" value="1.00"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-base-tasks">Baseline Correct Tasks / GPU-hr</label><span class="nc-num-wrap"><input id="inp-base-tasks" class="nc-num-input" type="number" min="1" max="50000" step="5" value="130"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-sys-kw">System Power (kW)</label><span class="nc-num-wrap"><input id="inp-sys-kw" class="nc-num-input" type="number" min="0" max="500" step="0.5" value="19"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-elec-usd">Electricity Price ($/kWh)</label><span class="nc-num-wrap"><input id="inp-elec-usd" class="nc-num-input" type="number" min="0" max="1" step="0.01" value="0.12"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-acq-usd">System Acquisition Cost ($)</label><span class="nc-num-wrap"><input id="inp-acq-usd" class="nc-num-input" type="number" min="0" max="50000000" step="5000" value="690000"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-ops-usd">Annual Operational Cost ($/yr)</label><span class="nc-num-wrap"><input id="inp-ops-usd" class="nc-num-input" type="number" min="0" max="10000000" step="1000" value="34000"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-overhead-pct">Integration Overhead (%)</label><span class="nc-num-wrap"><input id="inp-overhead-pct" class="nc-num-input" type="number" min="0" max="50" step="1" value="10"></span></div></div>
+              <div class="nc-field"><div class="nc-field-head"><label for="inp-base-cost-task">Baseline Cost / Correct Outcome ($)</label><span class="nc-num-wrap"><input id="inp-base-cost-task" class="nc-num-input" type="number" min="0" max="10" step="0.005" value="0.055"></span></div></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="nc-outputs-col">
+          <div class="nc-out-hero-grid">
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Capacity Released</div>
+              <div class="nc-kpi-val accent" id="out-cap-released">6.30%</div>
+              <div class="nc-kpi-sub" id="out-gpu-equiv">1.0 GPUs (6,181 hrs/yr)</div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Correct Tasks / GPU-hr</div>
+              <div class="nc-kpi-val green" id="out-tasks-hr">138.7 tasks/GPU-hr</div>
+              <div class="nc-kpi-sub" id="out-tasks-base">vs 130.0 baseline (1.067x eff.)</div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Combined Productivity</div>
+              <div class="nc-kpi-val" id="out-prod-comb">1.04x</div>
+              <div class="nc-kpi-sub" id="out-energy-red">-3.60% modeled energy/task</div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Modeled Energy / Task</div>
+              <div class="nc-kpi-val" id="out-joules-task">29,704 J/task</div>
+              <div class="nc-kpi-sub" id="out-tasks-joule">0.00003 tasks/J (modeled from 19.0 kW)</div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Deferred CapEx Lens (Non-Add.)</div>
+              <div class="nc-kpi-val" id="out-capex-def">$43,470</div>
+              <div class="nc-kpi-sub">Illustrative hardware deferral</div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Annual Ops &amp; Energy Lens</div>
+              <div class="nc-kpi-val green" id="out-ops-red">$2,645/yr</div>
+              <div class="nc-kpi-sub">Cost/outcome: <strong id="out-cost-task">$0.0515</strong> (<span id="out-cost-base">vs $0.0550</span>)</div>
+            </div>
+          </div>
+
+          <div id="infra-warnings" class="nc-warning-list">
+            <div class="nc-warning-item">CONDITIONAL SIMULATION ONLY: Joint Hewlett Packard Enterprise + ExergyNet performance is unqualified until measured in paired testing.</div>
+          </div>
+
+          <div class="btn-row nc-action-buttons">
+            <button type="button" id="btn-infra-copy" class="btn btn-primary">Copy Assessment</button>
+            <button type="button" id="btn-infra-txt" class="btn btn-secondary">Download Executive Assessment (.txt)</button>
+            <button type="button" id="btn-infra-json" class="btn btn-secondary">Download Scenario (.json)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="evidence">
+  <div class="container-wide">
+    <div class="section-label">Order 5 &middot; Measured ExergyNet Evidence &amp; Scope Boundaries</div>
+    <h2>Experimental Baseline Applicable to Hewlett Packard Enterprise</h2>
+    <p style="max-width:860px;">Anchored to EDT-BENCH-002 governance vectors (0 spurious calls, 0 accounting imbalance) and EPIES-001 reproducible audit format. HPE hardware telemetry pending.</p>
+    <div class="nc-evidence-grid">
+      <div class="nc-pillar-card">
+        <div class="nc-pillar-kicker">EDT-BENCH-003-GBENCH <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="nc-pillar-stat">-88.06% Tokens</div>
+        <p style="font-size:13.5px;margin:0;"><code>14,372.5 &rarr; 1,716.2</code> tokens (<code>8.37&times;</code>), <code>-72.27%</code> median latency (<code>16.85s &rarr; 4.67s</code>), <code>-87.63%</code> cost/correct on <code>LongMemEval-S n=500</code> (<code>59.80%</code> vs <code>57.80%</code> NS).</p>
+        <div class="fine-note"><a href="../research-edt-bench-003.html" class="text-link">Report &rarr;</a> &middot; <a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener" class="text-link">DOI 24685204 &#8599;</a></div>
+      </div>
+      <div class="nc-pillar-card">
+        <div class="nc-pillar-kicker">EDT-BENCH-005-PIQ &amp; 001 <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="nc-pillar-stat">80.80% / -99.0%</div>
+        <p style="font-size:13.5px;margin:0;"><code>EDT-BENCH-005-PIQ</code>: <code>80.80%</code> (<code>gemini-4-argon</code>), <code>67.80%</code> vs EverMemOS <code>61.20%</code> (<code>+6.60 pp</code>, <code>p=0.0478</code>) at <code>$0.001466</code>/correct. <code>EDT-BENCH-001</code>: <code>76.2%</code> accuracy, <code>-91.6%</code> tokens.</p>
+        <div class="fine-note"><a href="../research-edt-bench-005-piq.html" class="text-link">PIQ Report &rarr;</a> &middot; <a href="../epies.html" class="text-link">EPIES-001 &rarr;</a></div>
+      </div>
+      <div class="nc-pillar-card">
+        <div class="nc-pillar-kicker">H200 EVD-001 &amp; BENCH-004 <span class="prov-badge prov-unknown">BENCH-004 PENDING</span></div>
+        <div class="nc-pillar-stat">~11.3&times; H200 / Energy Pending</div>
+        <p style="font-size:13.5px;margin:0;">Single-H200 throughput floor: <code>~11.3&times;</code> (<code>~1,081</code> vs <code>~96</code> tasks/min; <code>56%</code> vs <code>82%</code> completion). <code>EDT-BENCH-004</code> physical hardware energy telemetry remains <strong>PENDING</strong>.</p>
+        <div class="fine-note"><a href="../research-edt-bench-004.html" class="text-link">BENCH-004 Boundary &rarr;</a> &middot; <a href="../lnes82c.html" class="text-link">LNES-82C &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="diligence">
+  <div class="container-wide">
+    <div class="section-label">Order 2 &amp; 3 &middot; Technical Diligence, Integration Architecture &amp; Sources</div>
+    <h2>Hewlett Packard Enterprise Verified Reconnaissance &amp; Integration Architecture</h2>
+    <div class="card-grid-2">
+      <div class="card">
+        <h3>Primary-Source Technical Reconnaissance</h3>
+        <ul class="spec-list">
+          <li><span class="spec-key">Enterprise Financial Scale</span><span class="spec-val">$14.5B Q4 FY26 revenue (+50% YoY), record operating profit and expanded networking leadership (Form 8-K EX-99.1, 2026-11-23) <span class="prov-badge prov-reported">MANUFACTURER_REPORTED</span></span></li>
+<li><span class="spec-key">Sovereign &amp; Private AI</span><span class="spec-val">HPE Private Cloud AI + HPE ProLiant Gen11/Gen12 + HPE Cray systems supporting NVIDIA &amp; AMD Instinct MI350P <span class="prov-badge prov-reported">MANUFACTURER_REPORTED</span></span></li>
+<li><span class="spec-key">Governance Requirements</span><span class="spec-val">Air-gapped custody, verifiable provenance, and strict customer control over model and memory state <span class="prov-badge prov-assumed">ASSUMED</span></span></li>
+<li><span class="spec-key">Joint HPE Qualification</span><span class="spec-val">No joint HPE Private Cloud AI or ProLiant benchmark has been executed <span class="prov-badge prov-unknown">UNKNOWN</span></span></li>
+        </ul>
+        <h4 style="margin-top:18px;">Primary Sources</h4>
+        <ul class="spec-list">
+          <li><span class="spec-key">2026-11-23</span><span class="spec-val"><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm" target="_blank" rel="noopener" class="text-link">HPE Q4 FY26 Form 8-K (EX-99.1) &#8599;</a></span></li>
+<li><span class="spec-key">2026-12-03</span><span class="spec-val"><a href="https://www.amd.com/en/products/accelerators/instinct/mi350.html" target="_blank" rel="noopener" class="text-link">AMD MI350P Partner Quote (HPE ProLiant) &#8599;</a></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Technical Integration Architecture</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Integration Dimension</th><th>ExergyNet &times; Hewlett Packard Enterprise Design</th></tr></thead>
+            <tbody><tr><td><strong>Customer-Controlled State</strong></td><td>xLMP maintains local SHA-256 content-addressed memory objects with zero external telemetry egress.</td></tr>
+<tr><td><strong>Operational Auditability</strong></td><td>EDT-BENCH-002 verified 8/8 operational categories and 17/17 consequence vectors with 0 unauthorized side effects.</td></tr>
+<tr><td><strong>HPC &amp; Enterprise Dual-Path</strong></td><td>Applicable to both air-gapped sovereign AI pods and ProLiant enterprise inference clusters.</td></tr>
+<tr><td><strong>Neutral 1.00x Hardware Baseline</strong></td><td>Conservative economic sensitivity without attributing unmeasured HPE hardware multipliers.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="qualification">
+  <div class="container-wide">
+    <div class="section-label">Order 6 &middot; Independent Qualification Protocol</div>
+    <h2>Four-Arm Factorial Evaluation &amp; Minimum Environment</h2>
+    <p style="max-width:860px;">Hardware compatibility and joint performance are <strong>not declared qualified</strong> prior to paired execution controlling weights, precision, inference runtime, concurrency, and accuracy SLAs.</p>
+
+    <label class="nc-checkbox-row" style="margin-bottom:14px;">
+      <input type="checkbox" id="chk-matched-conv" checked>
+      <span>Matched conventional baseline server available (Arms A &amp; B active; uncheck for 2-arm target-only fallback Arms C &amp; D)</span>
+    </label>
+
+    <div class="card">
+      <div class="nc-kpi-label" id="factorial-mode-label" style="margin-bottom:10px;">2x2 Full Factorial (4 Arms: A, B, C, D)</div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Arm</th><th>Hardware Platform</th><th>Context / Retrieval Layer</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr id="arm-row-A"><td><strong>Arm A</strong></td><td>Conventional Reference Server</td><td>Conventional Retrieval / Replay</td><td id="arm-status-A">ACTIVE</td></tr>
+            <tr id="arm-row-B"><td><strong>Arm B</strong></td><td>Conventional Reference Server</td><td>ExergyNet xLMP</td><td id="arm-status-B">ACTIVE</td></tr>
+            <tr id="arm-row-C"><td><strong>Arm C</strong></td><td>HPE Private Cloud AI Sovereign Pod (19 kW)</td><td>Conventional Retrieval / Replay</td><td id="arm-status-C">ACTIVE</td></tr>
+            <tr id="arm-row-D"><td><strong>Arm D</strong></td><td>HPE Private Cloud AI Sovereign Pod (19 kW)</td><td>ExergyNet xLMP</td><td id="arm-status-D">ACTIVE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fine-note" id="factorial-decomp-note" style="margin-top:10px;">Isolates Hardware effect (C vs A), ExergyNet logical effect (B vs A and D vs C), and Interaction effect ((D - C) - (B - A)).</div>
+      
+    </div>
+
+    <div class="card-grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h3>Minimum Hardware, Software &amp; Telemetry Environment</h3>
+        <p style="font-size:14px;">HPE ProLiant / Private Cloud AI 8–16 GPU pod running customer-controlled vLLM/NIM + iLO/NVML power metering.</p>
+        <div class="fine-note">Telemetry required: NVML/amdsmi + HPE iLO rack power.</div>
+      </div>
+      <div class="card">
+        <h3>Mandatory Paired Metrics</h3>
+        <div class="support-list">
+          <div><span class="check">&#10003;</span><span>Correct-task throughput (tasks/GPU-hr) &amp; GPU-seconds per correct task</span></div>
+          <div><span class="check">&#10003;</span><span>Joules per correct task (NVML/amdsmi + HPE iLO rack power)</span></div>
+          <div><span class="check">&#10003;</span><span>Prompt/output tokens, P50/P95/P99 latency &amp; accuracy SLA parity</span></div>
+          <div><span class="check">&#10003;</span><span>GPU &amp; memory utilization, integration overhead &amp; lifecycle cost</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evaluation-delivery">
+  <div class="container-wide">
+    <div class="section-label">Order 10 &middot; Actionable Evaluation Request Delivery</div>
+    <h2>Request Joint Technical Qualification (Hewlett Packard Enterprise)</h2>
+    <p style="max-width:860px;">Configure a bounded technical evaluation request without submitting confidential workloads through this website. Requests dispatch directly to the authorized EDT INC commercial engineering channel (<code>ai@exergynet.org</code>). No evaluation completion deadline is advertised prior to feasibility and telemetry verification.</p>
+
+    <div class="nc-sim-shell" id="infra-eval-form">
+      <div class="nc-eval-form-grid">
+        <div class="nc-input-group">
+          <label for="eval-org">Requesting Organization</label>
+          <input id="eval-org" class="nc-text-input" type="text" value="Hewlett Packard Enterprise" placeholder="Organization name">
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-contact">Technical Contact (Email / Role)</label>
+          <input id="eval-contact" class="nc-text-input" type="text" placeholder="e.g., perf-eng@company.com (Staff Architect)">
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-arch">Accelerator / System Architecture</label>
+          <input id="eval-arch" class="nc-text-input" type="text" value="HPE Private Cloud AI / ProLiant Gen11-12 (16x Accelerators)">
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-workload">Proposed Workload</label>
+          <select id="eval-workload" class="nc-select-input">
+            <option value="Long-context persistent agent memory (LongMemEval-S n=500)">Long-context persistent agent memory (LongMemEval-S n=500)</option>
+            <option value="Enterprise RAG & multi-turn inference">Enterprise RAG &amp; multi-turn inference</option>
+            <option value="Customer-controlled private AI assistant">Customer-controlled private AI assistant</option>
+          </select>
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-scale">Evaluation Scale (GPUs)</label>
+          <select id="eval-scale" class="nc-select-input">
+            <option value="4">4&ndash;5 GPUs (Single Node / Edge)</option>
+            <option value="8">8&ndash;12 GPUs (1&ndash;2 Nodes)</option>
+            <option value="16" selected>16&ndash;20 GPUs (Pod Slice)</option>
+            <option value="30">30&ndash;64 GPUs (Rack Qualification)</option>
+          </select>
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-env">Preferred Execution Environment</label>
+          <select id="eval-env" class="nc-select-input">
+            <option value="Customer-Controlled On-Prem / Lab Cluster">Customer-Controlled On-Prem / Lab Cluster</option>
+            <option value="Operator VPC with Private Telemetry">Operator VPC with Private Telemetry</option>
+            <option value="Authenticated Evaluator Console (eval.exergynet.org)">Authenticated Evaluator Console (eval.exergynet.org, token required)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:8px;margin:10px 0;">
+        <label class="nc-checkbox-row"><input type="checkbox" id="eval-chk-telemetry" checked><span>Customer-controlled hardware power &amp; utilization telemetry confirmed</span></label>
+        <label class="nc-checkbox-row"><input type="checkbox" id="eval-chk-arma" checked><span>Matched baseline Arm A serving endpoint &amp; SLA parity constraints available</span></label>
+        <label class="nc-checkbox-row"><input type="checkbox" id="eval-chk-nonconf" checked><span>No confidential production workloads submitted publicly (public LongMemEval-S / synthetic corpus)</span></label>
+      </div>
+
+      <div id="eval-delivery-status" class="nc-feasibility-box nc-feasibility-warn">
+        Complete Organization and Technical Contact fields to prepare your structured evaluation request for <code>ai@exergynet.org</code>. Schedule is scoped only after operational feasibility review.
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <a id="eval-mailto-link" href="mailto:ai@exergynet.org?subject=Joint%20Technical%20Qualification%20Request%20-%20Hewlett Packard Enterprise" class="btn btn-primary">Deliver Evaluation Request (ai@exergynet.org) &rarr;</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener" class="btn btn-secondary">Evaluator Console (Token Required) &#8599;</a>
+        <button type="button" id="btn-infra-eval-json" class="btn btn-secondary">Export Request Spec (.json)</button>
+        <button type="button" id="btn-infra-eval-copy" class="btn btn-ghost">Copy Payload</button>
+      </div>
+      <div class="fine-note" style="margin-top:10px;">Delivery transparency: Static <code>exergynet.org</code> delivers qualification requests via structured email dispatch to EDT INC (<code>ai@exergynet.org</code>) and authenticated token sessions at <code>eval.exergynet.org</code>; unauthenticated server-side form storage is intentionally omitted to avoid retaining prospect metadata.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ExergyNet home">
+          <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../exergycode.html">ExergyCode</a>
+        <a href="../studio.html">ExergyNet Studio</a>
+        <a href="../vanguard.html">Vanguard</a>
+        <a href="../vmn.html">VMN (Local Memory)</a>
+        <a href="../continuity.html">Agent Continuity</a>
+        <a href="../neocloud/">Neocloud Simulator</a>
+        <a href="../infrastructure/">Infrastructure Partners</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../docs.html">Documentation</a>
+        <a href="../sdk.html">SDK &amp; CLI</a>
+        <a href="../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../research.html">Research Center</a>
+        <a href="../benchmarks.html">Benchmarks</a>
+        <a href="../epies.html">EPIES-001 Standard</a>
+        <a href="../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../intellectual-property.html">Intellectual Property</a>
+        <a href="../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="../app.js"></script>
+<script src="infra-engine.js"></script>
+<script src="infra-ui.js"></script>
+</body>
+</html>

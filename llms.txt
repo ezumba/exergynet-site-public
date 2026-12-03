@@ -397,7 +397,16 @@ All scenario calculations execute client-side in the browser; no operator inputs
 are transmitted or retained. Bounded technical qualification (8/64/256 GPUs):
 https://eval.exergynet.org/evaluator
 
-## Composable Infrastructure & Accelerator Partners (EDT-INFRASTRUCTURE-001)
+## Composable Infrastructure & Accelerator Partners (EDT-INFRASTRUCTURE-001 & 002)
 
   - https://exergynet.org/infrastructure/ (10-company register & ROCm readiness audit)
-  - https://exergynet.org/infrastructure/liqid (LIQID UltraStack MI350P conceptual model & 4-arm qualification)
+  - https://exergynet.org/infrastructure/liqid
+  - https://exergynet.org/infrastructure/amd
+  - https://exergynet.org/infrastructure/nvidia
+  - https://exergynet.org/infrastructure/gigaio
+  - https://exergynet.org/infrastructure/supermicro
+  - https://exergynet.org/infrastructure/dell
+  - https://exergynet.org/infrastructure/hpe
+  - https://exergynet.org/infrastructure/cisco
+  - https://exergynet.org/infrastructure/lenovo
+  - https://exergynet.org/infrastructure/memverge

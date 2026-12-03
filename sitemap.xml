@@ -72,4 +72,13 @@
   <url><loc>https://exergynet.org/neocloud/fluidstack</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://exergynet.org/infrastructure/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://exergynet.org/infrastructure/liqid</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/amd</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/nvidia</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/gigaio</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/supermicro</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/dell</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/hpe</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/cisco</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/lenovo</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/infrastructure/memverge</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
