@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../exergynet-ui.css">
+<link rel="stylesheet" href="neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<title>Lambda Infrastructure Productivity Assessment | ExergyNet Neocloud Simulator</title>
+<meta name="description" content="Interactive computational economics and capacity release simulator for Lambda anchored to ExergyNet EDT-BENCH-003 measured benchmarks. All scenario inputs run locally in browser.">
+<link rel="canonical" href="https://exergynet.org/neocloud/lambda">
+<meta property="og:title" content="ExergyNet | Prepared for Lambda: Infrastructure Productivity Assessment">
+<meta property="og:description" content="Reference scenario for Lambda: 3,000 modeled GPU-equivalents released (19.71M GPU-hrs/yr) under conservative 6% fleet computational release.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/neocloud/lambda">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="ExergyNet home">
+      <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../index.html#platform">Platform</a>
+      <a href="../exergycode.html">Products</a>
+      <a href="../research.html">Research</a>
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../epies.html">EPIES</a>
+      <a href="../docs.html">Developers</a>
+      <a href="../intellectual-property.html">IP</a>
+      <a href="../enterprise.html" aria-current="page">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+<div id="neocloud-app" data-operator="lambda">
+
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb">
+      <a href="../index.html">ExergyNet</a><span>/</span>
+      <a href="./">Neocloud Simulator</a><span>/</span>
+      <span>Lambda</span>
+    </div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> Neocloud Infrastructure Intelligence &middot; Prepared for Lambda</div>
+        <h1>What if Lambda's existing infrastructure could deliver more intelligence?</h1>
+        <p class="nc-hero-lead">Infrastructure-specific computational economics simulation based on Lambda's publicly disclosed footprint and ExergyNet's published matched-model benchmarks. Replace every baseline assumption with your internal fleet metrics—all calculations run <strong>100% locally in your browser</strong>.</p>
+        <div class="btn-row">
+          <a href="#simulator" class="btn btn-primary">Customize Fleet Assumptions &darr;</a>
+          <a href="#evaluation" class="btn btn-secondary">Bounded 8/64/256-GPU Evaluation &rarr;</a>
+          <a href="../research-edt-bench-003.html" class="btn btn-ghost">Review Benchmark Evidence</a>
+        </div>
+        <nav class="nc-pill-nav" aria-label="Neocloud operator assessments">
+<a class="nc-pill-link" href="./">All Neoclouds</a>
+<a class="nc-pill-link" href="coreweave">CoreWeave</a>
+<a class="nc-pill-link" href="nebius">Nebius</a>
+<a class="nc-pill-link" href="crusoe">Crusoe</a>
+<a class="nc-pill-link active" href="lambda">Lambda</a>
+<a class="nc-pill-link" href="fluidstack">Fluidstack</a>
+</nav>
+      </div>
+
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">Reference Scenario (6.00% Fleet Release) <span class="prov-badge prov-assumed">SIMULATED</span></div>
+        <div class="nc-hero-kpi-row">
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">GPU Equivalents Released</div>
+            <div class="nc-kpi-val accent">3,000</div>
+            <div class="nc-kpi-sub">At 75% baseline utilization (19.71M hrs/yr)</div>
+          </div>
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Option A Gross Capacity Value</div>
+            <div class="nc-kpi-val green">$49.3M</div>
+            <div class="nc-kpi-sub">Alternative: 29,565 MWh/yr avoided (Option B)</div>
+          </div>
+        </div>
+        <div class="fine-note">Illustrative scenario only, subject to independent workload qualification. Option A (capacity resale) and Option B (power reduction) are alternative uses of the same released capacity. Landing page concept by EDT INC &middot; Not affiliated with or endorsed by Lambda.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="baseline">
+  <div class="container-wide">
+    <div class="section-label">Operator Infrastructure Baseline &amp; Source Reconciliation</div>
+    <h2>Disclosed Footprint vs. Modeling Assumptions (Lambda)</h2>
+    <div class="card-grid-2">
+      <div class="card">
+        <h3>Public Disclosures &amp; Modeling Inputs</h3>
+        <ul class="spec-list">
+          <li><span class="spec-key">Active Power</span><span class="spec-val">Total active power not disclosed <span class="prov-badge prov-unknown">UNKNOWN</span></span></li>
+          <li><span class="spec-key">Contracted Power</span><span class="spec-val">Not disclosed <span class="prov-badge prov-unknown">UNKNOWN</span></span></li>
+          <li><span class="spec-key">GPU Baseline</span><span class="spec-val">50,000 GPUs (Confidence: Low) <span class="prov-badge prov-estimated">ESTIMATED</span></span></li>
+          <li><span class="spec-key">Accelerators</span><span class="spec-val">NVIDIA GB300 NVL72 / HGX B200 ($7.69/hr) / HGX H100 ($4.59/hr) / GH200 / A100 <span class="prov-badge prov-reported">REPORTED</span></span></li>
+          <li><span class="spec-key">Rental Rate Ref.</span><span class="spec-val">$2.50 / GPU-hr blended realization <span class="prov-badge prov-assumed">ASSUMED</span></span></li>
+          <li><span class="spec-key">Commercial Focus</span><span class="spec-val">Differentiated GPU cloud and inference services</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Primary Sources &amp; Deduplication Notice</h3>
+        <p style="font-size:14px;">Lambda corporate documentation confirms deployments of tens of thousands of NVIDIA GPUs including GB300 NVL72 and transparent per-hour pricing (HGX B200 $7.69/GPU-hr, HGX H100 $4.59/GPU-hr), while total fleet inventory and active MW remain undisclosed.</p>
+        <ul class="spec-list" style="margin-bottom:14px;">
+          <li><span class="spec-key">2026-12-03</span><span class="spec-val"><a href="https://lambda.com/ai-infrastructure" target="_blank" rel="noopener" class="text-link">Lambda AI Infrastructure &#8599;</a></span></li>
+<li><span class="spec-key">2026-12-03</span><span class="spec-val"><a href="https://lambda.com/pricing" target="_blank" rel="noopener" class="text-link">Lambda Published GPU Pricing &#8599;</a></span></li>
+        </ul>
+        <div class="callout warning" style="margin:0;">
+          <strong>Anti-Double-Counting Boundary</strong>
+          Combines dedicated clusters and colocated regional capacity; modeled 50,000 GPU baseline is ESTIMATED pending operator input.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="simulator">
+  <div class="container-wide">
+    <div class="section-label">Interactive ExergyNet Infrastructure Productivity Model</div>
+    <h2>Lambda Compute &amp; Economics Simulator</h2>
+
+    <div class="nc-sim-shell">
+      <div class="nc-sim-header">
+        <div>
+          <div class="nc-kpi-label" style="margin-bottom:4px;">Scenario Presets (EDT-NEOCLOUD-001 Deterministic Engine)</div>
+          <div class="fine-note">Select a conservative, reference, or high-adoption adoption profile—or adjust any parameter below.</div>
+        </div>
+        <div class="nc-preset-bar">
+          <button type="button" class="nc-preset-btn" data-preset="conservative">Conservative (1.22%)</button>
+          <button type="button" class="nc-preset-btn active" data-preset="reference">Reference (6.00%)</button>
+          <button type="button" class="nc-preset-btn" data-preset="high_adoption">High Adoption (16.03%)</button>
+          <button type="button" class="nc-preset-btn" data-preset="zero">Zero Adoption (0%)</button>
+        </div>
+      </div>
+
+      <div class="nc-sim-grid">
+        <div class="nc-controls-col">
+          <div class="nc-control-group">
+            <h3>1. Fleet &amp; Workload Adoption</h3>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-fleet-gpus">Modeled GPU Inventory</label>
+                <span class="nc-num-wrap"><input id="inp-fleet-gpus" class="nc-num-input" type="number" min="0" max="10000000" step="1000" value="50000"><span class="nc-num-unit">GPUs</span></span>
+              </div>
+              <input id="rng-fleet-gpus" class="nc-range" type="range" min="0" max="2000000" step="5000" value="50000" aria-label="Modeled GPU Inventory slider">
+            </div>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-eligible-pct">Eligible Persistent-State Workload Share</label>
+                <span class="nc-num-wrap"><input id="inp-eligible-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="30"><span class="nc-num-unit">%</span></span>
+              </div>
+              <input id="rng-eligible-pct" class="nc-range" type="range" min="0" max="100" step="1" value="30" aria-label="Eligible workload share slider">
+              <div class="nc-field-help">Portion of fleet running long-context / stateful inference eligible for xLMP. Training remains locked at 0%.</div>
+            </div>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-penetration-pct">ExergyNet Deployment Penetration</label>
+                <span class="nc-num-wrap"><input id="inp-penetration-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="50"><span class="nc-num-unit">%</span></span>
+              </div>
+              <input id="rng-penetration-pct" class="nc-range" type="range" min="0" max="100" step="1" value="50" aria-label="Deployment penetration slider">
+            </div>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-reduction-pct">Realized GPU-Time Reduction (Eligible)</label>
+                <span class="nc-num-wrap"><input id="inp-reduction-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="40"><span class="nc-num-unit">%</span></span>
+              </div>
+              <input id="rng-reduction-pct" class="nc-range" type="range" min="0" max="85" step="1" value="40" aria-label="Realized GPU-time reduction slider">
+              <div class="nc-field-help">Assumed GPU-time reduction (40% ref vs 88.06% measured prompt-token compression; decode remains output-bound).</div>
+            </div>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-util-pct">Baseline GPU Utilization</label>
+                <span class="nc-num-wrap"><input id="inp-util-pct" class="nc-num-input" type="number" min="0" max="100" step="1" value="75"><span class="nc-num-unit">%</span></span>
+              </div>
+              <input id="rng-util-pct" class="nc-range" type="range" min="0" max="100" step="1" value="75" aria-label="Baseline GPU utilization slider">
+            </div>
+          </div>
+
+          <div class="nc-control-group">
+            <h3>2. Infrastructure Economic Assumptions</h3>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-rate-usd">Realizable GPU-Hour Rental Rate</label>
+                <span class="nc-num-wrap"><span class="nc-num-unit">$</span><input id="inp-rate-usd" class="nc-num-input" type="number" min="0" max="50" step="0.05" value="2.50"><span class="nc-num-unit">/hr</span></span>
+              </div>
+              <input id="rng-rate-usd" class="nc-range" type="range" min="0.5" max="15" step="0.05" value="2.50" aria-label="Rental rate slider">
+            </div>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-power-kw">Avoidable Power per Busy GPU</label>
+                <span class="nc-num-wrap"><input id="inp-power-kw" class="nc-num-input" type="number" min="0" max="10" step="0.05" value="1.50"><span class="nc-num-unit">kW</span></span>
+              </div>
+              <input id="rng-power-kw" class="nc-range" type="range" min="0" max="4" step="0.05" value="1.50" aria-label="Avoidable power slider">
+            </div>
+
+            <div class="nc-field">
+              <div class="nc-field-head">
+                <label for="inp-elec-usd">Electricity Price</label>
+                <span class="nc-num-wrap"><span class="nc-num-unit">$</span><input id="inp-elec-usd" class="nc-num-input" type="number" min="0" max="1" step="0.005" value="0.08"><span class="nc-num-unit">/kWh</span></span>
+              </div>
+              <input id="rng-elec-usd" class="nc-range" type="range" min="0.01" max="0.30" step="0.005" value="0.08" aria-label="Electricity price slider">
+            </div>
+          </div>
+
+          <details class="nc-advanced-details">
+            <summary>Advanced Architecture, Workload &amp; Cost Controls</summary>
+            <div class="nc-advanced-body">
+              <label class="nc-checkbox-row">
+                <input type="checkbox" id="inp-derive-eligible">
+                <span>Derive Eligible Share from Inference Mix (Inference % &times; Persistent-State %)</span>
+              </label>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-inf-share">Inference Share of Fleet (Training = 0% Eligible)</label>
+                  <span class="nc-num-wrap"><input id="inp-inf-share" class="nc-num-input" type="number" min="0" max="100" step="1" value="60"><span class="nc-num-unit">%</span></span>
+                </div>
+                <input id="rng-inf-share" class="nc-range" type="range" min="0" max="100" step="1" value="60">
+              </div>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-persist-share">Persistent-State Share of Inference</label>
+                  <span class="nc-num-wrap"><input id="inp-persist-share" class="nc-num-input" type="number" min="0" max="100" step="1" value="50"><span class="nc-num-unit">%</span></span>
+                </div>
+                <input id="rng-persist-share" class="nc-range" type="range" min="0" max="100" step="1" value="50">
+              </div>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-prefill-share">Prefill Share of Inference Compute (Ceiling Guard)</label>
+                  <span class="nc-num-wrap"><input id="inp-prefill-share" class="nc-num-input" type="number" min="0" max="100" step="1" value="65"><span class="nc-num-unit">%</span></span>
+                </div>
+                <input id="rng-prefill-share" class="nc-range" type="range" min="0" max="100" step="1" value="65">
+              </div>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-concurrency">Batching &amp; Concurrency Derate Factor</label>
+                  <span class="nc-num-wrap"><input id="inp-concurrency" class="nc-num-input" type="number" min="0.25" max="1" step="0.05" value="1.00"><span class="nc-num-unit">&times;</span></span>
+                </div>
+                <input id="rng-concurrency" class="nc-range" type="range" min="0.25" max="1" step="0.05" value="1.00">
+              </div>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-pue">Facility PUE Multiplier (1.00 if included in kW)</label>
+                  <span class="nc-num-wrap"><input id="inp-pue" class="nc-num-input" type="number" min="1" max="2" step="0.05" value="1.00"><span class="nc-num-unit">&times;</span></span>
+                </div>
+                <input id="rng-pue" class="nc-range" type="range" min="1" max="2" step="0.05" value="1.00">
+              </div>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-integ-cost">Incremental ExergyNet Operating Cost</label>
+                  <span class="nc-num-wrap"><span class="nc-num-unit">$</span><input id="inp-integ-cost" class="nc-num-input" type="number" min="0" max="5" step="0.05" value="0.00"><span class="nc-num-unit">/hr</span></span>
+                </div>
+              </div>
+              <div class="nc-field">
+                <div class="nc-field-head">
+                  <label for="inp-capex-gpu">Assumed Blended CapEx per GPU (Deferral Lens)</label>
+                  <span class="nc-num-wrap"><span class="nc-num-unit">$</span><input id="inp-capex-gpu" class="nc-num-input" type="number" min="0" max="200000" step="1000" value="40000"></span>
+                </div>
+              </div>
+              <div>
+                <div class="nc-kpi-label" style="margin-bottom:6px;">Assumed Accelerator Generation Mix (%)</div>
+                <div class="nc-arch-grid">
+                  <div class="nc-mini-box"><label for="inp-arch-hopper">Hopper %</label><input id="inp-arch-hopper" type="number" min="0" max="100" value="60"></div>
+                  <div class="nc-mini-box"><label for="inp-arch-blackwell">Blackwell %</label><input id="inp-arch-blackwell" type="number" min="0" max="100" value="40"></div>
+                  <div class="nc-mini-box"><label for="inp-arch-rubin">Rubin %</label><input id="inp-arch-rubin" type="number" min="0" max="100" value="0"></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="nc-outputs-col">
+          <div class="nc-privacy-banner">
+            <strong>Browser-Local Execution:</strong> All operator parameters execute client-side in your browser. Zero fleet metrics are transmitted to or retained by EDT INC.
+          </div>
+
+          <div class="nc-out-hero-grid">
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Fleet Time Released</div>
+              <div class="nc-kpi-val accent" id="out-fleet-released-pct">6.00%</div>
+              <div class="nc-kpi-sub">Effective fleet throughput: <strong id="out-throughput-mult">1.064x</strong></div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Modeled GPU Inventory</div>
+              <div class="nc-kpi-val" id="out-fleet-gpus">50,000</div>
+              <div class="nc-kpi-sub">Deferred CapEx lens: <strong id="out-deferred-capex">—</strong></div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">GPU-Equiv Capacity Released</div>
+              <div class="nc-kpi-val green" id="out-gpu-equiv">3,000</div>
+              <div class="nc-kpi-sub">At baseline utilization duty cycle</div>
+            </div>
+            <div class="nc-out-stat">
+              <div class="nc-kpi-label">Annual GPU-Hours Released</div>
+              <div class="nc-kpi-val" id="out-annual-hours">19.71M</div>
+              <div class="nc-kpi-sub">Released productive compute hours / yr</div>
+            </div>
+          </div>
+
+          <div class="nc-options-grid">
+            <div class="nc-option-card opt-a">
+              <div class="nc-option-kicker">Option A | Redeploy Released Capacity</div>
+              <div class="nc-option-val" id="out-opt-a-gross">$49.3M</div>
+              <div class="nc-option-sub">Potential annual gross rental value if all released GPU-hours are resold.<br><span id="out-opt-a-net">—</span></div>
+            </div>
+            <div class="nc-option-card opt-b">
+              <div class="nc-option-kicker">Option B | Reduce Power Consumption</div>
+              <div class="nc-option-val" id="out-opt-b-mwh">29,565 MWh</div>
+              <div class="nc-option-sub">Electricity savings: <strong id="out-opt-b-usd">—</strong> / yr<br>(<span id="out-opt-b-mw">—</span>)</div>
+            </div>
+          </div>
+
+          <div class="nc-mutex-banner">
+            <strong>Mutual Exclusivity Guard:</strong> Scenario simulation only. Options A (redeploying released GPUs) and B (reducing power draw on freed capacity) are alternative uses of the same capacity and <strong>must not be added together</strong>.
+          </div>
+
+          <div class="nc-cap-bar-card">
+            <div class="nc-kpi-label">Normalized Fleet Computational Capacity</div>
+            <div class="nc-cap-bar-track">
+              <div class="nc-cap-retained" id="bar-retained" style="width:94%;"></div>
+              <div class="nc-cap-released" id="bar-released" style="width:6%;"></div>
+            </div>
+            <div class="nc-cap-legend">
+              <span id="bar-retained-label">Retained workload demand: 94.00%</span>
+              <span id="bar-released-label">Released capacity: 6.00%</span>
+            </div>
+          </div>
+
+          <div id="nc-warnings" class="nc-warning-list"></div>
+
+          <div class="btn-row nc-action-buttons">
+            <button type="button" id="btn-copy-assessment" class="btn btn-primary">Copy Assessment</button>
+            <button type="button" id="btn-dl-txt" class="btn btn-secondary">Download Executive Report (.txt)</button>
+            <button type="button" id="btn-dl-json" class="btn btn-secondary">Download Scenario (.json)</button>
+            <button type="button" id="btn-print-assessment" class="btn btn-ghost">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid-2" style="margin-top:24px;">
+      <div class="card">
+        <h3>Conservative, Reference &amp; High-Adoption Scenarios</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Scenario</th><th>Elig / Pen / Red</th><th>Fleet Release</th><th>GPU Equiv.</th><th>GPU-Hrs/Yr</th><th>Option A Gross</th><th>Option B Energy</th></tr>
+            </thead>
+            <tbody id="scenario-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sensitivity Matrix (Penetration &times; Realized Time Reduction)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Rollout</th><th>20% Red.</th><th>30% Red.</th><th>40% Red.</th><th>50% Red.</th><th>60% Red.</th></tr>
+            </thead>
+            <tbody id="sensitivity-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evidence">
+  <div class="container-wide">
+    <div class="section-label">Published Experimental Foundation &middot; EDT-BENCH-003-GBENCH</div>
+    <h2>Anchored to measured computational efficiency, not marketing multipliers</h2>
+    <p style="max-width:820px;">ExergyNet's simulation inputs are bounded against matched-model empirical measurements across 500 LongMemEval-S questions (<a href="../research-edt-bench-003.html" class="text-link">EDT-BENCH-003-GBENCH</a>, DOI <code>10.5281/zenodo.24685204</code>) and verified <a href="../research-edt-bench-005-piq.html" class="text-link">EDT-BENCH-005-PIQ</a> / <a href="../lnes82c.html" class="text-link">LNES-82C</a> datasets. Simulated fleet GPU-time reduction defaults to a conservative <strong>40%</strong> on eligible persistent-state workloads—well below measured prompt-token compression—and never substitutes token compression for unmetered physical GPU energy telemetry.</p>
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="stat-label">Prompt Token Reduction <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value green">-88.06%</div>
+        <div class="fine-note">14,372.5 &rarr; 1,716.2 mean tokens (8.37&times;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Median Latency Reduction <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value green">-72.27%</div>
+        <div class="fine-note">16.85s &rarr; 4.67s E2E query latency</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Cost / Correct Reduction <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value green">-87.63%</div>
+        <div class="fine-note">$0.10067 &rarr; $0.01246 attributed tariff</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Observed Accuracy <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value">59.80%</div>
+        <div class="fine-note">vs 57.80% BM25 (McNemar p=0.3776 NS)</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card accent-border">
+        <h4>H200 Throughput Floor (EVD-001) <span class="prov-badge prov-measured">MEASURED</span></h4>
+        <p><strong>~11.3&times;</strong> correct-task throughput (~1,081 vs ~96 tasks/min) on single NVIDIA H200 (8K&ndash;285K corpus, active K=659&ndash;822 tokens). Qualified throughput floor only; not an energy or HBM-byte claim.</p>
+      </div>
+      <div class="card blue-border">
+        <h4>10M-Token Context Scaling (LNES-82C) <span class="prov-badge prov-measured">MEASURED</span></h4>
+        <p><strong>895.96</strong> mean active inference tokens on a <strong>10.12M</strong>-token corpus (11,291:1 state-to-context ratio; 39.5% holdout accuracy at 10M scale).</p>
+      </div>
+      <div class="card">
+        <h4>Physical Energy Telemetry Boundary (EDT-BENCH-004)</h4>
+        <p>Direct NVML/DCGM GPU electrical telemetry on bare-metal clusters remains <strong>pending operator qualification</strong>. Physical power savings in Option B use adjustable per-GPU kW assumptions, not metered <code>EDT-BENCH-004</code> hardware logs.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="../research-edt-bench-003.html" class="btn btn-primary">Review EDT-BENCH-003 Evidence &rarr;</a>
+      <a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo DOI: 10.5281/zenodo.24685204 &#8599;</a>
+      <a href="../research-edt-bench-005-piq.html" class="btn btn-secondary">EDT-BENCH-005 PIQ</a>
+      <a href="../benchmarks.html" class="btn btn-secondary">All Published Benchmarks</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="evaluation">
+  <div class="container-wide">
+    <div class="section-label">Order 5 &middot; Independent Technical Qualification Pathway</div>
+    <h2>Validate realized GPU-seconds &amp; Joules on Lambda hardware</h2>
+    <p style="max-width:800px;">Simulated fleet capacity projections do not substitute for operator-measured telemetry. Begin with a bounded paired evaluation comparing your baseline retrieval/replay stack (Arm A) against ExergyNet xLMP (Arm B) under identical SLA and accuracy constraints.</p>
+
+    <div class="nc-eval-tiers" role="group" aria-label="Select bounded evaluation cluster size">
+      <button type="button" class="nc-tier-btn" data-gpus="8">8 GPUs (1 Node)</button>
+      <button type="button" class="nc-tier-btn active" data-gpus="64">64 GPUs (8 Nodes)</button>
+      <button type="button" class="nc-tier-btn" data-gpus="256">256 GPUs (32 Nodes)</button>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3>Bounded Evaluation Scope: <span id="eval-nodes-label" class="accent">64 GPUs (8 x 8-GPU nodes)</span></h3>
+        <ul class="spec-list">
+          <li><span class="spec-key">Arm A (Control)</span><span class="spec-val">Operator baseline serving + conventional context retrieval/replay</span></li>
+          <li><span class="spec-key">Arm B (xLMP)</span><span class="spec-val">ExergyNet persistent state + bounded context delivery, identical model &amp; SLA</span></li>
+          <li><span class="spec-key">Hardware Metering</span><span class="spec-val">NVML / DCGM board &amp; rack telemetry; no synthetic latency substitution</span></li>
+          <li><span class="spec-key">Exit Gate</span><span class="spec-val">Operator-signed measured metrics prior to enterprise-wide capacity claims</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Required Qualification Telemetry</h3>
+        <div class="support-list">
+          <div><span class="check">&#10003;</span><span>GPU-seconds per correct response &amp; Joules per correct response</span></div>
+          <div><span class="check">&#10003;</span><span>Requests per GPU-hour under matched concurrency &amp; batching</span></div>
+          <div><span class="check">&#10003;</span><span>TTFT and P50 / P95 / P99 end-to-end latency</span></div>
+          <div><span class="check">&#10003;</span><span>Task accuracy, SLA compliance, HBM/KV-cache utilization &amp; integration overhead</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px;">
+      <a id="eval-portal-link" href="https://eval.exergynet.org/evaluator?src=neocloud&operator=lambda&gpus=64" target="_blank" rel="noopener" class="btn btn-primary">Launch Independent Technical Evaluation (eval.exergynet.org) &rarr;</a>
+      <a href="mailto:ai@exergynet.org?subject=ExergyNet%20Technical%20Evaluation%20-%20Lambda" class="btn btn-secondary">Contact EDT INC Engineering (ai@exergynet.org)</a>
+      <a href="../enterprise.html" class="btn btn-ghost">Enterprise &amp; Licensing (EDT INC)</a>
+      <a href="../design-partner.html" class="btn btn-ghost">Design Partnership Program</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ExergyNet home">
+          <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../exergycode.html">ExergyCode</a>
+        <a href="../studio.html">ExergyNet Studio</a>
+        <a href="../vanguard.html">Vanguard</a>
+        <a href="../vmn.html">VMN (Local Memory)</a>
+        <a href="../continuity.html">Agent Continuity</a>
+        <a href="../neocloud/">Neocloud Simulator</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../docs.html">Documentation</a>
+        <a href="../sdk.html">SDK &amp; CLI</a>
+        <a href="../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../research.html">Research Center</a>
+        <a href="../benchmarks.html">Benchmarks</a>
+        <a href="../epies.html">EPIES-001 Standard</a>
+        <a href="../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../intellectual-property.html">Intellectual Property</a>
+        <a href="../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="../app.js"></script>
+<script src="sim-engine.js"></script>
+<script src="neocloud-ui.js"></script>
+</body>
+</html>

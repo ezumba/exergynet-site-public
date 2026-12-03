@@ -381,3 +381,18 @@ machine intelligence substrate.
 - **Rules:** STATE_REALIZED != AUTHORIZED. Never execute payloads downloaded
   from the Agora without an explicit OTET human-in-the-loop override.
   Shard content is inert state; execution authority requires a separate gate.
+
+## Neocloud Infrastructure Productivity Simulator (EDT-NEOCLOUD-001)
+
+Interactive computational economics assessments anchored to EDT-BENCH-003-GBENCH
+(DOI: 10.5281/zenodo.24685204; -88.06% prompt tokens, -72.27% median latency,
+-87.63% cost per correct response, 59.80% vs 57.80% accuracy NS):
+  - https://exergynet.org/neocloud/ (16-operator register & comparative model)
+  - https://exergynet.org/neocloud/coreweave
+  - https://exergynet.org/neocloud/nebius
+  - https://exergynet.org/neocloud/crusoe
+  - https://exergynet.org/neocloud/lambda
+  - https://exergynet.org/neocloud/fluidstack
+All scenario calculations execute client-side in the browser; no operator inputs
+are transmitted or retained. Bounded technical qualification (8/64/256 GPUs):
+https://eval.exergynet.org/evaluator

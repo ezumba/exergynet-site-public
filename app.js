@@ -176,7 +176,53 @@ const SEARCH_INDEX = [
     url: 'enterprise.html',
     keywords: 'enterprise EDT INC licensing evaluation sovereign',
   },
+  {
+    title: 'Neocloud Compute Impact Simulator',
+    description: 'Interactive GPU capacity, power, and inference economics simulator + 16-operator register.',
+    url: 'neocloud/',
+    keywords: 'neocloud simulator coreweave nebius crusoe lambda fluidstack GPU capacity power',
+  },
+  {
+    title: 'CoreWeave Infrastructure Assessment',
+    description: 'Personalized ExergyNet compute & capacity release simulation for CoreWeave.',
+    url: 'neocloud/coreweave',
+    keywords: 'coreweave neocloud GPU simulator 1.7 GW active 4.6 GW contracted',
+  },
+  {
+    title: 'Nebius Infrastructure Assessment',
+    description: 'Personalized ExergyNet compute & capacity release simulation for Nebius.',
+    url: 'neocloud/nebius',
+    keywords: 'nebius neocloud GPU simulator token factory capacity delays',
+  },
+  {
+    title: 'Crusoe Infrastructure Assessment',
+    description: 'Personalized ExergyNet compute & energy productivity simulation for Crusoe.',
+    url: 'neocloud/crusoe',
+    keywords: 'crusoe neocloud GPU simulator 1 GW operational 6 GW contracted',
+  },
+  {
+    title: 'Lambda Infrastructure Assessment',
+    description: 'Personalized ExergyNet GPU cloud economics simulation for Lambda.',
+    url: 'neocloud/lambda',
+    keywords: 'lambda neocloud GPU simulator B200 H100 GB300 NVL72',
+  },
+  {
+    title: 'Fluidstack Infrastructure Assessment',
+    description: 'Personalized ExergyNet cluster utilization simulation for Fluidstack.',
+    url: 'neocloud/fluidstack',
+    keywords: 'fluidstack neocloud GPU simulator bare metal cluster',
+  },
 ];
+
+function resolveRootHref(url) {
+  if (/^(https?:|mailto:|\/|#)/.test(url)) return url;
+  const depth = window.location.pathname.split('/').filter(Boolean).length;
+  // When running inside /neocloud/ or /neocloud/<op>, resolve against site root
+  if (window.location.pathname.indexOf('/neocloud') === 0) {
+    return '../' + url;
+  }
+  return url;
+}
 
 /* ─── Search ──────────────────────────────────────────────────────────────── */
 function score(item, query) {
@@ -210,7 +256,7 @@ function renderResults(query) {
   }
 
   box.innerHTML = results.map((item, i) =>
-    '<a class="search-result" role="option" href="' + item.url + '" tabindex="0"' +
+    '<a class="search-result" role="option" href="' + resolveRootHref(item.url) + '" tabindex="0"' +
     (i === 0 ? ' aria-selected="true"' : '') + '>' +
     '<strong>' + esc(item.title) + '</strong>' +
     '<span>' + esc(item.description) + '</span>' +

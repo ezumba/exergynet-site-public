@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../exergynet-ui.css">
+<link rel="stylesheet" href="neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<title>Neocloud Compute Impact Simulator &amp; Intelligence Register | ExergyNet</title>
+<meta name="description" content="ExergyNet Neocloud Infrastructure Productivity Model (EDT-NEOCLOUD-001): personalized capacity release simulations for CoreWeave, Crusoe, Nebius, Lambda, Fluidstack and a 16-operator source register.">
+<link rel="canonical" href="https://exergynet.org/neocloud/">
+<meta property="og:title" content="ExergyNet Neocloud Compute Impact Simulator">
+<meta property="og:description" content="Increase productive GPU capacity without proportional physical fleet expansion. Interactive capacity &amp; economics assessment anchored to EDT-BENCH-003.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/neocloud/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="ExergyNet home">
+      <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../index.html#platform">Platform</a>
+      <a href="../exergycode.html">Products</a>
+      <a href="../research.html">Research</a>
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../epies.html">EPIES</a>
+      <a href="../docs.html">Developers</a>
+      <a href="../intellectual-property.html">IP</a>
+      <a href="../enterprise.html" aria-current="page">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+<div id="neocloud-app" data-mode="hub">
+
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb">
+      <a href="../index.html">ExergyNet</a><span>/</span>
+      <span>Neocloud Infrastructure Productivity</span>
+    </div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> EDT-NEOCLOUD-001 &middot; Infrastructure Productivity Layer</div>
+        <h1>Productive intelligence per unit of infrastructure.</h1>
+        <p class="nc-hero-lead">ExergyNet could increase the productive capacity of existing neocloud GPU fleets without requiring a proportional increase in physical GPU inventory or facility power. Select an operator assessment below to replace preliminary baselines with your verified fleet parameters.</p>
+        <div class="btn-row">
+          <a href="coreweave" class="btn btn-primary">CoreWeave Assessment &rarr;</a>
+          <a href="nebius" class="btn btn-secondary">Nebius</a>
+          <a href="crusoe" class="btn btn-secondary">Crusoe</a>
+          <a href="lambda" class="btn btn-secondary">Lambda</a>
+          <a href="fluidstack" class="btn btn-secondary">Fluidstack</a>
+        </div>
+        <nav class="nc-pill-nav" aria-label="Neocloud operator assessments">
+<a class="nc-pill-link active" href="./">All Neoclouds</a>
+<a class="nc-pill-link" href="coreweave">CoreWeave</a>
+<a class="nc-pill-link" href="nebius">Nebius</a>
+<a class="nc-pill-link" href="crusoe">Crusoe</a>
+<a class="nc-pill-link" href="lambda">Lambda</a>
+<a class="nc-pill-link" href="fluidstack">Fluidstack</a>
+</nav>
+      </div>
+
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">5-Operator Reference Scenario (6.00% Fleet Release) <span class="prov-badge prov-assumed">SIMULATED</span></div>
+        <div class="nc-hero-kpi-row">
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Illustrative GPU Equiv. Released</div>
+            <div class="nc-kpi-val accent">98,700</div>
+            <div class="nc-kpi-sub">Across 1.645M modeled GPUs (non-deduplicated)</div>
+          </div>
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Annual GPU-Hours / Gross Value</div>
+            <div class="nc-kpi-val green">$1.62B</div>
+            <div class="nc-kpi-sub">648.46M GPU-hrs/yr at $2.50/hr assumed</div>
+          </div>
+        </div>
+        <div class="fine-note">Combined figures are illustrative sensitivity scenarios and may include overlapping colocation infrastructure. Not revenue forecasts or guaranteed savings.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comparative">
+  <div class="container-wide">
+    <div class="section-label">Comparative Economic Sensitivity</div>
+    <h2>Target Neocloud Capacity Release Scenarios</h2>
+    <p style="max-width:820px;">Compare modeled capacity release across priority neocloud operators under Conservative (<code>1.22%</code>), Reference (<code>6.00%</code>), and High Adoption (<code>16.03%</code>) assumptions at 75% baseline utilization and $2.50/GPU-hr assumed realizable rate.</p>
+
+    <div class="nc-preset-bar" style="margin:16px 0;">
+      <button type="button" class="nc-preset-btn nc-hub-preset" data-preset="conservative">Conservative (1.22%)</button>
+      <button type="button" class="nc-preset-btn nc-hub-preset active" data-preset="reference">Reference (6.00%)</button>
+      <button type="button" class="nc-preset-btn nc-hub-preset" data-preset="high_adoption">High Adoption (16.03%)</button>
+    </div>
+
+    <div class="card">
+      <div class="nc-bar-list" id="hub-comp-bars"></div>
+      <div class="fine-note" id="hub-scenario-note"></div>
+    </div>
+
+    <div class="table-scroll" style="margin-top:18px;">
+      <table>
+        <thead>
+          <tr><th>Neocloud Operator</th><th>GPU Baseline</th><th>GPU-Equiv Released</th><th>Annual GPU-Hrs Released</th><th>Option A Gross Value</th><th>Option B Energy Avoided</th></tr>
+        </thead>
+        <tbody id="hub-comp-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="positioning">
+  <div class="container-wide">
+    <div class="section-label">Commercial Architecture</div>
+    <h2>Why neoclouds need an infrastructure productivity layer</h2>
+    <p style="max-width:800px;">A cloud operator selling GPU-hours does not automatically benefit from shrinking customer utilization unless released compute is redeployed into unmet demand, improves managed inference margins, or commands premium persistent-state SLAs.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Neocloud Constraint</th><th>ExergyNet Infrastructure Proposition</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Limited electrical capacity</strong></td><td>Deliver more productive computation within existing energized MW limits</td></tr>
+          <tr><td><strong>GPU procurement delays</strong></td><td>Release computational capacity inside already-deployed clusters</td></tr>
+          <tr><td><strong>Expensive infrastructure financing</strong></td><td>Improve productive utilization and payback on existing capital</td></tr>
+          <tr><td><strong>Increasing inference demand</strong></td><td>Eliminate redundant long-context prompt prefill processing</td></tr>
+          <tr><td><strong>Competitive GPU rental pricing</strong></td><td>Differentiate with governed, persistent-state inference services</td></tr>
+          <tr><td><strong>Infrastructure expansion delays</strong></td><td>Recover usable capacity ahead of delayed third-party colocation tranches</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evidence">
+  <div class="container-wide">
+    <div class="section-label">Published Experimental Foundation &middot; EDT-BENCH-003-GBENCH</div>
+    <h2>Anchored to measured computational efficiency, not marketing multipliers</h2>
+    <p style="max-width:820px;">ExergyNet's simulation inputs are bounded against matched-model empirical measurements across 500 LongMemEval-S questions (<a href="../research-edt-bench-003.html" class="text-link">EDT-BENCH-003-GBENCH</a>, DOI <code>10.5281/zenodo.24685204</code>) and verified <a href="../research-edt-bench-005-piq.html" class="text-link">EDT-BENCH-005-PIQ</a> / <a href="../lnes82c.html" class="text-link">LNES-82C</a> datasets. Simulated fleet GPU-time reduction defaults to a conservative <strong>40%</strong> on eligible persistent-state workloads—well below measured prompt-token compression—and never substitutes token compression for unmetered physical GPU energy telemetry.</p>
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="stat-label">Prompt Token Reduction <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value green">-88.06%</div>
+        <div class="fine-note">14,372.5 &rarr; 1,716.2 mean tokens (8.37&times;)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Median Latency Reduction <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value green">-72.27%</div>
+        <div class="fine-note">16.85s &rarr; 4.67s E2E query latency</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Cost / Correct Reduction <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value green">-87.63%</div>
+        <div class="fine-note">$0.10067 &rarr; $0.01246 attributed tariff</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Observed Accuracy <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="stat-value">59.80%</div>
+        <div class="fine-note">vs 57.80% BM25 (McNemar p=0.3776 NS)</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card accent-border">
+        <h4>H200 Throughput Floor (EVD-001) <span class="prov-badge prov-measured">MEASURED</span></h4>
+        <p><strong>~11.3&times;</strong> correct-task throughput (~1,081 vs ~96 tasks/min) on single NVIDIA H200 (8K&ndash;285K corpus, active K=659&ndash;822 tokens). Qualified throughput floor only; not an energy or HBM-byte claim.</p>
+      </div>
+      <div class="card blue-border">
+        <h4>10M-Token Context Scaling (LNES-82C) <span class="prov-badge prov-measured">MEASURED</span></h4>
+        <p><strong>895.96</strong> mean active inference tokens on a <strong>10.12M</strong>-token corpus (11,291:1 state-to-context ratio; 39.5% holdout accuracy at 10M scale).</p>
+      </div>
+      <div class="card">
+        <h4>Physical Energy Telemetry Boundary (EDT-BENCH-004)</h4>
+        <p>Direct NVML/DCGM GPU electrical telemetry on bare-metal clusters remains <strong>pending operator qualification</strong>. Physical power savings in Option B use adjustable per-GPU kW assumptions, not metered <code>EDT-BENCH-004</code> hardware logs.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="../research-edt-bench-003.html" class="btn btn-primary">Review EDT-BENCH-003 Evidence &rarr;</a>
+      <a href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo DOI: 10.5281/zenodo.24685204 &#8599;</a>
+      <a href="../research-edt-bench-005-piq.html" class="btn btn-secondary">EDT-BENCH-005 PIQ</a>
+      <a href="../benchmarks.html" class="btn btn-secondary">All Published Benchmarks</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="register">
+  <div class="container-wide">
+    <div class="section-label">Order 2 &middot; Dated, Source-Linked Intelligence Register (2026-12-03)</div>
+    <h2>16-Operator Neocloud Infrastructure Register</h2>
+    <p style="max-width:820px;">Every parameter is classified strictly as <span class="prov-badge prov-reported">REPORTED</span>, <span class="prov-badge prov-estimated">ESTIMATED</span>, <span class="prov-badge prov-assumed">ASSUMED</span>, or <span class="prov-badge prov-unknown">UNKNOWN</span>. Reported active/contracted megawatts from SEC filings do not establish owned GPU counts, and partner-hosted operators are flagged against colocation double-counting.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Operator &amp; Commercial Entry</th><th>GPU Modeling Baseline</th><th>Active / Contracted Power</th><th>Disclosed Accelerators</th><th>Primary Sources &amp; Overlap Notes</th></tr>
+        </thead>
+        <tbody id="register-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="methodology">
+  <div class="container-wide">
+    <div class="section-label">Order 6 &middot; Formula Specification &amp; Scientific Integrity</div>
+    <h2>Deterministic Reproducibility &amp; Public Verification</h2>
+    <div class="card-grid-2">
+      <div class="card">
+        <h3>Core Simulation Identities</h3>
+        <pre><code>fleet_release = eligible_share * penetration * (gpu_time_reduction * concurrency_factor)
+annual_released_hrs = fleet_gpus * utilization * 8760 * fleet_release
+gpu_equiv_released = annual_released_hrs / (utilization * 8760)   # 0 if util == 0
+option_a_gross_usd = annual_released_hrs * rental_rate_usd
+option_a_net_usd   = option_a_gross_usd - (annual_released_hrs * integration_cost_usd)
+option_b_mwh       = (annual_released_hrs * avoidable_kw * pue) / 1000
+option_b_usd       = option_b_mwh * 1000 * elec_price_per_kwh   # Mutex with Option A</code></pre>
+      </div>
+      <div class="card">
+        <h3>Disclosure &amp; Qualification Boundaries</h3>
+        <ul class="spec-list">
+          <li><span class="spec-key">WHAT, not HOW</span><span class="spec-val">Publishes sanitized inputs, formulas, and benchmark bounds without exposing proprietary xLMP internals.</span></li>
+          <li><span class="spec-key">No Conflation</span><span class="spec-val">Prompt-token reduction (88.06%) is never substituted for physical GPU energy reduction.</span></li>
+          <li><span class="spec-key">Independent Eval</span><span class="spec-val"><a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener" class="text-link">eval.exergynet.org &#8599;</a> supports bounded 8, 64, and 256-GPU qualification.</span></li>
+          <li><span class="spec-key">Research Repo</span><span class="spec-val"><a href="https://github.com/ezumba/exergynet-research/tree/main/simulations/EDT-NEOCLOUD-001" target="_blank" rel="noopener" class="text-link">exergynet-research/simulations/EDT-NEOCLOUD-001 &#8599;</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ExergyNet home">
+          <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../exergycode.html">ExergyCode</a>
+        <a href="../studio.html">ExergyNet Studio</a>
+        <a href="../vanguard.html">Vanguard</a>
+        <a href="../vmn.html">VMN (Local Memory)</a>
+        <a href="../continuity.html">Agent Continuity</a>
+        <a href="../neocloud/">Neocloud Simulator</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../docs.html">Documentation</a>
+        <a href="../sdk.html">SDK &amp; CLI</a>
+        <a href="../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../research.html">Research Center</a>
+        <a href="../benchmarks.html">Benchmarks</a>
+        <a href="../epies.html">EPIES-001 Standard</a>
+        <a href="../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../intellectual-property.html">Intellectual Property</a>
+        <a href="../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="../app.js"></script>
+<script src="sim-engine.js"></script>
+<script src="neocloud-ui.js"></script>
+</body>
+</html>
