@@ -286,12 +286,15 @@
     }
 
     @media (max-width: 720px) {
-      body { padding: 16px; }
-      header { flex-direction: column; }
+      body { padding: 14px; }
+      header { flex-direction: column; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; }
+      h1 { font-size: 24px; }
       .grid { grid-template-columns: 1fr; }
+      .panel, .two-col > * { min-width: 0; max-width: 100%; }
       .panel-head { flex-direction: column; align-items: stretch; }
       input, select, button { width: 100%; }
-      table { font-size: 12px; }
+      .table-wrap { overflow-x: auto; max-width: 100%; }
+      table { font-size: 12px; display: block; overflow-x: auto; max-width: 100%; }
       th, td { padding: 10px; }
       .kv { grid-template-columns: 1fr; }
     }

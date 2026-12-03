@@ -75,7 +75,7 @@
 .vmn-code-note code{color:var(--text-soft);background:var(--bg-card);padding:0.1rem 0.35rem;border-radius:3px;font-size:11px;}
 
 /* Compare table */
-.vmn-compare-wrap{border:1px solid var(--border-mid);border-radius:var(--radius-lg);overflow:hidden;margin-top:2rem;}
+.vmn-compare-wrap{border:1px solid var(--border-mid);border-radius:var(--radius-lg);overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:2rem;max-width:100%;}
 .compare-table{width:100%;border-collapse:collapse;font-size:13.5px;}
 .compare-table th{padding:0.9rem 1.25rem;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-faint);border-bottom:1px solid var(--border-mid);background:var(--bg-card-2);}
 .compare-table th.vmn-col{color:var(--accent);background:rgba(0,232,135,0.06);}
@@ -133,6 +133,9 @@
   .vmn-teaser{padding:2rem 1.25rem;}
   .vmn-teaser-stats{flex-direction:column;gap:1.5rem;}
   .vmn-stat-bar{width:100%;}
+  .vmn-terminal,.vmn-code-block,.vmn-pipeline{padding:1rem;font-size:11.5px;overflow-x:auto;}
+  .vmn-stat-pill{border-right:none;border-bottom:1px solid var(--border-mid);width:100%;}
+  .vmn-stat-pill:last-child{border-bottom:none;}
 }
 </style>
   <link rel="canonical" href="https://exergynet.org/vmn.html">

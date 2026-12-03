@@ -132,6 +132,13 @@ pre.qs-code .st { color: #7ec8e3; }
 
 /* ── Compare table ── */
 .compare-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; }
+.oc-arch-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+.oc-arch-grid > *, .arch-step-body { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+@media (max-width: 760px) {
+  .compare-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .oc-arch-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .oc-hero-flow { flex-wrap: wrap; gap: 0.5rem; }
+}
 .compare-table th {
   text-align: left; font-size: 0.72rem; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--text-soft);
@@ -572,7 +579,7 @@ pre.qs-code .st { color: #7ec8e3; }
       <div class="section-label">Architecture</div>
       <h2>How the agent loop works</h2>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;flex-wrap:wrap;">
+      <div class="oc-arch-grid">
         <div>
           <div class="arch-flow">
             <div class="arch-step">

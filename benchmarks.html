@@ -35,16 +35,17 @@
   .bench-hero{position:relative;overflow:hidden;padding:6rem 0 4rem;}
   .bench-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
   .result-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border-mid);background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:2rem;}
-  .result-cell{background:var(--bg-card);padding:1.35rem;}
+  .result-strip-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .result-cell{background:var(--bg-card);padding:1.35rem;min-width:0;overflow-wrap:anywhere;}
   .result-value{font-family:var(--display);font-size:clamp(2rem,5vw,3.2rem);line-height:.9;font-weight:900;color:var(--accent);margin-bottom:.55rem;}
   .result-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);line-height:1.45;}
   .result-scope{font-size:12px;color:var(--text-soft);line-height:1.45;margin-top:.55rem;}
   .bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem;}
-  .bench-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;}
+  .bench-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;min-width:0;overflow-wrap:anywhere;}
   .bench-card h3{margin-bottom:.4rem;}
   .bench-card p{font-size:14px;color:var(--text-soft);line-height:1.65;}
   .claim-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:1rem;}
-  .claim-meta span{border:1px solid var(--border);border-radius:6px;padding:.55rem;font-family:var(--mono);font-size:10px;color:var(--text-soft);line-height:1.4;}
+  .claim-meta span{border:1px solid var(--border);border-radius:6px;padding:.55rem;font-family:var(--mono);font-size:10px;color:var(--text-soft);line-height:1.4;min-width:0;overflow-wrap:anywhere;}
   .claim-meta strong{display:block;color:var(--text);font-family:var(--display);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem;}
   .bench-svg{width:100%;height:auto;display:block;margin:1rem 0;border:1px solid var(--border);border-radius:var(--radius);background:rgba(0,0,0,.12);}
   .status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1rem;}
@@ -118,7 +119,7 @@
       <a href="whitepaper.html" class="btn btn-secondary">White Paper V5</a>
     </div>
 
-    <div class="result-strip" aria-label="Executive benchmark results" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+    <div class="result-strip result-strip-5" aria-label="Executive benchmark results">
       <div class="result-cell"><div class="result-value">80.80%</div><div class="result-label">BENCH-005-PIQ Frontier</div><div class="result-scope">404/500 LongMemEval-S (gemini-4-argon); +6.60 pp vs EverMemOS on 3.5-flash-lite.</div></div>
       <div class="result-cell"><div class="result-value">&minus;88.06%</div><div class="result-label">BENCH-003 Prompt Tokens</div><div class="result-scope">Matched vanguard-pro (n=500); &minus;87.63% cost/correct; +2.00 pp acc (NS, p=0.3776).</div></div>
       <div class="result-cell"><div class="result-value">11.3&times;</div><div class="result-label">H200 Throughput (EVD-001)</div><div class="result-scope">H200 xLMP vs H200 full-context replay (tested floor; not H200 vs A100).</div></div>

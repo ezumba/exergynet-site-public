@@ -559,6 +559,23 @@
   color: var(--ink);
 }
 
+.nc-hero-grid > *,
+.nc-sim-grid > *,
+.nc-options-grid > *,
+.nc-out-hero-grid > *,
+.nc-evidence-grid > *,
+.nc-eval-form-grid > *,
+.nc-sim-shell,
+.nc-control-group,
+.nc-outputs-col,
+.nc-pillar-card,
+.nc-option-card,
+.nc-out-stat {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .nc-hero-grid,
@@ -571,7 +588,8 @@
   }
 }
 @media (max-width: 640px) {
-  .nc-sim-shell { padding: 18px 14px; }
+  .nc-sim-shell { padding: 16px 14px; }
+  .nc-hero-kpi-card { padding: 18px 14px; }
   .nc-hero-kpi-row,
   .nc-arch-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -581,6 +599,7 @@
     gap: 8px;
   }
   .nc-num-input { width: 76px; }
+  .btn-row .btn, .btn-row .button { width: 100%; white-space: normal; }
 }
 
 @media print {

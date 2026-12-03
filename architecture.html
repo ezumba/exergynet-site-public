@@ -31,15 +31,16 @@
 })();
 </script>
 <style>
-  .arch-stack { display:flex; flex-direction:column; gap:0; max-width:760px; margin:2rem auto 0; }
-  .arch-node { border:1px solid var(--border-mid); border-radius:12px; background:var(--bg-card); padding:1.1rem 1.35rem; }
+  .arch-stack { display:flex; flex-direction:column; gap:0; max-width:760px; margin:2rem auto 0; width:100%; }
+  .arch-node { border:1px solid var(--border-mid); border-radius:12px; background:var(--bg-card); padding:1.1rem 1.35rem; min-width:0; max-width:100%; overflow-wrap:anywhere; }
   .arch-node.exg { border-color:var(--accent); background:var(--accent-dim); }
   .arch-node h3 { font-size:1rem; margin-bottom:0.3rem; }
-  .arch-node .role { font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.04em; }
-  .arch-node p { color:var(--text-soft); font-size:13px; line-height:1.55; margin-top:0.35rem; }
+  .arch-node .role { font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.04em; overflow-wrap:anywhere; }
+  .arch-node p { color:var(--text-soft); font-size:13px; line-height:1.55; margin-top:0.35rem; overflow-wrap:anywhere; }
   .arch-arrow { text-align:center; color:var(--text-faint); font-size:1.1rem; line-height:1; padding:0.45rem 0; }
-  .lifecycle { display:grid; grid-template-columns:repeat(2,1fr); gap:0.7rem; margin-top:1.75rem; }
-  .life-step { border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); padding:0.9rem 1.1rem; }
+  .lifecycle { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.7rem; margin-top:1.75rem; }
+  .life-step { border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); padding:0.9rem 1.1rem; min-width:0; overflow-wrap:anywhere; }
+  @media (max-width:480px){ .arch-node { padding: 0.9rem 1rem; } }
   .life-step .n { font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:0.08em; }
   .life-step h4 { font-size:0.92rem; margin:0.25rem 0 0.3rem; }
   .life-step p { color:var(--text-soft); font-size:12.5px; line-height:1.5; }
