@@ -91,11 +91,20 @@
           <a href="#qualification" class="btn btn-primary">Request Joint Technical Qualification</a>
           <a href="#simulator" class="btn btn-secondary">Model Combined Productivity</a>
         </div>
-        <nav class="nc-pill-nav" aria-label="Infrastructure navigation">
-          <a class="nc-pill-link" href="./">Infrastructure Register</a>
-          <a class="nc-pill-link active" href="liqid">LIQID Assessment</a>
-          <a class="nc-pill-link" href="../neocloud/">Neocloud Vertical</a>
-        </nav>
+        <nav class="nc-pill-nav" aria-label="Infrastructure partner assessments">
+<a class="nc-pill-link" href="./">All Infrastructure (10)</a>
+<a class="nc-pill-link active" href="liqid">LIQID</a>
+<a class="nc-pill-link" href="amd">AMD</a>
+<a class="nc-pill-link" href="nvidia">NVIDIA</a>
+<a class="nc-pill-link" href="gigaio">GigaIO</a>
+<a class="nc-pill-link" href="supermicro">Supermicro</a>
+<a class="nc-pill-link" href="dell">Dell</a>
+<a class="nc-pill-link" href="hpe">HPE</a>
+<a class="nc-pill-link" href="cisco">Cisco</a>
+<a class="nc-pill-link" href="lenovo">Lenovo</a>
+<a class="nc-pill-link" href="memverge">MemVerge</a>
+<a class="nc-pill-link" href="../neocloud/">Neocloud Vertical &rarr;</a>
+</nav>
       </div>
 
       <div class="nc-hero-kpi-card">
@@ -403,6 +412,73 @@
   </div>
 </section>
 
+<section class="section" id="evaluation-delivery">
+  <div class="container-wide">
+    <div class="section-label">Order 10 &middot; Actionable Evaluation Request Delivery</div>
+    <h2>Request Joint Technical Qualification (LIQID)</h2>
+    <p style="max-width:860px;">Configure a bounded technical evaluation request without submitting confidential workloads through this website. Requests dispatch directly to the authorized EDT INC commercial engineering channel (<code>ai@exergynet.org</code>). No evaluation completion deadline is advertised prior to feasibility and telemetry verification.</p>
+
+    <div class="nc-sim-shell" id="infra-eval-form">
+      <div class="nc-eval-form-grid">
+        <div class="nc-input-group">
+          <label for="eval-org">Requesting Organization</label>
+          <input id="eval-org" class="nc-text-input" type="text" value="LIQID" placeholder="Organization name">
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-contact">Technical Contact (Email / Role)</label>
+          <input id="eval-contact" class="nc-text-input" type="text" placeholder="e.g., perf-eng@company.com (Staff Architect)">
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-arch">Accelerator / System Architecture</label>
+          <input id="eval-arch" class="nc-text-input" type="text" value="AMD Instinct MI350P (UltraStack 30)">
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-workload">Proposed Workload</label>
+          <select id="eval-workload" class="nc-select-input">
+            <option value="Long-context persistent agent memory (LongMemEval-S n=500)">Long-context persistent agent memory (LongMemEval-S n=500)</option>
+            <option value="Enterprise RAG & multi-turn inference">Enterprise RAG &amp; multi-turn inference</option>
+            <option value="Customer-controlled private AI assistant">Customer-controlled private AI assistant</option>
+          </select>
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-scale">Evaluation Scale (GPUs)</label>
+          <select id="eval-scale" class="nc-select-input">
+            <option value="4">4&ndash;5 GPUs (Single Node / Edge)</option>
+            <option value="8">8&ndash;12 GPUs (1&ndash;2 Nodes)</option>
+            <option value="16">16&ndash;20 GPUs (Pod Slice)</option>
+            <option value="30" selected>30&ndash;64 GPUs (Rack Qualification)</option>
+          </select>
+        </div>
+        <div class="nc-input-group">
+          <label for="eval-env">Preferred Execution Environment</label>
+          <select id="eval-env" class="nc-select-input">
+            <option value="Customer-Controlled On-Prem / Lab Cluster">Customer-Controlled On-Prem / Lab Cluster</option>
+            <option value="Operator VPC with Private Telemetry">Operator VPC with Private Telemetry</option>
+            <option value="Authenticated Evaluator Console (eval.exergynet.org)">Authenticated Evaluator Console (eval.exergynet.org, token required)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:8px;margin:10px 0;">
+        <label class="nc-checkbox-row"><input type="checkbox" id="eval-chk-telemetry" checked><span>Customer-controlled hardware power &amp; utilization telemetry confirmed</span></label>
+        <label class="nc-checkbox-row"><input type="checkbox" id="eval-chk-arma" checked><span>Matched baseline Arm A serving endpoint &amp; SLA parity constraints available</span></label>
+        <label class="nc-checkbox-row"><input type="checkbox" id="eval-chk-nonconf" checked><span>No confidential production workloads submitted publicly (public LongMemEval-S / synthetic corpus)</span></label>
+      </div>
+
+      <div id="eval-delivery-status" class="nc-feasibility-box nc-feasibility-warn">
+        Complete Organization and Technical Contact fields to prepare your structured evaluation request for <code>ai@exergynet.org</code>. Schedule is scoped only after operational feasibility review.
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <a id="eval-mailto-link" href="mailto:ai@exergynet.org?subject=Joint%20Technical%20Qualification%20Request%20-%20LIQID" class="btn btn-primary">Deliver Evaluation Request (ai@exergynet.org) &rarr;</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener" class="btn btn-secondary">Evaluator Console (Token Required) &#8599;</a>
+        <button type="button" id="btn-infra-eval-json" class="btn btn-secondary">Export Request Spec (.json)</button>
+        <button type="button" id="btn-infra-eval-copy" class="btn btn-ghost">Copy Payload</button>
+      </div>
+      <div class="fine-note" style="margin-top:10px;">Delivery transparency: Static <code>exergynet.org</code> delivers qualification requests via structured email dispatch to EDT INC (<code>ai@exergynet.org</code>) and authenticated token sessions at <code>eval.exergynet.org</code>; unauthenticated server-side form storage is intentionally omitted to avoid retaining prospect metadata.</div>
+    </div>
+  </div>
+</section>
 </div>
 </main>
 

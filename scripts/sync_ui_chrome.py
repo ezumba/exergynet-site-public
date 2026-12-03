@@ -66,9 +66,18 @@ PAGES: dict[str, str] = {
     "neocloud/crusoe.html": "enterprise.html",
     "neocloud/lambda.html": "enterprise.html",
     "neocloud/fluidstack.html": "enterprise.html",
-    # Infrastructure Partner Vertical (EDT-INFRASTRUCTURE-001)
+    # Infrastructure Partner Vertical (EDT-INFRASTRUCTURE-001 & 002)
     "infrastructure/index.html": "enterprise.html",
     "infrastructure/liqid.html": "enterprise.html",
+    "infrastructure/amd.html": "enterprise.html",
+    "infrastructure/nvidia.html": "enterprise.html",
+    "infrastructure/gigaio.html": "enterprise.html",
+    "infrastructure/supermicro.html": "enterprise.html",
+    "infrastructure/dell.html": "enterprise.html",
+    "infrastructure/hpe.html": "enterprise.html",
+    "infrastructure/cisco.html": "enterprise.html",
+    "infrastructure/lenovo.html": "enterprise.html",
+    "infrastructure/memverge.html": "enterprise.html",
 }
 
 # Explicitly documented standalone operational SPAs / custom interactive interfaces
