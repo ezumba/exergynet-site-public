@@ -166,6 +166,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: 94px; }
 body {
   margin: 0;
@@ -792,4 +793,23 @@ h1, h2, h3, h4, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ── Audit Remediation: Strict Mobile Viewport Containment (320px/390px/768px) ── */
+.hero > *, .metrics-grid > *, .rk-metrics > *, .features > *, .pillars-grid > *, .capabilities-grid > *, .steps > *, .grid-2 > *, .trust-grid > *, .install-layout > *, .research-layout > * {
+  min-width: 0;
+}
+pre, code, .hash-value { max-width: 100%; overflow-wrap: anywhere; }
+pre { overflow-x: auto; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+@media (max-width: 960px) {
+  .metrics-grid, .rk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .wrap { padding-inline: 16px; }
+  .hero h1, .page-header h1 { font-size: clamp(28px, 8vw, 42px); letter-spacing: -0.04em; overflow-wrap: break-word; }
+  .metrics-grid, .rk-metrics, .features, .pillars-grid, .capabilities-grid, .steps, .grid-2, .trust-grid, .install-layout { grid-template-columns: minmax(0, 1fr); }
+  .hfd-wrap { display: none !important; }
+  .terminal-block { padding: 14px; font-size: 11px; }
+  .floating-label { position: static; margin-top: 12px; }
 }

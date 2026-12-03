@@ -1,7 +1,21 @@
 # ExergyNet — Execution Infrastructure for Machine Intelligence
 # llms.txt — Machine-readable canonical description
 # https://exergynet.org/llms.txt
-# Updated: 2026-09-06
+# Updated: 2026-12-03
+
+## Published Research Portfolio (Unified Research Center: https://exergynet.org/research.html)
+
+- **EDT-BENCH-005-PIQ & EPIES-001-v1.1-RC1 (2026-12-02, DOI: 10.5281/zenodo.24763046):**
+  Competitive Persistent Memory Evaluation on LongMemEval-S (n=500) + Open Evaluation Standard:
+  xLMP RC v2 achieves 80.80% (gemini-4-argon), 78.80% (gemini-3.8-flash; -81.92% PT & 5.05x correct/$ vs BM25; -1.80pp acc, non-inferiority at -3pp not established), and 67.80% (gemini-3.5-flash-lite) vs EverMemOS OSS 61.20% (+6.60pp, Holm p=0.04781, -99.0% lifecycle $/correct) and Hindsight OSS 54.80% (+13.00pp, Holm p=0.000009). Bounded OSS subsets (MemOS 62/100, Mem0 55/100, Graphiti 17/50) and unfavorable secondary domains (LoCoMo, LongMemEval-V2) reported separately. EPIES-001-v1.1-RC1 validator CLI: `pip install exergynet-gbench==0.2.1` -> `exergynet-epies` (0 external E4 reproductions yet). Pages: https://exergynet.org/research-edt-bench-005-piq.html , https://exergynet.org/epies.html , https://eval.exergynet.org/evaluator
+- **CDCP-2026 (2026-12-01, Zenodo Record: https://zenodo.org/records/24728558):**
+  The Computational Demand Control Plane: Computational Necessity, Resource Conservation, and Substrate-Independent Intelligence (DOI 10.5281/zenodo.24728558 / Concept 24728557 assigned; external doi.org resolution pending Zenodo Support sync). Page: https://exergynet.org/research-cdcp.html
+- **EDT-BENCH-003 (2026-11-30, DOI: 10.5281/zenodo.24685204):**
+  Matched-model gBench evaluation on vanguard-pro (Qwen2.5-14B, n=500): 59.80% vs 57.80% BM25 (+2.00pp, McNemar p=0.3776 NS; 69.20% Oracle), -88.06% prompt tokens, -72.27% median latency, -87.63% cost/correct. Page: https://exergynet.org/research-edt-bench-003.html
+- **EDT-BENCH-001 (2026-11-25, DOI: 10.5281/zenodo.24544305):**
+  Historical LongMemEval-S run on gemini-3.8-flash (n=500): 76.20% vs 56.40% session-BM25 (+19.8pp, -91.6% tokens; vs 74.40% Oracle p=0.4744 NS). Page: https://exergynet.org/research-edt-bench-001.html
+- **ExergyNet V5 Whitepaper (2026-11-06, DOI: 10.5281/zenodo.24021817):**
+  LNES-82C N->K scaling up to 101M tokens (K=800 median, 220.5x retrieval speedup) and separate H200 EVD-001 (~11.3x correct-task throughput vs H200 full-context replay on the same GPU, NOT vs A100). Regulatory scope: FAA Exemption No. 26214 (Docket FAA-2025-5731) is an authorization for KTX's VSG HL 01 Bolt UAS, NOT an FAA evaluation of ExergyNet. Page: https://exergynet.org/whitepaper.html
 
 ## What ExergyNet Is
 
@@ -46,7 +60,7 @@ subsystems -- not ExergyNet's primary category.
 VMN / xLMP
   Persistent AI memory substrate and memory-control layer.
   Content-addressed, model-independent, deterministic retrieval.
-  Open-source local node: https://github.com/ezumba/vanguard-memory-node
+  npm package: https://www.npmjs.com/package/@lnes/vanguard-memory-node
 
 Work Compression
   Reducing the amount of persistent state and retrieval work that must enter
@@ -61,7 +75,7 @@ Vanguard
   Structured extraction endpoint: https://portal.exergynet.org/v1/extract
   Note: legacy https://api.exergynet.org/v1 DNS does not resolve; use portal.exergynet.org.
   Portal: https://portal.exergynet.org
-  OpenAPI 3.0.3 spec: https://portal.exergynet.org/openapi.yaml (also https://exergynet.org/openapi.yaml)
+  OpenAPI 3.0.3 spec: https://portal.exergynet.org/openapi.yaml
   x402 V2 Base Mainnet commerce: https://x402.exergynet.org/discovery.json (GET /v1/job, POST /api/v1/compute/request)
 
 LNES-22 Authority Control Plane
@@ -198,8 +212,11 @@ RHO: ExergyNet's normalized unit for attributing computational resource consumpt
 ## Authoritative Pages
 
 Homepage: https://exergynet.org
-Architecture / Whitepaper: https://exergynet.org/whitepaper.html
+Research & Evidence Center: https://exergynet.org/research.html
 Benchmarks: https://exergynet.org/benchmarks.html
+EPIES-001 Standard: https://exergynet.org/epies.html
+Architecture / Whitepaper V5: https://exergynet.org/whitepaper.html
+Evaluator Console: https://eval.exergynet.org/evaluator
 LNES-82C Evidence: https://exergynet.org/lnes82c.html
 Security / LNES-22: https://exergynet.org/security.html
 RHO (resource accounting): https://exergynet.org/rho
@@ -211,7 +228,7 @@ Enterprise: https://exergynet.org/enterprise.html
 Settlement Status: https://exergynet.org/proof.html
 API Reference: https://exergynet.org/api-integration.html
 Portal Docs: https://portal.exergynet.org/docs
-OpenAPI 3.0.3: https://exergynet.org/openapi.yaml
+  OpenAPI 3.0.3: https://portal.exergynet.org/openapi.yaml
 x402 Discovery: https://x402.exergynet.org/discovery.json
 LLMS Discovery: https://exergynet.org/llms.txt
 
@@ -271,7 +288,7 @@ Tools (10):
 npm: @lnes/vanguard-memory-node (v2.1.1)
 MCP Registry: io.github.ezumba/vanguard-memory-node
 Install: npx -y @lnes/vanguard-memory-node
-GitHub: https://github.com/ezumba/vanguard-memory-node
+GitHub: https://github.com/ezumba/exergynet-research (npm: https://www.npmjs.com/package/@lnes/vanguard-memory-node)
 Vault default: ~/.vanguard/local_vault
 Optional env vars: EXERGYNET_API_KEY (sk-exergy-...), EXERGYNET_NETWORK (mainnet | testnet), EXERGYNET_VAULT_URL, AUTO_SYNC_VAULT (true | false)
 

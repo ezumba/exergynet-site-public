@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://exergynet.org/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://exergynet.org/research.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://exergynet.org/research-edt-bench-005-piq.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://exergynet.org/epies-001-onboarding.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://exergynet.org/research-cdcp.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://exergynet.org/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/research.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/research-edt-bench-005-piq.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/epies.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://exergynet.org/epies-001-onboarding.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/research-cdcp.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://exergynet.org/research-edt-bench-003.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://exergynet.org/research-edt-bench-001.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://exergynet.org/benchmarks.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://exergynet.org/sdk.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://exergynet.org/benchmarks.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exergynet.org/sdk.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://exergynet.org/whitepaper.html</loc></url>
   <url><loc>https://exergynet.org/architecture.html</loc></url>
   <url><loc>https://exergynet.org/glossary.html</loc></url>
@@ -32,7 +37,6 @@
   <url><loc>https://exergynet.org/journals.html</loc></url>
   <url><loc>https://exergynet.org/ghost-witness.html</loc></url>
   <url><loc>https://exergynet.org/lnes06.html</loc></url>
-  <url><loc>https://exergynet.org/lnes06-release-notes.html</loc></url>
   <url><loc>https://exergynet.org/lnes82c.html</loc></url>
   <url><loc>https://exergynet.org/voice.html</loc></url>
   <url><loc>https://exergynet.org/apps.html</loc></url>

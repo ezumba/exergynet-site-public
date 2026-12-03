@@ -71,15 +71,14 @@
       if (hEl) hEl.innerHTML = '<nav id="main-nav">' +
         '<a href="index.html" class="nav-logo"><span class="nav-logo-mark"></span>ExergyNet</a>' +
         '<ul class="nav-links" id="nav-links">' +
-          '<li><a href="index.html">Home</a></li>' +
-          '<li><a href="docs.html">Docs</a></li>' +
-          '<li><a href="nodes.html">Node Ops</a></li>' +
-          '<li><a href="whitepaper.html">Whitepaper</a></li>' +
-          '<li><a href="protocol.html">Protocol</a></li>' +
-          '<li><a href="mcp.html">MCP</a></li>' +
-          '<li><a href="security.html">Security</a></li>' +
-          '<li><a href="roadmap.html">Roadmap</a></li>' +
-          '<li><a href="explorer.html">Explorer</a></li>' +
+          '<li><a href="index.html#platform">Platform</a></li>' +
+          '<li><a href="exergycode.html">Products</a></li>' +
+          '<li><a href="research.html">Research</a></li>' +
+          '<li><a href="benchmarks.html">Benchmarks</a></li>' +
+          '<li><a href="epies.html">EPIES</a></li>' +
+          '<li><a href="docs.html">Developers</a></li>' +
+          '<li><a href="intellectual-property.html">IP</a></li>' +
+          '<li><a href="enterprise.html">Enterprise</a></li>' +
         '</ul>' +
         '<div class="nav-actions">' +
           '<div class="nav-auth" style="display:flex;gap:6px;margin-right:6px;">' +

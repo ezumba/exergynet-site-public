@@ -79,15 +79,17 @@
     <p class="hero-sub" style="max-width:780px;">ExergyNet measures the work required to retrieve, reason over, and act on persistent state, then redesigns the state-delivery path to reduce unnecessary computation without surrendering evidence integrity. Evidence is organized in three classes — computational efficiency, execution integrity, and state/evidence — each bounded to its tested envelope.</p>
     <div class="btn-row" style="margin-top:1.5rem;">
       <a href="#results" class="btn btn-primary">Explore the Results</a>
-      <a href="whitepaper.html" class="btn btn-secondary">White Paper (Preview)</a>
+      <a href="research.html" class="btn btn-secondary">Research Center</a>
+      <a href="epies.html" class="btn btn-secondary">EPIES-001 Standard</a>
+      <a href="whitepaper.html" class="btn btn-secondary">White Paper V5</a>
     </div>
 
     <div class="result-strip" aria-label="Executive benchmark results" style="grid-template-columns:repeat(5,minmax(0,1fr));">
-      <div class="result-cell"><div class="result-value">11.3&times;</div><div class="result-label">Correct-task throughput</div><div class="result-scope">Measured H200 full-context comparison.</div></div>
+      <div class="result-cell"><div class="result-value">80.80%</div><div class="result-label">BENCH-005-PIQ Frontier</div><div class="result-scope">404/500 LongMemEval-S (gemini-4-argon); +6.60 pp vs EverMemOS on 3.5-flash-lite.</div></div>
+      <div class="result-cell"><div class="result-value">&minus;88.06%</div><div class="result-label">BENCH-003 Prompt Tokens</div><div class="result-scope">Matched vanguard-pro (n=500); &minus;87.63% cost/correct; +2.00 pp acc (NS, p=0.3776).</div></div>
+      <div class="result-cell"><div class="result-value">11.3&times;</div><div class="result-label">H200 Throughput (EVD-001)</div><div class="result-scope">H200 xLMP vs H200 full-context replay (tested floor; not H200 vs A100).</div></div>
       <div class="result-cell"><div class="result-value">52,753.8&times;</div><div class="result-label">Median paired retrieval speedup</div><div class="result-scope">Tested 1GB / 100-query enterprise population.</div></div>
-      <div class="result-cell"><div class="result-value">1.886&times;</div><div class="result-label">Adaptive router vs always-legacy</div><div class="result-scope">Frozen LNES-86.2 holdout population.</div></div>
-      <div class="result-cell"><div class="result-value">b ≈ 0</div><div class="result-label">N→K scaling slope (32K–10M)</div><div class="result-scope">CI includes zero. Memory growth ≠ inference growth. 5/5 holdout runs deterministic at 10M.</div></div>
-      <div class="result-cell"><div class="result-value">C16</div><div class="result-label">Concurrency validated</div><div class="result-scope">Isolated VMN routing and evidence checks.</div></div>
+      <div class="result-cell"><div class="result-value">b &approx; 0</div><div class="result-label">N&rarr;K scaling slope (32K&ndash;10M)</div><div class="result-scope">CI includes zero. Memory growth &ne; inference growth. 5/5 holdout deterministic at 10M.</div></div>
     </div>
   </div>
 </section>
@@ -101,7 +103,7 @@
     <div class="bench-grid">
       <article class="bench-card accent-border">
         <h3>EDT-BENCH-005-PIQ &amp; EPIES-001-v1.1-RC1: Competitive Memory Evaluation (LongMemEval-S, n=500)</h3>
-        <p>Matched-model competitive evaluation across all 500 LongMemEval-S questions paired with the open <code>EPIES-001-v1.1-RC1</code> standard and validator (<code>pip install exergynet-gbench==0.2.0</code>). ExergyNet <code>xLMP RC v2</code> achieved <strong>80.80%</strong> (<code>gemini-4-argon</code>), <strong>78.80%</strong> (<code>gemini-3.8-flash</code>; <code>-81.92%</code> prompt tokens, <code>-80.18%</code> gen cost/correct, <code>5.05&times;</code> correct/$ vs BM25; observed <code>-1.80 pp</code> accuracy delta, non-inferiority at <code>-3 pp</code> not established), and <strong>67.80%</strong> (<code>gemini-3.5-flash-lite</code>) vs <strong>61.20%</strong> EverMemOS OSS (<code>+6.60 pp</code>, 95% CI <code>[+2.00, +11.20] pp</code>, McNemar <code>p=0.00683</code>, Holm <code>p=0.04781</code>) and <strong>54.80%</strong> Hindsight OSS (18/500 final failures). Bounded OSS subsets (MemOS 62/100, Mem0 55/100, Graphiti 17/50) and unfavorable domains (LoCoMo, LongMemEval-V2) reported separately. <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener">DOI 10.5281/zenodo.24763046</a> &middot; <a href="research-edt-bench-005-piq.html">Full report &amp; 5-axis leaderboards &rarr;</a> &middot; <a href="epies-001-onboarding.html">Verify &amp; submit &rarr;</a></p>
+        <p>Matched-model competitive evaluation across all 500 LongMemEval-S questions paired with the open <code>EPIES-001-v1.1-RC1</code> standard and validator (<code>pip install exergynet-gbench==0.2.1</code>). ExergyNet <code>xLMP RC v2</code> achieved <strong>80.80%</strong> (<code>gemini-4-argon</code>), <strong>78.80%</strong> (<code>gemini-3.8-flash</code>; <code>-81.92%</code> prompt tokens, <code>-80.18%</code> gen cost/correct, <code>5.05&times;</code> correct/$ vs BM25; observed <code>-1.80 pp</code> accuracy delta, non-inferiority at <code>-3 pp</code> not established), and <strong>67.80%</strong> (<code>gemini-3.5-flash-lite</code>) vs <strong>61.20%</strong> EverMemOS OSS (<code>+6.60 pp</code>, 95% CI <code>[+2.00, +11.20] pp</code>, McNemar <code>p=0.00683</code>, Holm <code>p=0.04781</code>) and <strong>54.80%</strong> Hindsight OSS (18/500 final failures). Bounded OSS subsets (MemOS 62/100, Mem0 55/100, Graphiti 17/50) and unfavorable domains (LoCoMo, LongMemEval-V2) reported separately. <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener">DOI 10.5281/zenodo.24763046</a> &middot; <a href="research-edt-bench-005-piq.html">Full report &amp; 5-axis leaderboards &rarr;</a> &middot; <a href="epies-001-onboarding.html">Verify &amp; submit &rarr;</a></p>
         <div class="claim-meta">
           <span><strong>Envelope</strong>500 LongMemEval-S questions, Google AI Studio models, symmetrical 8-component lifecycle costs.</span>
           <span><strong>Meaning</strong>Independently verifiable accuracy, token, and lifecycle-cost trade-offs across architectures.</span>
@@ -293,7 +295,7 @@
     <div class="btn-row" style="justify-content:center;">
       <a href="whitepaper.html" class="btn btn-primary">White Paper</a>
       <a href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo Record &rarr;</a>
-      <a href="EXERGYNET_PUBLIC_BENCHMARK_CLAIM_LEDGER.md" class="btn btn-secondary">Claim Ledger</a>
+      <a href="research.html" class="btn btn-secondary">Research &amp; DOI Registry</a>
     </div>
   </div>
 </section>
