@@ -212,13 +212,23 @@ const SEARCH_INDEX = [
     url: 'neocloud/fluidstack',
     keywords: 'fluidstack neocloud GPU simulator bare metal cluster',
   },
+  {
+    title: 'Infrastructure Technology Partners',
+    description: 'Composable infrastructure, CXL memory, and accelerator ecosystem vertical (10-company register).',
+    url: 'infrastructure/',
+    keywords: 'infrastructure liqid amd nvidia gigaio supermicro cxl composable rocm',
+  },
+  {
+    title: 'LIQID UltraStack x ExergyNet Assessment',
+    description: 'Conceptual integration model and 4-arm joint qualification for LIQID UltraStack AMD MI350P.',
+    url: 'infrastructure/liqid',
+    keywords: 'liqid ultrastack mi350p matrix cxl composable infrastructure rocm',
+  },
 ];
 
 function resolveRootHref(url) {
   if (/^(https?:|mailto:|\/|#)/.test(url)) return url;
-  const depth = window.location.pathname.split('/').filter(Boolean).length;
-  // When running inside /neocloud/ or /neocloud/<op>, resolve against site root
-  if (window.location.pathname.indexOf('/neocloud') === 0) {
+  if (window.location.pathname.indexOf('/neocloud') === 0 || window.location.pathname.indexOf('/infrastructure') === 0) {
     return '../' + url;
   }
   return url;

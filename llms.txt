@@ -396,3 +396,8 @@ Interactive computational economics assessments anchored to EDT-BENCH-003-GBENCH
 All scenario calculations execute client-side in the browser; no operator inputs
 are transmitted or retained. Bounded technical qualification (8/64/256 GPUs):
 https://eval.exergynet.org/evaluator
+
+## Composable Infrastructure & Accelerator Partners (EDT-INFRASTRUCTURE-001)
+
+  - https://exergynet.org/infrastructure/ (10-company register & ROCm readiness audit)
+  - https://exergynet.org/infrastructure/liqid (LIQID UltraStack MI350P conceptual model & 4-arm qualification)
