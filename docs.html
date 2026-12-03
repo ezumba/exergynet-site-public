@@ -7,7 +7,19 @@
 <title>Local memory quickstart — ExergyNet Documentation</title>
 <meta name="description" content="Get a persistent memory node running locally with your MCP client in minutes. Connect Claude Desktop or any MCP-compatible agent to Vanguard Memory Node.">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="exgn-web006.css">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
   <link rel="canonical" href="https://exergynet.org/docs.html">
   <meta property="og:title" content="Local memory quickstart — ExergyNet Documentation">
   <meta property="og:description" content="Get a persistent memory node running locally with your MCP client in minutes. Connect Claude Desktop or any MCP-compatible agent to Vanguard Memory Node.">
@@ -22,34 +34,36 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- CANONICAL:HEADER:START -->
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="ExergyNet home">
-      <img src="assets/logo.png" alt="ExergyNet" width="175" height="34">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
     </a>
-    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
       <a href="index.html#platform">Platform</a>
       <a href="exergycode.html">Products</a>
       <a href="research.html">Research</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="epies.html">EPIES</a>
-      <a href="docs.html">Developers</a>
+      <a href="docs.html" aria-current="page">Developers</a>
       <a href="intellectual-property.html">IP</a>
       <a href="enterprise.html">Enterprise</a>
     </nav>
-    <div class="header-actions">
-      <button class="search-trigger" aria-label="Search" id="search-btn">
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
         <span class="s-label">Search</span>
         <kbd>⌘K</kbd>
       </button>
-      <a class="btn btn-primary" href="docs.html">Start building <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
-        <span aria-hidden="true">☰</span>
-      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
     </div>
   </div>
 </header>
+<!-- CANONICAL:HEADER:END -->
 
 <main id="main">
   <div class="docs-layout">
@@ -424,7 +438,7 @@ Recall everything you know about the deployment setup.</code></pre>
                 <tr>
                   <td><code>EXERGYNET_NETWORK</code></td>
                   <td><code>testnet</code></td>
-                  <td>Sync substrate: <code>mainnet</code> (<code>portal.exergynet.org</code>) or <code>testnet</code> (<code>dt.portal.exergynet.org</code>)</td>
+                  <td>Sync substrate: <code>portal.exergynet.org</code> (<code>EXERGYNET_NETWORK=mainnet</code> with scoped <code>EXERGYNET_API_KEY</code>) or local-only mode</td>
                 </tr>
                 <tr>
                   <td><code>EXERGYNET_VAULT_URL</code></td>
@@ -510,58 +524,67 @@ Recall everything you know about the deployment setup.</code></pre>
 
 </main>
 
-<footer class="site-footer">
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="index.html" aria-label="ExergyNet home">
-          <img src="assets/logo.png" alt="ExergyNet" width="175" height="34">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
         </a>
         <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
       </div>
       <div class="foot-col">
-        <strong>Explore</strong>
-        <a href="index.html#platform">Platform overview</a>
-        <a href="index.html#workflow">Architecture</a>
-        <a href="index.html#capabilities">Capabilities</a>
-        <a href="https://exergynet.org/security.html">Security ↗</a>
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="studio.html">ExergyNet Studio</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
       </div>
       <div class="foot-col">
         <strong>Build</strong>
         <a href="docs.html">Documentation</a>
-        <a href="https://github.com/ezumba/exergynet-research">Open source ↗</a>
-        <a href="https://exergynet.org/api-integration.html">API reference ↗</a>
-        <a href="https://exergynet.org/proof.html">Verification status ↗</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
       </div>
       <div class="foot-col">
         <strong>Research</strong>
         <a href="research.html">Research Center</a>
-        <a href="whitepaper.html">White paper V5</a>
+        <a href="benchmarks.html">Benchmarks</a>
         <a href="epies.html">EPIES-001 Standard</a>
-        <a href="https://exergynet.org/benchmarks.html">Benchmarks ↗</a>
-        <a href="https://exergynet.org/vanguard.html">Vanguard ↗</a>
-        <a href="https://x.com/ExergyNet">Follow ExergyNet ↗</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ExergyNet · Infrastructure for machine intelligence.</span>
-      <span><a href="https://exergynet.org/legal.html">Legal ↗</a></span>
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
     </div>
   </div>
 </footer>
+<!-- CANONICAL:FOOTER:END -->
 
+<!-- CANONICAL:SEARCH:START -->
 <dialog class="search-dialog" id="search-dialog" aria-label="Search">
   <div class="search-top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
     <label class="sr-only" for="site-search">Search pages and guides</label>
     <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
-    <button class="search-esc" aria-label="Close search">Esc</button>
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
   </div>
   <div class="search-results" role="listbox"></div>
   <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
 </dialog>
 
 <div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
 <script src="app.js"></script>
 </body>
 </html>

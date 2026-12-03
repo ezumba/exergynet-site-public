@@ -9,14 +9,17 @@
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="description" content="Run an ExergyNet node. Contribute compute, verification, or witness capacity to the network under explicit protocol roles, and settle rewards on Base. Operator onboarding for the ExergyNet substrate.">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
 <script>
 (function(){
-  var t = localStorage.getItem('exg-theme');
-  if (!t) {
-    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  document.documentElement.setAttribute('data-theme', t);
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
 })();
 </script>
   <link rel="canonical" href="https://exergynet.org/nodes.html">
@@ -32,13 +35,41 @@
 </head>
 <body>
 
-<canvas id="circuit-canvas"></canvas>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="site-wrap">
+  <!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html" aria-current="page">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
 
-  <div id="site-header"></div>
-
-<main class="page">
+<main id="main" class="page">
 
   <!-- PAGE HEADER -->
   <div class="page-header">
@@ -56,7 +87,7 @@
     <!-- STATUS NOTICE: ZK Compute Settlement -->
     <div class="card" style="margin:0 0 2rem;border-color:var(--amber,#ffb830);background:rgba(255,184,48,0.05);">
       <p style="font-size:13px;color:var(--amber,#ffb830);margin:0;"><strong>STATUS NOTICE — Read Before Running a Node for Income</strong></p>
-      <p style="font-size:13px;margin:0.5rem 0 0;">The Base Mainnet LNES-04 contract that this page describes for USDC payouts is currently operating in <strong>mock-only mode — it does not yet route real capital.</strong> Do not acquire hardware or commit resources based on an expectation of real USDC income today. Base Sepolia (testnet) and Solana LNES-03 (deployed, under active investigation for transaction failures) are the currently testable paths. See <a href="proof.html" style="color:var(--amber,#ffb830);">On-Chain Proof</a> for current contract addresses and verification status before assuming any payout is live.</p>
+      <p style="font-size:13px;margin:0.5rem 0 0;">External x402 compute intake (<code>https://x402.exergynet.org</code>) and bounded Base Mainnet V3 settlement (<code>LNES16_BiotechMembrane_V3</code> <code>0x42dfA2Df&hellip;</code>, selector <code>0xe71e6620</code>) are active under Trustee standing policy <code>pol-commercial-v3-002</code> ($10.00/24h rolling cap, $2.00/job escrow). However, the <strong>Governed Disbursement Vault is not yet deployed</strong>, open third-party operator payout routing is not open for general hardware acquisition, legacy <code>LNES-04 v5</code> remains mock-only, and Solana <code>LNES-03</code> remains under investigation. See <a href="proof.html" style="color:var(--amber,#ffb830);">Verification &amp; Proof Status</a> for exact contract boundaries.</p>
     </div>
 
     <!-- NODE TYPES -->
@@ -298,7 +329,7 @@ cargo build --release</code></pre>
     <section class="cta-section" style="border-top:1px solid var(--border);">
       <div class="container">
         <h2>Ready to Join the Swarm?</h2>
-        <p>Your hardware's computation is a monetizable asset, settled in USDC on Base. Proof settlement is on testnet today — see the status notice above.</p>
+        <p>Governed Base Mainnet V3 proof settlement is active under bounded standing policy (pol-commercial-v3-002); open third-party node payouts await Governed Disbursement Vault authorization.</p>
         <div class="btn-row" style="justify-content:center;">
           <a href="lnes06.html"                                class="btn btn-primary">Command Center &amp; Downloads ↗</a>
           <a href="https://github.com/ezumba/entropy-k-core" target="_blank" class="btn btn-secondary">Clone entropy-k-core &rarr;</a>
@@ -311,10 +342,68 @@ cargo build --release</code></pre>
   </div>
 </main>
 
-  <div id="site-footer"></div>
+  <!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="studio.html">ExergyNet Studio</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
 
-</div>
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
 
-<script src="main.js"></script>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+
 </body>
 </html>

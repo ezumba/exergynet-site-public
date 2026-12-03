@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic shared-chrome synchronization for exergynet-ui.css static pages."""
+"""Deterministic shared-chrome synchronization & design-system guard for ExergyNet static pages."""
 
 from __future__ import annotations
 
@@ -11,18 +11,87 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PARTIALS = ROOT / "partials"
 
-PAGES = {
+# All 44 public informational, product, research, and documentation pages on GEN3 (exergynet-ui.css)
+PAGES: dict[str, str] = {
+    # Core 23 canonical pages
     "index.html": "index.html#platform",
     "exergycode.html": "exergycode.html",
-    "studio.html": "studio.html",
-    "legal.html": "legal.html",
+    "studio.html": "exergycode.html",
+    "continuity.html": "exergycode.html",
+    "vanguard.html": "exergycode.html",
+    "vmn.html": "docs.html",
+    "docs.html": "docs.html",
+    "sdk.html": "docs.html",
+    "api-integration.html": "docs.html",
+    "legal.html": "intellectual-property.html",
     "intellectual-property.html": "intellectual-property.html",
+    "enterprise.html": "enterprise.html",
+    "whitepaper.html": "research.html",
+    "research.html": "research.html",
+    "benchmarks.html": "benchmarks.html",
+    "epies.html": "epies.html",
+    "rho.html": "research.html",
+    "research-cdcp.html": "research.html",
+    "research-edt-bench-001.html": "research.html",
+    "research-edt-bench-002.html": "research.html",
+    "research-edt-bench-003.html": "research.html",
+    "research-edt-bench-004.html": "research.html",
+    "research-edt-bench-005-piq.html": "research.html",
+    # Remaining 21 public informational pages migrated to GEN3
+    "apps.html": "exergycode.html",
+    "architecture.html": "index.html#platform",
+    "connect.html": "enterprise.html",
+    "design-partner.html": "enterprise.html",
+    "developers.html": "docs.html",
+    "epies-001-onboarding.html": "epies.html",
+    "faq.html": "docs.html",
+    "glossary.html": "docs.html",
+    "journals.html": "research.html",
+    "lnes06-release-notes.html": "exergycode.html",
+    "lnes82c.html": "benchmarks.html",
+    "machines.html": "index.html#platform",
+    "mcp.html": "docs.html",
+    "nodes.html": "docs.html",
+    "omega-carrier.html": "docs.html",
+    "proof.html": "benchmarks.html",
+    "protocol.html": "index.html#platform",
+    "roadmap.html": "index.html#platform",
+    "security.html": "index.html#platform",
+    "token.html": "research.html",
+    "x402-security-brief.html": "docs.html",
+}
+
+# Explicitly documented standalone operational SPAs / custom interactive interfaces
+STANDALONE_EXCEPTIONS: set[str] = {
+    "explorer.html",
+    "explorer-solana.html",
+    "lnes06.html",
+    "space.html",
+    "space-listen.html",
+    "orderbook.html",
+    "ghost-witness.html",
+    "voice.html",
+    "certificate_physical_presence.html",
+}
+
+PARTIAL_FILES: set[str] = {
+    "header.html",
+    "footer.html",
+    "partials/ui-header.html",
+    "partials/ui-footer.html",
+    "partials/ui-search-dialog.html",
 }
 
 BLOCKS = [
     ("HEADER", "ui-header.html"),
     ("FOOTER", "ui-footer.html"),
     ("SEARCH", "ui-search-dialog.html"),
+]
+
+LEGACY_PATTERNS = [
+    re.compile(r"""href=["'](?:assets/)?style\.css["']""", re.I),
+    re.compile(r"""href=["']exgn-web006\.css["']""", re.I),
+    re.compile(r"""src=["'](?:assets/)?main\.js["']""", re.I),
 ]
 
 
@@ -50,10 +119,26 @@ def render_header(template: str, active_href: str) -> str:
     return nav_pattern.sub(_replace_nav, template, count=1)
 
 
+def check_design_system(page_name: str, content: str) -> list[str]:
+    errs: list[str] = []
+    if 'href="exergynet-ui.css"' not in content:
+        errs.append("missing exergynet-ui.css link")
+    if 'src="app.js"' not in content:
+        errs.append("missing app.js script")
+    if "exg-theme" not in content:
+        errs.append("missing exg-theme persistence script")
+    for pat in LEGACY_PATTERNS:
+        if pat.search(content):
+            errs.append(f"forbidden legacy asset reference ({pat.pattern})")
+    return errs
+
+
 def sync_file(page_name: str, active_href: str, check_only: bool) -> bool:
     page_path = ROOT / page_name
+    if not page_path.exists():
+        print(f"MISSING: {page_name}", file=sys.stderr)
+        return False
     raw = page_path.read_text(encoding="utf-8")
-    # Normalize CRLF to LF for deterministic processing and clean git objects
     content = raw.replace("\r\n", "\n")
 
     updated = content
@@ -70,8 +155,14 @@ def sync_file(page_name: str, active_href: str, check_only: bool) -> bool:
         )
         replacement = f"{start_marker}\n{partial_text}\n{end_marker}"
         if not pattern.search(updated):
-            raise RuntimeError(f"Missing markers {start_marker}..{end_marker} in {page_name}")
+            print(f"ERROR: Missing markers {start_marker}..{end_marker} in {page_name}", file=sys.stderr)
+            return False
         updated = pattern.sub(replacement, updated, count=1)
+
+    ds_errors = check_design_system(page_name, updated)
+    if ds_errors:
+        print(f"DESIGN_DIVERGENCE ({page_name}): {'; '.join(ds_errors)}", file=sys.stderr)
+        return False
 
     if updated != raw:
         if check_only:
@@ -84,12 +175,27 @@ def sync_file(page_name: str, active_href: str, check_only: bool) -> bool:
     return True
 
 
+def check_unclassified_html() -> bool:
+    all_html = {
+        p.relative_to(ROOT).as_posix()
+        for p in ROOT.rglob("*.html")
+        if not p.relative_to(ROOT).as_posix().startswith(".git/")
+        and not p.relative_to(ROOT).as_posix().startswith("WEB_UNIFICATION_")
+    }
+    known = set(PAGES) | STANDALONE_EXCEPTIONS | PARTIAL_FILES
+    unknown = sorted(all_html - known)
+    if unknown:
+        print(f"UNCLASSIFIED HTML FILES DETECTED: {unknown}", file=sys.stderr)
+        return False
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify sync without modifying files")
+    parser.add_argument("--check", action="store_true", help="Verify sync and design-system guard without modifying files")
     args = parser.parse_args()
 
-    all_ok = True
+    all_ok = check_unclassified_html()
     for page_name, active_href in PAGES.items():
         if not sync_file(page_name, active_href, args.check):
             all_ok = False

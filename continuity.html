@@ -38,21 +38,36 @@
 <body>
   <div class="ambient" aria-hidden="true"></div>
   <div class="topbar"><strong>Release candidate verified.</strong> Public distribution is pending final EDT licensing approval. <a href="#release-status">Release status</a></div>
-  <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a href="#top" class="brand" aria-label="ExergyNet Continuity home">
-        <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
-        <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
-        <span class="thin">/ CONTINUITY</span>
-      </a>
-      <div class="navlinks" id="navlinks"><a href="index.html#platform">Platform</a><a href="exergycode.html">Products</a><a href="research.html">Research</a><a href="benchmarks.html">Benchmarks</a><a href="epies.html">EPIES</a><a href="docs.html">Developers</a><a href="intellectual-property.html">IP</a><a href="enterprise.html">Enterprise</a></div>
-      <div class="nav-right">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☀</button>
-        <a class="button secondary" href="#install">Explore the beta <span class="arrow" aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation">☰</button>
-      </div>
+  <!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
     </nav>
-  </header>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
   <main id="top">
     <section class="hero wrap">
       <div class="hero-left">
@@ -124,7 +139,68 @@ sha256sum -c SHA256SUMS
     <section class="section wrap" id="faq"><div class="section-head"><span class="eyebrow">Questions, answered</span><h2>Built to fit how you work.</h2></div><div class="faq-list"><details><summary>Is Agent Continuity another AI coding assistant?</summary><p>No. It is a continuity and memory layer for supported AI coding clients. Claude Code, OpenCode, and Codex CLI remain the tools that perform the coding work.</p></details><details><summary>Does my project get uploaded to ExergyNet?</summary><p>Not in this local-first beta. The supported configuration stores local memory and checkpoints on your workstation. Feedback is optional and should never include credentials or confidential project content.</p></details><details><summary>What happens when I restart my environment?</summary><p>The local authority can reload persisted checkpoint state. The accepted three-client test included an authority restart before Codex CLI recovered and verified the prior checkpoint.</p></details><details><summary>Can several people write to the same vault simultaneously?</summary><p>Concurrent multi-writer operation is not qualified in this beta. Use sequential single-writer access to each local vault.</p></details><details><summary>Is the beta open source?</summary><p>The Vanguard Memory Node component is licensed separately under MIT, and third-party dependencies retain their own licenses. Newly authored ExergyNet CLI, bridge, and web components are intended for proprietary beta distribution, subject to final Trustee and legal approval.</p></details><details><summary>Which operating systems are supported?</summary><p>Linux and Ubuntu WSL2 were qualified, including Windows Claude Code through the WSL bridge. Native Windows without WSL2 and macOS remain experimental and have not received the same qualification.</p></details></div></section>
     <section class="wrap" id="release-status"><div class="final-cta"><span class="eyebrow">0.4.0-beta.3 · Distribution gate</span><h2>Continuity should not end when a session does.</h2><p>The release candidate has passed local qualification. Public package distribution is awaiting approval of the proprietary beta license and source disclosure boundary.</p><div class="cta-row"><a class="button" href="#install">Review installation <span class="arrow">↗</span></a><a class="button secondary" href="#trust">Trust &amp; licensing status <span class="arrow" aria-hidden="true">→</span></a></div><p class="cta-note">Public release destination awaits final proprietary license approval. Archive SHA-256: 32d7b8317247ded2ae4545b4adeadd113ce9cb737ad9ff66872ea8808590d209.</p></div></section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="#top"><img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark"><img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light"><span class="thin">/ CONTINUITY</span></a><p style="margin-top:10px">© 2026 EDT INC. ExergyNet proprietary components. Third-party licenses retained.</p></div><div class="footer-links"><a href="#install">Install</a><a href="#trust">Trust</a><a href="#faq">FAQ</a><a href="#release-status">Release status</a></div></div></footer>
+  <!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="studio.html">ExergyNet Studio</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
   <script>
     (()=>{
       const root=document.documentElement;
