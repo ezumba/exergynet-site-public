@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ExergyCode Public Commercial Launch (1.0.0-exergycode.4-007e.1) | ExergyNet</title>
+  <meta name="description" content="Official public launch announcement for ExergyCode 1.0.0-exergycode.4-007e.1 on Linux/WSL and Windows with $2.00 verified-signup credit, Vanguard Pro/Ultra, BYOK providers, VMN/xLMP memory, and live USD cost accounting.">
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
+  <link rel="icon" href="assets/nav-logo-green.png" type="image/png">
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://exergynet.org/launch-exergycode.html">
+  <meta property="og:title" content="ExergyCode Public Commercial Launch (1.0.0-exergycode.4-007e.1) | ExergyNet">
+  <meta property="og:description" content="Install ExergyCode 1.0.0-exergycode.4-007e.1 for Linux/WSL and Windows. Automatic $2.00 introductory credit, Vanguard Pro/Ultra, BYOK, VMN/xLMP, and live USD cost visibility.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://exergynet.org/launch-exergycode.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main-content" class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>Official Launch Announcement · December 2026</div>
+      <h1>ExergyCode <code>1.0.0-exergycode.4-007e.1</code> is publicly available.</h1>
+      <p class="hero-sub">ExergyNet's primary developer-facing AI engineering CLI and TUI is now open for self-serve external installation on Linux/WSL and Windows, paired with an automatic <strong>$2.00</strong> introductory compute credit on verified registration.</p>
+      <div class="btn-row" style="margin-top:20px;">
+        <a class="btn btn-primary" href="exergycode.html#install">Install ExergyCode →</a>
+        <a class="btn btn-secondary" href="https://portal.exergynet.org/?mode=register&amp;src=website&amp;page=launch-exergycode" target="_blank" rel="noopener">Register ($2.00 Credit) ↗</a>
+        <a class="btn btn-ghost" href="docs.html">Documentation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section>
+      <div class="section-label">1. Availability &amp; Supported Operating Systems</div>
+      <h2>SHA-256 Verified Installers for Linux/WSL and Windows</h2>
+      <p>External developers can install <code>1.0.0-exergycode.4-007e.1</code> directly from <code>portal.exergynet.org/downloads/exergycode/</code> without privileged credentials or manual onboarding:</p>
+      <div class="card-grid-2">
+        <div class="card accent-border">
+          <div class="badge badge-green">Linux / WSL2 (x64)</div>
+          <pre style="margin-top:10px;"><code>curl -fsSL https://portal.exergynet.org/downloads/exergycode/install.sh | bash</code></pre>
+          <p style="font-size:13px;">Archive SHA-256: <code>79dcb286c2f8c68af1f01bb2ff235847f7045e538c468d246b06493458a7302a</code> (31,511,620 B)</p>
+        </div>
+        <div class="card accent-border">
+          <div class="badge badge-green">Windows (x64 PowerShell)</div>
+          <pre style="margin-top:10px;"><code>irm https://portal.exergynet.org/downloads/exergycode/install.ps1 | iex</code></pre>
+          <p style="font-size:13px;">Archive SHA-256: <code>784304095147dbd7229ee7e221ccd25e0bce17bbf213ddea55d564b362ff2241</code> (31,511,619 B)</p>
+        </div>
+      </div>
+      <p>macOS builds remain planned and are not yet published. Re-running <code>install.sh</code> or <code>install.ps1</code> upgrades safely to the latest manifest version.</p>
+    </section>
+
+    <section>
+      <div class="section-label">2. Onboarding, Providers &amp; Computational Cost Visibility</div>
+      <h2>$2.00 Introductory Credit, Multi-Provider Routing, and Split Metering</h2>
+      <ul class="checklist">
+        <li><span class="check-num">01</span><span><strong>Browser Authentication &amp; $2.00 Credit:</strong> Register via Google OAuth or OAuth + SMS at <a href="https://portal.exergynet.org/?mode=register" target="_blank" rel="noopener">portal.exergynet.org</a> to receive an automatic <strong>$2.00</strong> introductory compute credit (<code>SIGNUP_PROMO_2026_11</code>, applied before Stripe balance), then run <code>exergycode login</code>.</span></li>
+        <li><span class="check-num">02</span><span><strong>Authorized Vanguard &amp; External BYOK Providers:</strong> Select managed <code>vanguard-pro</code> ($4/$16 per 1M) or <code>vanguard-ultra</code> ($8/$32 per 1M), or supply your own keys for Anthropic Claude, OpenAI, or Google Gemini.</span></li>
+        <li><span class="check-num">03</span><span><strong>Persistent Engineering Intelligence:</strong> Built-in local VMN recall and hosted Portal xLMP sync preserve session and project memory across runs (<code>/memory</code>, <code>--continue</code>, <code>--resume</code>).</span></li>
+        <li><span class="check-num">04</span><span><strong>8-Dimension Cost Observability &amp; Safety Bounds:</strong> <code>exergycode status</code> and <code>/cost</code> report reserve → exact token capture → atomic reversal and RHO obligations in real time, while local administrative wallet execution remains explicitly <code>HARD_DISABLED</code>.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-label">3. Published Research &amp; Governance Note</div>
+      <h2>Backed by Archived Benchmarks &amp; Public Studio Retirement</h2>
+      <p>ExergyCode's context architecture is documented across two archived studies: <a href="research-edt-bench-005-piq.html">EDT-BENCH-005-PIQ</a> (<code>10.5281/zenodo.24763046</code>, with full disclosure of favorable and unfavorable domains) and <a href="research-edt-bench-003.html">EDT-BENCH-003</a> (<code>10.5281/zenodo.24685204</code>, <code>-88.06%</code> prompt tokens and <code>-87.63%</code> inference cost/correct on matched <code>vanguard-pro</code>). Concurrently, ExergyNet Studio has been retired from active public marketing (<code>STUDIO-019</code>), establishing ExergyCode as the unified developer engineering surface.</p>
+    </section>
+  </div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+</body>
+</html>
