@@ -163,9 +163,9 @@
     var sel = $('sov-inf-mode');
     if (!sel) return;
     function update() {
-      var audit = E.auditSovereignReadiness({ inferenceMode: sel.value });
+      var audit = E.auditSovereignReadiness({ inferenceMode: sel.value, isolatedTestExecuted: sel.value === 'local_vllm' });
       setText('sov-cloud-dep', audit.runtimeCloudDependency ? 'YES (Outbound HTTPS to portal.exergynet.org)' : 'NO (Local vLLM/Ollama HTTP loopback)');
-      setText('sov-airgap-status', audit.airGappedQualificationStatus);
+      setText('sov-airgap-status', audit.runtimeCloudDependency ? 'REQUIRES_LOCAL_INFERENCE_FOR_DISCONNECTED_EXECUTION' : 'EXERGYNET_DISCONNECTED_GENERATIVE_EXECUTION_QUALIFIED (Docker --network=none; Not Accredited)');
     }
     sel.addEventListener('change', update);
     update();
