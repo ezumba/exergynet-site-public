@@ -278,11 +278,39 @@ const SEARCH_INDEX = [
     url: 'infrastructure/memverge',
     keywords: 'memverge memory machine x cxl memmachine',
   },
+  {
+    title: 'Enterprise Solutions (Demand-Side Hub)',
+    description: 'Computational efficiency, verifiable execution accountability, and state sovereignty across 10 enterprise sectors.',
+    url: 'solutions/',
+    keywords: 'solutions enterprise regulated financial healthcare pharma agent platforms sovereign robotics',
+  },
+  {
+    title: 'EDT-BENCH-006-AEQ Accountability Benchmark',
+    description: '12-suite pre-registered accountability & evidence qualification (0/20 Arm B persuasion breaches).',
+    url: 'research-edt-bench-006-aeq.html',
+    keywords: 'bench-006 aeq authority lnes-22 persuasion tampering reconstruction',
+  },
+  {
+    title: 'Regulated Enterprise Authority Assessment',
+    description: 'Interactive 8-control Agent Authority & Evidence Readiness Assessment.',
+    url: 'solutions/regulated-enterprise',
+    keywords: 'regulated enterprise authority assessment audit governance',
+  },
+  {
+    title: 'Enterprise Agent Platforms Economics',
+    description: 'Agent platform token, lifecycle memory overhead & cost-per-correct-task simulator.',
+    url: 'solutions/agent-platforms',
+    keywords: 'agent platforms servicenow salesforce uipath crewai economics simulator',
+  },
 ];
 
 function resolveRootHref(url) {
   if (/^(https?:|mailto:|\/|#)/.test(url)) return url;
-  if (window.location.pathname.indexOf('/neocloud') === 0 || window.location.pathname.indexOf('/infrastructure') === 0) {
+  if (
+    window.location.pathname.indexOf('/neocloud') === 0 ||
+    window.location.pathname.indexOf('/infrastructure') === 0 ||
+    window.location.pathname.indexOf('/solutions') === 0
+  ) {
     return '../' + url;
   }
   return url;

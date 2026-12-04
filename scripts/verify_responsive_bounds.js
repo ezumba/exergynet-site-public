@@ -45,7 +45,7 @@ function toLiveUrl(baseUrl, relPath) {
   if (relPath.endsWith('/index.html')) {
     return `${cleanBase}/${relPath.slice(0, -'index.html'.length)}`;
   }
-  if (relPath.startsWith('neocloud/') || relPath.startsWith('infrastructure/')) {
+  if (relPath.startsWith('neocloud/') || relPath.startsWith('infrastructure/') || relPath.startsWith('solutions/')) {
     return `${cleanBase}/${relPath.replace(/\.html$/, '')}`;
   }
   return `${cleanBase}/${relPath}`;
@@ -193,6 +193,20 @@ async function verifyMobilePathways(browser, baseUrl, isLive) {
   await page.goto(urlFor('epies-001-onboarding.html'), { waitUntil: 'networkidle' });
   const evalLinks = await page.locator('a[href*="eval.exergynet.org"]').count();
   assert(evalLinks >= 1, 'epies-001-onboarding.html missing eval.exergynet.org link');
+
+  // 4. Demand-Side Authority Assessment & Agent Economics Simulator on mobile
+  await page.goto(urlFor('solutions/regulated-enterprise.html'), { waitUntil: 'networkidle' });
+  assert.strictEqual((await page.locator('#auth-demo-count').innerText()).trim(), '0/8');
+  await page.locator('.auth-ctrl-chk[data-ctrl="machine_identity"]').check();
+  await page.locator('.auth-ctrl-chk[data-ctrl="evidence_integrity"]').check();
+  assert.strictEqual((await page.locator('#auth-demo-count').innerText()).trim(), '2/8');
+  assert.strictEqual((await page.locator('#auth-qual-count').innerText()).trim(), '6');
+  await page.fill('#inp-agents', '500');
+  const netOpp = (await page.locator('#out-econ-net-opp').innerText()).trim();
+  assert(netOpp.startsWith('$'), 'Agent economics sim did not compute USD: ' + netOpp);
+  await page.fill('#sol-eval-contact', 'cco@enterprise.com');
+  const solMail = await page.locator('#sol-eval-mailto').getAttribute('href');
+  assert(solMail && solMail.startsWith('mailto:ai@exergynet.org') && solMail.includes('cco%40enterprise.com'), 'Invalid solutions mailto');
 
   if (isLive) {
     for (const extUrl of ['https://portal.exergynet.org/', 'https://eval.exergynet.org/evaluator']) {
