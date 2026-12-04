@@ -153,7 +153,7 @@ async function verifyMobilePathways(browser, baseUrl, isLive) {
 
   // 1. Neocloud mobile simulator controls, commercial CTAs & evaluation links
   await page.goto(urlFor('neocloud/coreweave.html'), { waitUntil: 'networkidle' });
-  const ctaEval = page.locator('a.btn-primary', { hasText: 'Request Independent Workload Evaluation' }).first();
+  const ctaEval = page.locator('a.btn-primary', { hasText: 'Request a 48-Hour Workload Assessment' }).first();
   const ctaModel = page.locator('a.btn-secondary', { hasText: 'Model Your Infrastructure' }).first();
   assert(await ctaEval.isVisible(), 'CoreWeave mobile primary CTA not visible');
   assert(await ctaModel.isVisible(), 'CoreWeave mobile secondary CTA not visible');
@@ -170,12 +170,13 @@ async function verifyMobilePathways(browser, baseUrl, isLive) {
   assert(evalPortalHref && evalPortalHref.startsWith('https://eval.exergynet.org/evaluator'), 'Invalid eval portal link');
   assert(evalMailHref && evalMailHref.startsWith('mailto:ai@exergynet.org') && evalMailHref.includes('mobile-qa%40coreweave.com'), 'Invalid eval mailto link');
 
-  // 2. Infrastructure mobile simulator controls & qualification request pathway
+  // 2. Infrastructure mobile simulator controls, Executive Summary & qualification request pathway
   await page.goto(urlFor('infrastructure/nvidia.html'), { waitUntil: 'networkidle' });
-  const infraCta1 = page.locator('a.btn-primary', { hasText: 'Request Joint Technical Qualification' }).first();
+  const infraCta1 = page.locator('a.btn-primary', { hasText: 'Request Joint Infrastructure Qualification' }).first();
   const infraCta2 = page.locator('a.btn-secondary', { hasText: 'Model Infrastructure Productivity' }).first();
   assert(await infraCta1.isVisible(), 'NVIDIA mobile primary CTA not visible');
   assert(await infraCta2.isVisible(), 'NVIDIA mobile secondary CTA not visible');
+  assert.strictEqual(await page.locator('#executive-summary .stat-item').count(), 4, 'Missing 4-item Executive Summary');
   await page.fill('#inp-demand-red', '50');
   assert.strictEqual((await page.locator('#out-cap-released').innerText()).trim(), '9.20%');
 
