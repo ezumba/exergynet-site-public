@@ -305,7 +305,7 @@ Tools (10):
   agora_list_bounties, agora_get_bounty
 
 ### 3. Vanguard Memory Node (VMN — Local Stdio)
-npm: @lnes/vanguard-memory-node (v2.1.1)
+npm: @lnes/vanguard-memory-node (v2.1.2)
 MCP Registry: io.github.ezumba/vanguard-memory-node
 Install: npx -y @lnes/vanguard-memory-node
 GitHub: https://github.com/ezumba/exergynet-research (npm: https://www.npmjs.com/package/@lnes/vanguard-memory-node)
