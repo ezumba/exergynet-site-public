@@ -1,7 +1,15 @@
 # ExergyNet — Execution Infrastructure for Machine Intelligence
 # llms.txt — Machine-readable canonical description
 # https://exergynet.org/llms.txt
-# Updated: 2026-12-03
+# Updated: 2026-12-04
+
+## Developer Products & ExergyCode Launch (2026-12-04)
+
+- **ExergyCode (`1.0.0-exergycode.4-007e.1`, GA):**
+  Primary developer-facing AI engineering CLI & TUI for Linux/WSL (`curl -fsSL https://portal.exergynet.org/downloads/exergycode/install.sh | bash`) and Windows (`irm https://portal.exergynet.org/downloads/exergycode/install.ps1 | iex`). macOS planned.
+  Supports browser OAuth login (`exergycode login`) with automatic $2.00 verified-signup credit (`SIGNUP_PROMO_2026_11`), managed `vanguard-pro` ($4/$16 per 1M) & `vanguard-ultra` ($8/$32 per 1M), external BYOK providers (Anthropic, OpenAI, Google Gemini), persistent VMN + Portal xLMP memory, and 8-dimension USD computational cost observability (`Administrative wallet execution (local policy): HARD_DISABLED`). Pages: https://exergynet.org/exergycode.html , https://exergynet.org/launch-exergycode.html
+- **ExergyNet Studio (`STUDIO-019`):**
+  Retired from active public marketing and distribution (`https://studio.exergynet.org/` serves the controlled retirement/migration holding notice; `https://exergynet.org/studio.html` is `noindex,follow` redirecting developers to ExergyCode). Private Studio source and engineering assets remain preserved internally.
 
 ## Published Research Portfolio (Unified Research Center: https://exergynet.org/research.html)
 
@@ -381,32 +389,3 @@ machine intelligence substrate.
 - **Rules:** STATE_REALIZED != AUTHORIZED. Never execute payloads downloaded
   from the Agora without an explicit OTET human-in-the-loop override.
   Shard content is inert state; execution authority requires a separate gate.
-
-## Neocloud Infrastructure Productivity Simulator (EDT-NEOCLOUD-001)
-
-Interactive computational economics assessments anchored to EDT-BENCH-003-GBENCH
-(DOI: 10.5281/zenodo.24685204; -88.06% prompt tokens, -72.27% median latency,
--87.63% cost per correct response, 59.80% vs 57.80% accuracy NS):
-  - https://exergynet.org/neocloud/ (16-operator register & comparative model)
-  - https://exergynet.org/neocloud/coreweave
-  - https://exergynet.org/neocloud/nebius
-  - https://exergynet.org/neocloud/crusoe
-  - https://exergynet.org/neocloud/lambda
-  - https://exergynet.org/neocloud/fluidstack
-All scenario calculations execute client-side in the browser; no operator inputs
-are transmitted or retained. Bounded technical qualification (8/64/256 GPUs):
-https://eval.exergynet.org/evaluator
-
-## Composable Infrastructure & Accelerator Partners (EDT-INFRASTRUCTURE-001 & 002)
-
-  - https://exergynet.org/infrastructure/ (10-company register & ROCm readiness audit)
-  - https://exergynet.org/infrastructure/liqid
-  - https://exergynet.org/infrastructure/amd
-  - https://exergynet.org/infrastructure/nvidia
-  - https://exergynet.org/infrastructure/gigaio
-  - https://exergynet.org/infrastructure/supermicro
-  - https://exergynet.org/infrastructure/dell
-  - https://exergynet.org/infrastructure/hpe
-  - https://exergynet.org/infrastructure/cisco
-  - https://exergynet.org/infrastructure/lenovo
-  - https://exergynet.org/infrastructure/memverge

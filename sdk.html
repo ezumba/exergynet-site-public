@@ -254,9 +254,14 @@ console.log(LNES_PROGRAM_ID.toBase58());
     <section>
       <div class="section-label">Developer CLI &amp; Evaluation</div>
       <h2>ExergyCode &amp; EPIES-001 Tooling</h2>
-      <p>Install the verified Python evaluation suite or download the ExergyCode CLI directly via <a href="exergycode.html">exergycode.html</a>.</p>
+      <p>Install ExergyCode <code>1.0.0-exergycode.4-007e.1</code> on Linux/WSL or Windows, or install the Python SDK and EPIES-001 evaluation validator. See <a href="exergycode.html">exergycode.html</a> for SHA-256 checksums and provider configuration.</p>
       <div class="card accent-border">
-        <div class="code-label">INSTALL PYTHON SDK &amp; EPIES-001 VALIDATOR</div>
+        <div class="code-label">INSTALL EXERGYCODE CLI &amp; TUI (1.0.0-EXERGYCODE.4-007E.1)</div>
+        <pre><code># Linux / WSL2
+curl -fsSL https://portal.exergynet.org/downloads/exergycode/install.sh | bash
+# Windows PowerShell
+irm https://portal.exergynet.org/downloads/exergycode/install.ps1 | iex</code></pre>
+        <div class="code-label" style="margin-top:1rem;">INSTALL PYTHON SDK &amp; EPIES-001 VALIDATOR</div>
         <pre><code>pip install exergynet==0.1.1 exergynet-gbench==0.2.1</code></pre>
         <div class="code-label" style="margin-top:1rem;">VERIFY AN EPIES-001 BUNDLE OR RUN BOUNDED DEMO</div>
         <pre><code>exergynet-epies eval-demo --out /tmp/my_epies_demo --architecture my-arch
@@ -312,10 +317,10 @@ curl -s https://portal.exergynet.org/v1/models -H "Authorization: Bearer $EXERGY
       <div class="foot-col">
         <strong>Products</strong>
         <a href="exergycode.html">ExergyCode</a>
-        <a href="studio.html">ExergyNet Studio</a>
         <a href="vanguard.html">Vanguard</a>
         <a href="vmn.html">VMN (Local Memory)</a>
         <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
         <a href="neocloud/">Neocloud Simulator</a>
         <a href="infrastructure/">Infrastructure Partners</a>
       </div>

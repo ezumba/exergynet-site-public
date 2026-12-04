@@ -16,6 +16,7 @@ PAGES: dict[str, str] = {
     # Core 23 canonical pages
     "index.html": "index.html#platform",
     "exergycode.html": "exergycode.html",
+    "launch-exergycode.html": "exergycode.html",
     "studio.html": "exergycode.html",
     "continuity.html": "exergycode.html",
     "vanguard.html": "exergycode.html",
