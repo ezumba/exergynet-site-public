@@ -78,6 +78,24 @@ PAGES: dict[str, str] = {
     "infrastructure/cisco.html": "enterprise.html",
     "infrastructure/lenovo.html": "enterprise.html",
     "infrastructure/memverge.html": "enterprise.html",
+    # Demand-Side Solutions & EDT-BENCH-006-AEQ (EDT-DEMAND-001)
+    "research-edt-bench-006-aeq.html": "benchmarks.html",
+    "solutions/index.html": "enterprise.html",
+    "solutions/regulated-enterprise.html": "enterprise.html",
+    "solutions/financial-services.html": "enterprise.html",
+    "solutions/insurance.html": "enterprise.html",
+    "solutions/healthcare.html": "enterprise.html",
+    "solutions/pharma.html": "enterprise.html",
+    "solutions/agent-platforms.html": "enterprise.html",
+    "solutions/sovereign-ai.html": "enterprise.html",
+    "solutions/decentralized-compute.html": "enterprise.html",
+    "solutions/robotics.html": "enterprise.html",
+    "solutions/research.html": "enterprise.html",
+    "solutions/medidata.html": "enterprise.html",
+    "solutions/servicenow.html": "enterprise.html",
+    "solutions/salesforce.html": "enterprise.html",
+    "solutions/jpmorgan.html": "enterprise.html",
+    "solutions/palantir.html": "enterprise.html",
 }
 
 # Explicitly documented standalone operational SPAs / custom interactive interfaces

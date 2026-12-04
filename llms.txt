@@ -410,3 +410,10 @@ https://eval.exergynet.org/evaluator
   - https://exergynet.org/infrastructure/cisco
   - https://exergynet.org/infrastructure/lenovo
   - https://exergynet.org/infrastructure/memverge
+
+## Enterprise Demand-Side Solutions & Accountability (EDT-DEMAND-001 & EDT-BENCH-006-AEQ)
+
+  - https://exergynet.org/solutions/ (10 demand-side sector verticals + Authority Assessment + Agent Simulator)
+  - https://exergynet.org/research-edt-bench-006-aeq.html (12-suite Autonomous Execution Accountability benchmark)
+  - Sectors: regulated-enterprise, financial-services, insurance, healthcare, pharma, agent-platforms, sovereign-ai, decentralized-compute, robotics, research
+  - Representative profiles: medidata, servicenow, salesforce, jpmorgan, palantir
