@@ -62,7 +62,7 @@
         customerTelemetryConfirmed: getChk('eval-chk-telemetry'),
         matchedArmABaselineConfirmed: getChk('eval-chk-arma'),
         nonConfidentialPayloadConfirmed: getChk('eval-chk-nonconf'),
-        timelineCommitmentNotice: 'Timeline scoped only after operational feasibility & telemetry review (no automated deadline advertised).'
+        timelineCommitmentNotice: 'Qualification scope and schedule reflect hardware availability, telemetry requirements, and operational feasibility.'
       };
     }
 
@@ -75,12 +75,12 @@
       if (status) {
         status.className = 'nc-feasibility-box ' + (ready ? 'nc-feasibility-pass' : 'nc-feasibility-warn');
         status.textContent = ready
-          ? 'Request ready for transmission to EDT INC (ai@exergynet.org). Click "Deliver Evaluation Request (Email)" below to dispatch structured payload; schedule scoped post-feasibility review.'
-          : 'Complete Organization and Technical Contact fields and confirm telemetry/baseline/non-confidential prerequisites to prepare your structured evaluation request.';
+          ? 'Qualification request ready for EDT INC (ai@exergynet.org). Qualification scope and schedule reflect hardware availability, telemetry requirements, and operational feasibility.'
+          : 'Complete Organization and Technical Contact fields and confirm telemetry/baseline/non-confidential prerequisites. Qualification scope and schedule reflect hardware availability, telemetry requirements, and operational feasibility.';
       }
       var mail = $('eval-mailto-link');
       if (mail) {
-        var subject = 'Joint Technical Qualification Request - ' + p.organization + ' (' + p.targetCompany + ', ' + p.evaluationScaleGpus + ' GPUs)';
+        var subject = 'Joint Infrastructure Qualification Request - ' + p.organization + ' (' + p.targetCompany + ', ' + p.evaluationScaleGpus + ' GPUs)';
         var body = [
           'Target Infrastructure Profile: ' + p.targetCompany,
           'Requesting Organization: ' + p.organization,

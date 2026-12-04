@@ -135,7 +135,7 @@
 
       var mailBtn = $('eval-mailto-link');
       if (mailBtn) {
-        var subject = 'Independent Workload Evaluation Request - ' + res.organization + ' (' + res.scaleGpus + ' GPUs)';
+        var subject = '48-Hour Workload Assessment Request - ' + res.organization + ' (' + res.scaleGpus + ' GPUs)';
         var body = [
           'Organization: ' + res.organization,
           'Technical Contact: ' + res.contact,

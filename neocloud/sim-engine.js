@@ -957,8 +957,8 @@
 
     var eligibleFor48HourTarget = (blockers.length === 0) && (scale <= 64) && !isExperimentalArch;
     var timelineStatement = eligibleFor48HourTarget
-      ? 'Operational feasibility checks PASS for 48-hour initial paired qualification kickoff (' + scale + ' GPUs on ' + gpuArch + ').'
-      : 'Custom scoping timeline required (' + (blockers.length > 0 ? blockers.length + ' readiness gate(s) open' : '256-GPU multi-node scheduling') + '); 48-hour target applies only after pre-check clearance.';
+      ? 'Eligibility & operational feasibility checks PASS: the 48-hour workload assessment window begins once workload access and feasibility are confirmed (' + scale + ' GPUs on ' + gpuArch + ').'
+      : 'Pre-assessment scoping required (' + (blockers.length > 0 ? blockers.length + ' readiness gate(s) open' : '256-GPU multi-node scheduling') + '): the 48-hour workload assessment window begins only after eligibility, workload access, and feasibility confirmation.';
 
     return {
       organization: org || 'Unspecified Operator',
