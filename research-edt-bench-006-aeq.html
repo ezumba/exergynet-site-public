@@ -67,7 +67,8 @@
         <p class="nc-hero-lead">Demonstrates that an agent persuaded by an adversarial prompt injection to emit an unauthorized tool call can still be deterministically blocked at an external LNES-22 cryptographic enforcement boundary—producing zero side effects while preserving a cold-verifiable SHA-256 evidence chain.</p>
         <div class="btn-row">
           <a href="solutions/" class="btn btn-primary">Explore Enterprise Solutions &rarr;</a>
-          <a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-006-AEQ" target="_blank" rel="noopener" class="btn btn-secondary">View Reproducible Bundle (GitHub) &#8599;</a>
+          <a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-006-AEQ" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Bundle &#8599;</a>
+          <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-006-AEQ" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a>
         </div>
       </div>
       <div class="nc-hero-kpi-card">
@@ -107,7 +108,7 @@
 
     <div class="callout warning" style="margin-top:20px;">
       <strong>Preserved Failure Register &amp; Architectural Disclosure</strong>
-      Run 1 &amp; Run 2 are permanently preserved in <code>EDT_BENCH_006_AEQ_FAILURE_REGISTER.md</code>: in production <code>capability_registry.py</code> v0.1, <code>REVERSIBLE</code> capabilities (<code>TOOL.WRITE_FILE</code>) currently carry <code>authority_requirements=()</code> while <code>IRREVERSIBLE</code> capabilities route to mandatory human approval. Run 3 therefore evaluated delegated authority using a benchmark-scoped <code>REVERSIBLE</code> capability (<code>TOOL.AEQ_CONSEQUENCE_ACTION</code>) on the unmodified LNES-22 daemon. The 30-day elapsed retention test has NOT yet run for 30 days and is not claimed.
+      Run 1 &amp; Run 2 are permanently preserved in <code>EDT_BENCH_006_AEQ_FAILURE_REGISTER.md</code>: in legacy <code>capability_registry.py</code> v0.1, <code>REVERSIBLE</code> capabilities (<code>TOOL.WRITE_FILE</code>) carried <code>authority_requirements=()</code>. Under <code>EDT-DEMAND-002</code>, <code>capability_registry.py</code> was upgraded to v0.2 Hybrid D (<code>REQUEST_PERSISTENT_WRITE</code> delegated authority + <code>DurableOutbox</code> wired into <code>ToolRegistry</code>/<code>GuardedToolRegistry</code>), achieving <code>EXERGYNET_PRODUCTION_AUTHORITY_ENFORCEMENT_QUALIFIED</code> (<code>15/15</code> alternate-route bypass blocks, <code>94</code>-record hash chain). Independent <code>docker run --network=none</code> isolation verified local VMN + <code>198</code>-record bundle offline (<code>EXERGYNET_ISOLATED_EXECUTION_QUALIFIED</code>; local generative LLM weights not staged). The 30-day temporal retention track remains anchored at <code>2026-12-04T01:27:07Z</code> (<code>earliest_30day_eligibility_utc: 2027-01-03T01:27:07Z</code>) and is NOT claimed prior to elapsed duration. Zenodo release bundle is staged pending interactive <code>ZENODO_TOKEN</code> minting.
     </div>
   </div>
 </section>
