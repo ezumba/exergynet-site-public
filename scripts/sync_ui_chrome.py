@@ -81,6 +81,10 @@ PAGES: dict[str, str] = {
     "infrastructure/memverge.html": "enterprise.html",
     # Demand-Side Solutions & EDT-BENCH-006-AEQ (EDT-DEMAND-001)
     "research-edt-bench-006-aeq.html": "benchmarks.html",
+    "research-edt-bench-007-pcq.html": "benchmarks.html",
+    "research-edt-bench-007-competitive.html": "benchmarks.html",
+    "research-edt-bench-008-acq.html": "benchmarks.html",
+    "epies-track-f.html": "epies.html",
     "solutions/index.html": "enterprise.html",
     "solutions/regulated-enterprise.html": "enterprise.html",
     "solutions/financial-services.html": "enterprise.html",

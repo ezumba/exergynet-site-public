@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<link rel="stylesheet" href="neocloud/neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<title>EDT-BENCH-008-ACQ | GPU-Board NVML & Multi-Tenant Capacity (ACQ-L1) | ExergyNet</title>
+<meta name="description" content="Bounded ACQ-L1 NVML physical metrology across 3B (2,520 evals, preserved NI failure) and 14B (1,008 evals, 4.04x ok/GPU-J, 94.67% secondary embedding throughput retention on Tesla T4).">
+<link rel="canonical" href="https://exergynet.org/research-edt-bench-008-acq.html">
+<meta property="og:title" content="EDT-BENCH-008-ACQ | GPU-Board NVML & Multi-Tenant Capacity (ACQ-L1) | ExergyNet">
+<meta property="og:description" content="Bounded ACQ-L1 NVML physical metrology across 3B (2,520 evals, preserved NI failure) and 14B (1,008 evals, 4.04x ok/GPU-J, 94.67% secondary embedding throughput retention on Tesla T4).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research-edt-bench-008-acq.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Accelerator Capacity and Physical Productivity Qualification: GPU-Board NVML Metrology and Multi-Tenant Co-Scheduling Reclamation",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Seven Ezumba",
+    "identifier": "https://orcid.org/0009-0008-4212-1739"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.24901532",
+  "url": "https://exergynet.org/research-edt-bench-008-acq.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb"><a href="index.html">ExergyNet</a><span>/</span><a href="benchmarks.html">Benchmarks</a><span>/</span><span>EDT-BENCH-008-ACQ (ACQ-L1)</span></div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> EDT-BENCH-008-ACQ &middot; BOUNDED ACQ-L1 (GPU-BOARD ONLY) &middot; DOI 10.5281/zenodo.24901532</div>
+        <h1>Accelerator Capacity &amp; GPU-Board Physical Qualification</h1>
+        <p class="nc-hero-lead">Direct NVIDIA NVML GPU-board metrology (<code>ACQ-L1</code>) and real separate-process CUDA co-scheduling on Tesla T4. Preserves <code>ACQ-003</code> (3B) noninferiority failure alongside <code>ACQ-004</code> (14B) physical energy and secondary capacity results.</p>
+        <div class="btn-row"><a href="https://doi.org/10.5281/zenodo.24901532" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.24901532 &#8599;</a><a href="https://github.com/ezumba/exergynet-research/tree/main/publications/GEN1-ACQ-2026" target="_blank" rel="noopener" class="btn btn-secondary">Manuscript &amp; GitHub &#8599;</a><a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-008-ACQ-L1" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a></div>
+      </div>
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">ACQ-004 14B NF4 &amp; Multi-Tenant Co-Location <span class="prov-badge prov-measured">MEASURED (ACQ-L1)</span></div>
+        <div class="nc-hero-kpi-row"><div class="nc-kpi-box"><div class="nc-kpi-label">14B Accuracy &amp; Ok/GPU-J</div><div class="nc-kpi-val green">95.83% / 4.04&times;</div><div class="nc-kpi-sub">3,994.41 J Cold (4,478.01 J Mat.) vs 13,106.62 J Conv</div></div><div class="nc-kpi-box"><div class="nc-kpi-label">Secondary Capacity</div><div class="nc-kpi-val">94.67%</div><div class="nc-kpi-sub">4,838.97 docs/s (vs 2,456.42 w/ Conv; 367.2&times; warmed reqs)</div></div></div>
+        <div class="fine-note"><strong>Explicit Boundaries:</strong> (1) <code>ACQ-003</code> (3B FP16, no fallback) <strong>FAILED</strong> NI vs Prefix/KV (<code>74.44%</code> vs <code>90.56%</code>; 45 HTTP 422 rejections). (2) <code>ACQ-L2</code> host CPU RAPL &amp; BMC/PDU remain <code>UNAVAILABLE_CLOUD_VM</code>. (3) Local 3-Ed25519 witnesses ran on loopback; WAN witness latency is measured in PCQ R2.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container-wide">
+    <div class="section-label">ACQ-004 14B NF4 Counterbalanced Runs (R=2 &times; 72 &times; 7 = 1,008 Evals; 11,667/11,667 Ed25519 Verified)</div>
+    <h2>Measured GPU-Board Energy, Fallback Control &amp; Multi-Tenant Capacity</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Arm</th><th>Acc Mean</th><th>W5 (/12)</th><th>GPU Calls (FB)</th><th>GPU Energy Mean &plusmn; SD (J)</th><th>Active (s)</th><th>Ok / GPU-J</th><th>NI vs Conv (-2 pp)</th></tr></thead>
+        <tbody>
+          <tr><td><code>ARM_A_CONVENTIONAL</code></td><td>77.78% (56)</td><td>4/12</td><td>72 (0)</td><td>13,106.62 &plusmn; 206.27</td><td>192.23</td><td>0.00428</td><td>Baseline</td></tr>
+          <tr><td><code>ARM_B_PREFIX_KV</code></td><td>87.50% (63)</td><td>5/12</td><td>72 (0)</td><td>6,679.01 &plusmn; 32.63</td><td>98.24</td><td>0.00943</td><td>—</td></tr>
+          <tr><td><code>ARM_C_AUTHENTIC_GEN0_XLMP</code></td><td>87.50% (63)</td><td>5/12</td><td>72 (0)</td><td>6,939.91 &plusmn; 10.81</td><td>102.24</td><td>0.00908</td><td>GEN0 Base</td></tr>
+          <tr><td><code>ARM_D_AUTHENTIC_GEN1_COLD</code></td><td><strong>95.83% (69)</strong></td><td><strong>12/12</strong></td><td>50 (4)</td><td><strong>3,994.41 &plusmn; 5.71</strong></td><td><strong>58.92</strong></td><td><strong>0.01727 (4.04&times;)</strong></td><td>PASS [+3.85, +32.90]</td></tr>
+          <tr><td><code>ARM_E_AUTHENTIC_GEN1_MATURE</code>*</td><td><strong>95.83% (69)</strong></td><td><strong>12/12</strong></td><td>47 (4)</td><td><strong>4,478.01 &plusmn; 4.03</strong></td><td>66.15</td><td><strong>0.01541 (3.60&times;)</strong></td><td>PASS [+3.85, +32.90]</td></tr>
+          <tr><td><code>ARM_F_DET_ONLY_CONTROL</code></td><td>66.67% (48)</td><td>0/12</td><td>0 (0)</td><td>0.00</td><td>0.00</td><td>Ineligible W5/6</td><td>Ineligible</td></tr>
+          <tr><td><code>ARM_G_DET_PLUS_MODEL_FB</code></td><td>84.72% (61)</td><td>3/12</td><td>24 (0)</td><td>2,182.62 &plusmn; 2.70</td><td>32.19</td><td>0.02794</td><td>FAIL vs GEN0 [-8.45, 0]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta-note" style="margin-top:12px;">*<code>ARM_E</code> includes directly measured warming NVML overhead (mean <code>945.11 J</code> / <code>13.98 s</code>). Measured secondary <code>BAAI/bge-small-en-v1.5</code> throughput: Solo <code>5,111.52 docs/s</code> &rarr; w/ Conv <code>2,456.42 docs/s</code> (<code>48.06%</code>) &rarr; w/ warmed GEN1 <code>4,838.97 docs/s</code> (<code>94.67%</code>); fleet-wide capacity is NOT speculated. <code>GEN1 v3.1</code> stateless read opt: <code>-239.26 ms</code> median (n=40).</p>
+  </div>
+</section>
+
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+</body>
+</html>
