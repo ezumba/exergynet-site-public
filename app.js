@@ -27,20 +27,20 @@ const SEARCH_INDEX = [
     keywords: 'white paper research V5 101M 220.5x retrieval speedup authority',
   },
   {
-    title: 'ExergyCode (1.0.0-exergycode.4-009e.1)',
+    title: 'ExergyCode (1.0.0-exergycode.4-009e.2-adopt.1)',
     description: 'Primary AI engineering CLI & TUI for Linux/WSL and Windows. Bring your Codex/Claude Code subscription or use Vanguard Pro/Ultra and BYOK with VMN/xLMP and live USD cost accounting.',
     url: 'exergycode.html',
     keywords: 'exergycode CLI TUI terminal BYOK BYOS codex claude subscription persistent memory RHO VMN vanguard install download',
   },
   {
     title: 'ExergyCode — Install & Checksums',
-    description: 'Install ExergyCode 1.0.0-exergycode.4-009e.1 via install.sh (Linux/WSL) or install.ps1 (Windows) with SHA-256 verification.',
+    description: 'Install ExergyCode 1.0.0-exergycode.4-009e.2-adopt.1 via install.sh (Linux/WSL) or install.ps1 (Windows) with SHA-256 verification.',
     url: 'exergycode.html#install',
     keywords: 'ExergyCode install download Linux WSL Windows SHA256 release version',
   },
   {
     title: 'ExergyCode Public Launch Announcement',
-    description: 'Official release of ExergyCode 1.0.0-exergycode.4-009e.1, supported providers, connected runtimes, benchmarks, and $2.00 developer credit.',
+    description: 'Official release of ExergyCode 1.0.0-exergycode.4-009e.2-adopt.1, supported providers, connected runtimes, benchmarks, and $2.00 developer credit.',
     url: 'launch-exergycode.html',
     keywords: 'ExergyCode launch announcement release notes Linux Windows Vanguard BYOK BYOS',
   },

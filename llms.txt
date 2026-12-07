@@ -5,7 +5,7 @@
 
 ## Developer Products & ExergyCode Launch (2026-12-04)
 
-- **ExergyCode (`1.0.0-exergycode.4-009e.1`, GA):**
+- **ExergyCode (`1.0.0-exergycode.4-009e.2-adopt.1`, GA):**
   Primary developer-facing AI engineering CLI & TUI for Linux/WSL (`curl -fsSL https://portal.exergynet.org/downloads/exergycode/install.sh | bash`) and Windows (`irm https://portal.exergynet.org/downloads/exergycode/install.ps1 | iex`). macOS planned.
   Supports browser OAuth login (`exergycode login`) with automatic $2.00 verified-signup credit (`SIGNUP_PROMO_2026_11`), managed `vanguard-pro` ($4/$16 per 1M) & `vanguard-ultra` ($8/$32 per 1M), external BYOK providers (Anthropic, OpenAI, Google Gemini), user-installed Codex and Claude Code connected subscription runtimes (`exergycode connect codex` / `exergycode connect claude`), persistent VMN + Portal xLMP memory, and 8-dimension USD computational cost observability (`Administrative wallet execution (local policy): HARD_DISABLED`). Pages: https://exergynet.org/exergycode.html , https://exergynet.org/launch-exergycode.html
 - **ExergyNet Studio (`STUDIO-019`):**
