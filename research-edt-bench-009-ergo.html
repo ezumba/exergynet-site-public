@@ -92,8 +92,8 @@
         <div class="btn-row"><a href="https://doi.org/10.5281/zenodo.24944380" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.24944380 &#8599;</a><a href="https://github.com/ezumba/exergynet-research/tree/main/publications/ERGO-COMPARATIVE-009-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Report &amp; Data &#8599;</a><a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-009-ERGO" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a><a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer &#8599;</a></div>
       </div>
       <div class="nc-hero-kpi-card">
-        <div class="nc-kpi-label">Key Comparative Observations <span class="prov-badge prov-measured">MEASURED (BEDROCK)</span></div>
-        <div class="nc-hero-kpi-row"><div class="nc-kpi-box"><div class="nc-kpi-label">GEN0 LongMemEval Tokens</div><div class="nc-kpi-val green">-97.17%</div><div class="nc-kpi-sub">92,824 vs 3,285,012 input+cache tok; 3.16&times; lower $/correct (-20.0 pp acc)</div></div><div class="nc-kpi-box"><div class="nc-kpi-label">GEN1 Mature Lifecycle</div><div class="nc-kpi-val green">230.5&times;</div><div class="nc-kpi-sub">-91.7% model calls (1 vs 12 w/ epoch invalidation), 12/12 accuracy, 5.79 ms median</div></div></div>
+        <div class="nc-kpi-label">Key Comparative Observations <span class="prov-badge prov-measured">MEASURED (BEDROCK US RATES)</span></div>
+        <div class="nc-hero-kpi-row"><div class="nc-kpi-box"><div class="nc-kpi-label">GEN0 LongMemEval Tokens &amp; $/Correct</div><div class="nc-kpi-val green">-97.27%</div><div class="nc-kpi-sub">1.33&times; (30Q) &amp; 11.46&times; (R2 N=100 uncached) lower $/correct vs Native (-26.0 pp acc)</div></div><div class="nc-kpi-box"><div class="nc-kpi-label">GEN1 Mature Lifecycle</div><div class="nc-kpi-val green">230.5&times;</div><div class="nc-kpi-sub">-91.7% model calls (1 vs 12 w/ epoch invalidation), 12/12 accuracy, 5.79 ms median</div></div></div>
         <div class="fine-note"><strong>Independent Research &amp; Boundaries:</strong> Evaluated independently by EDT INC via AWS Bedrock; not an official Amazon publication. Physical GPU energy is <code>ENERGY_NOT_OBSERVABLE</code> on managed Bedrock endpoints.</div>
       </div>
     </div>
@@ -101,14 +101,14 @@
 </section>
 <section class="section">
   <div class="container-wide">
-    <div class="section-label">Matched Benchmark Tracks</div>
+    <div class="section-label">Matched Benchmark Tracks (Historical 30Q Pilot Table — Preliminary Pricing Superseded by R1/R2 US-Rate Sections Below)</div>
     <h2>Cross-Track Summary (us.amazon.ergo-1.0)</h2>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Track &amp; Condition</th><th>Outcome</th><th>Model Calls</th><th>Tokens</th><th>Est. Cost</th><th>Latency / Notes</th></tr></thead>
+        <thead><tr><th>Track &amp; Condition</th><th>Outcome</th><th>Model Calls</th><th>Tokens</th><th>Preliminary Est. Cost (Superseded)</th><th>Latency / Notes</th></tr></thead>
         <tbody>
-          <tr><td>LongMemEval-S (30Q) &middot; Native</td><td>13/30 (43.33%)</td><td>30</td><td>3,303,800</td><td>$1.1169</td><td>3,492.6 ms median</td></tr>
-          <tr><td>LongMemEval-S (30Q) &middot; GEN0</td><td>7/30 (23.33%)</td><td>30</td><td>111,345</td><td>$0.1901</td><td>-97.17% input+cache tok; negative acc delta preserved</td></tr>
+          <tr><td>LongMemEval-S (30Q) &middot; Native</td><td>13/30 (43.33%)</td><td>30</td><td>3,303,800</td><td>$1.1169 (R1 US std: $0.4663)</td><td>3,492.6 ms median</td></tr>
+          <tr><td>LongMemEval-S (30Q) &middot; GEN0</td><td>7/30 (23.33%)</td><td>30</td><td>111,345</td><td>$0.1901 (R1 US std: $0.1887)</td><td>-97.17% input+cache tok; 1.33&times; $/correct at US std rates (prelim 3.16&times; superseded); -20.0 pp acc preserved</td></tr>
           <tr><td>Relational Oracle (10Q) &middot; GEN1 Mature (9Q)</td><td>9/9 (100%)</td><td>0 (+1 Cold)</td><td>0 (+147 Cold)</td><td>$0.0000</td><td>12.53 ms median (104.0&times; speedup vs Native)</td></tr>
           <tr><td>SkillLearnBench Task 2 &middot; GEN0 Transfer</td><td>Reward 1</td><td>7 (vs 14)</td><td>60,015 (-71.9%)</td><td>$0.0569 (-58.9%)</td><td>98.98 s (-30.9% vs Native Task 2)</td></tr>
           <tr><td>SkillLearnBench Task 2 &middot; GEN1 Verified Transfer</td><td>Reward 1</td><td>13 (vs 14)</td><td>172,393 (-19.2%)</td><td>$0.1057 (-23.7%)</td><td>Verification gate blocked unverified reward=0 propagation</td></tr>
