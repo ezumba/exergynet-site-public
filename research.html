@@ -209,6 +209,21 @@
     <p style="max-width:800px;margin-top:.75rem;">Every authorized public report links directly to its archival deposit, open repository, and reproducibility artifacts.</p>
 
     <div class="pub-grid">
+      <article class="pub-card accent-border">
+        <div>
+          <div class="pub-meta"><span>EDT-CICA-2026-07-RETRO</span><span>DOI: 10.5281/zenodo.24945304</span>2026-12-07 &middot; CC BY 4.0 &middot; Retrospective Technical Report</div>
+          <div class="pub-title">Computational Integrity in GPU-Accelerated Cryptography: Lessons from ExergyNet's July 2026 H200 Investigation</div>
+          <div class="pub-abstract">Cross-architecture forensic evaluation of RISC Zero <code>3.0.5</code> SHA-256 proving on NVIDIA H200 (<code>sm_90</code>): CPU specification integrity verified (<code>13m23s</code>, byte-exact Groth16 receipt), while GPU execution failed deterministically on two third-party CUDA defects (<code>risc0-sys 1.5.0</code> <code>eltwise_zeroize_fp</code> <strong>47 &rarr; 0</strong> <code>memcheck</code> errors; <code>sppark 0.1.15</code> <code>_GS_NTT</code> <code>70</code> <code>racecheck</code> / <code>4,440</code> <code>initcheck</code> / <code>0</code> <code>synccheck</code> hazards triggering <code>combos_divide</code> abort, <code>0</code> forged proofs).</div>
+          <div class="pub-links">
+            <a href="research-h200-computational-integrity-2026.html">Full Report &rarr;</a>
+            <a href="https://doi.org/10.5281/zenodo.24945304" target="_blank" rel="noopener">DOI 10.5281/zenodo.24945304</a>
+            <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/CICA-H200-2026" target="_blank" rel="noopener">GitHub Research</a>
+            <a href="https://huggingface.co/datasets/exergynet/ExergyNet-CICA-H200-2026" target="_blank" rel="noopener">HF Dataset</a>
+            <a href="assurance.html">ExergyNet CICA Services &rarr;</a>
+          </div>
+        </div>
+        <span class="pub-badge badge-active">Published</span>
+      </article>
             <article class="pub-card accent-border">
         <div>
           <div class="pub-meta"><span>EDT-BENCH-009 (AMAZON ERGO)</span><span>DOI: 10.5281/zenodo.24944380</span>2026-12-07 &middot; CC BY 4.0 &middot; Independent Comparative Study</div>
@@ -426,6 +441,7 @@
           <tr><td><strong>EDT-BENCH-005-PIQ &amp; EPIES-001</strong></td><td>2026-12-02</td><td><a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24763046</a></td><td><code>24763045</code></td><td>Active HTTP 200</td></tr>
           <tr><td><strong>EDT-BENCH-006-AEQ</strong></td><td>2026-12-04</td><td><a href="https://doi.org/10.5281/zenodo.24812641" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24812641</a></td><td><code>24812640</code></td><td>Active HTTP 200 (<a href="research-edt-bench-006-aeq.html">Report &rarr;</a>)</td></tr>
           <tr><td><strong>EDT-BENCH-009 (Amazon Ergo 1.0)</strong></td><td>2026-12-07</td><td><a href="https://doi.org/10.5281/zenodo.24944380" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24944380</a></td><td><code>24944379</code></td><td>Active HTTP 200 (<a href="research-edt-bench-009-ergo.html">Report &rarr;</a>)</td></tr>
+          <tr><td><strong>CICA July 2026 H200 Report</strong></td><td>2026-12-07</td><td><a href="https://doi.org/10.5281/zenodo.24945304" target="_blank" rel="noopener" style="color:var(--accent);">10.5281/zenodo.24945304</a></td><td><code>24945303</code></td><td>Active HTTP 200 (<a href="research-h200-computational-integrity-2026.html">Report &rarr;</a>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -485,6 +501,7 @@
         <a href="neocloud/">Neocloud Simulator</a>
         <a href="infrastructure/">Infrastructure Partners</a>
         <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
       </div>
       <div class="foot-col">
         <strong>Build</strong>

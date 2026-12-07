@@ -27,6 +27,8 @@ PAGES: dict[str, str] = {
     "legal.html": "intellectual-property.html",
     "intellectual-property.html": "intellectual-property.html",
     "enterprise.html": "enterprise.html",
+    "assurance.html": "enterprise.html",
+    "research-h200-computational-integrity-2026.html": "research.html",
     "whitepaper.html": "research.html",
     "research.html": "research.html",
     "benchmarks.html": "benchmarks.html",

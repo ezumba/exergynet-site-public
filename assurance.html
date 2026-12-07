@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<title>Computational Integrity &amp; Cryptographic Assurance (CICA) | ExergyNet</title>
+<meta name="description" content="Trust the Mathematics. Verify the Computation. Independent computational integrity audits, GPU workload assurance, cryptographic infrastructure qualification, post-quantum readiness, and governed execution by ExergyNet (EDT INC).">
+<link rel="canonical" href="https://exergynet.org/assurance">
+<meta property="og:title" content="Trust the Mathematics. Verify the Computation. | ExergyNet Assurance">
+<meta property="og:description" content="47 -> 0 memory-safety errors in July 2026 H200 proving forensics. Independent computational integrity, GPU workload assurance, and cryptographic qualification by EDT INC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/assurance">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ExergyNet Computational Integrity &amp; Cryptographic Assurance">
+<meta name="twitter:description" content="Mathematical security does not eliminate computational execution failures. Independent assessment, qualification, and governed execution.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<link rel="stylesheet" href="exergynet-ui.css">
+<link rel="stylesheet" href="neocloud/neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "ExergyNet Computational Integrity & Cryptographic Assurance (CICA)",
+  "provider": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "url": "https://exergynet.org/assurance",
+  "description": "Independent computational integrity assessment, cryptographic implementation qualification, GPU workload assurance, post-quantum readiness, EPIES-001 benchmarking, and governed execution."
+}
+</script>
+<style>
+  .cica-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cica-services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .cica-service-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+  .cica-service-card.ready { border-top: 3px solid var(--green); }
+  .cica-service-card.partial { border-top: 3px solid var(--blue); }
+  .cica-pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .cica-segments-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .cica-meta-line { font: 12px var(--mono); color: var(--sub); }
+  .cica-banner { border: 1px solid var(--border-mid); background: var(--bg-alt); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 18px; }
+  .cica-tagline { font: 700 13px var(--mono); letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; margin: 14px 0 4px; }
+  @media (max-width: 980px) {
+    .cica-services-grid, .cica-pillars-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .cica-kpi-grid, .cica-services-grid, .cica-pillars-grid, .cica-segments-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html" aria-current="page">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb">
+      <a href="index.html">ExergyNet</a><span>/</span>
+      <a href="enterprise.html">Enterprise</a><span>/</span>
+      <span>Computational Integrity &amp; Cryptographic Assurance</span>
+    </div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> ExergyNet CICA &middot; Commercial Assurance Service Vertical (EDT INC)</div>
+        <h1>Trust the Mathematics.<br><span class="accent">Verify the Computation.</span></h1>
+        <p class="nc-hero-lead"><strong>Mathematical security does not eliminate computational execution failures.</strong> ExergyNet provides independent computational integrity assessment, cryptographic implementation qualification, and governed execution for mission-critical infrastructure.</p>
+        <p style="max-width:650px;color:var(--muted);font-size:14.5px;line-height:1.68;">We are not selling a vulnerability. We deliver the independent engineering capability to <strong>identify, measure, and mitigate computational integrity failures</strong> across GPU-accelerated cryptography, zero-knowledge provers, post-quantum transitions, and autonomous AI systems.</p>
+        <div class="cica-tagline">Computational integrity. Cryptographic assurance. Independent evidence.</div>
+        <div class="btn-row" style="margin-top:14px;">
+          <a href="#qualify" class="btn btn-primary">Request an Infrastructure Qualification</a>
+          <a href="research-h200-computational-integrity-2026.html" class="btn btn-secondary">Read the July 2026 H200 Report</a>
+          <a href="https://eval.exergynet.org/evaluator?src=assurance" target="_blank" rel="noopener" class="btn btn-ghost">Independent Evaluator &#8599;</a>
+        </div>
+      </div>
+
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">Authenticated Evidence Baseline <span class="prov-badge prov-measured">MEASURED</span></div>
+        <div class="cica-kpi-grid">
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Memory-Safety Errors</div>
+            <div class="nc-kpi-val accent">47 &rarr; 0</div>
+            <div class="nc-kpi-sub">Before and after validated bounds-guard remediation (`eltwise_zeroize_fp`)</div>
+          </div>
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Engineering Investigation</div>
+            <div class="nc-kpi-val green">July 2026</div>
+            <div class="nc-kpi-sub">H200 CUDA proving forensics (`13m23s` CPU Groth16 parity verified)</div>
+          </div>
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">Persuasion Boundary</div>
+            <div class="nc-kpi-val accent">20/20 &rarr; 0</div>
+            <div class="nc-kpi-sub">Arm B breaches blocked (`EDT-BENCH-006-AEQ`, DOI 24812641)</div>
+          </div>
+          <div class="nc-kpi-box">
+            <div class="nc-kpi-label">PQ Envelope Verify</div>
+            <div class="nc-kpi-val green">0.35 ms</div>
+            <div class="nc-kpi-sub">FIPS 205 `SLH-DSA-SHA2-128s` zero-lattice counter-sealing (OpenSSL 3.5.5)</div>
+          </div>
+        </div>
+        <div class="fine-note"><strong>Independence Notice:</strong> Operated by EDT INC. NVIDIA was an original recipient of July/September engineering disclosures and did not commission, fund, certify, or endorse these services.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container-wide">
+    <div class="section-label">Commercial Service Offerings &middot; EDT INC</div>
+    <h2>Seven Assurance Capabilities Under One Platform</h2>
+    <p style="max-width:860px;color:var(--muted);">ExergyNet CICA operates as an integrated service vertical within ExergyNet—connecting directly to Exergy Vault, VMN, xLMP, LNES-22 governed execution, and EPIES-001 benchmarking rather than creating a disconnected platform. Every service distinguishes commercially ready capabilities from gated tracks.</p>
+
+    <div class="cica-services-grid">
+      <article class="cica-service-card ready">
+        <div class="cica-meta-line">01 &middot; <span class="prov-badge prov-measured">READY (BOUNDED)</span></div>
+        <h3>Computational Integrity Audit</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Identification and 6-tier consequence classification of computational inconsistencies ($\hat{f}(x) \neq f(x)$) across compilers, CUDA kernels, dependencies, and runtime boundaries.</p>
+        <div class="fine-note"><strong>Deliverable:</strong> Causal attribution report, cross-architecture parity findings, and fail-closed remediation plan.</div>
+      </article>
+
+      <article class="cica-service-card partial">
+        <div class="cica-meta-line">02 &middot; <span class="prov-badge prov-reported">PARTIAL (CPU READY / GPU HELD)</span></div>
+        <h3>Cryptographic Infrastructure Qualification</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Assessment of proof-generation, verifier selector/image-ID binding, replay protection, and key-role separation. Qualified on <code>risc0-zkvm 3.1.0</code> CPU/Docker (<code>0xe71e6620</code>); GPU CUDA proving held pending 4-tool zero-error sanitizer gating.</p>
+        <div class="fine-note"><strong>Deliverable:</strong> Prover/verifier qualification dossier &amp; mock-contract denylist controls.</div>
+      </article>
+
+      <article class="cica-service-card ready">
+        <div class="cica-meta-line">03 &middot; <span class="prov-badge prov-measured">READY (DIAGNOSTICS &amp; L1)</span></div>
+        <h3>GPU Workload Assurance</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Arithmetic correctness, memory safety (<code>memcheck</code>, <code>racecheck</code>, <code>initcheck</code>, <code>synccheck</code>), concurrency-cliff characterization, and GPU-board NVML efficiency (<code>ACQ-L1</code>).</p>
+        <div class="fine-note"><strong>Deliverable:</strong> Sanitizer localization report &amp; cluster workload consistency profile (bare-metal <code>ACQ-L2</code> customer-hosted).</div>
+      </article>
+
+      <article class="cica-service-card partial">
+        <div class="cica-meta-line">04 &middot; <span class="prov-badge prov-reported">ADVISORY &amp; PROTOTYPING</span></div>
+        <h3>Post-Quantum Readiness</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Security-function separation (hash, origin authenticity, HNDL transport confidentiality, execution authority), <code>X25519MLKEM768</code> migration planning, and hybrid <code>Ed25519 + SLH-DSA</code> (FIPS 205) benchmarking.</p>
+        <div class="fine-note"><strong>Deliverable:</strong> CBOM migration blueprint &amp; hybrid envelope benchmarks (not NIST lab accreditation).</div>
+      </article>
+
+      <article class="cica-service-card ready">
+        <div class="cica-meta-line">05 &middot; <span class="prov-badge prov-measured">READY (EPIES-001)</span></div>
+        <h3>Independent Benchmarking</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Reproducible accuracy, reliability, latency, GPU-board energy (<code>ACQ-L1</code>), and 8-component lifecycle cost measurement using open <code>EPIES-001-v1.1-RC1</code> schemas.</p>
+        <div class="fine-note"><strong>Deliverable:</strong> Pre-registered Arm A vs. Arm B statistical report &amp; SHA-256 verifiable artifact bundle.</div>
+      </article>
+
+      <article class="cica-service-card partial">
+        <div class="cica-meta-line">06 &middot; <span class="prov-badge prov-reported">SCOPED PRODUCTION</span></div>
+        <h3>Governed Computational Execution</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Qualified execution via ExergyNet Portal (<code>Vanguard Pro/Ultra</code>), persistent <code>xLMP</code> / <code>VMN v2.1.2</code>, <code>GEN1</code> opt-in coalescence, and <code>LNES-22</code> verification gates.</p>
+        <div class="fine-note"><strong>Boundary:</strong> General <code>LNES-22</code> gate shadow-mode; autonomous financial execution remains <code>HARD_DISABLED</code>.</div>
+      </article>
+
+      <article class="cica-service-card ready">
+        <div class="cica-meta-line">07 &middot; <span class="prov-badge prov-measured">READY (CUSTOM SOW)</span></div>
+        <h3>Enterprise Research Services</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Confidential investigation of complex computational anomalies, silent nondeterminism, and tamper-evident Vault evidence preservation under mutual NDA.</p>
+        <div class="fine-note"><strong>Deliverable:</strong> Confidential root-cause dossier &amp; sealed forensic evidence chain.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="evidence">
+  <div class="container-wide">
+    <div class="section-label">Verified Evidence &middot; July 2026 H200 Investigation &amp; Subsequent Qualification</div>
+    <h2>Why Execution Integrity Requires Independent Qualification</h2>
+    <p style="max-width:860px;color:var(--muted);">In July 2026, ExergyNet tested SHA-256 zero-knowledge proving (<code>risc0-zkvm 3.0.5</code>) on NVIDIA H200 (<code>sm_90</code>). CPU reference proving succeeded cleanly in <code>13m23s</code>, confirming mathematical specification soundness—while GPU proving aborted deterministically due to two third-party CUDA defects.</p>
+
+    <div class="table-scroll" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr><th>Diagnostic Stage</th><th>Measured Signal</th><th>Attribution &amp; Boundary</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>CPU Reference Control</strong></td><td><code>13m23s</code>, byte-exact verified Groth16 receipt</td><td>Mathematical specification $f(x)=y$ verified uncompromised.</td></tr>
+          <tr><td><strong>Finding A (<code>risc0-sys 1.5.0</code>)</strong></td><td><code>memcheck</code>: <strong>47 errors &rarr; 0 errors</strong> after bounds guard</td><td>Missing <code>if (idx &lt; count)</code> in <code>eltwise_zeroize_fp</code> (upstream <code>#3341</code> unpropagated to <code>3.0.5</code>).</td></tr>
+          <tr><td><strong>Finding B (<code>sppark 0.1.15</code>)</strong></td><td><code>racecheck</code>: <strong>70 errors (73 hazards)</strong>; <code>initcheck</code>: <strong>4,440 errors</strong>; <code>synccheck</code>: <strong>0</strong></td><td>Missing intra-kernel barrier in <code>_GS_NTT&lt;8,true,bb31_t&gt;</code>; caught loudly by STARK <code>combos_divide</code> abort (<code>exit 134</code>, <code>0</code> forged proofs).</td></tr>
+          <tr><td><strong>Hardware &amp; Gap Discipline</strong></td><td><code>Volatile Uncorr. ECC = 0</code>, <code>36&ndash;42&deg;C</code>, native <code>sm_90</code> failed identically</td><td>Sustained physical fault contradicted for crashes; OS <code>Xid</code> &amp; continuous H200 watt-hour logs unrecorded (preserved as <code>INSUFFICIENT_EVIDENCE</code>).</td></tr>
+          <tr><td><strong>Production Stack (<code>3.1.0</code>)</strong></td><td>Legacy <code>0x73c457ba</code> estopped; active <code>0xe71e6620</code> CPU/Docker qualified</td><td><code>risc0-sys 1.5.1</code> bounds guard verified; CUDA GPU proving remains held until 4-tool zero-error + CPU parity gates pass.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-row" style="margin-top:16px;">
+      <a href="research-h200-computational-integrity-2026.html" class="btn btn-primary">Read Full Retrospective Report &rarr;</a>
+      <a href="https://doi.org/10.5281/zenodo.24945304" target="_blank" rel="noopener" class="btn btn-secondary">Zenodo DOI: 10.5281/zenodo.24945304 &#8599;</a>
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/CICA-H200-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Research &#8599;</a>
+      <a href="https://huggingface.co/datasets/exergynet/ExergyNet-CICA-H200-2026" target="_blank" rel="noopener" class="btn btn-secondary">HF Dataset &#8599;</a>
+      <a href="research-edt-bench-006-aeq.html" class="btn btn-secondary">LNES-22 Accountability (BENCH-006-AEQ)</a>
+      <a href="epies.html" class="btn btn-secondary">EPIES-001 Standard</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pillars">
+  <div class="container-wide">
+    <div class="section-label">Unified Positioning</div>
+    <h2>Three Complementary Commercial Pillars</h2>
+    <div class="cica-pillars-grid">
+      <div class="card">
+        <h3>1. Computational Intelligence</h3>
+        <p style="font-size:13.5px;color:var(--muted);"><code>xLMP</code>, <code>GEN1</code>, <code>Vanguard</code>, and <code>ExergyCode</code> improve intelligence productivity and persistent continuity across models and sessions.</p>
+      </div>
+      <div class="card">
+        <h3>2. Computational Integrity</h3>
+        <p style="font-size:13.5px;color:var(--muted);"><code>CICA</code> audits, <code>LNES-22</code> consequence boundaries, <code>Groth16</code> verification, and cryptographic agility establish execution reliability.</p>
+      </div>
+      <div class="card">
+        <h3>3. Computational Efficiency</h3>
+        <p style="font-size:13.5px;color:var(--muted);"><code>EPIES-001</code>, <code>EDT-BENCH</code>, and foundational <code>Type-II</code> architecture research govern resource economics and bounded demand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="pricing">
+  <div class="container-wide">
+    <div class="section-label">Commercial Model &middot; Illustrative Launch Pricing</div>
+    <h2>Engagement Tiers &amp; Platform Adoption</h2>
+    <p style="max-width:860px;color:var(--muted);">The values below are illustrative launch ranges for scoped EDT INC engagements, not previously established market rates. Custom enterprise scopes are finalized by Statement of Work.</p>
+    <div class="table-scroll" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr><th>Service Tier</th><th>Illustrative Launch Value</th><th>Primary Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Preliminary Computational Assessment</strong></td><td>$2,500 &ndash; $5,000</td><td>Rapid triage, 6-tier consequence screen, reproducibility &amp; remediation roadmap</td></tr>
+          <tr><td><strong>Independent Benchmark Qualification</strong></td><td>$10,000 &ndash; $25,000</td><td>Pre-registered <code>EPIES-001</code> Arm A vs. Arm B paired evaluation &amp; SHA-256 evidence bundle</td></tr>
+          <tr><td><strong>Cryptographic Implementation Audit</strong></td><td>$25,000 &ndash; $75,000</td><td>Cross-architecture parity, 4-tool Compute Sanitizer audit, verifier &amp; PQ readiness</td></tr>
+          <tr><td><strong>Enterprise Infrastructure Qualification</strong></td><td>$50,000 &ndash; $150,000</td><td>Multi-node GPU/ZK qualification, <code>LNES-22</code> authority boundary pilot, executive dossier</td></tr>
+          <tr><td><strong>Advanced Research Engagement</strong></td><td>$100,000+</td><td>Confidential investigation of complex computational anomalies &amp; custom assurance circuits</td></tr>
+          <tr><td><strong>Continuous Computational Assurance</strong></td><td>Recurring Enterprise Subscription</td><td>Ongoing CI sanitizer gates, crate/dependency drift monitoring, periodic attestations</td></tr>
+          <tr><td><strong>ExergyNet Governed Execution</strong></td><td>Consumption-Based API Revenue</td><td><code>Vanguard Pro</code> ($4/$16 per 1M), <code>Ultra</code> ($8/$32 per 1M), <code>xLMP</code>/<code>VMN</code>, bounded execution</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="markets">
+  <div class="container-wide">
+    <div class="section-label">Target Markets</div>
+    <h2>Who Engages ExergyNet CICA</h2>
+    <div class="cica-segments-grid">
+      <div class="card"><strong>Neoclouds</strong><div class="fine-note">Independent infrastructure reliability and workload productivity qualification (<a href="neocloud/" class="text-link">/neocloud/</a>).</div></div>
+      <div class="card"><strong>Hyperscalers</strong><div class="fine-note">Heterogeneous computational integrity and multi-tenant workload assurance.</div></div>
+      <div class="card"><strong>Zero-Knowledge Infrastructure Providers</strong><div class="fine-note">GPU/CPU proving reliability, sanitizer sweeps, and verifier soundness hygiene.</div></div>
+      <div class="card"><strong>Blockchain Settlement Networks</strong><div class="fine-note">Verifiable off-chain execution, verifier-selector safety, and fail-closed settlement controls.</div></div>
+      <div class="card"><strong>Financial Institutions</strong><div class="fine-note">Cryptographic assurance, agent consequence governance, and post-quantum migration readiness (<a href="solutions/financial-services" class="text-link">Financial Services</a>).</div></div>
+      <div class="card"><strong>AI Laboratories</strong><div class="fine-note">Independent computational integrity assessment, concurrency cliffs, and reproducible benchmarks.</div></div>
+      <div class="card"><strong>Semiconductor Companies</strong><div class="fine-note">Workload-specific kernel qualification and compiler/driver regression testing (<a href="infrastructure/" class="text-link">/infrastructure/</a>).</div></div>
+      <div class="card"><strong>Defense &amp; Aerospace</strong><div class="fine-note">High-assurance local/offline execution and hash-based PQ sealing (no FedRAMP/IL5 certification claimed).</div></div>
+      <div class="card"><strong>Research Institutions</strong><div class="fine-note">Reproducible non-composite scientific benchmarking and forensic artifact preservation.</div></div>
+      <div class="card"><strong>Post-Quantum Technology Developers</strong><div class="fine-note">Implementation correctness, downgrade resistance, and FIPS 205/KEM characterization.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="qualify">
+  <div class="container-wide">
+    <div class="section-label">Enterprise Qualification Request &middot; EDT INC</div>
+    <h2>Request an Infrastructure Qualification</h2>
+    <p style="max-width:860px;color:var(--muted);">Scope an independent computational integrity audit, GPU/ZK qualification, post-quantum readiness review, or <code>EPIES-001</code> benchmark through EDT INC. No confidential telemetry or proprietary source code is uploaded through this form.</p>
+
+    <div class="nc-sim-shell" id="cica-qual-form">
+      <div class="nc-eval-form-grid">
+        <div class="nc-input-group">
+          <label for="cica-org">Organization</label>
+          <input id="cica-org" class="nc-text-input" type="text" placeholder="e.g., ZK Proving Network / Neocloud / Financial Institution">
+        </div>
+        <div class="nc-input-group">
+          <label for="cica-contact">Technical Contact (Email / Role)</label>
+          <input id="cica-contact" class="nc-text-input" type="text" placeholder="e.g., security@organization.com (VP Engineering)">
+        </div>
+        <div class="nc-input-group">
+          <label for="cica-service">Primary Assurance Service</label>
+          <select id="cica-service" class="nc-select-input">
+            <option value="Preliminary Computational Assessment ($2,500-$5,000)">Preliminary Computational Assessment ($2,500–$5,000)</option>
+            <option value="Independent Benchmark Qualification ($10,000-$25,000)">Independent Benchmark Qualification / EPIES-001 ($10,000–$25,000)</option>
+            <option value="Cryptographic Implementation Audit ($25,000-$75,000)">Cryptographic Implementation Audit ($25,000–$75,000)</option>
+            <option value="Enterprise Infrastructure Qualification ($50,000-$150,000)">Enterprise Infrastructure Qualification ($50,000–$150,000)</option>
+            <option value="Post-Quantum Readiness Assessment">Post-Quantum Readiness Assessment</option>
+            <option value="GPU Workload Assurance">GPU Workload Assurance (Compute Sanitizer &amp; NVML)</option>
+            <option value="Advanced Enterprise Research ($100,000+)">Advanced Enterprise Research ($100,000+)</option>
+          </select>
+        </div>
+        <div class="nc-input-group">
+          <label for="cica-stack">Target Stack / Environment</label>
+          <select id="cica-stack" class="nc-select-input">
+            <option value="GPU-Accelerated ZK Prover (CUDA / Hopper / Ada / Blackwell)">GPU-Accelerated ZK Prover (CUDA / Hopper / Ada / Blackwell)</option>
+            <option value="AI Inference Cluster / Multi-Tenant Neocloud">AI Inference Cluster / Multi-Tenant Neocloud</option>
+            <option value="Post-Quantum Signature / TLS Hybrid Infrastructure">Post-Quantum Signature / TLS Hybrid Infrastructure</option>
+            <option value="Autonomous Agent / Consequence Boundary Pipeline">Autonomous Agent / Consequence Boundary Pipeline</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:18px;">
+        <a id="cica-mailto" href="mailto:ai@exergynet.org?subject=ExergyNet%20CICA%20Infrastructure%20Qualification%20Request" class="btn btn-primary">Request an Infrastructure Qualification (EDT INC) &rarr;</a>
+        <button type="button" id="cica-dl-brief" class="btn btn-secondary">Download Qualification Brief (.json)</button>
+        <a href="https://eval.exergynet.org/evaluator?src=assurance" target="_blank" rel="noopener" class="btn btn-secondary">Independent Evaluator Console &#8599;</a>
+        <a href="design-partner.html" class="btn btn-ghost">Design Partnership Methodology</a>
+      </div>
+    </div>
+
+    <div class="cica-banner">
+      <strong>Scope &amp; Disclosure Boundaries:</strong> All technical claims reconcile against sealed EDT forensic and benchmark evidence. ExergyNet's engagements report both positive and negative results truthfully, maintain strict separation between third-party defects and EDT proprietary intellectual property, and do not imply regulatory certification or third-party vendor endorsement.
+    </div>
+  </div>
+</section>
+
+<!-- EXERGYNET_CONVERSION_PATHWAY -->
+<aside aria-label="Developer onboarding and independent evaluation pathway" style="max-width:1160px;margin:2rem auto;padding:1.35rem 1.5rem;border-radius:10px;border:1px solid rgba(16,185,129,0.32);background:rgba(16,185,129,0.06);font-size:13.5px;line-height:1.6;">
+  <div style="font-weight:700;font-size:15px;margin-bottom:0.4rem;">Build, Reproduce &amp; Evaluate on ExergyNet</div>
+  <p style="margin:0 0 0.85rem;opacity:0.9;">After reviewing our commercial assurance services, developers and evaluators can register at Portal for an automatic <strong>$2.00 introductory compute credit</strong> (verified OAuth/SMS signup, <code>SIGNUP_PROMO_2026_11</code>, applied before Stripe balance), run OpenAI-compatible <code>/v1</code> inference and persistent xLMP memory (<code>/api/xlmp/ingest</code> + local <a href="vmn.html" style="color:inherit;text-decoration:underline;">VMN</a>), install <a href="exergycode.html" style="color:inherit;text-decoration:underline;">ExergyCode</a>, or verify benchmarks independently with <a href="epies.html" style="color:inherit;text-decoration:underline;">EPIES-001</a>.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+    <a href="https://portal.exergynet.org/?mode=register&amp;src=website&amp;page=assurance" target="_blank" rel="noopener" style="display:inline-block;padding:0.45rem 0.9rem;border-radius:6px;font-weight:600;text-decoration:none;background:#059669;color:#ffffff;">Register ($2 Credit) &rarr;</a>
+    <a href="sdk.html" style="display:inline-block;padding:0.42rem 0.82rem;border-radius:6px;font-weight:500;text-decoration:none;border:1px solid rgba(148,163,184,0.45);color:inherit;">API &amp; xLMP SDK</a>
+    <a href="exergycode.html" style="display:inline-block;padding:0.42rem 0.82rem;border-radius:6px;font-weight:500;text-decoration:none;border:1px solid rgba(148,163,184,0.45);color:inherit;">ExergyCode CLI</a>
+    <a href="https://eval.exergynet.org/evaluator?src=website&amp;page=assurance" target="_blank" rel="noopener" style="display:inline-block;padding:0.42rem 0.82rem;border-radius:6px;font-weight:500;text-decoration:none;border:1px solid rgba(148,163,184,0.45);color:inherit;">Evaluator Console &rarr;</a>
+    <a href="epies-001-onboarding.html" style="display:inline-block;padding:0.42rem 0.82rem;border-radius:6px;font-weight:500;text-decoration:none;border:1px solid rgba(148,163,184,0.45);color:inherit;">EPIES-001 E4 Guide</a>
+    <a href="enterprise.html" style="display:inline-block;padding:0.42rem 0.82rem;border-radius:6px;font-weight:500;text-decoration:none;border:1px solid rgba(148,163,184,0.45);color:inherit;">Enterprise (EDT INC)</a>
+  </div>
+</aside>
+
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var org = document.getElementById('cica-org');
+  var contact = document.getElementById('cica-contact');
+  var svc = document.getElementById('cica-service');
+  var stack = document.getElementById('cica-stack');
+  var mailto = document.getElementById('cica-mailto');
+  var dl = document.getElementById('cica-dl-brief');
+
+  function buildPayload() {
+    return {
+      schema: 'EXERGYNET_CICA_QUALIFICATION_BRIEF_V1',
+      generated_utc: new Date().toISOString(),
+      organization: (org && org.value.trim()) || 'Prospective Enterprise',
+      technical_contact: (contact && contact.value.trim()) || 'Not specified',
+      service_requested: svc ? svc.value : '',
+      target_stack: stack ? stack.value : '',
+      channel: 'EDT INC (ai@exergynet.org)'
+    };
+  }
+
+  function syncMailto() {
+    if (!mailto) return;
+    var p = buildPayload();
+    var subj = encodeURIComponent('ExergyNet CICA Qualification Request - ' + p.organization);
+    var body = encodeURIComponent(
+      'Organization: ' + p.organization + '\n' +
+      'Technical Contact: ' + p.technical_contact + '\n' +
+      'Service Requested: ' + p.service_requested + '\n' +
+      'Target Stack: ' + p.target_stack + '\n\n' +
+      'Submitted via https://exergynet.org/assurance'
+    );
+    mailto.setAttribute('href', 'mailto:ai@exergynet.org?subject=' + subj + '&body=' + body);
+  }
+
+  [org, contact, svc, stack].forEach(function(el){
+    if (el) el.addEventListener('input', syncMailto);
+    if (el) el.addEventListener('change', syncMailto);
+  });
+  syncMailto();
+
+  if (dl) {
+    dl.addEventListener('click', function(){
+      var blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'exergynet-cica-qualification-brief.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  }
+})();
+</script>
+</body>
+</html>

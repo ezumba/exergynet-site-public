@@ -171,6 +171,18 @@ const SEARCH_INDEX = [
     keywords: 'proof verification contracts Base Mainnet V3 Groth16 x402',
   },
   {
+    title: 'Computational Integrity & Cryptographic Assurance (CICA)',
+    description: 'Trust the Mathematics. Verify the Computation. Independent integrity audits, GPU workload assurance, crypto qualification, PQ readiness, EPIES-001 benchmarking, and governed execution.',
+    url: 'assurance.html',
+    keywords: 'assurance CICA computational integrity cryptographic GPU H200 memcheck racecheck post-quantum SLH-DSA qualification',
+  },
+  {
+    title: 'July 2026 H200 Computational Integrity Report',
+    description: 'Retrospective report on GPU-accelerated cryptography: 47 to 0 memory-safety errors, sppark _GS_NTT race localization, and 13m23s CPU Groth16 parity.',
+    url: 'research-h200-computational-integrity-2026.html',
+    keywords: 'H200 July 2026 computational integrity risc0 sppark Compute Sanitizer Groth16',
+  },
+  {
     title: 'Enterprise & Strategic Licensing',
     description: 'EDT INC enterprise architecture, sovereign deployment, and custom evaluations.',
     url: 'enterprise.html',
