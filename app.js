@@ -595,6 +595,21 @@ function initSidebarObserver() {
 }
 
 /* ─── Init ──────────────────────────────────────────────────────────────── */
+function initInquiryLayer() {
+  if (window.ExergyNetInquiry || document.querySelector('script[src$="inquiry.js"]')) return;
+  var appScript = document.querySelector('script[src$="app.js"]');
+  var prefix = "";
+  if (appScript) {
+    var rawSrc = appScript.getAttribute("src") || "";
+    var idx = rawSrc.lastIndexOf("/");
+    prefix = idx >= 0 ? rawSrc.slice(0, idx + 1) : "";
+  }
+  var s = document.createElement("script");
+  s.src = prefix + "inquiry.js";
+  s.defer = true;
+  document.head.appendChild(s);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initSearch();
@@ -604,4 +619,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initDocsMobile();
   initSidebarObserver();
+  initInquiryLayer();
 });
