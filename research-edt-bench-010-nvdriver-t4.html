@@ -20,10 +20,10 @@
 })();
 </script>
 <title>EDT-BENCH-010 | nvdriver v0.2.0 Cloud Tesla T4 Qualification &amp; Native Baseline | ExergyNet</title>
-<meta name="description" content="Independent qualification of nvdriver v0.2.0 on cloud Hyper-V DDA Tesla T4 (Stage 1a/1b 6.17 &amp; 7.0 builds + 1942 Rust tests passed; Stage 2 Secure Boot -EKEYREJECTED preserved; native 595.84 baseline sealed). Zenodo DOI 10.5281/zenodo.24954708.">
+<meta name="description" content="Independent qualification of nvdriver v0.2.0 on cloud Hyper-V DDA Tesla T4 (Stage 1a/1b 6.17 &amp; 7.0 builds + 1942 Rust tests passed; Stage 2 Secure Boot -EKEYREJECTED preserved; native 595.84 baseline sealed). Zenodo DOI 10.5281/zenodo.24957002.">
 <link rel="canonical" href="https://exergynet.org/research-edt-bench-010-nvdriver-t4.html">
 <meta property="og:title" content="EDT-BENCH-010 | nvdriver v0.2.0 Cloud Tesla T4 Qualification &amp; Native Baseline | ExergyNet">
-<meta property="og:description" content="Independent comparative evaluation of Amazon Ergo 1.0 across Native, GEN0, GEN1 Cold, and GEN1 Mature conditions. Zenodo DOI 10.5281/zenodo.24954708.">
+<meta property="og:description" content="Independent comparative evaluation of Amazon Ergo 1.0 across Native, GEN0, GEN1 Cold, and GEN1 Mature conditions. Zenodo DOI 10.5281/zenodo.24957002.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://exergynet.org/research-edt-bench-010-nvdriver-t4.html">
 <script type="application/ld+json">
@@ -42,7 +42,7 @@
     "name": "EDT INC",
     "url": "https://exergynet.org"
   },
-  "identifier": "https://doi.org/10.5281/zenodo.24954708",
+  "identifier": "https://doi.org/10.5281/zenodo.24957002",
   "sameAs": "https://zenodo.org/record/24954708",
   "url": "https://exergynet.org/research-edt-bench-010-nvdriver-t4.html"
 }
@@ -89,11 +89,11 @@
         <div class="nc-kicker"><span class="dot"></span> EDT-BENCH-010 &middot; INDEPENDENT HARDWARE QUALIFICATION &middot; WHAT-NOT-HOW</div>
         <h1><code>nvdriver</code> v0.2.0 on Cloud Hyper-V DDA Tesla T4</h1>
         <p class="nc-hero-lead">Independent qualification of <code>nvdriver/nvdriver@900e2cf1</code> on an isolated cloud Hyper-V DDA NVIDIA Tesla T4 (<code>TU104GL</code>, Ubuntu 24.04.4 LTS) alongside a sealed stock NVIDIA <code>595.84-open</code> / CUDA <code>13.2</code> baseline. Stage 1a/1b kernel module builds across <code>6.17.0-1022-azure</code> and <code>7.0.0-1020-azure</code> and <code>1,942</code> Rust workspace unit tests passed; Stage 2 module insertion hit a reproducible TrustedLaunch Secure Boot gate (<code>-EKEYREJECTED</code>, not bypassed).</p>
-        <div class="btn-row"><a href="https://doi.org/10.5281/zenodo.24954708" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.24954708 &#8599;</a><a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NVDRIVER-T4-QUALIFICATION-010-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Report &amp; CUDA Code &#8599;</a><a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-010-NVDRIVER-T4" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a><a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer &#8599;</a></div>
+        <div class="btn-row"><a href="https://doi.org/10.5281/zenodo.24957002" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.24957002 &#8599;</a><a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NVDRIVER-T4-QUALIFICATION-010-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Report &amp; CUDA Code &#8599;</a><a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-010-NVDRIVER-T4" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a><a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer &#8599;</a></div>
       </div>
       <div class="nc-hero-kpi-card">
         <div class="nc-kpi-label">Measured Outcomes &amp; Boundaries <span class="prov-badge prov-measured">MEASURED (CLOUD T4)</span></div>
-        <div class="nc-hero-kpi-row"><div class="nc-kpi-box"><div class="nc-kpi-label">Native Baseline (595.84)</div><div class="nc-kpi-val green">44.72 TF</div><div class="nc-kpi-sub">FP16 cuBLAS (17.71 TF FP32), 146.10 GB/s D2D, max_abs_err=0, 26.45&rarr;70.50 W</div></div><div class="nc-kpi-box"><div class="nc-kpi-label">nvdriver Build &amp; Stage 2</div><div class="nc-kpi-val">6/6 .ko</div><div class="nc-kpi-sub">1,942/1,942 Rust lib tests; 6.17 &amp; 7.0 builds pass; Stage 2 stopped at Secure Boot (-EKEYREJECTED)</div></div></div>
+        <div class="nc-hero-kpi-row"><div class="nc-kpi-box"><div class="nc-kpi-label">Native Baseline (595.84)</div><div class="nc-kpi-val green">44.72 TF</div><div class="nc-kpi-sub">FP16 Tensor Core (FP32 Tensor-Op 17.71 TF reclassified per v1.1 audit), 146.10 GB/s D2D, max_abs_err=0, 26.45&rarr;70.50 W</div></div><div class="nc-kpi-box"><div class="nc-kpi-label">nvdriver Build &amp; Stage 2</div><div class="nc-kpi-val">6/6 .ko</div><div class="nc-kpi-sub">1,942/1,942 Rust lib tests; 6.17 &amp; 7.0 builds pass; Stage 2 stopped at Secure Boot (-EKEYREJECTED)</div></div></div>
         <div class="fine-note"><strong>Reproducible Negative / Partial Boundary:</strong> Cloud TrustedLaunch Secure Boot and EFI kernel lockdown were respected and not bypassed. Live CUDA parity under <code>nvidia_rs.ko</code> and ExergyNet matched execution remain pending an isolated non-Secure-Boot or MOK-enrolled T4 host.</div>
       </div>
     </div>
@@ -108,7 +108,7 @@
         <thead><tr><th>Stage / Metric</th><th>Environment / Command</th><th>Outcome</th><th>Measured Evidence &amp; Notes</th></tr></thead>
         <tbody>
           <tr><td>Native Correctness &amp; Inference</td><td>Stock <code>595.84-open</code>, CUDA <code>13.2</code>/<code>12.0</code>, <code>6.17.0-1022-azure</code></td><td><strong>PASSED</strong></td><td><code>det_gemm_f32_256x256</code> <code>max_abs_err=0</code>; 3-layer FP16 MLP <code>0.0426 ms/iter</code></td></tr>
-          <tr><td>Native Bandwidth &amp; Compute</td><td><code>t4_native_bench.cu</code> (<code>nvcc -O3 -arch=sm_75 -lcublas</code>)</td><td><strong>PASSED</strong></td><td>H2D <code>13.03 GB/s</code>, D2H <code>13.11 GB/s</code>, D2D <code>146.10 GB/s</code>; FP32 <code>17.71 TF</code>, FP16 <code>44.72 TF</code></td></tr>
+          <tr><td>Native Bandwidth &amp; Compute</td><td><code>t4_native_bench.cu</code> (<code>nvcc -O3 -arch=sm_75 -lcublas</code>)</td><td><strong>PASSED</strong></td><td>H2D <code>13.03 GB/s</code>, D2H <code>13.11 GB/s</code>, D2D <code>146.10 GB/s</code>; FP16 Tensor Core <code>44.72 TF</code>; FP32 <code>cublasSgemm</code> (<code>17.71 TF</code> under <code>CUBLAS_TENSOR_OP_MATH</code>, reclassified in v1.1 audit pending <code>CUBLAS_PEDANTIC_MATH</code>)</td></tr>
           <tr><td>Native NVML Power Telemetry</td><td><code>nvidia-smi</code> idle vs sustained FP16 Tensor Core load</td><td><strong>PASSED</strong></td><td>Idle <code>26.45 W</code> (<code>44 &deg;C</code>, <code>585 MHz</code>) &rarr; Load <code>69.53&ndash;70.50 W</code> / <code>70 W</code> TDP (<code>46&ndash;47 &deg;C</code>, <code>1350&ndash;1365 MHz</code>)</td></tr>
           <tr><td>Stage 1a: Kernel Module Build</td><td><code>make modules uvm-bridge modeset-bridge</code> (<code>6.17.0-1022-azure</code>)</td><td><strong>PASSED</strong></td><td>6 <code>.ko</code> modules built; <code>check_kernel_module.py</code> <code>19/19</code>; <code>595.84</code> vs <code>580.178.04</code> CRC note observed</td></tr>
           <tr><td>Stage 1b: Kernel 7.0 Header Build</td><td><code>make modules KERNEL_UNAME=7.0.0-1020-azure</code></td><td><strong>PASSED</strong></td><td>Compiled cleanly against <code>linux-headers-7.0.0-1020-azure</code>; <code>check_kernel_module.py</code> passed</td></tr>
