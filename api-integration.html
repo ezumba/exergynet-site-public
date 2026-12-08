@@ -223,6 +223,12 @@
       </ul>
     </div>
     <div class="sidebar-section">
+      <span class="sidebar-section-label">Settlement SaaS</span>
+      <ul class="sidebar-links">
+        <li><a href="#settlement-saas"><span class="method-badge mb-post">POST</span> /v1/settlement/obligations</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
       <span class="sidebar-section-label">Portal Live Catalog</span>
       <ul class="sidebar-links">
         <li><a href="#portal-services">All Live Services</a></li>
@@ -354,6 +360,27 @@ curl "https://explorer-api.exergynet.org/api/v1/state"</pre></div>
 
     <hr class="docs-divider">
 
+    <section class="docs-section" id="settlement-saas">
+      <h2 class="docs-h2"><span style="color:var(--accent);font-size:16px;font-family:var(--mono)">05B</span> Settlement-as-a-Service (<code>/v1/settlement/*</code>)</h2>
+      <p class="docs-body">External economic obligation aggregation, Merkle receipt generation, and double-entry reconciliation. Independently accessible without Vanguard inference or ExergyCode. See <a href="settlement.html" style="color:var(--accent);">ExergyNet Settlement-as-a-Service</a> for tariffs, benchmarks, and custody boundaries.</p>
+      <div class="auth-row"><span class="auth-key">Health &amp; Envelopes</span><span class="auth-val">GET https://portal.exergynet.org/v1/settlement/health (public)</span></div>
+      <div class="auth-row"><span class="auth-key">Commercial Tariffs</span><span class="auth-val">GET https://portal.exergynet.org/v1/settlement/tariffs (public)</span></div>
+      <div class="auth-row"><span class="auth-key">Stateless Quote Simulator</span><span class="auth-val">POST https://portal.exergynet.org/v1/settlement/quote (public)</span></div>
+      <div class="auth-row"><span class="auth-key">Ingest Obligations</span><span class="auth-val">POST https://portal.exergynet.org/v1/settlement/obligations (Bearer auth + Idempotency-Key)</span></div>
+      <div class="auth-row"><span class="auth-key">Status / Merkle Receipt</span><span class="auth-val">GET https://portal.exergynet.org/v1/settlement/status/:id &middot; /v1/settlement/receipts/:id</span></div>
+      <div class="auth-row"><span class="auth-key">Reconciliation Export</span><span class="auth-val">GET https://portal.exergynet.org/v1/settlement/export?format=csv|json</span></div>
+      <div class="code-block" style="margin-top:16px;">
+        <div class="code-header"><span class="code-lang">cURL — Ingest &amp; Verify Merkle Receipt</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-body"><pre>curl -X POST https://portal.exergynet.org/v1/settlement/obligations \
+  -H "Authorization: Bearer $EXERGYNET_API_KEY" \
+  -H "Idempotency-Key: epoch-2026-12-08-001" \
+  -H "Content-Type: application/json" \
+  -d '{"tariff_id":"saas_per_ob_v1","mode":"production","obligations":[{"external_obligation_id":"x402-1","source_platform":"x402","subject_ref":"agent-1","counterparty_ref":"api-1","gross_value_micro":50000}]}'</pre></div>
+      </div>
+    </section>
+
+    <hr class="docs-divider">
+
     <section class="docs-section" id="portal-services">
       <h2 class="docs-h2"><span style="color:var(--accent);font-size:16px;font-family:var(--mono)">06</span> Live Portal &amp; Platform Catalog</h2>
       <p class="docs-body">Rendered live from <a href="https://portal.exergynet.org/api/docs/services" target="_blank"><code>GET https://portal.exergynet.org/api/docs/services</code></a> (backed by <code>portal/src/lib/apiServicesManifest.ts</code>). Authenticated endpoints accept <code>Authorization: Bearer sk-exergy-...</code>; x402 endpoints use Base Mainnet ERC-3009 headers. On <code>/v1/chat/completions</code>, <code>gen0</code> is the backward-compatible default and <code>X-ExergyNet-Architecture: gen1</code> is globally enabled for all verified, funded developer accounts (<code>exergynet</code> Python SDK <code>architecture="gen1"</code>; zero customer cognitive fees).</p>
@@ -411,6 +438,7 @@ curl "https://explorer-api.exergynet.org/api/v1/state"</pre></div>
         <a href="vmn.html">VMN (Local Memory)</a>
         <a href="continuity.html">Agent Continuity</a>
         <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
         <a href="neocloud/">Neocloud Simulator</a>
         <a href="infrastructure/">Infrastructure Partners</a>
         <a href="solutions/">Enterprise Solutions</a>

@@ -133,9 +133,15 @@
         </div>
         <div class="card accent-border">
           <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;"><h3 style="margin:0;">Official Python SDK</h3><span class="badge badge-green">Live (PyPI)</span></div>
-          <p>Sync &amp; async Python client for Portal REST, xLMP persistent state, Vanguard inference, and Omega budgets.</p>
+          <p>Sync &amp; async Python client (<code>v0.1.3</code>) for Portal REST, xLMP persistent state, Vanguard inference, Settlement-as-a-Service, and Omega budgets.</p>
           <pre style="margin-top:0.75rem;"><code>pip install exergynet</code></pre>
           <div style="margin-top:0.75rem;"><a href="https://pypi.org/project/exergynet/" target="_blank" class="btn btn-ghost" style="font-size:12px;">PyPI &rarr;</a></div>
+        </div>
+        <div class="card accent-border">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;"><h3 style="margin:0;">Settlement-as-a-Service</h3><span class="badge badge-green">Fee-Only Live</span></div>
+          <p>Aggregate external obligations with tariff quotes, SHA-256 Merkle receipts, and CSV/JSON reconciliation via <code>client.settlement_*()</code>.</p>
+          <pre style="margin-top:0.75rem;"><code>https://portal.exergynet.org/v1/settlement/health</code></pre>
+          <div style="margin-top:0.75rem;"><a href="settlement.html" class="btn btn-ghost" style="font-size:12px;">Settlement SaaS &rarr;</a></div>
         </div>
         <div class="card blue-border">
           <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;"><h3 style="margin:0;">x402 Base Mainnet</h3><span class="badge badge-green">Live</span></div>
@@ -321,6 +327,7 @@ curl -s https://portal.exergynet.org/v1/models -H "Authorization: Bearer $EXERGY
         <a href="vmn.html">VMN (Local Memory)</a>
         <a href="continuity.html">Agent Continuity</a>
         <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
         <a href="neocloud/">Neocloud Simulator</a>
         <a href="infrastructure/">Infrastructure Partners</a>
         <a href="solutions/">Enterprise Solutions</a>

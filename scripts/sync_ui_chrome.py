@@ -42,6 +42,7 @@ PAGES: dict[str, str] = {
     "research-edt-bench-005-piq.html": "research.html",
     # Remaining 21 public informational pages migrated to GEN3
     "apps.html": "exergycode.html",
+    "settlement.html": "exergycode.html",
     "architecture.html": "index.html#platform",
     "connect.html": "enterprise.html",
     "design-partner.html": "enterprise.html",

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settlement-as-a-Service (SaaS) | ExergyNet</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="ExergyNet Settlement-as-a-Service: machine-scale economic obligation aggregation, cryptographic Merkle provenance, and Base Mainnet programmable settlement for AI platforms, autonomous agents, x402, DePIN, and IoT networks.">
+<meta property="og:title" content="Settlement-as-a-Service (SaaS) | ExergyNet">
+<meta property="og:description" content="Aggregate thousands to millions of economic obligations into a single governed Base Mainnet settlement transaction with verifiable Merkle receipts and double-entry reconciliation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/settlement.html">
+<link rel="canonical" href="https://exergynet.org/settlement.html">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Settlement-as-a-Service (SaaS) | ExergyNet">
+<meta name="twitter:description" content="Machine-scale economic settlement infrastructure: 1,557 obligations settled in 1 Base Mainnet transaction ($0.008788 total fee), qualified up to 1,000,000 obligations in isolated fork benchmarks.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<style>
+.saas-stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:16px; margin:24px 0; }
+.saas-stat { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; min-width:0; }
+.saas-stat.highlight { border-color:rgba(0,232,135,0.45); background:rgba(0,232,135,0.04); }
+.saas-stat-num { font-family:var(--display); font-size:28px; font-weight:800; color:var(--accent); line-height:1.15; margin-bottom:6px; overflow-wrap:anywhere; }
+.saas-stat-label { font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-soft); margin-bottom:6px; }
+.saas-stat-sub { font-size:12.5px; color:var(--text-faint); line-height:1.5; overflow-wrap:anywhere; }
+.saas-badge { display:inline-block; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; padding:2px 8px; border-radius:3px; vertical-align:middle; }
+.saas-badge-prod { background:rgba(0,232,135,0.14); color:var(--accent); border:1px solid rgba(0,232,135,0.35); }
+.saas-badge-fork { background:rgba(59,130,246,0.14); color:#60a5fa; border:1px solid rgba(59,130,246,0.35); }
+.saas-badge-prop { background:rgba(255,184,48,0.14); color:var(--amber); border:1px solid rgba(255,184,48,0.35); }
+.sim-box { background:var(--bg-card); border:1px solid var(--border-mid); border-radius:var(--radius-lg); padding:28px; margin-top:20px; }
+.sim-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:18px; margin-bottom:22px; }
+.sim-field { min-width:0; }
+.sim-field label { display:block; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-soft); margin-bottom:8px; }
+.sim-field input, .sim-field select { width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid var(--border-mid); background:var(--bg); color:var(--text); font-family:var(--mono); font-size:14px; }
+.sim-presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.sim-preset-btn { padding:6px 12px; border-radius:5px; border:1px solid var(--border-mid); background:transparent; color:var(--text-soft); font-family:var(--mono); font-size:12px; cursor:pointer; }
+.sim-preset-btn.active, .sim-preset-btn:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,232,135,0.08); }
+.sim-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:14px; padding-top:18px; border-top:1px solid var(--border); }
+.sim-res-card { padding:14px; border-radius:8px; background:rgba(255,255,255,0.02); border:1px solid var(--border); min-width:0; }
+.sim-res-val { font-family:var(--display); font-size:22px; font-weight:800; color:var(--text); margin-top:4px; }
+.sim-res-val.accent { color:var(--accent); }
+.table-scroll { overflow-x:auto; margin:18px 0; }
+.saas-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+.saas-table th, .saas-table td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+.saas-table th { font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-soft); background:rgba(255,255,255,0.02); }
+.saas-table tr.exg-row { background:rgba(0,232,135,0.05); }
+.code-snippet { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:16px 20px; overflow-x:auto; font-family:var(--mono); font-size:12.5px; line-height:1.65; }
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+
+  <!-- HERO -->
+  <div class="page-header" style="position:relative; overflow:hidden;">
+    <div class="glow-accent" style="width:520px;height:400px;top:-100px;right:-180px;"></div>
+    <div class="glow-blue" style="width:600px;height:360px;bottom:-140px;left:-140px;"></div>
+
+    <div class="container">
+      <div class="hero-eyebrow"><span class="dot"></span>ExergyNet Settlement-as-a-Service (SaaS)</div>
+      <h1>Machine-Scale Economic Settlement.<br><span class="accent">Not Cheaper Blockchain Transactions Alone.</span></h1>
+      <p class="hero-sub" style="max-width:760px;">Your AI platforms, autonomous agents, DePIN nodes, and metered APIs generate thousands to millions of economic obligations. ExergyNet aggregates, verifies provenance, settles via one governed Base Mainnet transaction, and returns cryptographic Merkle receipts and double-entry reconciliation &mdash; without requiring Vanguard inference or ExergyCode.</p>
+      <div class="btn-row">
+        <a href="https://portal.exergynet.org/?mode=register&amp;src=website&amp;page=settlement" target="_blank" rel="noopener" class="btn btn-primary">Enable Settlement API &rarr;</a>
+        <a href="mailto:partnerships@exergynet.org?subject=ExergyNet%20Settlement-as-a-Service%20Onboarding" class="btn btn-secondary">Request High-Volume Onboarding</a>
+        <a href="api-integration.html#settlement-saas" class="btn btn-ghost">API &amp; Python SDK Reference</a>
+      </div>
+
+      <div class="saas-stat-grid" style="margin-top:28px;">
+        <div class="saas-stat highlight">
+          <div class="saas-stat-label">Production Mainnet</div>
+          <div class="saas-stat-sub"><strong>1,557</strong> economic obligations settled and reconciled in 1 settlement TX (+1 approval TX).</div>
+        </div>
+        <div class="saas-stat">
+          <div class="saas-stat-label">Isolated Mainnet Fork</div>
+          <div class="saas-stat-sub"><strong>1,000,000</strong> economic obligations aggregated into 1 settlement TX (not 1M arbitrary independent wallet transfers).</div>
+        </div>
+        <div class="saas-stat highlight">
+          <div class="saas-stat-label">Fee-Only Aggregation</div>
+          <div class="saas-stat-sub"><strong>Commercially available</strong> today within its qualified, tenant-prepaid envelope.</div>
+        </div>
+        <div class="saas-stat">
+          <div class="saas-stat-label">Third-Party Principal Settlement</div>
+          <div class="saas-stat-sub"><strong>Restricted</strong> &mdash; gated pending custody &amp; regulatory compliance clearance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- EMPIRICAL FOUNDATION -->
+    <section style="margin-bottom:3.5rem;">
+      <div class="section-label">Demonstrated Production Foundation <span class="saas-badge saas-badge-prod">Base Mainnet Live</span></div>
+      <h2>1,557 Economic Obligations Settled in One Transaction</h2>
+      <p style="max-width:820px; color:var(--text-soft); line-height:1.7;">ExergyNet's production settlement contract on Base Mainnet (<a href="https://basescan.org/address/0xd96fc85dED6aA0F210549c4f89d85D52ABA271ad" target="_blank" rel="noopener" style="color:var(--accent);"><code>0xd96fc85dED6aA0F210549c4f89d85D52ABA271ad</code></a>) demonstrated end-to-end aggregation and programmable clearing across 1,557 economic obligations with a fixed distribution topology (<code>30%</code> infrastructure worker / <code>66.5%</code> treasuries / <code>3.5%</code> reserve). This empirical baseline is distinct from arbitrary independent wallet transfers and from higher-volume isolated qualification envelopes below.</p>
+
+      <div class="saas-stat-grid">
+        <div class="saas-stat highlight">
+          <div class="saas-stat-label">Economic Obligations</div>
+          <div class="saas-stat-num">1,557</div>
+          <div class="saas-stat-sub">Production Base Mainnet batch anchored via cryptographic Merkle root.</div>
+        </div>
+        <div class="saas-stat">
+          <div class="saas-stat-label">On-Chain Settlement TXs</div>
+          <div class="saas-stat-num">1</div>
+          <div class="saas-stat-sub">Plus 1 bounded USDC allowance TX (<a href="https://basescan.org/tx/0xda85a265b739c2b21b6f93877b7ff671284e73660f4aa33128da32e59217c42d" target="_blank" rel="noopener" style="color:var(--accent);">settlement tx</a>).</div>
+        </div>
+        <div class="saas-stat">
+          <div class="saas-stat-label">Combined Blockchain Fee</div>
+          <div class="saas-stat-num">$0.008788</div>
+          <div class="saas-stat-sub"><code>0.000002929208 ETH</code> combined gas at $3,000/ETH reference price.</div>
+        </div>
+        <div class="saas-stat highlight">
+          <div class="saas-stat-label">Amortized Fee / Obligation</div>
+          <div class="saas-stat-num">$0.00000564</div>
+          <div class="saas-stat-sub">Amortized gas cost per settled economic obligation in Batch #1.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGH-VOLUME QUALIFICATION -->
+    <section style="margin-bottom:3.5rem;">
+      <div class="section-label">High-Volume Qualification Envelopes <span class="saas-badge saas-badge-fork">Isolated Base Mainnet Fork</span></div>
+      <h2>Constant O(1) On-Chain Footprint from 1,000 to 1,000,000 Obligations</h2>
+      <p style="max-width:840px; color:var(--text-soft); line-height:1.7;">To qualify higher scale without modifying production expenditure authority, ExergyNet executed all four target envelopes (<code>1,000</code> to <code>1,000,000</code> obligations) on an isolated Base Mainnet fork against the deployed settlement contract bytecode and live Base <code>GasPriceOracle</code>. Because obligations are aggregated off-chain into a single SHA-256 Merkle root and settled with a fixed distribution topology, calldata remains constant at <code>388 bytes</code> and settlement transaction count remains <code>1</code> across all four tiers. <span style="color:var(--text-faint);">Target production commercial capacity of 10,000+ obligations per batch requires production policy rollout.</span></p>
+
+      <div class="table-scroll">
+        <table class="saas-table">
+          <thead>
+            <tr>
+              <th>Envelope (Obligations)</th>
+              <th>Status</th>
+              <th>Settlement TXs</th>
+              <th>Calldata</th>
+              <th>L2 Gas Used</th>
+              <th>Gas Fee ($3k/ETH ref)</th>
+              <th>Amortized Gas / Obligation</th>
+              <th>Aggregation Latency</th>
+              <th>Merkle Proof Verify</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1,557</strong> (Production Batch #1)</td>
+              <td><span class="saas-badge saas-badge-prod">Mainnet Live</span></td>
+              <td>1 (+1 approve)</td>
+              <td>388 B</td>
+              <td>339,154 (settle)</td>
+              <td>$0.008788 (combined)</td>
+              <td>$0.00000564</td>
+              <td>Live worker</td>
+              <td>SHA-256 Merkle</td>
+            </tr>
+            <tr>
+              <td><strong>1,000</strong></td>
+              <td><span class="saas-badge saas-badge-fork">Fork Qualified</span></td>
+              <td>1</td>
+              <td>388 B</td>
+              <td>295,752</td>
+              <td>$0.002664</td>
+              <td>$0.0000026642</td>
+              <td>2.33 ms</td>
+              <td>0.07 ms (depth 10)</td>
+            </tr>
+            <tr>
+              <td><strong>10,000</strong></td>
+              <td><span class="saas-badge saas-badge-fork">Fork Qualified</span></td>
+              <td>1</td>
+              <td>388 B</td>
+              <td>298,171</td>
+              <td>$0.002468</td>
+              <td>$0.0000002468</td>
+              <td>26.42 ms</td>
+              <td>0.08 ms (depth 14)</td>
+            </tr>
+            <tr>
+              <td><strong>100,000</strong></td>
+              <td><span class="saas-badge saas-badge-fork">Fork Qualified</span></td>
+              <td>1</td>
+              <td>388 B</td>
+              <td>300,576</td>
+              <td>$0.002295</td>
+              <td>$0.0000000229</td>
+              <td>201.36 ms</td>
+              <td>0.11 ms (depth 17)</td>
+            </tr>
+            <tr class="exg-row">
+              <td><strong>1,000,000</strong></td>
+              <td><span class="saas-badge saas-badge-fork">Fork Qualified</span></td>
+              <td>1</td>
+              <td>388 B</td>
+              <td>302,969</td>
+              <td>$0.002142</td>
+              <td>$0.0000000021</td>
+              <td>3,023.41 ms</td>
+              <td>0.13 ms (depth 20)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMPETITIVE LANDSCAPE -->
+    <section style="margin-bottom:3.5rem;">
+      <div class="section-label">Competitive Landscape &amp; Differentiation</div>
+      <h2>Batching Alone Is Not the Moat &mdash; Governed Attribution + Settlement Is</h2>
+      <p style="max-width:840px; color:var(--text-soft); line-height:1.7;">Established competitors such as Circle Gateway, Polygon Paychannels, Safe MultiSend, and PayAI validate market demand for machine-scale micropayment clearing. ExergyNet differentiates by unifying <strong>economic attribution</strong>, <strong>computational provenance</strong>, <strong>independent execution authority</strong>, <strong>programmable distribution</strong>, and <strong>double-entry financial reconciliation</strong> in a single governed service.</p>
+
+      <div class="table-scroll">
+        <table class="saas-table">
+          <thead>
+            <tr>
+              <th>Provider / Approach</th>
+              <th>Primary Settlement Mechanism</th>
+              <th>100,000-Obligation Envelope Notes</th>
+              <th>Attribution &amp; Governance Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Individual Base USDC Transfers</strong></td>
+              <td>1 on-chain ERC-20 <code>transfer()</code> per obligation</td>
+              <td>100,000 txs &middot; ~6.21B gas &middot; ~$36.54 (measured fork baseline: $0.0003654/tx)</td>
+              <td>Token transfer only; no attribution or reconciliation</td>
+            </tr>
+            <tr>
+              <td><strong>Safe MultiSend / O(N) Contract Batching</strong></td>
+              <td><code>N</code> bundled calls in multi-transfer wrapper</td>
+              <td>&ge;76 full-block txs (Base 40M block gas cap hits ~1,320 transfers/tx; ~$28.00 fork baseline)</td>
+              <td>Call bundling only; O(N) calldata &amp; gas growth</td>
+            </tr>
+            <tr>
+              <td><strong>Circle Gateway Nanopayments</strong></td>
+              <td>EIP-3009 offchain auth + TEE net batch settlement</td>
+              <td>Single/periodic net batch txs in Gateway Wallet (USDC down to $0.000001)</td>
+              <td>USDC transfer clearing; no compute verification or multi-party SINK split</td>
+            </tr>
+            <tr>
+              <td><strong>Polygon Paychannels</strong></td>
+              <td>Pre-funded offchain payment hubs + pessimistic proofs</td>
+              <td>Hub-batched clearing on Polygon Chain (~20 &mu;s offchain confirm)</td>
+              <td>Payment channel settlement on Polygon; no Base SINK or AI execution authority</td>
+            </tr>
+            <tr>
+              <td><strong>PayAI x402 Facilitator</strong></td>
+              <td>Credit-priced x402 routing ($0.001/credit; gas + 30%) or Solana preview channels</td>
+              <td>$133.00 (Solana exact reference rate at $0.00133/payment)</td>
+              <td>x402 transport &amp; channel routing; no independent double-entry ledger</td>
+            </tr>
+            <tr class="exg-row">
+              <td><strong>ExergyNet Settlement-as-a-Service</strong></td>
+              <td>O(1) Base Mainnet Merkle settlement + EIP-712 authority + double-entry ledger</td>
+              <td><strong>1</strong> tx &middot; <strong>300,576</strong> gas &middot; <strong>$0.00230</strong> gas + proposed tariff ($5.00 at $0.00005 tier)</td>
+              <td>Full attribution, Merkle inclusion proofs, programmable topology, Stripe/Base reconciliation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRICING & REVENUE SIMULATOR -->
+    <section style="margin-bottom:3.5rem;" id="simulator">
+      <div class="section-label">Commercial Model &amp; Economics Simulator <span class="saas-badge saas-badge-prop">Proposed Initial Pricing</span></div>
+      <h2>Three Flexible Monetization Models + Interactive Economics Simulator</h2>
+      <p style="max-width:840px; color:var(--text-soft); line-height:1.7;">Pricing below reflects ExergyNet's proposed initial commercial tariff schedule for explicit external Settlement-as-a-Service opt-in. Existing ExergyNet GEN0 inference and GEN1 verifiable compute customers are never charged new settlement fees without explicit tariff authorization and disclosure.</p>
+
+      <div class="card-grid" style="margin-bottom:24px;">
+        <div class="card accent-border">
+          <h4>1. Per-Obligation Processing</h4>
+          <p><strong>$0.0001</strong> per obligation (&lt;100K), tiered to <strong>$0.00005</strong> (100K+) and <strong>$0.00002</strong> (1M+). Captures revenue even on sub-cent machine events.</p>
+        </div>
+        <div class="card blue-border">
+          <h4>2. Value-Based Settlement</h4>
+          <p><strong>0.10% to 0.50%</strong> (10&ndash;50 bps) of settled gross obligation value ($0.000010 floor), aligned with API &amp; marketplace take rates.</p>
+        </div>
+        <div class="card">
+          <h4>3. Enterprise Infrastructure</h4>
+          <p><strong>$499/mo</strong> platform fee including 5M obligations + <strong>$0.00005</strong> volume-tiered overage, custom SLA, and CSV/JSON ledger export.</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-presets" role="group" aria-label="Daily volume presets">
+          <button type="button" class="sim-preset-btn" data-vol="100000">100K / day</button>
+          <button type="button" class="sim-preset-btn active" data-vol="1000000">1M / day</button>
+          <button type="button" class="sim-preset-btn" data-vol="10000000">10M / day</button>
+          <button type="button" class="sim-preset-btn" data-vol="100000000">100M / day</button>
+          <button type="button" class="sim-preset-btn" data-vol="1000000000">1B / day</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-field">
+            <label for="sim-daily-obs">Daily Economic Obligations</label>
+            <input id="sim-daily-obs" type="number" min="1000" step="1000" value="1000000">
+          </div>
+          <div class="sim-field">
+            <label for="sim-fee-ob">Fee per Obligation ($ USD)</label>
+            <input id="sim-fee-ob" type="number" min="0.00001" max="0.01" step="0.00001" value="0.0001">
+          </div>
+          <div class="sim-field">
+            <label for="sim-batch-cap">Obligations per Batch</label>
+            <select id="sim-batch-cap">
+              <option value="1557">1,557 (Demonstrated Production Anchor)</option>
+              <option value="10000" selected>10,000 (Target Commercial Envelope)</option>
+              <option value="100000">100,000 (Fork-Qualified Envelope)</option>
+              <option value="1000000">1,000,000 (Fork-Qualified Envelope)</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="sim-chain-cost">Assumed Blockchain Cost / Batch ($)</label>
+            <input id="sim-chain-cost" type="number" min="0.0005" max="1" step="0.0005" value="0.01">
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Daily Service Revenue</div>
+            <div class="sim-res-val accent" id="res-daily-rev">$100.00</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Annual Gross Service Revenue</div>
+            <div class="sim-res-val accent" id="res-annual-rev">$36,500</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Daily Settlement Batches</div>
+            <div class="sim-res-val" id="res-daily-batches">100</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Daily Blockchain Expenditure</div>
+            <div class="sim-res-val" id="res-daily-gas">$1.00</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Annual Net After Gas Only</div>
+            <div class="sim-res-val accent" id="res-annual-net">$36,135</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Customer Savings vs Individual Base TXs</div>
+            <div class="sim-res-val" id="res-cust-save">$265.43 / day</div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--text-faint); margin:14px 0 0; line-height:1.6;">Illustrative scenario only. Excludes infrastructure, verification, compliance, custody, customer acquisition, and operating overhead. Assumes selected batch capacity is qualified and active in production. Baseline individual transfer comparison uses fork-measured Base USDC transfer cost ($0.0003654/tx).</p>
+      </div>
+
+      <div style="margin-top:28px;">
+        <h3 style="margin-bottom:8px;">Full Lifecycle Unit Economics (Beyond Blockchain Gas)</h3>
+        <p style="max-width:840px; color:var(--text-soft); font-size:14px; line-height:1.7;">Profitability is not inferred from gas savings alone. The table below distinguishes <strong>Gross Service Revenue</strong>, <strong>Distributed Proceeds</strong> (<code>30%</code> worker / <code>3.5%</code> restricted reserve / <code>66.5%</code> EDT treasuries), <strong>Full Lifecycle Costs</strong> (API ingestion, Merkle &amp; Ed25519 verification, PostgreSQL storage, receipt &amp; CSV reconciliation, shared/dedicated cloud hosting, Stripe vs. USDC billing rail, and on-chain gas), and <strong>EDT Retained Operating Contribution</strong>.</p>
+        <div class="table-scroll">
+          <table class="saas-table">
+            <thead>
+              <tr>
+                <th>Daily Volume</th>
+                <th>Tariff / Ob</th>
+                <th>Billing / Infra</th>
+                <th>Gross Revenue / mo</th>
+                <th>Worker + Reserve (33.5%)</th>
+                <th>EDT Treasuries (66.5%)</th>
+                <th>Full Lifecycle Cost / mo</th>
+                <th>EDT Net Contribution / mo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>10,000 / day</td>
+                <td>$0.00010</td>
+                <td>Direct USDC / Shared</td>
+                <td>$30.00</td>
+                <td>$10.05</td>
+                <td>$19.95</td>
+                <td>$19.17 ($0.0000639/ob)</td>
+                <td><strong>+$0.78</strong></td>
+              </tr>
+              <tr>
+                <td>100,000 / day</td>
+                <td>$0.00010</td>
+                <td>Direct USDC / Shared</td>
+                <td>$300.00</td>
+                <td>$100.50</td>
+                <td>$199.50</td>
+                <td>$21.35 ($0.0000071/ob)</td>
+                <td><strong>+$178.15</strong></td>
+              </tr>
+              <tr>
+                <td>100,000 / day</td>
+                <td>$0.00010</td>
+                <td>Stripe Card / Dedicated</td>
+                <td>$300.00</td>
+                <td>$100.50</td>
+                <td>$199.50</td>
+                <td>$85.52 ($0.0000285/ob)</td>
+                <td><strong>+$113.98</strong></td>
+              </tr>
+              <tr class="exg-row">
+                <td>1,000,000 / day</td>
+                <td>$0.00010</td>
+                <td>Direct USDC / Shared</td>
+                <td>$3,000.00</td>
+                <td>$1,005.00</td>
+                <td>$1,995.00</td>
+                <td>$59.41 ($0.0000020/ob)</td>
+                <td><strong>+$1,935.59</strong></td>
+              </tr>
+              <tr>
+                <td>10,000,000 / day</td>
+                <td>$0.00002</td>
+                <td>Direct USDC / Dedicated</td>
+                <td>$6,000.00</td>
+                <td>$2,010.00</td>
+                <td>$3,990.00</td>
+                <td>$426.46 ($0.0000014/ob)</td>
+                <td><strong>+$3,563.54</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARGET CUSTOMERS & SDK -->
+    <section style="margin-bottom:3.5rem;">
+      <div class="section-label">Who Uses ExergyNet Settlement-as-a-Service</div>
+      <h2>Built for High-Frequency Machine Economies</h2>
+      <div class="card-grid" style="margin-bottom:24px;">
+        <div class="card"><h4>Coinbase / x402 Ecosystem</h4><p>Aggregate metered agent-to-API HTTP 402 events into cryptographic Merkle batches with sub-cent fee economics.</p></div>
+        <div class="card"><h4>AI Inference Providers</h4><p>Clear per-request, per-token, and tool-call billing obligations across multi-model routing without per-call gas.</p></div>
+        <div class="card"><h4>DePIN &amp; GPU Marketplaces</h4><p>Aggregate worker compensation and compute resource clearing with auditable provenance hashes and CSV exports.</p></div>
+        <div class="card"><h4>IoT, Gaming &amp; Data APIs</h4><p>Settle microscopic sensor purchases, per-record data queries, and in-game economic events at machine frequency.</p></div>
+      </div>
+
+      <div class="code-snippet">
+<pre style="margin:0;"><code>from exergynet import ExergyNetClient
+
+with ExergyNetClient(api_key="sk-exergy-...") as client:
+    batch = client.settlement_ingest(
+        idempotency_key="depin-epoch-2026-12-08-001",
+        tariff_id="saas_per_ob_v1",
+        obligations=[
+            {
+                "external_obligation_id": "x402-call-90412",
+                "source_platform": "x402",
+                "subject_ref": "agent-alpha",
+                "counterparty_ref": "inference-router",
+                "gross_value_micro": 50000,
+            }
+        ],
+    )
+    receipt = client.settlement_receipt(batch.obligations[0]["id"])
+    assert receipt.receipt["merkle_verified"] is True</code></pre>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE BOUNDARY & CTA -->
+    <section style="margin-bottom:3rem; padding:24px; border:1px solid var(--border-mid); border-radius:var(--radius-lg); background:var(--bg-card);">
+      <div class="section-label">Custody &amp; Regulatory Boundary</div>
+      <h3>Fee-Only Aggregation Live &middot; Third-Party Principal Custody Gated</h3>
+      <p style="font-size:14px; color:var(--text-soft); line-height:1.7; margin-bottom:14px;">ExergyNet currently operates external Settlement-as-a-Service in <strong>governed fee-only aggregation and receipt-issuance mode</strong> (<code>FEE_ONLY_AGGREGATION</code>), funded strictly from tenant-prepaid balances or sandbox evaluation. Third-party custodial transmission of customer principal funds to arbitrary external payees remains disabled by default until applicable money-transmitter, custody, and jurisdictional compliance requirements are cleared.</p>
+      <div class="btn-row">
+        <a href="https://portal.exergynet.org/?mode=register&amp;src=website&amp;page=settlement" target="_blank" rel="noopener" class="btn btn-primary">Register &amp; Get API Key &rarr;</a>
+        <a href="mailto:partnerships@exergynet.org?subject=ExergyNet%20Settlement-as-a-Service%20Enterprise%20Inquiry" class="btn btn-secondary">Contact Partnerships (EDT INC)</a>
+        <a href="api-integration.html#settlement-saas" class="btn btn-ghost">View Settlement API Docs</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
+<script>
+(function () {
+  var volEl = document.getElementById("sim-daily-obs");
+  var feeEl = document.getElementById("sim-fee-ob");
+  var batchEl = document.getElementById("sim-batch-cap");
+  var costEl = document.getElementById("sim-chain-cost");
+  var presetBtns = document.querySelectorAll(".sim-preset-btn");
+
+  function fmtMoney(v, decimals) {
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+
+  function recalc() {
+    var vol = Math.max(1000, Number(volEl.value) || 0);
+    var fee = Math.max(0, Number(feeEl.value) || 0);
+    var batchCap = Math.max(1, Number(batchEl.value) || 10000);
+    var batchCost = Math.max(0, Number(costEl.value) || 0);
+
+    var dailyRev = vol * fee;
+    var annualRev = dailyRev * 365;
+    var dailyBatches = Math.ceil(vol / batchCap);
+    var dailyGas = dailyBatches * batchCost;
+    var annualNet = annualRev - (dailyGas * 365);
+    var indivBaseCost = vol * 0.00036543;
+    var custSavings = indivBaseCost - (dailyRev + dailyGas);
+
+    document.getElementById("res-daily-rev").textContent = fmtMoney(dailyRev, dailyRev >= 1000 ? 0 : 2);
+    document.getElementById("res-annual-rev").textContent = fmtMoney(annualRev, 0);
+    document.getElementById("res-daily-batches").textContent = dailyBatches.toLocaleString("en-US");
+    document.getElementById("res-daily-gas").textContent = fmtMoney(dailyGas, 2);
+    document.getElementById("res-annual-net").textContent = fmtMoney(annualNet, 0);
+    document.getElementById("res-cust-save").textContent = fmtMoney(custSavings, 2) + " / day";
+  }
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      presetBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      volEl.value = btn.getAttribute("data-vol");
+      recalc();
+    });
+  });
+  [volEl, feeEl, batchEl, costEl].forEach(function (el) {
+    el.addEventListener("input", recalc);
+    el.addEventListener("change", recalc);
+  });
+  recalc();
+})();
+</script>
+</body>
+</html>
