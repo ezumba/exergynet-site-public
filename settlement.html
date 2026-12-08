@@ -316,8 +316,8 @@
 
       <div class="card-grid" style="margin-bottom:24px;">
         <div class="card accent-border">
-          <h4>1. Per-Obligation Processing</h4>
-          <p><strong>$0.0001</strong> per obligation (&lt;100K), tiered to <strong>$0.00005</strong> (100K+) and <strong>$0.00002</strong> (1M+). Captures revenue even on sub-cent machine events.</p>
+          <h4>1. Per-Obligation Processing (Progressive Daily)</h4>
+          <p><strong>$0.00010</strong> per obligation (first 100K/day), <strong>$0.00005</strong> (100K&ndash;1M/day), and <strong>$0.00002</strong> (&gt;1M/day). Captures revenue on sub-cent events without tier cliffs.</p>
         </div>
         <div class="card blue-border">
           <h4>2. Value-Based Settlement</h4>
@@ -325,7 +325,7 @@
         </div>
         <div class="card">
           <h4>3. Enterprise Infrastructure</h4>
-          <p><strong>$499/mo</strong> platform fee including 5M obligations + <strong>$0.00005</strong> volume-tiered overage, custom SLA, and CSV/JSON ledger export.</p>
+          <p><strong>$499/mo</strong> platform fee including 5M obligations + progressive overage (<strong>$0.00005</strong> / <strong>$0.00003</strong> / <strong>$0.000015</strong>), custom SLA, and CSV/JSON ledger export.</p>
         </div>
       </div>
 
@@ -344,7 +344,14 @@
             <input id="sim-daily-obs" type="number" min="1000" step="1000" value="1000000">
           </div>
           <div class="sim-field">
-            <label for="sim-fee-ob">Fee per Obligation ($ USD)</label>
+            <label for="sim-tariff-mode">Tariff Schedule</label>
+            <select id="sim-tariff-mode">
+              <option value="progressive" selected>Progressive Daily Tiers ($0.0001 &rarr; $0.00005 &rarr; $0.00002)</option>
+              <option value="flat">Custom Flat Fee per Obligation</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="sim-fee-ob">Custom Flat Fee ($ USD, if Flat)</label>
             <input id="sim-fee-ob" type="number" min="0.00001" max="0.01" step="0.00001" value="0.0001">
           </div>
           <div class="sim-field">
@@ -364,12 +371,16 @@
 
         <div class="sim-results">
           <div class="sim-res-card">
-            <div class="saas-stat-label">Daily Service Revenue</div>
-            <div class="sim-res-val accent" id="res-daily-rev">$100.00</div>
+            <div class="saas-stat-label">Daily Gross Service Revenue</div>
+            <div class="sim-res-val accent" id="res-daily-rev">$55.00</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Blended Rate / Obligation</div>
+            <div class="sim-res-val" id="res-blended-rate">$0.000055</div>
           </div>
           <div class="sim-res-card">
             <div class="saas-stat-label">Annual Gross Service Revenue</div>
-            <div class="sim-res-val accent" id="res-annual-rev">$36,500</div>
+            <div class="sim-res-val accent" id="res-annual-rev">$20,075</div>
           </div>
           <div class="sim-res-card">
             <div class="saas-stat-label">Daily Settlement Batches</div>
@@ -380,84 +391,80 @@
             <div class="sim-res-val" id="res-daily-gas">$1.00</div>
           </div>
           <div class="sim-res-card">
-            <div class="saas-stat-label">Annual Net After Gas Only</div>
-            <div class="sim-res-val accent" id="res-annual-net">$36,135</div>
-          </div>
-          <div class="sim-res-card">
             <div class="saas-stat-label">Customer Savings vs Individual Base TXs</div>
-            <div class="sim-res-val" id="res-cust-save">$265.43 / day</div>
+            <div class="sim-res-val" id="res-cust-save">$309.43 / day</div>
           </div>
         </div>
-        <p style="font-size:12px; color:var(--text-faint); margin:14px 0 0; line-height:1.6;">Illustrative scenario only. Excludes infrastructure, verification, compliance, custody, customer acquisition, and operating overhead. Assumes selected batch capacity is qualified and active in production. Baseline individual transfer comparison uses fork-measured Base USDC transfer cost ($0.0003654/tx).</p>
+        <p style="font-size:12px; color:var(--text-faint); margin:14px 0 0; line-height:1.6;">Illustrative scenario reconciled to <code>saas_per_ob_v1</code> progressive daily brackets (<code>$0.00010</code> first 100K/day, <code>$0.00005</code> 100K&ndash;1M/day, <code>$0.00002</code> &gt;1M/day). Excludes non-gas hosting, storage, billing, and compliance overhead; see full lifecycle unit economics below. Baseline individual transfer comparison uses fork-measured Base USDC transfer cost ($0.0003654/tx).</p>
       </div>
 
       <div style="margin-top:28px;">
-        <h3 style="margin-bottom:8px;">Full Lifecycle Unit Economics (Beyond Blockchain Gas)</h3>
-        <p style="max-width:840px; color:var(--text-soft); font-size:14px; line-height:1.7;">Profitability is not inferred from gas savings alone. The table below distinguishes <strong>Gross Service Revenue</strong>, <strong>Distributed Proceeds</strong> (<code>30%</code> worker / <code>3.5%</code> restricted reserve / <code>66.5%</code> EDT treasuries), <strong>Full Lifecycle Costs</strong> (API ingestion, Merkle &amp; Ed25519 verification, PostgreSQL storage, receipt &amp; CSV reconciliation, shared/dedicated cloud hosting, Stripe vs. USDC billing rail, and on-chain gas), and <strong>EDT Retained Operating Contribution</strong>.</p>
+        <h3 style="margin-bottom:8px;">Full Lifecycle Unit Economics (Marginal vs. Fully Allocated Costs)</h3>
+        <p style="max-width:840px; color:var(--text-soft); font-size:14px; line-height:1.7;">Profitability is not inferred from gas savings alone. The table below reconciles the progressive <code>saas_per_ob_v1</code> tariff against measured lifecycle costs across <strong>Gross Service Revenue</strong>, <strong>Distributed Proceeds</strong> (<code>30%</code> worker / <code>3.5%</code> restricted reserve / <code>66.5%</code> EDT treasuries), <strong>Marginal Processing Cost</strong> (ingestion/Merkle/Ed25519 CPU + 12-mo storage + gas + payment rail), <strong>Fully Allocated Cost</strong> (marginal + shared/dedicated cloud hosting), and <strong>EDT Net Operating Contribution</strong>.</p>
         <div class="table-scroll">
           <table class="saas-table">
             <thead>
               <tr>
                 <th>Daily Volume</th>
-                <th>Tariff / Ob</th>
+                <th>Blended Rate</th>
                 <th>Billing / Infra</th>
                 <th>Gross Revenue / mo</th>
-                <th>Worker + Reserve (33.5%)</th>
                 <th>EDT Treasuries (66.5%)</th>
-                <th>Full Lifecycle Cost / mo</th>
+                <th>Marginal Cost / mo (per Ob)</th>
+                <th>Fully Allocated Cost / mo (per Ob)</th>
                 <th>EDT Net Contribution / mo</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>10,000 / day</td>
-                <td>$0.00010</td>
+                <td>$0.000100</td>
                 <td>Direct USDC / Shared</td>
                 <td>$30.00</td>
-                <td>$10.05</td>
                 <td>$19.95</td>
-                <td>$19.17 ($0.0000639/ob)</td>
+                <td>$2.04 ($0.0000068)</td>
+                <td>$19.17 ($0.0000639)</td>
                 <td><strong>+$0.78</strong></td>
               </tr>
               <tr>
                 <td>100,000 / day</td>
-                <td>$0.00010</td>
+                <td>$0.000100</td>
                 <td>Direct USDC / Shared</td>
                 <td>$300.00</td>
-                <td>$100.50</td>
                 <td>$199.50</td>
-                <td>$21.35 ($0.0000071/ob)</td>
+                <td>$4.23 ($0.0000014)</td>
+                <td>$21.35 ($0.0000071)</td>
                 <td><strong>+$178.15</strong></td>
               </tr>
               <tr>
                 <td>100,000 / day</td>
-                <td>$0.00010</td>
+                <td>$0.000100</td>
                 <td>Stripe Card / Dedicated</td>
                 <td>$300.00</td>
-                <td>$100.50</td>
                 <td>$199.50</td>
-                <td>$85.52 ($0.0000285/ob)</td>
+                <td>$14.73 ($0.0000049)</td>
+                <td>$85.52 ($0.0000285)</td>
                 <td><strong>+$113.98</strong></td>
               </tr>
               <tr class="exg-row">
                 <td>1,000,000 / day</td>
-                <td>$0.00010</td>
+                <td>$0.000055</td>
                 <td>Direct USDC / Shared</td>
-                <td>$3,000.00</td>
-                <td>$1,005.00</td>
-                <td>$1,995.00</td>
-                <td>$59.41 ($0.0000020/ob)</td>
-                <td><strong>+$1,935.59</strong></td>
+                <td>$1,650.00</td>
+                <td>$1,097.25</td>
+                <td>$42.28 ($0.0000014)</td>
+                <td>$59.41 ($0.0000020)</td>
+                <td><strong>+$1,037.84</strong></td>
               </tr>
               <tr>
                 <td>10,000,000 / day</td>
-                <td>$0.00002</td>
+                <td>$0.0000235</td>
                 <td>Direct USDC / Dedicated</td>
-                <td>$6,000.00</td>
-                <td>$2,010.00</td>
-                <td>$3,990.00</td>
-                <td>$426.46 ($0.0000014/ob)</td>
-                <td><strong>+$3,563.54</strong></td>
+                <td>$7,050.00</td>
+                <td>$4,688.25</td>
+                <td>$355.67 ($0.0000012)</td>
+                <td>$426.46 ($0.0000014)</td>
+                <td><strong>+$4,261.79</strong></td>
               </tr>
             </tbody>
           </table>
@@ -584,6 +591,7 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
 <script>
 (function () {
   var volEl = document.getElementById("sim-daily-obs");
+  var modeEl = document.getElementById("sim-tariff-mode");
   var feeEl = document.getElementById("sim-fee-ob");
   var batchEl = document.getElementById("sim-batch-cap");
   var costEl = document.getElementById("sim-chain-cost");
@@ -593,25 +601,34 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
     return "$" + v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
+  function progressiveDailyRevenue(vol) {
+    var n1 = Math.min(vol, 100000);
+    var n2 = Math.max(0, Math.min(vol, 1000000) - 100000);
+    var n3 = Math.max(0, vol - 1000000);
+    return n1 * 0.0001 + n2 * 0.00005 + n3 * 0.00002;
+  }
+
   function recalc() {
     var vol = Math.max(1000, Number(volEl.value) || 0);
-    var fee = Math.max(0, Number(feeEl.value) || 0);
+    var isProg = modeEl.value === "progressive";
+    feeEl.disabled = isProg;
+    var flatFee = Math.max(0, Number(feeEl.value) || 0);
     var batchCap = Math.max(1, Number(batchEl.value) || 10000);
     var batchCost = Math.max(0, Number(costEl.value) || 0);
 
-    var dailyRev = vol * fee;
+    var dailyRev = isProg ? progressiveDailyRevenue(vol) : (vol * flatFee);
+    var blended = dailyRev / vol;
     var annualRev = dailyRev * 365;
     var dailyBatches = Math.ceil(vol / batchCap);
     var dailyGas = dailyBatches * batchCost;
-    var annualNet = annualRev - (dailyGas * 365);
     var indivBaseCost = vol * 0.00036543;
     var custSavings = indivBaseCost - (dailyRev + dailyGas);
 
     document.getElementById("res-daily-rev").textContent = fmtMoney(dailyRev, dailyRev >= 1000 ? 0 : 2);
+    document.getElementById("res-blended-rate").textContent = "$" + blended.toFixed(6);
     document.getElementById("res-annual-rev").textContent = fmtMoney(annualRev, 0);
     document.getElementById("res-daily-batches").textContent = dailyBatches.toLocaleString("en-US");
     document.getElementById("res-daily-gas").textContent = fmtMoney(dailyGas, 2);
-    document.getElementById("res-annual-net").textContent = fmtMoney(annualNet, 0);
     document.getElementById("res-cust-save").textContent = fmtMoney(custSavings, 2) + " / day";
   }
 
@@ -623,7 +640,7 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
       recalc();
     });
   });
-  [volEl, feeEl, batchEl, costEl].forEach(function (el) {
+  [volEl, modeEl, feeEl, batchEl, costEl].forEach(function (el) {
     el.addEventListener("input", recalc);
     el.addEventListener("change", recalc);
   });
