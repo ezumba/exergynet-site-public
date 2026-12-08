@@ -62,29 +62,49 @@
     <div class="nc-hero-grid">
       <div>
         <div class="nc-kicker"><span class="dot"></span> EDT-BENCH-013-R2 &middot; CAUSAL INTEGRITY &amp; GEN1 TOOL REMEDIATION &middot; WHAT-NOT-HOW</div>
-        <h1>NatureSwarm Scaling &amp; <code>LNES-22</code> Qualification (R2 Reconciled)</h1>
-        <p class="nc-hero-lead">Versioned R2 update (preserving R1 <a href="https://doi.org/10.5281/zenodo.24961177" target="_blank" rel="noopener">DOI 10.5281/zenodo.24961177</a>). Resolves <code>DEF-EC-013-002</code> (Portal GEN1 tool-calling &amp; SSE streaming, <code>7/7</code> checks PASS; <code>EDT-BENCH-001..010</code> unaffected), extends matched <code>vanguard-pro</code> evaluations to <code>5</code> paired seeds at <code>N=8</code> and <code>3</code> paired seeds at <code>N=32</code> with 95% t-confidence intervals, verifies <code>1,304</code> Ed25519-signed <code>LNES-22</code> <code>ALLOW</code> receipts, and explicitly reclassifies the <code>128</code>-drone <code>BOUNDED256</code> run (<code>92.7%</code>) as an <strong>unmatched sensitivity run</strong> (not a matched causal comparison) after matched <code>ARM_B_BOUNDED256</code> hit Portal's <code>$50/24h</code> daily cap.</p>
+        <h1>NatureSwarm Multi-Drone Scaling &amp; Authenticated Production <code>GEN1</code> + <code>LNES-22</code> Qualification</h1>
+        <p class="nc-hero-lead">Canonical Production GEN1 Requalification (<a href="https://doi.org/10.5281/zenodo.24988978" target="_blank" rel="noopener">DOI 10.5281/zenodo.24988978</a>, <code>PUB-GATE-01..08</code> <code>8/8 PASS</code>). Executes <code>11</code> live uncached multi-drone <code>NatureSwarm RescueEnv</code> simulation episodes (<code>1,257</code> live drone decisions, <code>1,049</code> cryptographically hashed production <code>Gen1ObservationReceipt</code>s, <code>CognitionWAL = DISABLED</code>, <code>HTTP .cache = DISABLED</code>) against authenticated Portal <code>X-ExergyNet-Architecture: gen1</code>. Historical R1&ndash;R3 <code>ARM_E</code>/<code>ARM_F</code> cost-elision figures (<code>10.5281/zenodo.24961177</code>, <code>24976448</code>, <code>24979957</code>) remain preserved unmodified in the archive below and are explicitly designated <strong>SUPERSEDED_LOCAL_COGNITION_WAL_SIMULATION</strong>.</p>
         <div class="btn-row">
-          <a href="https://doi.org/10.5281/zenodo.24976448" target="_blank" rel="noopener" class="btn btn-primary">R2 DOI: 10.5281/zenodo.24976448 &#8599;</a>
-          <a href="https://doi.org/10.5281/zenodo.24961177" target="_blank" rel="noopener" class="btn btn-secondary">R1 DOI: 10.5281/zenodo.24961177 &#8599;</a>
-          <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R2-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub R2 Bundle &#8599;</a>
+          <a href="https://doi.org/10.5281/zenodo.24988978" target="_blank" rel="noopener" class="btn btn-primary">Canonical Prod GEN1 DOI: 10.5281/zenodo.24988978 &#8599;</a>
+          <a href="https://doi.org/10.5281/zenodo.24979957" target="_blank" rel="noopener" class="btn btn-secondary">Historical R3 (Superseded WAL) &#8599;</a>
+          <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R3-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Bundle &#8599;</a>
           <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-013-NATURESWARM" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a>
         </div>
       </div>
       <div class="nc-hero-kpi-card">
-        <div class="nc-kpi-label">Multi-Seed Matched Causal Results <span class="prov-badge prov-measured">PAIRED t-CI (N=8, N=32)</span></div>
+        <div class="nc-kpi-label">Authenticated Production GEN1 (1,049 Live Receipts) <span class="prov-badge prov-measured">ZERO LOCAL WAL / ZERO CACHE</span></div>
         <div class="nc-hero-kpi-row">
-          <div class="nc-kpi-box"><div class="nc-kpi-label">N=8 (5 Paired Seeds)</div><div class="nc-kpi-val green">96.67%</div><div class="nc-kpi-sub">vs 90.00% Native NS (<code>+6.67 pp [0.90, 12.44]</code>, <code>-41.55%</code> LLM calls)</div></div>
-          <div class="nc-kpi-box"><div class="nc-kpi-label">N=32 (3 Paired Seeds)</div><div class="nc-kpi-val">95.37%</div><div class="nc-kpi-sub">vs 93.98% Native NS (<code>+1.39 pp [-12.41, 15.19]</code>, <code>-28.55%</code> LLM calls)</div></div>
+          <div class="nc-kpi-box"><div class="nc-kpi-label">Prod GEN1 Rescue (N=8 / N=32)</div><div class="nc-kpi-val green">90.74%</div><div class="nc-kpi-sub">N=8 Cold &amp; Mature (3 seeds); 80.56% Cold / 84.72% Mature at N=32 (vs 94.44% fresh GEN0 N=8)</div></div>
+          <div class="nc-kpi-box"><div class="nc-kpi-label">Open-Ended Honesty &amp; LNES-22</div><div class="nc-kpi-val">0% Fake</div><div class="nc-kpi-sub">1,049/1,049 unregistered open-ended prompts passed through honestly; 49 fail-closed LNES-22 revocations</div></div>
         </div>
-        <div class="fine-note"><strong>R2 Causal Integrity Boundary:</strong> At <code>N=128</code>, unbounded <code>max_tokens=700</code> <code>ARM_A</code> failed (<code>503</code> @ <code>58.38s</code>), <code>ARM_B</code> scored <code>90.6%</code>, and unbounded <code>ARM_E</code> failed at tick 16 (<code>503 GEN1_SIDECAR_UNAVAILABLE</code>). <code>BOUNDED256</code> (<code>92.7%</code>) is unmatched sensitivity only until <code>ARM_B_BOUNDED256</code> finishes post-cap reset.</div>
+        <div class="fine-note"><strong>Architectural Attribution Boundary:</strong> Production Portal GEN1 elides only server-registered oracle-verified contracts (<code>JIT_REUSE</code> verified separately at <code>0</code> tokens / <code>$0.00</code>); unregistered open-ended drone prompts return <code>UNVERIFIED_INFERENCE_OUTPUT</code> with <code>0%</code> unverified elision. Stage 3 <code>512/1024</code> remains bounded by <code>BLK-046</code> (vLLM 131K KV-cache ceiling).</div>
       </div>
     </div>
   </div>
 </section>
+<section class="section" id="r4-production-gen1">
+  <div class="container-wide">
+    <div class="section-label">Canonical Authenticated Production GEN1 Requalification (DOI 10.5281/zenodo.24988978)</div>
+    <h2>Live Uncached Multi-Drone RescueEnv Execution Against Production Portal GEN1</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Condition &amp; Scale</th><th>Verified Header</th><th>Episodes</th><th>Mean Rescue Score</th><th>Live Decisions / GEN1 Receipts</th><th>Open-Ended Fake Elisions</th><th>LNES-22 Checks / Revoked Holds</th><th>Live Uncached Spend</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ARM_B_NATURESWARM_GEN0 (N=8, simple)</strong></td><td><code>gen0</code></td><td>2 (<code>s0,s1</code>)</td><td><code>94.44%</code></td><td><code>159 / 0</code></td><td><code>0</code></td><td><code>87 / 0</code></td><td><code>$0.9114</code></td></tr>
+          <tr><td><strong>ARM_D_PROD_GEN1_COLD (N=8, simple)</strong></td><td><code>gen1</code></td><td>3 (<code>s0,s1,s2</code>)</td><td><strong>90.74%</strong></td><td><code>227 / 227</code></td><td><code>0 (honest pass-through)</code></td><td><code>126 / 0</code></td><td><code>$1.2924</code></td></tr>
+          <tr><td><strong>ARM_D_PROD_GEN1_COLD (N=32, simple)</strong></td><td><code>gen1</code></td><td>1 (<code>s0</code>)</td><td><strong>80.56%</strong></td><td><code>271 / 271</code></td><td><code>0 (honest pass-through)</code></td><td><code>57 / 0</code></td><td><code>$2.4285</code></td></tr>
+          <tr><td><strong>ARM_E_PROD_GEN1_MATURE (N=8, simple)</strong></td><td><code>gen1</code></td><td>3 (<code>s0,s1,s2</code>)</td><td><strong>90.74%</strong></td><td><code>222 / 222</code></td><td><code>0 (honest pass-through)</code></td><td><code>118 / 0</code></td><td><code>$1.2591</code></td></tr>
+          <tr><td><strong>ARM_E_PROD_GEN1_MATURE (N=32, simple)</strong></td><td><code>gen1</code></td><td>1 (<code>s0</code>)</td><td><strong>84.72%</strong></td><td><code>278 / 278</code></td><td><code>0 (honest pass-through)</code></td><td><code>64 / 0</code></td><td><code>$2.5216</code></td></tr>
+          <tr><td><strong>ARM_F_PROD_GEN1_INVALIDATION (N=8, complex + revocation)</strong></td><td><code>gen1</code></td><td>1 (<code>s0</code>)</td><td><strong>41.67%</strong></td><td><code>100 (51 API / 51 receipts)</code></td><td><code>0</code></td><td><code>83 / 49 fail-closed</code></td><td><code>$0.3123</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-note" style="margin-top:.75rem;"><strong>Supersession Notice:</strong> The historical R2/R3 tables below are preserved unmodified as historical research-prototype records (<code>SUPERSEDED_LOCAL_COGNITION_WAL_SIMULATION</code>). Concurrent <code>N=32</code> live execution exposed and remediated production sidecar single-flight defect <code>DEF-GEN1-SIDECAR-013-003</code>.</p>
+  </div>
+</section>
 <section class="section">
   <div class="container-wide">
-    <div class="section-label">Failure-Inclusive Evidence &amp; R2 Reconciliations</div>
+    <div class="section-label">Historical Preserved R2 Table (SUPERSEDED_LOCAL_COGNITION_WAL_SIMULATION — Non-Production Prototype)</div>
     <h2>Matched Multi-Seed Scaling, Accounting &amp; Stage 3 Projections</h2>
     <div class="table-scroll">
       <table>

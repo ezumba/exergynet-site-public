@@ -133,9 +133,9 @@
 
     <div class="kpi-strip" aria-label="Headline research metrics across separate envelopes">
       <div class="kpi-cell">
-        <div class="kpi-value">80.80%</div>
-        <div class="kpi-label">Frontier LongMemEval-S accuracy</div>
-        <div class="kpi-scope">BENCH-005-PIQ (404/500, gemini-4-argon) &middot; +6.60 pp vs EverMemOS on 3.5-flash-lite</div>
+        <div class="kpi-value">79.00%</div>
+        <div class="kpi-label">Canonical VMN@2.1.2 LongMemEval-S</div>
+        <div class="kpi-scope">BENCH-005 (395/500, 3.8-flash, -74.81% tok) &middot; 73.20% vs 72.20% BM25 on 3.5-flash-lite</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-value">&minus;88.06%</div>
@@ -211,18 +211,18 @@
     <div class="pub-grid">
       <article class="pub-card accent-border">
         <div>
-          <div class="pub-meta"><span>EDT-BENCH-013-R2 (NATURESWARM)</span><span>DOI: 10.5281/zenodo.24976448</span>2026-12-08 &middot; CC BY 4.0 &middot; Causal Integrity &amp; GEN1 Tools</div>
-          <div class="pub-title">Causal Integrity, Multi-Seed Scaling &amp; GEN1 Tool-Calling Remediation (EDT-BENCH-013-R2)</div>
-          <div class="pub-abstract">Versioned R2 reconciliation preserving R1 (<code>10.5281/zenodo.24961177</code>). Resolves <code>DEF-EC-013-002</code> (GEN1 tool-calling &amp; SSE streaming, <code>7/7</code> checks PASS; <code>EDT-BENCH-001..010</code> unaffected), reports multi-seed paired 95% t-CIs at <code>N=8</code> (<code>n=5</code>, <code>+6.67 pp [0.90, 12.44]</code>, <code>-41.55%</code> calls) and <code>N=32</code> (<code>n=3</code>, <code>+1.39 pp [-12.41, 15.19]</code>, <code>-28.55%</code> calls), reclassifies <code>N=128 BOUNDED256</code> strictly as unmatched sensitivity after <code>ARM_B_BOUNDED256</code> hit Portal's <code>$50/24h</code> daily cap, verifies <code>1,304</code> Ed25519 <code>LNES-22</code> <code>ALLOW</code> receipts, and details Stage 3 multi-arm projections (<code>BLK-046</code> preserved).</div>
+          <div class="pub-meta"><span>EDT-BENCH-013 (PROD GEN1 REQUALIFIED)</span><span>DOI: 10.5281/zenodo.24988978</span>2026-12-08 &middot; CC BY 4.0 &middot; PUB-GATE-01..08 Verified</div>
+          <div class="pub-title">Authenticated Production GEN1 Multi-Drone NatureSwarm Scaling &amp; LNES-22 Qualification</div>
+          <div class="pub-abstract">Live uncached multi-drone <code>NatureSwarm RescueEnv</code> evaluation (<code>11</code> episodes, <code>1,257</code> drone decisions, <code>1,049</code> verified <code>Gen1ObservationReceipt</code>s, <code>CognitionWAL=DISABLED</code>, <code>.cache=DISABLED</code>) against authenticated Portal <code>X-ExergyNet-Architecture: gen1</code>: achieves <code>90.74%</code> rescue at <code>N=8</code> and <code>80.56% (Cold) / 84.72% (Mature)</code> at <code>N=32</code> with <code>0%</code> fake open-ended elision and <code>49</code> fail-closed <code>LNES-22</code> revocations. Historical R1&ndash;R3 local <code>CognitionWAL</code> simulation figures (<code>24961177</code>, <code>24976448</code>, <code>24979957</code>) remain preserved and designated <strong>SUPERSEDED_LOCAL_COGNITION_WAL_SIMULATION</strong>.</div>
           <div class="pub-links">
             <a href="research-edt-bench-013-natureswarm.html">Full Report &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24976448" target="_blank" rel="noopener">R2 DOI 10.5281/zenodo.24976448</a>
-            <a href="https://doi.org/10.5281/zenodo.24961177" target="_blank" rel="noopener">R1 DOI 10.5281/zenodo.24961177</a>
+            <a href="https://doi.org/10.5281/zenodo.24988978" target="_blank" rel="noopener">Canonical DOI 10.5281/zenodo.24988978</a>
+            <a href="https://doi.org/10.5281/zenodo.24979957" target="_blank" rel="noopener">Historical R3 (Superseded)</a>
             <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-013-NATURESWARM" target="_blank" rel="noopener">HF Dataset</a>
-            <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R2-2026" target="_blank" rel="noopener">GitHub R2</a>
+            <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R3-2026" target="_blank" rel="noopener">GitHub Bundle</a>
           </div>
         </div>
-        <span class="pub-badge badge-active">Published (R2)</span>
+        <span class="pub-badge badge-active">Requalified (Prod GEN1)</span>
       </article>
       <article class="pub-card accent-border">
         <div>
@@ -267,19 +267,19 @@
         </div>
         <span class="pub-badge badge-active">Published</span>
       </article>
-            <article class="pub-card accent-border">
+      <article class="pub-card accent-border">
         <div>
-          <div class="pub-meta"><span>EDT-BENCH-009 (AMAZON ERGO)</span><span>DOI: 10.5281/zenodo.24944380</span>2026-12-07 &middot; CC BY 4.0 &middot; Independent Comparative Study</div>
-          <div class="pub-title">Independent Comparative Evaluation of Amazon Ergo 1.0 with ExergyNet GEN0 and GEN1 Persistent Cognition</div>
-          <div class="pub-abstract">Matched evaluation of <code>us.amazon.ergo-1.0</code> across Native, GEN0, GEN1 Cold, and GEN1 Mature on LongMemEval-S (R2 <code>500Q</code> GEN0/GEN1 vs stratified <code>100Q</code> Native: <code>-97.27%</code> zero-cache input tokens, <code>15.48&times;</code> matched N=100 uncached $/correct reduction with <code>-26.0 pp</code> exact McNemar <code>p=2.56e-6</code> preserved; <code>30Q</code> pilot US-rate <code>1.33&times;</code> supersedes prelim <code>3.16&times;</code>), SkillLearnBench (<code>15/20</code> tasks, verification gate blocking <code>15</code> unverified transfers), SWE, and Persistent Cognition Lifecycle (<code>-91.7%</code> calls, <code>230.5&times;</code> state-fulfillment speedup).</div>
+          <div class="pub-meta"><span>EDT-BENCH-009-R3 (AMAZON ERGO)</span><span>DOI: 10.5281/zenodo.24988960</span>2026-12-08 &middot; CC BY 4.0 &middot; Canonical GEN0 Requalification</div>
+          <div class="pub-title">Independent Comparative Evaluation of Amazon Ergo 1.0 with Canonical ExergyNet GEN0</div>
+          <div class="pub-abstract">Canonical R3 disjoint held-out <code>30Q</code> evaluation of <code>us.amazon.ergo-1.0</code> with unmodified <code>@lnes/vanguard-memory-node@2.1.2</code> (<code>k=20</code>) and blinded official LongMemEval rubric judging: Native Ergo <code>83.33% (25/30, $4.5554)</code> vs Canonical <strong>GEN0</strong> <code>73.33% (22/30, $0.1920; -96.81% input+cache tokens, -95.79% spend, 20.88&times; lower $/correct; exact McNemar p=0.4531 / asymp. p=0.5078)</code>. <strong>GEN0, not GEN1</strong> (<code>Ergo</code> GEN1 route restricted <code>HTTP 403</code>). Historical Pilot v1 (<code>24944380</code>) and R2 100Q designated <strong>SUPERSEDED</strong>.</div>
           <div class="pub-links">
             <a href="research-edt-bench-009-ergo.html">Full Report &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24944380" target="_blank" rel="noopener">DOI 10.5281/zenodo.24944380</a>
+            <a href="https://doi.org/10.5281/zenodo.24988960" target="_blank" rel="noopener">Canonical DOI 10.5281/zenodo.24988960</a>
             <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-009-ERGO" target="_blank" rel="noopener">HF Dataset</a>
             <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/ERGO-COMPARATIVE-009-2026" target="_blank" rel="noopener">GitHub Report</a>
           </div>
         </div>
-        <span class="pub-badge badge-active">Published</span>
+        <span class="pub-badge badge-active">Requalified (R3)</span>
       </article>
       <article class="pub-card accent-border">
         <div>
@@ -297,17 +297,17 @@
       </article>
       <article class="pub-card accent-border">
         <div>
-          <div class="pub-meta"><span>PCQ COMPETITIVE &amp; INDUSTRY</span><span>DOI: 10.5281/zenodo.24901528</span>2026-12-06 &middot; CC BY 4.0 (Comm.-Cleared)</div>
-          <div class="pub-title">Competitive Cognitive Architecture Evaluation: Why Semantic Caching Fails Under Parametric and Dependency Shift</div>
-          <div class="pub-abstract">10-run Competitive evaluation (<code>2,400</code> evals): GEN1 <code>100.0%</code> vs EDT Ref. Exec. Skill Comp. (<code>93.33%</code>, <code>25/40</code> dep mutation), vLLM Prefix (<code>92.50%</code>), and Neural SemCache (<code>27.50%</code>/<code>29.17%</code>). Commercial-cleared Industry <code>ORIG 270</code> parity (<code>23.70%</code>) vs <code>PCQ-ADAPT 150</code> (<code>90.67%</code>); <code>LoCoMo CC BY-NC 4.0</code> segregated; <code>SkillCraft</code> excluded.</div>
+          <div class="pub-meta"><span>PCQ COMPETITIVE &amp; INDUSTRY (REQUALIFIED)</span><span>DOI: 10.5281/zenodo.24988970</span>2026-12-08 &middot; CC BY 4.0 (Comm.-Cleared)</div>
+          <div class="pub-title">Competitive Cognitive Architecture Evaluation &amp; Matched Turn-Level VMN@2.1.2 Requalification</div>
+          <div class="pub-abstract">Competitive verifiable contracts (<code>220/220 = 100.0%</code> GEN1 vs <code>25/40</code> dep mutation Exec. Skill Comp. &amp; <code>20.91%</code> SemCache); blinded unstructured rubric rescoring corrects SemCache from vacuous <code>20/20</code> auto-pass to <code>4/20 (20.0%)</code> vs GEN1 Cold <code>16/20 (80.0%)</code>. Commercial-eligible MIT <code>IND_03</code> (<code>N=105</code>) Canonical <code>VMN@2.1.2</code> <code>60.00%</code> vs Matched Turn-BM25 <code>61.90%</code> (<code>p=0.8238</code> NS parity, <code>-50.23%</code> tokens); segregated <code>LoCoMo CC BY-NC 4.0</code> (<code>32.00%</code> vs <code>32.00%</code>) excluded from commercial claims.</div>
           <div class="pub-links">
             <a href="research-edt-bench-007-competitive.html">Full Report &rarr;</a>
-            <a href="https://doi.org/10.5281/zenodo.24901528" target="_blank" rel="noopener">DOI 10.5281/zenodo.24901528</a>
+            <a href="https://doi.org/10.5281/zenodo.24988970" target="_blank" rel="noopener">Canonical DOI 10.5281/zenodo.24988970</a>
             <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-007-PCQ-COMPETITIVE" target="_blank" rel="noopener">HF Dataset</a>
-            <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/GEN1-COMPETITIVE-2026" target="_blank" rel="noopener">GitHub PDF</a>
+            <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/GEN1-COMPETITIVE-2026" target="_blank" rel="noopener">GitHub Bundle</a>
           </div>
         </div>
-        <span class="pub-badge badge-active">Published</span>
+        <span class="pub-badge badge-active">Requalified</span>
       </article>
       <article class="pub-card accent-border">
         <div>
@@ -339,17 +339,17 @@
       <article class="pub-card accent-border">
         <div>
           <div class="pub-meta">
-            <span>EDT-BENCH-005-PIQ</span>
+            <span>EDT-BENCH-005-PIQ (CANONICAL VMN@2.1.2)</span>
             <span>EPIES-001-v1.1-RC1</span>
-            <span>DOI: 10.5281/zenodo.24763046</span>
-            2026-12-02 &middot; EDT INC &middot; CC BY 4.0 / Apache-2.0 &middot; LongMemEval-S (n=500) + Auxiliary Domains
+            <span>DOI: 10.5281/zenodo.24988963</span>
+            2026-12-08 &middot; EDT INC &middot; CC BY 4.0 / Apache-2.0 &middot; LongMemEval-S (n=500)
           </div>
-          <div class="pub-title">ExergyNet Persistent Intelligence: Competitive Memory Architecture Evaluation and EPIES-001 Candidate Standard</div>
-          <div class="pub-abstract">Evaluation (<em>under matched-prompt &amp; RC-version containment</em>) comparing unreleased ExergyNet <code>xLMP RC v2</code> against conventional baselines and self-hosted open-source memory architectures (<code>EverMemOS OSS</code>, <code>Hindsight OSS</code>, and bounded <code>MemOS</code>/<code>Mem0</code>/<code>Graphiti</code> subsets), paired with the hardened <code>EPIES-001-v1.1-RC1</code> open standard and validator (<code>20/20</code> tests PASS). Frontier accuracy: <code>80.80%</code> (<code>gemini-4-argon</code>), <code>78.80%</code> (<code>gemini-3.8-flash</code>; <code>-81.92%</code> prompt tokens &amp; <code>5.05&times;</code> correct/$ vs BM25; <code>-1.80 pp</code> acc delta, non-inferiority at <code>-3.00 pp</code> not established), <code>67.80%</code> (<code>gemini-3.5-flash-lite</code> vs <code>61.20%</code> EverMemOS OSS, <code>+6.60 pp</code>, McNemar <code>p=0.00683</code>, Holm <code>p=0.04781</code>). Unfavorable secondary domains (<code>LoCoMo</code>, <code>LongMemEval-V2</code>) and 8-component lifecycle costs disclosed in full.</div>
+          <div class="pub-title">ExergyNet Persistent Intelligence: Canonical VMN@2.1.2 Matched 500Q Evaluation and EPIES-001 Standard</div>
+          <div class="pub-abstract">Full 500Q LongMemEval-S execution with unmodified canonical <code>@lnes/vanguard-memory-node@2.1.2</code> (<code>top_k=20</code>), identical governed prompts, and cross-model blinded official LongMemEval judges: <code>79.00%</code> vs Matched BM25 <code>83.40%</code> on <code>gemini-3.8-flash</code> (<code>-4.40 pp</code> <code>p=0.0214</code>, <code>-74.81%</code> tokens, <code>3.56&times;</code> $/correct) and <code>73.20%</code> vs Matched BM25 <code>72.20%</code> on <code>gemini-3.5-flash-lite</code> (<code>+1.00 pp</code> <code>p=0.6908</code> NS parity, <code>3.76&times;</code> $/correct), outperforming historical candidate <code>xLMP RC v2</code> (<code>24763046</code>, designated <strong>SUPERSEDED_CANDIDATE_RC_ADAPTER</strong>) on both models.</div>
           <div class="pub-links">
             <a href="research-edt-bench-005-piq.html">Full Report &amp; Leaderboards &rarr;</a>
             <a href="epies.html">EPIES-001 Methodology</a>
-            <a href="https://doi.org/10.5281/zenodo.24763046" target="_blank" rel="noopener">DOI 10.5281/zenodo.24763046</a>
+            <a href="https://doi.org/10.5281/zenodo.24988963" target="_blank" rel="noopener">Canonical DOI 10.5281/zenodo.24988963</a>
             <a href="epies-001-onboarding.html">Onboarding &amp; CLI &rarr;</a>
             <a href="https://github.com/ezumba/exergynet-research/releases/tag/epies-001-v1.1-rc1" target="_blank" rel="noopener">GitHub Release</a>
             <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EPIES-001-EDT-BENCH-005-PIQ" target="_blank" rel="noopener">HF Dataset</a>
