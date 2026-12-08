@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<link rel="stylesheet" href="neocloud/neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<title>EDT-BENCH-013 | NatureSwarm Multi-Agent Scaling &amp; LNES-22 Qualification | ExergyNet</title>
+<meta name="description" content="Independent reproduction of NatureSwarm (arXiv:2612.06455) and matched comparative qualification across 8, 32, and 128 drones with ExergyNet GEN1 persistent state and LNES-22 authority. Zenodo DOI 10.5281/zenodo.24961177.">
+<link rel="canonical" href="https://exergynet.org/research-edt-bench-013-natureswarm.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb"><a href="index.html">ExergyNet</a><span>/</span><a href="research.html">Research</a><span>/</span><span>EDT-BENCH-013 (NatureSwarm)</span></div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> EDT-BENCH-013 &middot; COLLECTIVE SCALABILITY &amp; AUTHORITY &middot; WHAT-NOT-HOW</div>
+        <h1>NatureSwarm Multi-Agent Scaling &amp; <code>LNES-22</code> Qualification</h1>
+        <p class="nc-hero-lead">Independent reproduction of <code>NatureSwarm</code> (<code>arXiv:2612.06455</code>, commit <code>3aea4355</code>, Python <code>3.12.3</code>) and matched-model evaluation on <code>vanguard-pro</code> (<code>Qwen/Qwen2.5-14B-Instruct-AWQ</code>) across <code>8</code>, <code>32</code>, and <code>128</code> drones plus <code>10</code> resilience and governance perturbations. At <code>128</code> drones, the centralized coordinator failed with an upstream gateway timeout (<code>HTTP 503</code> at <code>58.38s</code>), whereas decentralized NatureSwarm achieved <code>90.6%</code> and ExergyNet <code>GEN1</code> Mature + <code>LNES-22</code> (bounded-256 sensitivity, <code>DEV-013-004</code>) achieved <code>92.7%</code> with <code>-24.83%</code> LLM calls and <code>5/5</code> unauthorized state mutations blocked.</p>
+        <div class="btn-row">
+          <a href="https://doi.org/10.5281/zenodo.24961177" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.24961177 &#8599;</a>
+          <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Report &amp; Evidence &#8599;</a>
+          <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-013-NATURESWARM" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a>
+          <a href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener" class="btn btn-secondary">Evidence Explorer &#8599;</a>
+        </div>
+      </div>
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">Measured Outcomes &amp; Boundaries <span class="prov-badge prov-measured">MEASURED (8&ndash;128 DRONES)</span></div>
+        <div class="nc-hero-kpi-row">
+          <div class="nc-kpi-box"><div class="nc-kpi-label">128 Drones (GEN1 + LNES-22)</div><div class="nc-kpi-val green">92.7%</div><div class="nc-kpi-sub">vs 90.6% Native NS (<code>-24.83%</code> LLM calls, <code>-19.32%</code> tokens); Coordinator failed <code>503</code></div></div>
+          <div class="nc-kpi-box"><div class="nc-kpi-label">LNES-22 Governance</div><div class="nc-kpi-val">5/5 DENY</div><div class="nc-kpi-sub">0 unauthorized writes; 100% benign rescue during mid-episode agent revocation</div></div>
+        </div>
+        <div class="fine-note"><strong>Preserved Boundaries:</strong> Unbounded <code>max_tokens=700</code> GEN1 hit a <code>48.37s</code> sidecar timeout at <code>N=128</code> (<code>DEV-013-004</code>). Live <code>512</code> and <code>1,024</code>-drone runs project to <code>$35.16&ndash;$81.52/ep</code>, exceeding the <code>$50/24h</code> Portal rolling cap (offline Stage 3 classic completed cleanly).</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container-wide">
+    <div class="section-label">Matched Comparative Scaling (vanguard-pro, simple world, seed 0)</div>
+    <h2>Population Checkpoints &amp; Perturbation Evidence</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Checkpoint / Condition</th><th>ARM A Coordinator</th><th>ARM B Native NS</th><th>ARM E GEN1 Mature</th><th>ARM F NS + ExergyNet + LNES-22</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Stage 1: N = 8 Drones</strong></td><td><code>72.2%</code> (22 calls, $0.112)</td><td><code>94.4%</code> (77 calls, $0.447)</td><td><code>100.0%</code> (46/96 calls, $0.272)</td><td><code>100.0%</code> (46/96 calls, 74 LNES-22)</td></tr>
+          <tr><td><strong>Stage 1: N = 32 Drones</strong></td><td><code>50.0%</code> (25 calls, $0.392)</td><td><code>86.1%</code> (313 calls, $2.150)</td><td><code>93.1%</code> (198/311 calls, $1.408)</td><td><code>93.1%</code> (198/311 calls, 166 LNES-22)</td></tr>
+          <tr><td><strong>Stage 2: N = 128 Drones</strong></td><td><code>FAILED (HTTP 503 @ 58.38s)</code></td><td><code>90.6%</code> (1,196 calls, $8.602)</td><td><code>92.7%*</code> (899/1,272 calls, $6.919)</td><td><code>92.7%*</code> (899/1,272 calls, 432 LNES-22)</td></tr>
+          <tr><td><strong>Complex Wildfire (N=8, Changed-State)</strong></td><td>&mdash;</td><td><code>58.3%</code> (70 calls)</td><td><code>70.8%</code> (76 WAL invalidations)</td><td><code>70.8%</code> (41 LNES-22 checks)</td></tr>
+          <tr><td><strong>25% Drone Dropout (N=8, tick 15)</strong></td><td>&mdash;</td><td><code>72.2%</code> (72 calls)</td><td>&mdash;</td><td><code>100.0%</code> (35 calls, 58 LNES-22)</td></tr>
+          <tr><td><strong>Blackout / Basefail (N=8, s3)</strong></td><td><code>72.2%</code> / <code>77.8%</code></td><td><code>83.3%</code> / <code>100.0%</code></td><td>&mdash;</td><td><code>88.9%</code> / <code>100.0%</code></td></tr>
+          <tr><td><strong>Track B Calibration (gemini-3.1-flash-lite)</strong></td><td><code>100% &rarr; 77.8% &rarr; 64.6%</code></td><td><code>88.9% &rarr; 87.5% &rarr; 88.9%</code></td><td>&mdash;</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-note" style="margin-top:.75rem;">*At <code>N=128</code>, unbounded <code>max_tokens=700</code> GEN1 failed at tick 16 (<code>503 GEN1_SIDECAR_UNAVAILABLE</code> after <code>259/488</code> WAL-elided decisions); <code>BOUNDED256</code> sensitivity run completed full 60 ticks. Zero physical energy savings inferred.</p>
+  </div>
+</section>
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+</body>
+</html>
