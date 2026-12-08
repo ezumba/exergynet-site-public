@@ -140,12 +140,12 @@
 
     <div class="bench-grid">
       <article class="bench-card accent-border">
-        <h3>EDT-BENCH-013-NATURESWARM: Multi-Agent Scaling &amp; LNES-22 Authority (8&ndash;128 Drones)</h3>
-        <p>Matched-model <code>vanguard-pro</code> comparison against <code>NatureSwarm</code> (<code>arXiv:2612.06455</code>): centralized coordinator failed at <code>128</code> drones (<code>HTTP 503 @ 58.38s</code>), decentralized NatureSwarm scored <strong>90.6%</strong> (<code>1,196</code> calls), and ExergyNet <code>GEN1</code>-labeled Mature + <code>LNES-22</code> (bounded-256 sensitivity, <code>DEV-013-004</code>; <em>under containment: local policy/cache replay rather than live production GEN1 elision; unbounded 128-drone GEN1 returned HTTP 503</em>) scored <strong>92.7%</strong>, <strong>&minus;19.32% tokens</strong>, <strong>5/5 unauthorized state mutations blocked</strong>, and <strong>100.0%</strong> benign rescue under mid-episode capability revocation. <a href="research-edt-bench-013-natureswarm.html">Full report &rarr;</a> &middot; <a href="https://doi.org/10.5281/zenodo.24961177" target="_blank" rel="noopener">DOI 10.5281/zenodo.24961177</a></p>
+        <h3>EDT-BENCH-013-R2: NatureSwarm Scaling, Multi-Seed CIs &amp; LNES-22 Authority</h3>
+        <p>Matched <code>vanguard-pro</code> multi-seed scaling: at <code>N=8</code> (<code>n=5</code> seeds), ExergyNet <code>GEN1</code> Mature + <code>LNES-22</code> scored <strong>96.67%</strong> vs <strong>90.00%</strong> Native NS (<code>+6.67 pp [0.90, 12.44]</code>, <strong>&minus;41.55% LLM calls</strong>); at <code>N=32</code> (<code>n=3</code>), <strong>95.37%</strong> vs <strong>93.98%</strong> (<code>+1.39 pp [-12.41, 15.19]</code>, <strong>&minus;28.55% calls</strong>); at <code>N=128</code> unbounded, Coordinator failed (<code>503 @ 58.38s</code>), Native NS scored <strong>90.63%</strong>, and unbounded <code>GEN1</code> failed at tick 16 (<code>503</code>). The <code>N=128 BOUNDED256</code> run (<strong>92.71%</strong>) is strictly classified as an <strong>unmatched sensitivity run</strong> after matched <code>ARM_B_BOUNDED256</code> hit Portal's <code>$50/24h</code> daily cap. <a href="research-edt-bench-013-natureswarm.html">Full R2 report &rarr;</a> &middot; <a href="https://doi.org/10.5281/zenodo.24976448" target="_blank" rel="noopener">R2 DOI 10.5281/zenodo.24976448</a></p>
         <div class="claim-meta">
-          <span><strong>Envelope</strong>8&ndash;128 drones on RescueEnv, vanguard-pro + gemini-3.1-flash-lite calibration.</span>
-          <span><strong>Meaning</strong>Decentralized coordination + persistent state + independent LNES-22 authority scale cleanly.</span>
-          <span><strong>Limit</strong>Stage 3 live 512/1024 halted on $50/24h Portal cap (offline classic completed); unbounded 700-tok GEN1 hit 48s sidecar timeout.</span>
+          <span><strong>Envelope</strong>8&ndash;32 drones multi-seed matched; 128-drone unbounded + BOUNDED256 sensitivity; 1,304 Ed25519 LNES-22 ALLOWs.</span>
+          <span><strong>Meaning</strong>Multi-seed inference elimination holds across 8&ndash;32 drones; GEN1 tool-calling fixed (DEF-EC-013-002).</span>
+          <span><strong>Limit</strong>128-drone BOUNDED256 is NOT a matched causal comparison; Stage 3 512/1024 remains cap-blocked (BLK-046: $2,805&ndash;$4,675 projected).</span>
         </div>
       </article>
       <article class="bench-card accent-border">
