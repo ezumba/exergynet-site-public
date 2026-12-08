@@ -310,9 +310,9 @@
 
     <!-- PRICING & REVENUE SIMULATOR -->
     <section style="margin-bottom:3.5rem;" id="simulator">
-      <div class="section-label">Commercial Model &amp; Economics Simulator <span class="saas-badge saas-badge-prop">Proposed Initial Pricing</span></div>
-      <h2>Three Flexible Monetization Models + Interactive Economics Simulator</h2>
-      <p style="max-width:840px; color:var(--text-soft); line-height:1.7;">Pricing below reflects ExergyNet's proposed initial commercial tariff schedule for explicit external Settlement-as-a-Service opt-in. Existing ExergyNet GEN0 inference and GEN1 verifiable compute customers are never charged new settlement fees without explicit tariff authorization and disclosure.</p>
+      <div class="section-label">Customer Savings Calculator &amp; Commercial Model <span class="saas-badge saas-badge-prop">Matched Transaction Semantics</span></div>
+      <h2>Customer Settlement Savings Calculator &amp; Monetization Model</h2>
+      <p style="max-width:840px; color:var(--text-soft); line-height:1.7;">Compare your current per-event settlement expenditure against ExergyNet's proposed progressive tariff plus residual Base Mainnet SINK gas. <strong>Semantic boundary:</strong> ExergyNet's live service aggregates attributed obligations into a fixed distribution topology (<em>obligation aggregation</em>); it does <strong>not</strong> execute <code>N</code> arbitrary independent third-party wallet transfers in one transaction. Existing GEN0/GEN1 customers are never charged new settlement fees without explicit opt-in.</p>
 
       <div class="card-grid" style="margin-bottom:24px;">
         <div class="card accent-border">
@@ -344,7 +344,27 @@
             <input id="sim-daily-obs" type="number" min="1000" step="1000" value="1000000">
           </div>
           <div class="sim-field">
-            <label for="sim-tariff-mode">Tariff Schedule</label>
+            <label for="sim-baseline-rail">Customer Existing Settlement Baseline</label>
+            <select id="sim-baseline-rail">
+              <option value="0.00036543" selected>Individual Base USDC Transfers ($0.0003654/tx fork-measured)</option>
+              <option value="0.00028173">Conventional O(N) Contract MultiSend ($0.0002817/tx fork-measured)</option>
+              <option value="0.00133">x402 Exact Reference Baseline ($0.00133/tx external ref)</option>
+              <option value="custom">Custom Existing Per-Event Cost</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="sim-custom-base">Custom Existing Cost / Event ($ USD)</label>
+            <input id="sim-custom-base" type="number" min="0" max="1" step="0.00001" value="0.00036543" disabled>
+          </div>
+          <div class="sim-field">
+            <label for="sim-semantic-mode">Transaction Semantics</label>
+            <select id="sim-semantic-mode">
+              <option value="aggregation" selected>Fixed-Topology Obligation Aggregation (Live SaaS)</option>
+              <option value="arbitrary">Arbitrary N-Recipient Wallet Payouts (Boundary Notice)</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="sim-tariff-mode">ExergyNet Tariff Schedule</label>
             <select id="sim-tariff-mode">
               <option value="progressive" selected>Progressive Daily Tiers ($0.0001 &rarr; $0.00005 &rarr; $0.00002)</option>
               <option value="flat">Custom Flat Fee per Obligation</option>
@@ -364,38 +384,42 @@
             </select>
           </div>
           <div class="sim-field">
-            <label for="sim-chain-cost">Assumed Blockchain Cost / Batch ($)</label>
+            <label for="sim-chain-cost">Residual SINK Batch Gas / Batch ($)</label>
             <input id="sim-chain-cost" type="number" min="0.0005" max="1" step="0.0005" value="0.01">
           </div>
         </div>
 
+        <div id="sim-semantics-banner" style="padding:12px 16px; border-radius:8px; border:1px solid var(--border-mid); background:rgba(0,232,135,0.05); font-size:13px; color:var(--text-soft); margin-bottom:18px; line-height:1.6;">
+          <strong>Matched Semantics — Obligation Aggregation (Live):</strong> Aggregates attributed obligations into verifiable Merkle batches with fixed-topology on-chain clearing.
+        </div>
+
         <div class="sim-results">
           <div class="sim-res-card">
-            <div class="saas-stat-label">Daily Gross Service Revenue</div>
-            <div class="sim-res-val accent" id="res-daily-rev">$55.00</div>
+            <div class="saas-stat-label">Existing Daily Expenditure</div>
+            <div class="sim-res-val" id="res-existing-daily">$365.43</div>
           </div>
           <div class="sim-res-card">
-            <div class="saas-stat-label">Blended Rate / Obligation</div>
+            <div class="saas-stat-label">ExergyNet Fee + Residual Gas / Day</div>
+            <div class="sim-res-val" id="res-exg-total-daily">$56.00</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Net Customer Savings / Day</div>
+            <div class="sim-res-val accent" id="res-cust-save">$309.43 / day</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">ExergyNet Service Revenue / Day (Annual)</div>
+            <div class="sim-res-val accent" id="res-daily-rev">$55.00 ($20,075/yr)</div>
+          </div>
+          <div class="sim-res-card">
+            <div class="saas-stat-label">Blended ExergyNet Rate / Ob</div>
             <div class="sim-res-val" id="res-blended-rate">$0.000055</div>
           </div>
           <div class="sim-res-card">
-            <div class="saas-stat-label">Annual Gross Service Revenue</div>
-            <div class="sim-res-val accent" id="res-annual-rev">$20,075</div>
-          </div>
-          <div class="sim-res-card">
-            <div class="saas-stat-label">Daily Settlement Batches</div>
-            <div class="sim-res-val" id="res-daily-batches">100</div>
-          </div>
-          <div class="sim-res-card">
-            <div class="saas-stat-label">Daily Blockchain Expenditure</div>
-            <div class="sim-res-val" id="res-daily-gas">$1.00</div>
-          </div>
-          <div class="sim-res-card">
-            <div class="saas-stat-label">Customer Savings vs Individual Base TXs</div>
-            <div class="sim-res-val" id="res-cust-save">$309.43 / day</div>
+            <div class="saas-stat-label">Residual Gas / Day (Batches)</div>
+            <div class="sim-res-val" id="res-daily-gas">$1.00 (100 batches)</div>
           </div>
         </div>
-        <p style="font-size:12px; color:var(--text-faint); margin:14px 0 0; line-height:1.6;">Illustrative scenario reconciled to <code>saas_per_ob_v1</code> progressive daily brackets (<code>$0.00010</code> first 100K/day, <code>$0.00005</code> 100K&ndash;1M/day, <code>$0.00002</code> &gt;1M/day). Excludes non-gas hosting, storage, billing, and compliance overhead; see full lifecycle unit economics below. Baseline individual transfer comparison uses fork-measured Base USDC transfer cost ($0.0003654/tx).</p>
+        <p style="font-size:12px; color:var(--text-faint); margin:14px 0 0; line-height:1.6;">Illustrative calculator reconciled to <code>saas_per_ob_v1</code> progressive daily brackets. ExergyNet does not claim superiority over off-chain L2 netting networks (e.g., Circle Gateway or Polygon Paychannels) where matched mainnet fee schedules are undisclosed; arbitrary N-recipient third-party payouts remain restricted under custody compliance gating.</p>
       </div>
 
       <div style="margin-top:28px;">
@@ -591,6 +615,10 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
 <script>
 (function () {
   var volEl = document.getElementById("sim-daily-obs");
+  var baseSelEl = document.getElementById("sim-baseline-rail");
+  var customBaseEl = document.getElementById("sim-custom-base");
+  var semEl = document.getElementById("sim-semantic-mode");
+  var semBanner = document.getElementById("sim-semantics-banner");
   var modeEl = document.getElementById("sim-tariff-mode");
   var feeEl = document.getElementById("sim-fee-ob");
   var batchEl = document.getElementById("sim-batch-cap");
@@ -598,7 +626,8 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
   var presetBtns = document.querySelectorAll(".sim-preset-btn");
 
   function fmtMoney(v, decimals) {
-    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    var sign = v < 0 ? "-" : "";
+    return sign + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
   function progressiveDailyRevenue(vol) {
@@ -610,26 +639,39 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
 
   function recalc() {
     var vol = Math.max(1000, Number(volEl.value) || 0);
+    var isCustomBase = baseSelEl.value === "custom";
+    customBaseEl.disabled = !isCustomBase;
+    var basePerEvent = isCustomBase ? Math.max(0, Number(customBaseEl.value) || 0) : Number(baseSelEl.value);
+
     var isProg = modeEl.value === "progressive";
     feeEl.disabled = isProg;
     var flatFee = Math.max(0, Number(feeEl.value) || 0);
     var batchCap = Math.max(1, Number(batchEl.value) || 10000);
     var batchCost = Math.max(0, Number(costEl.value) || 0);
 
+    var existingDaily = vol * basePerEvent;
     var dailyRev = isProg ? progressiveDailyRevenue(vol) : (vol * flatFee);
     var blended = dailyRev / vol;
     var annualRev = dailyRev * 365;
     var dailyBatches = Math.ceil(vol / batchCap);
     var dailyGas = dailyBatches * batchCost;
-    var indivBaseCost = vol * 0.00036543;
-    var custSavings = indivBaseCost - (dailyRev + dailyGas);
+    var exgTotalDaily = dailyRev + dailyGas;
+    var custSavings = existingDaily - exgTotalDaily;
 
-    document.getElementById("res-daily-rev").textContent = fmtMoney(dailyRev, dailyRev >= 1000 ? 0 : 2);
-    document.getElementById("res-blended-rate").textContent = "$" + blended.toFixed(6);
-    document.getElementById("res-annual-rev").textContent = fmtMoney(annualRev, 0);
-    document.getElementById("res-daily-batches").textContent = dailyBatches.toLocaleString("en-US");
-    document.getElementById("res-daily-gas").textContent = fmtMoney(dailyGas, 2);
+    if (semEl.value === "arbitrary") {
+      semBanner.style.background = "rgba(255,184,48,0.08)";
+      semBanner.innerHTML = "<strong>Boundary Notice &mdash; Arbitrary N-Recipient Payouts:</strong> Fixed-topology SINK aggregation does <strong>not</strong> execute <code>" + vol.toLocaleString("en-US") + "</code> independent third-party wallet transfers. Arbitrary third-party principal payouts remain restricted pending custody/regulatory clearance; below shows ExergyNet obligation-aggregation pricing only.";
+    } else {
+      semBanner.style.background = "rgba(0,232,135,0.05)";
+      semBanner.innerHTML = "<strong>Matched Semantics &mdash; Obligation Aggregation (Live):</strong> Aggregates <code>" + vol.toLocaleString("en-US") + "</code> attributed economic obligations into <code>" + dailyBatches.toLocaleString("en-US") + "</code> verifiable Merkle batch(es)/day with fixed-topology Base Mainnet clearing.";
+    }
+
+    document.getElementById("res-existing-daily").textContent = fmtMoney(existingDaily, 2);
+    document.getElementById("res-exg-total-daily").textContent = fmtMoney(exgTotalDaily, 2);
     document.getElementById("res-cust-save").textContent = fmtMoney(custSavings, 2) + " / day";
+    document.getElementById("res-daily-rev").textContent = fmtMoney(dailyRev, dailyRev >= 1000 ? 0 : 2) + " (" + fmtMoney(annualRev, 0) + "/yr)";
+    document.getElementById("res-blended-rate").textContent = "$" + blended.toFixed(6);
+    document.getElementById("res-daily-gas").textContent = fmtMoney(dailyGas, 2) + " (" + dailyBatches.toLocaleString("en-US") + " batches)";
   }
 
   presetBtns.forEach(function (btn) {
@@ -640,7 +682,7 @@ with ExergyNetClient(api_key="sk-exergy-...") as client:
       recalc();
     });
   });
-  [volEl, modeEl, feeEl, batchEl, costEl].forEach(function (el) {
+  [volEl, baseSelEl, customBaseEl, semEl, modeEl, feeEl, batchEl, costEl].forEach(function (el) {
     el.addEventListener("input", recalc);
     el.addEventListener("change", recalc);
   });
