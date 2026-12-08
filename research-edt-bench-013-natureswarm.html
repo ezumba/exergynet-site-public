@@ -101,6 +101,24 @@
     <p class="fine-note" style="margin-top:.75rem;">*<code>ARM_F</code> LLM inference replayed cached <code>ARM_E</code> outputs (<code>$0.00</code> marginal LLM spend) while executing live <code>LNES-22</code> (<code>1,304</code> Ed25519 <code>ALLOW</code> receipts) and local <code>VMN</code> checks. Zero physical energy savings inferred. <strong>Independent Audit &amp; Live Uncached Pilot Notice (2026-12-08):</strong> <code>ARM_E</code>/<code>ARM_F</code> decision elisions (<code>-41.55%</code> / <code>-28.55%</code>) were executed by a benchmark-local policy table (<code>CognitionWAL</code>) rather than live production <code>GEN1</code> sidecar cognition; in a corrective live uncached <code>n=8, seed=0</code> pilot with local policy elision and caching disabled, <code>ARM_F</code> (<code>gen1</code>) scored <code>94.44%</code> across <code>80</code> uncached calls with <code>0</code> live <code>GEN1</code> elisions (vs <code>ARM_B</code> <code>gen0</code> <code>100.0%</code> across <code>89</code> calls).</p>
   </div>
 </section>
+<section class="section" id="r3-reconciliation">
+  <div class="container-wide">
+    <div class="section-label">R3 Final Causal Qualification &amp; Attribution Matrix (10.5281/zenodo.24979957)</div>
+    <h2>Attribution Separation, Nonparametric Sensitivity &amp; Semantic LNES-22 Binding</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>R3 Verification Dimension</th><th>Measured Finding</th><th>Causal / Statistical Boundary</th></tr></thead>
+        <tbody>
+          <tr><td><strong>4-Layer Attribution</strong></td><td>Native Portal <code>GEN1</code> sidecar: <code>0</code> elisions on uncached RescueEnv vs <code>100%</code> on verified tool contracts; <code>ARM_E</code> savings come from benchmark-local <code>CognitionWAL</code>; <code>ARM_F</code> LLM turns replayed local cache (<code>$0</code> marginal).</td><td><code>CognitionWAL</code> elision is strictly separated from native remote Portal <code>GEN1</code> sidecar elision.</td></tr>
+          <tr><td><strong>Paired Nonparametric Sensitivity</strong></td><td><code>N=8 (n=5)</code>: score delta <code>+6.67 pp</code>, Wilcoxon/perm <code>p = 0.125</code>; LLM calls <code>-41.55%</code>, <code>p = 0.0625</code>. <code>N=32 (n=3)</code>: score <code>+1.39 pp</code>, <code>p = 0.75</code>.</td><td>Small-sample boundary: no generalized statistical superiority claimed from <code>&le;5</code> seeds.</td></tr>
+          <tr><td><strong>Semantic <code>LNES-22</code> Binding</strong></td><td><code>9/9</code> binding tests PASS (<code>3/3</code> bound ops allowed, <code>6/6</code> tamper/misbinding/ungranted writes blocked with 0B on disk); <code>2,261/2,261</code> Ed25519 <code>arguments_digest</code>-bound receipts verified.</td><td>Authority binds <code>capability_id &harr; tool_name &harr; arguments_digest</code> and gates actual consequence.</td></tr>
+          <tr><td><strong>128-Agent Cap &amp; Lower-Cost Protocol</strong></td><td>Portal 24h cap at <code>$49.9755/$50.00</code> until <code>2026-12-08T22:44:29Z</code>; sealed <code>gemini-3.1-flash-lite</code> <code>512/1024</code> protocol at <code>$129.36</code> (vs <code>$2,804.81</code> on <code>vanguard-pro</code>).</td><td><code>N=128 BOUNDED256</code> remains unmatched sensitivity; zero unauthorized spend initiated (<code>BLK-046</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-note" style="margin-top:.75rem;"><a href="https://doi.org/10.5281/zenodo.24979957" target="_blank" rel="noopener">R3 DOI 10.5281/zenodo.24979957</a> &middot; <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R3-2026" target="_blank" rel="noopener">GitHub R3 Bundle</a> &middot; <a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-013-NATURESWARM/tree/main/r3" target="_blank" rel="noopener">HF R3 Dataset</a></p>
+  </div>
+</section>
 </main>
 <!-- CANONICAL:FOOTER:START -->
 <footer class="site-footer" id="company">
