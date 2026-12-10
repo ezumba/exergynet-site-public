@@ -34,7 +34,6 @@ PAGES: dict[str, str] = {
     "benchmarks.html": "benchmarks.html",
     "epies.html": "epies.html",
     "rho.html": "research.html",
-    "research-cdcp.html": "research.html",
     "research-edt-bench-001.html": "research.html",
     "research-edt-bench-002.html": "research.html",
     "research-edt-bench-003.html": "research.html",

@@ -126,13 +126,7 @@ const SEARCH_INDEX = [
     title: 'Research & Evidence Center',
     description: 'Published preprints, controlled benchmarks, EPIES-001 standard, and Zenodo/HuggingFace evidence.',
     url: 'research.html',
-    keywords: 'research publications CDCP EPIES benchmarks Zenodo HuggingFace',
-  },
-  {
-    title: 'The Computational Demand Control Plane (CDCP)',
-    description: 'Foundational preprint on conditional computational necessity and resource conservation.',
-    url: 'research-cdcp.html',
-    keywords: 'CDCP computational demand control plane preprint zenodo 24728558',
+    keywords: 'research publications EPIES benchmarks Zenodo HuggingFace',
   },
   {
     title: 'EPIES-001 Standard',
