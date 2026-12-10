@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computational Demand Control: Empirical Evidence | ExergyNet Research</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="Computational Demand Control: Empirical Evidence for Resource-Efficient Intelligence Infrastructure (DOI: 10.5281/zenodo.25052234).">
+<link rel="canonical" href="https://exergynet.org/research-cdc.html">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<style>
+  .bench-hero{position:relative;overflow:hidden;padding:6rem 0 3.5rem;}
+  .bench-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .result-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border-mid);background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:2rem;}
+  .result-cell{background:var(--bg-card);padding:1.35rem;}
+  .result-value{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.05;font-weight:900;color:var(--accent);margin-bottom:.5rem;}
+  .result-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);line-height:1.45;}
+  .result-scope{font-size:12px;color:var(--text-soft);line-height:1.45;margin-top:.5rem;}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.35rem;margin-bottom:1rem;}
+  .stat-box p{font-size:14px;color:var(--text-soft);line-height:1.7;margin-top:.5rem;}
+  @media(max-width:900px){.result-strip{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+<section class="bench-hero">
+  <div class="container-wide">
+    <div class="bench-kicker">PUBLIC EMPIRICAL REPORT &middot; EXERGYNET RESEARCH &middot; 2026-12-10 &middot; DOI 10.5281/ZENODO.25052234</div>
+    <h1 style="max-width:920px;">Computational Demand Control: Empirical Evidence for Resource-Efficient Intelligence Infrastructure</h1>
+    <p class="hero-sub" style="max-width:840px;">By Seven Ezumba (<a href="https://orcid.org/0009-0008-4212-1739" target="_blank" rel="noopener" style="color:var(--accent);">ORCID: 0009-0008-4212-1739</a>), ExergyNet Research / EDT INC.</p>
+    <div style="margin-top:1rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:var(--bg-card);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--text-soft);">
+      <strong>Revision Notice:</strong> The publication has been revised to align with EDT's intellectual property disclosure standards. The revised edition preserves the empirical conclusions and applicable experimental boundaries while limiting proprietary implementation disclosure.
+    </div>
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a href="https://doi.org/10.5281/zenodo.25052234" target="_blank" rel="noopener" class="btn btn-primary">DOI 10.5281/zenodo.25052234 &rarr;</a>
+      <a href="downloads/CDCP_PUBLIC_SANITIZED_EDITION.pdf" download class="btn btn-secondary">Download PDF (6 pp) &darr;</a>
+      <a href="https://github.com/ezumba/exergynet-research/tree/main/publications/COMPUTATIONAL-DEMAND-CONTROL-2026" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Report &amp; SHA-256</a>
+      <a href="https://huggingface.co/datasets/exergynet/ExergyNet-Computational-Demand-Control-2026" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face</a>
+    </div>
+    <div class="result-strip">
+      <div class="result-cell">
+        <div class="result-value">59.80%</div>
+        <div class="result-label">Accuracy (n=500)</div>
+        <div class="result-scope">vs 57.80% BM25 Top-5 (+2.00 pp, p=0.3776 NS; Oracle 69.20%)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-88.06%</div>
+        <div class="result-label">Prompt Tokens</div>
+        <div class="result-scope">1,716.2 vs 14,372.5 mean prompt tokens on matched vanguard-pro</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-72.27%</div>
+        <div class="result-label">Median Latency</div>
+        <div class="result-scope">4,673.0 ms vs 16,854.2 ms (excl. 36,468.3 ms one-time ingestion)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-value">-87.63%</div>
+        <div class="result-label">Cost / Correct</div>
+        <div class="result-scope">$0.01245771 vs $0.10066956 attributed inference tariff</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding:1.5rem 0 3rem;">
+  <div class="container-wide">
+    <div class="stat-box">
+      <strong>Scope &amp; Material Limitations</strong>
+      <p>Empirical results derive from <code>EDT-BENCH-003-GBENCH</code> (<code>LongMemEval-S</code>, <code>n=500</code>, <code>gbench v0.5.0.post1</code>, <code>vanguard-pro</code> / blinded <code>vanguard-ultra</code>) alongside separated <code>EDT-BENCH-001</code>, <code>EDT-BENCH-005-PIQ</code>, and <code>ExergyNet V5</code>/<code>LNES-82C</code> records. Material boundaries: exploratory <code>-3.0 pp</code> non-inferiority margin only; <code>single-session-assistant</code> category deficit (<code>-26.79 pp</code>, Holm-adjusted <code>p=0.000366</code>); absence of direct CPU+GPU electrical joule instrumentation; shared Qwen2.5 generator/judge family; adversarial <code>10M</code> floor (<code>Q_BEND 39.5%</code>); and pending independent third-party <code>E4</code> reproduction.</p>
+      <p><strong>Controlled Evaluation:</strong> Available via <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">eval.exergynet.org/evaluator</a>, <code>exergynet-epies</code> CLI, or <code>ai@exergynet.org</code>. &copy; 2026 EDT INC. All rights reserved (prospective revised edition license; non-retroactive).</p>
+    </div>
+  </div>
+</section>
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
+</body>
+</html>

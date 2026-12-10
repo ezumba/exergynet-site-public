@@ -36,6 +36,7 @@ PAGES: dict[str, str] = {
     "rho.html": "research.html",
     "research-edt-bench-001.html": "research.html",
     "research-edt-bench-002.html": "research.html",
+    "research-cdc.html": "research.html",
     "research-edt-bench-003.html": "research.html",
     "research-edt-bench-004.html": "research.html",
     "research-edt-bench-005-piq.html": "research.html",
