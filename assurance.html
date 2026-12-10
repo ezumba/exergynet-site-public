@@ -116,10 +116,11 @@
         <h1>Trust the Mathematics.<br><span class="accent">Verify the Computation.</span></h1>
         <p class="nc-hero-lead"><strong>Mathematical security does not eliminate computational execution failures.</strong> ExergyNet provides accelerated computing infrastructure integrity, operational resilience engineering, computational correctness verification, independent infrastructure qualification, cryptographic implementation qualification, and governed execution for mission-critical infrastructure.</p>
         <p style="max-width:650px;color:var(--muted);font-size:14.5px;line-height:1.68;">We are not selling a vulnerability. We deliver the independent engineering capability to <strong>identify, measure, and mitigate computational integrity failures</strong> across GPU compute clusters, AI inference platforms, zero-knowledge provers, post-quantum transitions, and autonomous execution systems.</p>
-        <div class="cica-tagline">Accelerated infrastructure integrity. Operational resilience. Independent qualification.</div>
+        <div class="cica-tagline">Accelerated infrastructure integrity. Operational resilience. Independent authority enforcement across heterogeneous compute.</div>
         <div class="btn-row" style="margin-top:14px;">
           <a href="#qualify" class="btn btn-primary">Request an Infrastructure Qualification</a>
-          <a href="research-h200-computational-integrity-2026.html" class="btn btn-secondary">Read the July 2026 H200 Report</a>
+          <a href="#authority-boundary" class="btn btn-secondary">EDT-BENCH-014 Authority Containment</a>
+          <a href="research-h200-computational-integrity-2026.html" class="btn btn-secondary">July 2026 H200 Report</a>
           <a href="https://eval.exergynet.org/evaluator?src=assurance" target="_blank" rel="noopener" class="btn btn-ghost">Independent Evaluator &#8599;</a>
         </div>
       </div>
@@ -242,6 +243,47 @@
       <a href="https://huggingface.co/datasets/exergynet/ExergyNet-CICA-H200-2026" target="_blank" rel="noopener" class="btn btn-secondary">HF Dataset &#8599;</a>
       <a href="research-edt-bench-006-aeq.html" class="btn btn-secondary">LNES-22 Accountability (BENCH-006-AEQ)</a>
       <a href="epies.html" class="btn btn-secondary">EPIES-001 Standard</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="authority-boundary">
+  <div class="container-wide">
+    <div class="section-label">Independent Authority Containment &middot; Registered Benchmark <code>EDT-BENCH-014</code></div>
+    <h2>Why Execution Privilege Must Not Equal Operational Authority</h2>
+    <p style="max-width:880px;color:var(--muted);">Recent GPU-associated multi-tenant cloud infrastructure compromises underscore a structural security reality across heterogeneous compute: patch-propagation lag and execution-plane privilege escalation can compromise containers, hypervisors, and management tools before detection occurs. When compute-host privileges automatically grant access to customer data vaults or operational APIs, an execution-layer breach becomes a systemic data breach.</p>
+    <p style="max-width:880px;color:var(--muted);">Under registered benchmark <strong><code>EDT-BENCH-014</code></strong> (<em>Independent Authority and Computational Infrastructure Compromise Containment Qualification</em>), EDT INC evaluated out-of-band cryptographic authority enforcement (<code>LNES-22</code>) in isolated synthetic-asset testbeds simulating root/hypervisor execution-plane compromise:</p>
+
+    <div class="table-scroll" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr><th>Qualification Track</th><th>Demonstrated Outcome (Isolated Synthetic)</th><th>Explicit Scope &amp; Boundaries</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Foundational Containment<br>(<code>EDT-QUAL-LNES22-NHN-001</code>)</strong></td><td><strong>23/23 enforcement checks PASS</strong> + <strong>2 explicit limitation confirmations</strong></td><td><code>0</code> unauthorized writes/execs, <code>0/5</code> unauthorized out-of-band Vault reads, <code>0</code> forged grants/rotations/envelopes, <code>0</code> crash-surviving replays, <code>0</code> fail-open events on KMS/Authority outage. Explicitly confirmed baseline <code>v0.2</code> read-registry gap and co-resident RAM boundary.</td></tr>
+          <tr><td><strong>Multi-Trust-Domain Continuation<br>(<code>EDT-BENCH-014-CONT-002</code>)</strong></td><td><strong>16/16 enforcement tests PASS</strong> across 4 isolated trust domains</td><td>Explicit delegated sensitive-read governance with field minimization, bulk/wildcard export prohibition, cross-host stolen-envelope rejection, dual-<code>SIGKILL</code> durable replay protection, full grant/key rotation &amp; cascade revocation, and <code>0</code> fail-open events across KMS, Authority, and storage outages.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cica-segments-grid">
+      <div class="card">
+        <h3>Financial Services &amp; Payment Assurance (EDT INC)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Blast-radius isolation, out-of-band PII/KYC vault authority gating, field-level minimization, and supervisory-ready synthetic qualification dossiers for banks, payment processors, and fintech infrastructure.</p>
+      </div>
+      <div class="card">
+        <h3>Defense, Sovereign AI &amp; Critical Infrastructure (EDT INC)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0;">Heterogeneous accelerator integrity qualification, cross-host compromise containment, air-gapped SHA-256 evidence chains, and fail-closed authority enforcement under communications disruption.</p>
+      </div>
+    </div>
+
+    <div class="cica-banner">
+      <strong>Forensic Non-Equivalence &amp; Architectural Limitations (No Universal Immunity):</strong> ExergyNet&rsquo;s July 2026 H200 investigation isolated third-party user-space CUDA proving defects and is <strong>not technically equivalent</strong> to third-party cloud GPU-driver or hypervisor intrusions. Out-of-band authority enforcement prevents unauthorized access to encrypted remote vaults within its defined compromise model, but <strong>does not retroactively prevent disclosure of plaintext already resident inside a compromised host&rsquo;s active physical or GPU RAM</strong> without hardware Confidential Computing isolation. EDT INC claims zero universal immunity, zero government endorsement, and zero independent regulatory certification.
+    </div>
+
+    <div class="btn-row" style="margin-top:16px;">
+      <a href="mailto:ai@exergynet.org?subject=CICA%20Independent%20Authority%20Evaluation%20Request%20(EDT-BENCH-014)" class="btn btn-primary">Request Independent Authority Evaluation (EDT INC) &rarr;</a>
+      <a href="#qualify" class="btn btn-secondary">Scope a CICA Engagement</a>
     </div>
   </div>
 </section>
