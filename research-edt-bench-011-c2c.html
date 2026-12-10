@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<link rel="stylesheet" href="neocloud/neocloud.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<title>EDT-BENCH-011-C2C | Governed Cognition Reuse Across Heterogeneous Model Communication | ExergyNet</title>
+<meta name="description" content="Governed Cognition Reuse Across Heterogeneous Model Communication: ExergyNet GEN1 and Cache-to-Cache (C2C) Integration Pilot (n=20 suites, 100% Mature model-call elimination on verified deterministic contracts, 0% false open-ended reuse). Zenodo DOI 10.5281/zenodo.25028114.">
+<link rel="canonical" href="https://exergynet.org/research-edt-bench-011-c2c.html">
+<meta property="og:title" content="EDT-BENCH-011-C2C | ExergyNet GEN1 &amp; Cache-to-Cache Integration Pilot">
+<meta property="og:description" content="Official thu-nics/C2C and ExergyNet GEN0/GEN1 pilot: separates KV communication efficiency from verified cognition reuse, with output-level C2C-to-GEN1 error correction. DOI 10.5281/zenodo.25028114.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research-edt-bench-011-c2c.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Governed Cognition Reuse Across Heterogeneous Model Communication: An ExergyNet GEN1 and Cache-to-Cache Integration Pilot",
+  "datePublished": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Seven Ezumba",
+    "identifier": "https://orcid.org/0009-0008-4212-1739"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.25028114",
+  "sameAs": "https://zenodo.org/records/25028114",
+  "url": "https://exergynet.org/research-edt-bench-011-c2c.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+<section class="nc-hero">
+  <div class="container-wide">
+    <div class="nc-breadcrumb"><a href="index.html">ExergyNet</a><span>/</span><a href="research.html">Research</a><span>/</span><span>EDT-BENCH-011-C2C</span></div>
+    <div class="nc-hero-grid">
+      <div>
+        <div class="nc-kicker"><span class="dot"></span> EDT-BENCH-011-C2C &middot; QUALIFIED PILOT &middot; WHAT-NOT-HOW</div>
+        <h1>Governed Cognition Reuse Across Heterogeneous Model Communication</h1>
+        <p class="nc-hero-lead">Matched pilot comparing official Cache-to-Cache (<code>thu-nics/C2C@5eac72b9</code>, <code>Qwen/Qwen3-0.6B</code> + <code>Qwen/Qwen2.5-0.5B-Instruct</code> + <code>nics-efc/C2C_Fuser</code>), Text-to-Text collaboration, ExergyNet GEN0, ExergyNet GEN1 (Cold and Mature), and output-level C2C-to-GEN1 integration under governed <code>ExergyCode 1.0.0-exergycode.4-009e.18</code> execution.</p>
+        <div class="btn-row"><a href="https://doi.org/10.5281/zenodo.25028114" target="_blank" rel="noopener" class="btn btn-primary">Zenodo DOI: 10.5281/zenodo.25028114 &#8599;</a><a href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-011-C2C" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Bundle &#8599;</a><a href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-011-C2C" target="_blank" rel="noopener" class="btn btn-secondary">Hugging Face Dataset &#8599;</a></div>
+      </div>
+      <div class="nc-hero-kpi-card">
+        <div class="nc-kpi-label">Measured Pilot Outcomes <span class="prov-badge prov-measured">QUALIFIED PILOT (n=20 SUITES)</span></div>
+        <div class="nc-hero-kpi-row">
+          <div class="nc-kpi-box"><div class="nc-kpi-label">Native C2C vs Text-to-Text</div><div class="nc-kpi-val green">-57.4% tok</div><div class="nc-kpi-sub">Suite 1 (-24.7% median latency, 20% vs 35% acc NS); Suite 2 c_to_f 60% vs 0% Receiver (p=0.000488), -56.1% tokens</div></div>
+          <div class="nc-kpi-box"><div class="nc-kpi-label">GEN1 Mature (Verified Contracts)</div><div class="nc-kpi-val green">100% / 0 calls</div><div class="nc-kpi-sub">17/17 c_to_f &amp; 3/3 unseen c_to_k at 0 tokens / $0.00; 0/6 false reuse on unregistered NLP; -39.07% backend latency</div></div>
+        </div>
+        <div class="fine-note"><strong>Boundary &amp; Integration Disclosure:</strong> Native C2C ran on local CPU (<code>0.6B+0.5B</code>) and GEN0/GEN1 ran on Portal <code>vanguard-pro</code>/<code>vanguard-ultra</code>; cross-family accuracy gaps are never attributed to ExergyNet architecture. <code>ARM_H</code> evaluates output-level C2C-to-GEN1 verification (not internal KV-cache fusion inside GEN1) and corrected C2C errors (<code>-68.0&rarr;-40.0</code>, <code>111.6&rarr;107.6</code>).</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container-wide">
+    <div class="section-label">Identical-Boundary &amp; Matched Comparisons</div>
+    <h2>Experimental Architecture Summary</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Suite / Mode</th><th>Arm</th><th>Accuracy</th><th>Tokens / Calls</th><th>Matched Latency &amp; Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Suite 1 (MMLU-Redux+GSM8K, n=20, 0.6B/0.5B CPU)</td><td><code>ARM_A0</code> Receiver / <code>ARM_B</code> T2T / <code>ARM_C</code> Native C2C</td><td><code>35%</code> / <code>35%</code> / <code>20%</code> (McNemar p=0.375)</td><td><code>4,087</code> / <code>9,975</code> / <code>4,253</code> tok</td><td>C2C <code>10,712 ms</code> (-24.7% vs T2T <code>14,216 ms</code>), <code>33.51 MB</code> KV transfer</td></tr>
+          <tr><td>Suite 1 (Unregistered NLP, <code>vanguard-pro</code>)</td><td><code>ARM_D</code> GEN0 / <code>ARM_E</code> GEN1 Cold / <code>ARM_F</code> Repeat (n=6)</td><td><code>85%</code> / <code>90%</code> / <code>100%</code></td><td><code>20</code> / <code>20</code> / <code>6</code> model calls</td><td><code>0/6</code> false <code>JIT_REUSE</code> (fails closed on unregistered NLP)</td></tr>
+          <tr><td>Suite 2 (<code>c_to_f</code>, n=20, <code>0.6B+0.5B</code> CPU)</td><td><code>ARM_A0</code> Receiver / <code>ARM_B</code> T2T / <code>ARM_C</code> Native C2C</td><td><code>0%</code> / <code>70%</code> / <code>60%</code> (p=0.000488)</td><td><code>1,862</code> / <code>3,067</code> / <code>1,345</code> tok</td><td>C2C <code>3,451 ms</code> median, <code>10.84 MB</code> KV transfer</td></tr>
+          <tr><td>Suite 2 (<code>c_to_f</code>, <code>vanguard-pro</code>)</td><td><code>ARM_D</code> GEN0 (n=20) vs <code>ARM_F</code> GEN1 Mature (items 4..20, n=17)</td><td><code>90%</code> vs <code>100%</code> (17/17)</td><td><code>20</code> calls vs <code>0</code> calls (<code>0</code> tok, <code>$0.00</code>)</td><td>Backend <code>1,941.5 ms</code> &rarr; <code>1,183.0 ms</code> (-39.07%); CLI wall <code>23,385</code> &rarr; <code>22,862 ms</code> (-2.23%); Sidecar <code>216.26 ms</code></td></tr>
+          <tr><td>Persistent <code>app-server</code> Warm Turns (Turns 2&ndash;3)</td><td><code>GEN0</code> vs <code>GEN1 Mature</code> (<code>vanguard-pro</code>)</td><td><code>100%</code> vs <code>100%</code></td><td><code>7,875</code> tok (<code>$0.0316</code>) vs <code>0</code> tok (<code>$0.00</code>)</td><td><code>2,619 ms</code> vs <code>2,671 ms</code> E2E (<code>0 ms</code> process/MCP/auth init)</td></tr>
+          <tr><td>Output-Level Integration (<code>ARM_H</code>, <code>c_to_f</code> n=7)</td><td>C2C candidate &rarr; GEN1 Verification &amp; Reuse</td><td>C2C <code>71%</code> &rarr; GEN1 <code>100%</code> (4/4 Mature)</td><td><code>3</code> cold + <code>0/4</code> mature calls</td><td>GEN1 rejected/corrected erroneous C2C values (<code>-68.0&rarr;-40.0</code>, <code>111.6&rarr;107.6</code>)</td></tr>
+          <tr><td>Matched <code>vanguard-pro</code> Control (n=10)</td><td>Two-Stage T2T vs GEN0 vs GEN1 Mature (Suite 2 n=5)</td><td><code>80%</code> / <code>90%</code> / <code>100%</code></td><td><code>87,984</code> / <code>34,026</code> / <code>4,484</code> tok</td><td>Same underlying model family</td></tr>
+          <tr><td>Deterministic Controls</td><td>Live <code>c_to_k</code> (3/3 unseen) vs Unregistered (<code>km_to_mi</code>, policy, <code>hr_to_sec</code>) vs Exact Cache vs Static Fn</td><td><code>100%</code> unseen JIT / fail-closed 0% fake reuse</td><td><code>0</code> GEN1 mature calls vs <code>0%</code> unseen cache hits</td><td>Static pre-coded Python function executes in <code>&lt;0.002 ms</code> (0 LLM calls)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+</body>
+</html>
