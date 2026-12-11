@@ -87,7 +87,7 @@
     <!-- STATUS NOTICE: ZK Compute Settlement -->
     <div class="card" style="margin:0 0 2rem;border-color:var(--amber,#ffb830);background:rgba(255,184,48,0.05);">
       <p style="font-size:13px;color:var(--amber,#ffb830);margin:0;"><strong>STATUS NOTICE — Read Before Running a Node for Income</strong></p>
-      <p style="font-size:13px;margin:0.5rem 0 0;">External x402 compute intake (<code>https://x402.exergynet.org</code>) and bounded Base Mainnet V3 settlement (<code>LNES16_BiotechMembrane_V3</code> <code>0x42dfA2Df&hellip;</code>, selector <code>0xe71e6620</code>) are active under Trustee standing policy <code>pol-commercial-v3-002</code> ($10.00/24h rolling cap, $2.00/job escrow). However, the <strong>Governed Disbursement Vault is not yet deployed</strong>, open third-party operator payout routing is not open for general hardware acquisition, legacy <code>LNES-04 v5</code> remains mock-only, and Solana <code>LNES-03</code> remains under investigation. See <a href="proof.html" style="color:var(--amber,#ffb830);">Verification &amp; Proof Status</a> for exact contract boundaries.</p>
+      <p style="font-size:13px;margin:0.5rem 0 0;">External x402 compute intake (<code>https://x402.exergynet.org</code>) and bounded Base Mainnet V3 settlement (<code>LNES16_BiotechMembrane_V3</code> <code>0x42dfA2Df&hellip;</code>, selector <code>0xe71e6620</code>) are active under Trustee standing policy <code>pol-commercial-v3-003</code> ($30.00/24h rolling cap, $2.00/job escrow). <code>LNES16_GovernedDisbursementVaultV1_1</code> (<code>0x78F155D2…</code>) and <code>LNES16_PortalBatchSinkV1</code> (<code>0xd96fc85d…</code>) are deployed on Base Mainnet; however, <strong>open third-party hardware operator payout routing and LNES-06/LNES-03 archive payouts remain disabled</strong> (third-party principal custody gated pending MSB &amp; custody clearance), legacy <code>LNES-04 v5</code> remains mock-only, and Solana <code>LNES-03</code> remains under investigation. See <a href="proof.html" style="color:var(--amber,#ffb830);">Verification &amp; Proof Status</a> and <a href="lnes06.html" style="color:var(--amber,#ffb830);">LNES-06 / LNES-03 Archive</a>.</p>
     </div>
 
     <!-- NODE TYPES -->
@@ -192,13 +192,13 @@
       <div class="card-grid" style="margin-bottom:1.5rem;">
         <div class="card accent-border">
           <h4>Step 01 — Download</h4>
-          <p>Visit the Command Center to download the Desktop Prover for your platform.</p>
+          <p>Visit the Command Center to inspect the archived Desktop Prover (<code>v1.2.0</code>, Windows x64, historical archive with settlement disabled) and Edge Witness APK (<code>v2.30.11</code>).</p>
           <ul class="spec-list" style="margin-top:1rem;">
-            <li><span class="spec-key">Windows</span><span class="spec-val">.exe installer or .msi package</span></li>
-            <li><span class="spec-key">macOS / Linux</span><span class="spec-val">Build from source (see daemon guide)</span></li>
-            <li><span class="spec-key">Version</span><span class="spec-val">v1.2.0</span></li>
+            <li><span class="spec-key">Windows</span><span class="spec-val">.exe installer or .msi package (<code>v1.2.0</code> archive)</span></li>
+            <li><span class="spec-key">macOS / Linux</span><span class="spec-val">No qualified prebuilt binary published (build <code>entropy-k-core</code> from source)</span></li>
+            <li><span class="spec-key">Version</span><span class="spec-val">v1.2.0 (Historical Archive; internal v1.3.5 unpublished)</span></li>
           </ul>
-          <a href="lnes06.html" class="btn btn-primary" style="margin-top:1.25rem; font-size:12px; display:inline-block;">Command Center &amp; Downloads ↗</a>
+          <a href="lnes06.html" class="btn btn-primary" style="margin-top:1.25rem; font-size:12px; display:inline-block;">Release &amp; Archive Center ↗</a>
         </div>
         <div class="card">
           <h4>Step 02 — Identity</h4>

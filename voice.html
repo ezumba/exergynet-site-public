@@ -3,438 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  </script>
-
-  <!-- ── Primary SEO ──────────────────────────────────────────────────────── -->
   <title>On-Premise Voice Stack — Local GPU Voice AI | ExergyNet</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-<link rel="shortcut icon" href="assets/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <meta name="description" content="ExergyNet On-Premise Voice Stack: a localized, GPU-accelerated voice AI pipeline for clinical and enterprise use. Whisper STT + Piper TTS, running on hardware you control. Architected for on-premise processing with no third-party API calls in the speech path — supporting HIPAA-aligned deployments." />
-  <meta name="keywords" content="on-premise voice AI, local voice stack, HIPAA voice AI, Whisper STT, Piper TTS, GPU voice pipeline, clinical voice AI, enterprise voice API, WebSocket voice stream, Twilio media stream, vanguard voice, exergynet voice, private voice AI, local LLM voice" />
-  <meta name="author" content="ExergyNet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="description" content="ExergyNet On-Premise Voice Stack: localized GPU-accelerated voice AI pipeline (Whisper STT, structured extraction, Piper TTS) running on hardware you control." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://exergynet.org/voice" />
-
-  <!-- ── Open Graph ────────────────────────────────────────────────────────── -->
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
+  <link rel="canonical" href="https://exergynet.org/voice.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://exergynet.org/voice" />
+  <meta property="og:url" content="https://exergynet.org/voice.html" />
   <meta property="og:title" content="On-Premise Voice Stack — Local GPU Voice AI | ExergyNet" />
-  <meta property="og:description" content="Localized GPU-accelerated voice AI for clinical and enterprise. Whisper STT → Vanguard LLM → Piper TTS. HIPAA-aligned deployments. No external API calls." />
-  <meta property="og:image" content="https://exergynet.org/assets/og-voice.png" />
-  <meta property="og:site_name" content="ExergyNet" />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- ── Twitter Card ──────────────────────────────────────────────────────── -->
+  <meta property="og:description" content="Localized GPU-accelerated voice AI for clinical and enterprise. Whisper STT, structured extraction, and Piper TTS." />
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@ExergyNet" />
-  <meta name="twitter:title" content="On-Premise Voice Stack — Local GPU Voice AI" />
-  <meta name="twitter:description" content="HIPAA-aligned, fully local voice AI pipeline. Whisper + Vanguard + Piper. No third-party data egress." />
-  <meta name="twitter:image" content="https://exergynet.org/assets/og-voice.png" />
-
-  <!-- ── JSON-LD Structured Data ───────────────────────────────────────────── -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ExergyNet On-Premise Voice Stack",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Linux",
-    "url": "https://exergynet.org/voice",
-    "description": "A fully localized, GPU-accelerated acoustic voice pipeline for clinical and enterprise workloads. Integrates Whisper.cpp STT, Vanguard LLM inference, and Piper TTS. HIPAA-aligned, zero external API leakage.",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Vanguard Standard",
-        "price": "0.40",
-        "priceCurrency": "USD",
-        "description": "Per 1M tokens — Local Inference Engine"
-      },
-      {
-        "@type": "Offer",
-        "name": "Vanguard Pro",
-        "price": "0.80",
-        "priceCurrency": "USD",
-        "description": "Per 1M tokens — Local Reasoning Engine"
-      },
-      {
-        "@type": "Offer",
-        "name": "Acoustic Voice Stream",
-        "price": "0.002",
-        "priceCurrency": "USD",
-        "description": "Per minute — G.711 µ-law 8kHz WebSocket stream"
-      }
-    ],
-    "provider": {
-      "@type": "Organization",
-      "name": "ExergyNet",
-      "url": "https://exergynet.org"
-    },
-    "featureList": [
-      "100% on-premise execution",
-      "HIPAA-aligned deployment",
-      "WebSocket Twilio Connect Stream support",
-      "G.711 µ-law 8kHz mono audio frames",
-      "Barge-in interruption handling",
-      "Structured clinical data extraction via /v1/extract"
-    ]
-  }
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
   </script>
-
-
-  <!-- ── Type system ───────────────────────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      /* ── color tokens ── */
-      --bg:           #05070d;
-      --surface:      #0c1018;
-      --surface-2:    #10141e;
-      --border:       rgba(255,255,255,.08);
-      --border-up:    rgba(255,255,255,.16);
-      --signal:       #19e3b0;
-      --signal-dim:   #0d9488;
-      --signal-glow:  rgba(25,227,176,.32);
-      --amber:        #ffb454;
-      --text:         #f4f7fb;
-      --muted:        #97a2b5;
-      --dim:          #4d5567;
-      --grid-line:    rgba(255,255,255,.025);
-      --blob-1:       rgba(25,227,176,.12);
-      --blob-2:       rgba(13,148,136,.08);
-      --nav-bg:       rgba(5,7,13,.78);
-      --btn-ink:      #02110c;
-
-      /* ── type tokens ── */
-      --f-display: 'Space Grotesk', 'Inter', sans-serif;
-      --f-body:    'Inter', sans-serif;
-      --f-mono:    'JetBrains Mono', 'Fira Code', Consolas, monospace;
-    }
-
-    :root[data-theme="light"] {
-      --bg:           #f5f7fa;
-      --surface:      #ffffff;
-      --surface-2:    #eef1f6;
-      --border:       rgba(15,23,42,.09);
-      --border-up:    rgba(15,23,42,.18);
-      --signal:       #0d9488;
-      --signal-dim:   #0f766e;
-      --signal-glow:  rgba(13,148,136,.22);
-      --amber:        #b45309;
-      --text:         #0b1220;
-      --muted:        #54607a;
-      --dim:          #97a2b5;
-      --grid-line:    rgba(15,23,42,.045);
-      --blob-1:       rgba(13,148,136,.10);
-      --blob-2:       rgba(15,118,110,.07);
-      --nav-bg:       rgba(255,255,255,.8);
-      --btn-ink:      #02110c;
-    }
-
-    html { background: var(--bg); color: var(--text); font-family: var(--f-body); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; transition: background-color .25s ease; }
-    body {
-      min-height: 100vh;
-      background-image:
-        radial-gradient(560px 360px at 88% -6%, var(--blob-1), transparent 70%),
-        radial-gradient(900px 500px at 10% 8%, var(--blob-2), transparent 65%),
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: auto, auto, 42px 42px, 42px 42px;
-      background-position: 0 0, 0 0, 0 0, 0 0;
-      transition: background-color .25s ease;
-    }
-
-    a { color: var(--signal); text-decoration: none; }
-    a:hover { color: #5cf0d2; }
-    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
-    .eyebrow {
-      font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; color: var(--dim);
-      text-transform: uppercase; display: flex; align-items: center; gap: 8px;
-    }
-    .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 8px var(--signal-glow); flex: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-
-    /* ── NAV ───────────────────────────────────────────────────────────────── */
-    nav.topnav {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 28px; border-bottom: 1px solid var(--border);
-      background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      transition: background-color .25s ease, border-color .25s ease;
-    }
-    .nav-logo {
-      font-family: var(--f-mono); font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--text);
-      display: flex; align-items: center; gap: 8px;
-    }
-    .nav-logo .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 10px var(--signal-glow); animation: blink 2.6s ease-in-out infinite; }
-    .nav-links { display: flex; gap: 28px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      padding: 8px 18px; background: var(--signal); color: var(--btn-ink);
-      border-radius: 7px; font-family: var(--f-mono); font-size: 12px; font-weight: 600;
-      transition: background .15s, transform .15s;
-    }
-    .nav-cta:hover { background: #5cf0d2; color: var(--btn-ink); transform: translateY(-1px); }
-
-    .theme-toggle {
-      width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--border-up); border-radius: 8px; background: transparent; color: var(--muted);
-      cursor: pointer; margin-right: 14px; transition: border-color .15s, color .15s;
-    }
-    .theme-toggle:hover { border-color: var(--signal); color: var(--text); }
-    .theme-toggle svg { width: 16px; height: 16px; }
-    .theme-toggle .icon-moon { display: none; }
-    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
-    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
-    .nav-right { display: flex; align-items: center; }
-
-    /* ── HERO ──────────────────────────────────────────────────────────────── */
-    .hero {
-      display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px;
-      padding: 88px 28px 76px; max-width: 1180px; margin: 0 auto;
-    }
-    .hero-copy { max-width: 540px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px;
-      border: 1px solid var(--border-up); border-radius: 100px;
-      font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; color: var(--muted); margin-bottom: 26px;
-    }
-    .badge .blinker { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 8px var(--signal-glow); animation: blink 1.6s ease-in-out infinite; }
-    h1 {
-      font-family: var(--f-display); font-size: clamp(2.1rem, 4.4vw, 3.4rem); font-weight: 600;
-      line-height: 1.08; letter-spacing: -.02em; margin-bottom: 22px; color: var(--text);
-    }
-    h1 em { font-style: normal; color: var(--signal); }
-    .hero-sub { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 34px; }
-    .hero-sub code { font-family: var(--f-mono); font-size: 13px; color: var(--signal); }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px;
-      background: var(--signal); color: var(--btn-ink); border-radius: 9px;
-      font-family: var(--f-mono); font-size: 13px; font-weight: 600; letter-spacing: .01em;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .btn-primary:hover { color: var(--btn-ink); transform: translateY(-1px); box-shadow: 0 8px 24px var(--signal-glow); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; padding: 13px 24px;
-      border: 1px solid var(--border-up); color: var(--muted); border-radius: 9px;
-      font-family: var(--f-mono); font-size: 13px; transition: border-color .15s, color .15s;
-    }
-    .btn-ghost:hover { border-color: var(--signal); color: var(--text); }
-
-    /* ── HERO SIGNAL PANEL (signature visual) ──────────────────────────────── */
-    .signal-panel {
-      position: relative; aspect-ratio: 1 / 1; max-width: 420px; margin: 0 auto;
-      border: 1px solid var(--border); border-radius: 20px; background: var(--surface);
-      overflow: hidden;
-    }
-    .signal-panel .tag {
-      position: absolute; font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; color: var(--dim);
-      z-index: 3;
-    }
-    .signal-panel .tag.tl { top: 16px; left: 18px; }
-    .signal-panel .tag.tr { top: 16px; right: 18px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .signal-panel .tag.tr .blinker { width: 5px; height: 5px; border-radius: 50%; background: var(--signal); animation: blink 1.4s ease-in-out infinite; }
-    .signal-panel .tag.bl { bottom: 16px; left: 18px; color: var(--muted); }
-    .signal-panel .tag.bl b { color: var(--signal); font-weight: 600; }
-
-    .ring-field { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-    .ring {
-      position: absolute; border-radius: 50%; border: 1px solid var(--border);
-    }
-    .ring.r1 { width: 64%; height: 64%; }
-    .ring.r2 { width: 84%; height: 84%; border-style: dashed; border-color: var(--border-up); animation: spin-slow 38s linear infinite; }
-    .ring.r3 { width: 100%; height: 100%; border: none; }
-
-    .core {
-      position: relative; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--signal); box-shadow: 0 0 0 0 var(--signal-glow), 0 0 18px var(--signal-glow);
-      z-index: 2;
-    }
-    .core::before, .core::after {
-      content: ''; position: absolute; inset: -8px; border-radius: 50%;
-      border: 1px solid var(--signal); opacity: 0; animation: pulse-ring 3.2s ease-out infinite;
-    }
-    .core::after { animation-delay: 1.6s; }
-
-    .waveform { position: absolute; left: 8%; right: 8%; bottom: 17%; z-index: 1; opacity: .85; }
-    .waveform path { fill: none; stroke: var(--signal-dim); stroke-width: 1.4; stroke-linecap: round; }
-    .waveform path.front { stroke: var(--signal); stroke-dasharray: 6 5; animation: wave-flow 5s linear infinite; }
-
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
-    @keyframes spin-slow { to { transform: rotate(360deg); } }
-    @keyframes wave-flow { to { stroke-dashoffset: -220; } }
-    @keyframes pulse-ring {
-      0%   { transform: scale(.6); opacity: .55; }
-      70%  { transform: scale(2.3); opacity: 0; }
-      100% { opacity: 0; }
-    }
-
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding-top: 56px; }
-      .hero-copy { max-width: none; }
-      .signal-panel { max-width: 300px; }
-      .nav-links { display: none; }
-    }
-
-    /* ── TRUST BAR ─────────────────────────────────────────────────────────── */
-    .trust { padding: 8px 28px 64px; }
-    .trust-inner { max-width: 1080px; margin: 0 auto; }
-    .trust-label {
-      text-align: center; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em;
-      color: var(--dim); text-transform: uppercase; margin-bottom: 28px;
-    }
-    .logo-row {
-      display: flex; align-items: center; justify-content: center; gap: 56px; flex-wrap: wrap;
-      padding: 28px 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
-    }
-    .logo-mark {
-      font-family: var(--f-display); font-size: 19px; font-weight: 600; letter-spacing: .01em;
-      color: var(--dim); filter: grayscale(1); opacity: .75; transition: opacity .2s, color .2s, filter .2s;
-      display: flex; align-items: center; gap: 7px; white-space: nowrap;
-    }
-    .logo-mark:hover { opacity: 1; color: var(--text); filter: grayscale(0); }
-    .logo-mark .glyph { width: 9px; height: 9px; border-radius: 2px; background: currentColor; opacity: .9; }
-    .logo-mark.twilio { font-family: var(--f-body); font-weight: 700; text-transform: lowercase; }
-    .logo-mark.twilio .glyph { border-radius: 50%; background: #F22F46; }
-    .logo-mark.twilio:hover { color: #F22F46; }
-    .logo-mark.metaldrug .glyph { background: var(--signal-dim); }
-    .logo-mark.mymonitor .glyph { background: var(--signal); }
-
-    /* ── SECTION SCAFFOLDING ──────────────────────────────────────────────── */
-    section.block { max-width: 1080px; margin: 0 auto; padding: 0 28px 88px; }
-    .block-head { text-align: center; margin-bottom: 36px; }
-    .block-head .eyebrow { justify-content: center; margin-bottom: 12px; }
-    .block-head h2 { font-family: var(--f-display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; letter-spacing: -.01em; }
-    .block-head p { color: var(--muted); font-size: 14px; max-width: 540px; margin: 12px auto 0; line-height: 1.7; }
-
-    /* ── METRICS / INSTRUMENT STRIP ───────────────────────────────────────── */
-    .instrument-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden;
-    }
-    .instrument {
-      padding: 30px 26px; border-right: 1px solid var(--border); position: relative;
-    }
-    .instrument:last-child { border-right: none; }
-    .instrument::before {
-      content: ''; position: absolute; left: 26px; top: 18px; width: 18px; height: 1px; background: var(--signal-dim); opacity: .6;
-    }
-    .instrument-val { font-family: var(--f-display); font-size: 38px; font-weight: 600; color: var(--signal); margin: 14px 0 6px; }
-    .instrument-label { font-size: 13px; color: var(--text); margin-bottom: 6px; font-weight: 500; }
-    .instrument-sub { font-family: var(--f-mono); font-size: 11px; color: var(--dim); line-height: 1.6; }
-    @media (max-width: 700px) { .instrument-strip { grid-template-columns: 1fr; } .instrument { border-right: none; border-bottom: 1px solid var(--border); } .instrument:last-child { border-bottom: none; } }
-
-    /* ── SIGNAL CHAIN (pipeline) ──────────────────────────────────────────── */
-    .chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
-    .chain-step {
-      position: relative; padding: 22px 18px 0; border-top: 2px solid var(--border-up);
-    }
-    .chain-step::before {
-      content: attr(data-n); position: absolute; top: -11px; left: 0;
-      width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 2px solid var(--signal-dim);
-      color: var(--signal); font-family: var(--f-mono); font-size: 10px; font-weight: 600;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .chain-step h3 { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-    .chain-step p { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
-    .chain-step .evt {
-      display: inline-block; font-family: var(--f-mono); font-size: 10.5px; color: var(--signal-dim);
-      background: rgba(13,148,136,.1); border: 1px solid rgba(13,148,136,.25); border-radius: 5px; padding: 3px 8px;
-    }
-    @media (max-width: 900px) {
-      .chain { grid-template-columns: 1fr; gap: 22px; }
-      .chain-step { border-top: none; border-left: 2px solid var(--border-up); padding: 0 0 0 22px; }
-      .chain-step::before { top: -2px; left: -11px; }
-    }
-
-    /* ── PRICING ───────────────────────────────────────────────────────────── */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; transition: border-color .15s, transform .15s; }
-    .price-card:hover { border-color: var(--border-up); transform: translateY(-2px); }
-    .price-card.featured { border-color: var(--signal-dim); box-shadow: 0 0 0 1px rgba(13,148,136,.18) inset; }
-    .rec-badge {
-      position: absolute; top: -1px; right: 18px; background: var(--signal); color: #02110c;
-      font-family: var(--f-mono); font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 3px 10px; border-radius: 0 0 6px 6px;
-    }
-    .price-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .price-model { font-family: var(--f-mono); font-size: 10.5px; color: var(--dim); margin-bottom: 18px; }
-    .price-val { font-family: var(--f-display); font-size: 30px; font-weight: 600; color: var(--signal); }
-    .price-unit { font-family: var(--f-mono); font-size: 11px; color: var(--dim); margin-left: 5px; }
-
-    /* ── API DOCS ──────────────────────────────────────────────────────────── */
-    .api-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
-    @media (max-width: 760px) { .api-grid { grid-template-columns: 1fr; } }
-    .api-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .api-label { font-family: var(--f-mono); font-size: 10.5px; color: var(--signal); letter-spacing: .1em; margin-bottom: 12px; }
-    .api-method { font-family: var(--f-mono); font-size: 11px; color: var(--dim); margin-bottom: 14px; }
-    .api-endpoint { font-family: var(--f-mono); font-size: 12px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; display: block; margin-bottom: 14px; word-break: break-all; }
-    .api-desc { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 18px; }
-    .headers-label { font-family: var(--f-mono); font-size: 10px; color: var(--dim); margin-bottom: 6px; letter-spacing: .06em; }
-    pre.headers { font-family: var(--f-mono); font-size: 10.5px; color: var(--dim); line-height: 1.7; }
-
-    .code-block { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .tab-bar { display: flex; background: var(--surface-2); border-bottom: 1px solid var(--border); }
-    .tab {
-      padding: 9px 16px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em;
-      border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--dim);
-      cursor: pointer;
-    }
-    .tab.active { color: var(--signal); border-bottom-color: var(--signal); }
-    .copy-btn {
-      margin-left: auto; padding: 9px 14px; font-family: var(--f-mono); font-size: 10.5px;
-      border: none; background: transparent; color: var(--dim); cursor: pointer;
-    }
-    .copy-btn:hover { color: var(--signal); }
-    .code-pane { display: none; padding: 18px; background: var(--bg); }
-    .code-pane.active { display: block; }
-    pre.code { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); line-height: 1.7; white-space: pre; overflow-x: auto; }
-
-    /* ── FOOTER ────────────────────────────────────────────────────────────── */
-    footer { border-top: 1px solid var(--border); padding: 36px 28px; text-align: center; }
-    footer .foot-links { font-family: var(--f-mono); font-size: 11.5px; margin-bottom: 14px; }
-    footer .foot-links a { color: var(--dim); margin: 0 12px; }
-    footer .foot-links a:hover { color: var(--signal); }
-    footer .foot-meta { font-family: var(--f-mono); font-size: 10.5px; color: var(--dim); }
+    #vc-app{--signal:var(--cyan);--signal-dim:var(--blue);padding-bottom:3.5rem;}
+    #vc-app .hero{max-width:1140px;margin:0 auto;padding:3rem 16px 2.5rem;display:grid;grid-template-columns:1.1fr 0.9fr;gap:2.5rem;align-items:center;}
+    #vc-app .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--pill-bg);color:var(--pill-ink);margin-bottom:1rem;}
+    #vc-app .blinker{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
+    #vc-app h1{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.08;margin:0 0 1rem;}
+    #vc-app h1 em{font-style:normal;color:var(--green);}
+    #vc-app .hero-sub{color:var(--muted);line-height:1.7;margin:1rem 0 1.25rem;}
+    #vc-app .cta-row{display:flex;gap:.75rem;flex-wrap:wrap;}
+    #vc-app .btn-primary{background:var(--btn-bg);color:var(--btn-ink);padding:.72rem 1.15rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;}
+    #vc-app .btn-ghost{border:1px solid var(--border);color:var(--ink);padding:.72rem 1.15rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;}
+    #vc-app .signal-panel{position:relative;border:1px solid var(--border);background:var(--panel);border-radius:18px;padding:2rem;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    #vc-app .signal-panel .tag{position:absolute;font-family:var(--mono);font-size:10.5px;color:var(--muted);padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--panel2);}
+    #vc-app .tag.tl{top:14px;left:14px;}#vc-app .tag.tr{top:14px;right:14px;display:flex;align-items:center;gap:6px;}#vc-app .tag.bl{bottom:14px;left:14px;}
+    #vc-app .waveform{width:100%;height:70px;stroke:var(--cyan);fill:none;stroke-width:2;}
+    #vc-app .trust{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.25rem 16px;}
+    #vc-app .trust-inner{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+    #vc-app .trust-label{font-size:12.5px;color:var(--muted);}
+    #vc-app .logo-row{display:flex;gap:1.25rem;flex-wrap:wrap;font-family:var(--mono);font-size:12px;}
+    #vc-app .logo-mark{display:inline-flex;align-items:center;gap:6px;color:var(--ink);}
+    #vc-app .logo-mark .glyph{width:7px;height:7px;border-radius:50%;background:var(--green);}
+    #vc-app .block{max-width:1140px;margin:0 auto;padding:3rem 16px 0;}
+    #vc-app .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.45rem;}
+    #vc-app .block-head h2{margin:0 0 .5rem;font-size:clamp(1.5rem,3vw,2.2rem);}
+    #vc-app .block-head p{color:var(--muted);max-width:680px;margin-bottom:1.25rem;}
+    #vc-app .instrument-strip,#vc-app .pricing-grid,#vc-app .api-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem;}
+    #vc-app .instrument,#vc-app .price-card,#vc-app .api-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.25rem;min-width:0;position:relative;}
+    #vc-app .instrument-val,#vc-app .price-val{font-size:1.75rem;font-weight:800;color:var(--green);font-family:var(--mono);}
+    #vc-app .price-card.featured{border-color:var(--cyan);}
+    #vc-app .rec-badge{position:absolute;top:10px;right:12px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cyan);}
+    #vc-app .chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;}
+    #vc-app .chain-step{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.1rem;min-width:0;}
+    #vc-app .chain-step h3{font-size:14px;margin:0 0 .45rem;}
+    #vc-app .chain-step p{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 .65rem;}
+    #vc-app .chain-step .evt{font-family:var(--mono);font-size:11px;color:var(--cyan);}
+    #vc-app .api-endpoint{display:block;font-family:var(--mono);font-size:12px;background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:.55rem .75rem;margin:.6rem 0;word-break:break-all;}
+    #vc-app .code-block{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--panel);min-width:0;}
+    #vc-app .tab-bar{display:flex;background:var(--panel2);border-bottom:1px solid var(--border);}
+    #vc-app .tab{padding:9px 14px;font-family:var(--mono);font-size:11px;border:0;background:transparent;color:var(--muted);cursor:pointer;}
+    #vc-app .tab.active{color:var(--cyan);border-bottom:2px solid var(--cyan);}
+    #vc-app .copy-btn{margin-left:auto;padding:9px 12px;font-family:var(--mono);font-size:11px;border:0;background:transparent;color:var(--muted);cursor:pointer;}
+    #vc-app .code-pane{display:none;padding:1rem;background:var(--bg-alt);}
+    #vc-app .code-pane.active{display:block;}
+    #vc-app pre.code{margin:0;font-family:var(--mono);font-size:12px;line-height:1.6;overflow-x:auto;max-width:100%;}
+    @media(max-width:900px){#vc-app .hero,#vc-app .chain{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ── NAV ─────────────────────────────────────────────────────────────────── -->
-<nav class="topnav">
-  <a href="/" class="nav-logo"><span class="dot"></span>EXERGYNET</a>
-  <div class="nav-links">
-    <a href="docs.html">Docs</a>
-    <a href="/voice.html">Voice</a>
-    <a href="/nodes.html">Nodes</a>
-    <a href="token.html">Token</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
   </div>
-  <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark and light mode">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.4A9 9 0 1 1 11.6 3 7 7 0 0 0 21 12.4z"/></svg>
-    </button>
-    <a href="https://portal.exergynet.org/auth/register" class="nav-cta">Get started</a>
-  </div>
-</nav>
+</header>
+<!-- CANONICAL:HEADER:END -->
 
-<!-- ── HERO ────────────────────────────────────────────────────────────────── -->
+<main id="main" class="page">
+  <div id="vc-app">
+    <!-- ── HERO ────────────────────────────────────────────────────────────────── -->
 <div class="hero">
   <div class="hero-copy">
     <div class="badge"><span class="blinker"></span>ON-PREMISE VOICE STACK v2.1.2 · LIVE ON NODE 1</div>
@@ -471,10 +151,10 @@
 <!-- ── TRUST BAR ───────────────────────────────────────────────────────────── -->
 <section class="trust">
   <div class="trust-inner">
-    <div class="trust-label">Our developers and enterprises</div>
+    <div class="trust-label">Supported on-premise speech stack components</div>
     <div class="logo-row">
-      <span class="logo-mark metaldrug"><span class="glyph"></span>metaldrug.com</span>
-      <span class="logo-mark mymonitor"><span class="glyph"></span>MyMonitor.ai</span>
+      <span class="logo-mark"><span class="glyph"></span>CUDA-Whisper STT</span>
+      <span class="logo-mark"><span class="glyph"></span>Piper TTS</span>
       <span class="logo-mark twilio"><span class="glyph"></span>twilio</span>
     </div>
   </div>
@@ -721,26 +401,79 @@ data = resp.json()
   </div>
 </section>
 
-<!-- ── FOOTER ──────────────────────────────────────────────────────────────── -->
-<footer>
-  <p class="foot-links">
-    <a href="/">exergynet.org</a>
-    <a href="docs.html">Docs</a>
-    <a href="https://portal.exergynet.org">Portal</a>
-    <a href="/nodes.html">Nodes</a>
-    <a href="token.html">Token</a>
-    <a href="/legal.html">Legal</a>
-  </p>
-  <p class="foot-meta">© 2026 ExergyNet · On-Premise Voice Stack v2.1.2 · HIPAA-Aligned · Zero Data Egress</p>
+
+  </div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
 </footer>
+<!-- CANONICAL:FOOTER:END -->
 
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
 <script>
-  function toggleTheme() {
-    const html = document.documentElement;
-    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
-  }
-
   function switchTab(btn, paneId) {
     const block = btn.closest('.code-block');
     block.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -748,7 +481,6 @@ data = resp.json()
     btn.classList.add('active');
     document.getElementById(paneId).classList.add('active');
   }
-
   function copyCode(btn) {
     const block = btn.closest('.code-block');
     const active = block.querySelector('.code-pane.active pre');
@@ -759,6 +491,5 @@ data = resp.json()
     });
   }
 </script>
-
 </body>
 </html>

@@ -1,7 +1,7 @@
 # ExergyNet — Execution Infrastructure for Machine Intelligence
 # llms.txt — Machine-readable canonical description
 # https://exergynet.org/llms.txt
-# Updated: 2026-12-08
+# Updated: 2026-12-11
 
 ## Scientific Integrity Requalification & PUB-GATE-01..08 Synchronization (2026-12-08)
 
@@ -137,16 +137,19 @@ journal 364 bytes); replay is rejected on-chain.
   Settlement tx: 0xc3cb476d77868437a4a01aed223c0604a71a437f37970fe7f0e7ea880399382c
   Distribution (2.000000 USDC total): Drone 0.600000; five treasury recipients
   0.266000 each; RHO Reserve 0.070000.
-## Commercial & Financial Authorization State (2026-12-03)
+## Commercial & Financial Authorization State (2026-12-11)
 
 - Developer Onboarding (portal.exergynet.org): LIVE & AUTHORIZED ($2.00 introductory credit via SIGNUP_PROMO_2026_11 + Stripe live cash checkout).
+- Customer Prepaid USDC Deposit Receiver (PORTAL_CUSTOMER_DEPOSIT_01 0xD5394Cb54aDb841C12069B22D6f44CA9a9A61C20): READY (new deposits enabled); legacy PORTAL_DEPOSIT_01 (0x4dDE002A...) serves as operating reserve with direct intents disabled.
 - Funded Inference (vanguard-pro, vanguard-ultra) & VMN: LIVE & AUTHORIZED.
 - x402 Base Mainnet Commerce (https://x402.exergynet.org -> LNES16_BiotechMembrane_V3 0x42dfA2Df54D7f7685dC363C64C23Cb6b2be8cabD):
-  LIVE_GOVERNED_COMMERCIAL under Trustee standing policy pol-commercial-v3-002 ($10.00/24h rolling cap, $2.00/job escrow, $2.50 USDC request price).
+  LIVE_GOVERNED_COMMERCIAL under Trustee standing policy pol-commercial-v3-003 ($30.00/24h rolling cap, co-terminous 2027-03-03, $2.00/job escrow, $2.50 USDC request price).
   Active risc0-zkvm 3.1.0 verifier selector: 0xe71e6620 (0x5144A37e65fd032F628663Cb21E16490378a8630); active IMAGE_ID: 0x01568c10bbb9792f10cf26533a9237e32451c4e9137fc2d805dac2216071dc88.
+  x402 PayTo / Governed Disbursement Vault V1.1: 0x78F155D2425aDA7eB2180cBa0a45C21b5cb749cc (DEPLOYED & LIVE).
+  Portal Batch Sink V1: 0xd96fc85dED6aA0F210549c4f89d85D52ABA271ad (fee-only sink live; third-party principal custody gated pending MSB & custody clearance).
   x402 Revenue Receiver (X402_REVENUE_01): 0xD266542c0c0db02BbF6Bb2C4D792Ef1a72AD4857.
-- Direct Web3 USDC Deposits (PORTAL_DEPOSIT_01 0x4dDE002A...): SUSPENDED / HELD (HTTP 503 NEW_DEPOSIT_INTENTS_SUSPENDED).
-- Governed Disbursement Vault: NOT DEPLOYED (pending separate Trustee authorization).
+- ExergyMail (https://exergymail.com, EDT INC): Native encrypted mail, Omega Meet (LiveKit), calendar/contacts, and Vanguard Assistant active; billing_mode=SHADOW_TEST_ONLY (live_charges_enabled=false, financial_execution=HARD_DISABLED).
+- Edge Witness (LNES-06 Mobile) & Desktop Prover (LNES-03): Served Android APK is v2.30.11 (closed-beta sideload; settlement disabled); Desktop Prover public release is historical archive v1.2.0 (Windows x64, unsigned, settlement disabled; internal v1.3.5 unpublished). See https://exergynet.org/lnes06.html and https://exergynet.org/PUBLIC_RELEASE_MANIFEST.json.
 - RHO Mainnet Minting (0x660e3E51...): DISABLED (MINT_ENABLED=false, totalSupply=0, minter revoked).
 - Autonomous / Unbounded Financial Execution (LNES-22.R / xISA / ExergyCode / VA-01..03): HARD_DISABLED / NOT AUTHORIZED.
 - Legacy LNES-04 v5 (0xbb14956a...): remains mock-only; Solana LNES-03: remains under investigation.

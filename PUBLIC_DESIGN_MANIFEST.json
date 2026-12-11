@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
+  "design_generation": "GEN3",
+  "authority": "EDT Trustee",
+  "public_engagement_entity": "EDT INC",
+  "canonical_reference": {
+    "homepage": "https://exergynet.org/",
+    "stylesheet": "exergynet-ui.css",
+    "script": "app.js",
+    "chrome_sync_tool": "scripts/sync_ui_chrome.py",
+    "partials": {
+      "header": "partials/ui-header.html",
+      "footer": "partials/ui-footer.html",
+      "search_dialog": "partials/ui-search-dialog.html"
+    }
+  },
+  "brand_assets": {
+    "logo_dark_theme": "assets/nav-logo-green.png",
+    "logo_light_theme": "assets/nav-logo-navy.png",
+    "favicon_32": "assets/favicon-32x32.png",
+    "favicon_16": "assets/favicon-16x16.png",
+    "favicon_ico": "assets/favicon.ico",
+    "apple_touch_icon": "assets/apple-touch-icon.png"
+  },
+  "typography": {
+    "sans": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
+  },
+  "color_tokens": {
+    "dark": {
+      "bg": "#080b12",
+      "bg_alt": "#0b1019",
+      "panel": "#101520",
+      "panel2": "#131b29",
+      "ink": "#f4f7ff",
+      "muted": "#9aa8bf",
+      "blue": "#6796ff",
+      "cyan": "#68e9e3",
+      "green": "#80dbb5"
+    },
+    "light": {
+      "bg": "#f8fafc",
+      "bg_alt": "#f1f5f9",
+      "panel": "#ffffff",
+      "panel2": "#f1f5f9",
+      "ink": "#0f172a",
+      "muted": "#475569",
+      "blue": "#1d4ed8",
+      "cyan": "#0d9488",
+      "green": "#047857"
+    },
+    "directive_reference_palette": [
+      "#101827",
+      "#2054C7",
+      "#087F83",
+      "#F7F9FB",
+      "#DCE4ED"
+    ]
+  },
+  "theme_contract": {
+    "storage_key": "exg-theme",
+    "html_attribute": "data-theme",
+    "supported_themes": ["dark", "light"]
+  },
+  "blanket_page_exceptions_permitted": false,
+  "component_exceptions": [],
+  "prohibited_legacy_signatures": [
+    "nav-logo-mark",
+    "footer-pulse",
+    "exgn-web006.css",
+    "style.css",
+    "main.js",
+    "fetch('header.html')",
+    "fetch('footer.html')",
+    "team@exergynet.org"
+  ]
+}

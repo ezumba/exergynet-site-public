@@ -1,466 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExergyNet L0 Explorer</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-<link rel="shortcut icon" href="assets/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <style>
-    :root {
-      --bg: #050706;
-      --panel: #0d1110;
-      --panel2: #111816;
-      --line: #24332e;
-      --text: #eafff4;
-      --muted: #7f9b8f;
-      --green: #00ff66;
-      --amber: #ffc857;
-      --red: #ff4d4d;
-      --blue: #68d8ff;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at top left, rgba(0,255,102,0.08), transparent 34rem),
-        radial-gradient(circle at top right, rgba(104,216,255,0.06), transparent 36rem),
-        var(--bg);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      padding: 28px;
-    }
-
-    .shell {
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 22px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--green);
-      letter-spacing: 0.06em;
-      font-size: clamp(28px, 4vw, 48px);
-      line-height: 1;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      margin-top: 10px;
-      max-width: 900px;
-      line-height: 1.5;
-    }
-
-    .status-pill {
-      border: 1px solid rgba(0,255,102,0.45);
-      color: var(--green);
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(0,255,102,0.07);
-      white-space: nowrap;
-      font-weight: 700;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, var(--panel2), var(--panel));
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      min-height: 92px;
-      box-shadow: 0 0 24px rgba(0,0,0,0.25);
-    }
-
-    .card-label {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-    }
-
-    .card-value {
-      color: var(--green);
-      font-size: 24px;
-      font-weight: 900;
-      word-break: break-word;
-    }
-
-    .card-sub {
-      color: var(--muted);
-      margin-top: 6px;
-      font-size: 12px;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .panel {
-      background: rgba(13,17,16,0.94);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,0.02);
-    }
-
-    .panel-title {
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .tools {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    input, select, button {
-      background: #070a09;
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      color: var(--green);
-      font-weight: 800;
-    }
-
-    button:hover {
-      border-color: var(--green);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(36,51,46,0.75);
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      color: var(--muted);
-      background: rgba(255,255,255,0.025);
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      position: sticky;
-      top: 0;
-      z-index: 1;
-    }
-
-    tr:hover td {
-      background: rgba(0,255,102,0.035);
-    }
-
-    .mono-green { color: var(--green); }
-    .mono-muted { color: var(--muted); }
-    .mono-blue { color: var(--blue); }
-    .mono-amber { color: var(--amber); }
-
-    .hash, .addr {
-      word-break: break-all;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 900;
-      border: 1px solid rgba(0,255,102,0.35);
-      color: var(--green);
-      background: rgba(0,255,102,0.08);
-    }
-
-    .badge.warn {
-      border-color: rgba(255,200,87,0.45);
-      color: var(--amber);
-      background: rgba(255,200,87,0.08);
-    }
-
-    .table-wrap {
-      overflow: auto;
-      max-height: 780px;
-    }
-
-    canvas {
-      width: 100%;
-      height: 180px;
-      display: block;
-    }
-
-    .detail {
-      padding: 18px;
-    }
-
-    .kv {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 8px 14px;
-      margin-bottom: 14px;
-      font-size: 14px;
-    }
-
-    .kv .k {
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 12px;
-    }
-
-    pre {
-      margin: 0;
-      padding: 14px;
-      background: #070a09;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: auto;
-      color: var(--green);
-      max-height: 320px;
-    }
-
-    .footer {
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      margin-top: 28px;
-      padding-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-
-    @media (max-width: 1150px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 720px) {
-      body { padding: 14px; }
-      header { flex-direction: column; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; }
-      h1 { font-size: 24px; }
-      .grid { grid-template-columns: 1fr; }
-      .panel, .two-col > * { min-width: 0; max-width: 100%; }
-      .panel-head { flex-direction: column; align-items: stretch; }
-      input, select, button { width: 100%; }
-      .table-wrap { overflow-x: auto; max-width: 100%; }
-      table { font-size: 12px; display: block; overflow-x: auto; max-width: 100%; }
-      th, td { padding: 10px; }
-      .kv { grid-template-columns: 1fr; }
-    }
-  </style>
-  <link rel="stylesheet" href="style.css">
-  <meta name="description" content="ExergyNet L0 Explorer — Verified state, evidence, and demand control infrastructure by EDT INC.">
+  <title>ExergyNet L0 Solana Explorer (Historical Demo) | ExergyNet</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="description" content="Decommissioned historical Solana L0 Explorer UI demo retained as a historical interface archive. LNES-03 Solana settlement is under investigation." />
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
   <link rel="canonical" href="https://exergynet.org/explorer-solana.html">
-  <meta property="og:title" content="ExergyNet L0 Explorer">
-  <meta property="og:description" content="ExergyNet L0 Explorer — Verified state, evidence, and demand control infrastructure by EDT INC.">
+  <meta property="og:title" content="ExergyNet L0 Solana Explorer (Historical Demo)">
+  <meta property="og:description" content="Decommissioned historical Solana L0 Explorer UI demo retained as a historical archive.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://exergynet.org/explorer-solana.html">
   <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ExergyNet L0 Explorer">
-  <meta name="twitter:description" content="ExergyNet L0 Explorer — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    #ex-sol-app{padding:1.75rem 0 3.5rem;}
+    #ex-sol-app .shell{width:min(1380px,calc(100vw - 32px));margin:0 auto;}
+    #ex-sol-app .sol-banner{border:1px solid rgba(255,184,48,.4);border-left:3px solid #ffb830;background:rgba(255,184,48,.1);border-radius:12px;padding:0.9rem 1.15rem;margin-bottom:1.25rem;font-size:13px;line-height:1.55;}
+    #ex-sol-app .sol-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:18px;}
+    #ex-sol-app .status-pill{border:1px solid rgba(0,232,135,.4);color:var(--green);padding:8px 14px;border-radius:999px;background:rgba(0,232,135,.08);white-space:nowrap;font-weight:700;font-family:var(--mono);font-size:12px;}
+    #ex-sol-app .sol-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px;}
+    #ex-sol-app .sol-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0;}
+    #ex-sol-app .card-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+    #ex-sol-app .card-value{color:var(--green);font-size:21px;font-weight:800;word-break:break-word;font-family:var(--mono);}
+    #ex-sol-app .card-sub{color:var(--muted);margin-top:5px;font-size:11.5px;}
+    #ex-sol-app .two-col{display:grid;grid-template-columns:1.4fr 0.9fr;gap:16px;align-items:start;}
+    #ex-sol-app .panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;}
+    #ex-sol-app .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--panel2);}
+    #ex-sol-app .panel-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+    #ex-sol-app .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    #ex-sol-app input,#ex-sol-app select,#ex-sol-app button{background:var(--bg-alt);color:var(--ink);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-family:var(--mono);font-size:12px;}
+    #ex-sol-app button{cursor:pointer;font-weight:700;color:var(--green);}
+    #ex-sol-app .table-wrap{overflow-x:auto;max-width:100%;}
+    #ex-sol-app table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px;}
+    #ex-sol-app th,#ex-sol-app td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;}
+    #ex-sol-app th{font-size:11px;color:var(--muted);text-transform:uppercase;}
+    #ex-sol-app .detail{padding:14px 16px;}
+    #ex-sol-app .kv{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;margin-bottom:12px;font-size:12.5px;}
+    #ex-sol-app .mono-muted{color:var(--muted);font-family:var(--mono);font-size:12px;}
+    #ex-sol-app .mono-green{color:var(--green);font-family:var(--mono);}
+    #ex-sol-app .mono-amber{color:#fbbf24;font-family:var(--mono);}
+    #ex-sol-app .mono-blue{color:var(--blue);font-family:var(--mono);}
+    #ex-sol-app pre{background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;padding:12px;overflow-x:auto;font-size:11.5px;max-width:100%;}
+    #ex-sol-app canvas{max-width:100%;height:auto;display:block;}
+    @media(max-width:1100px){#ex-sol-app .sol-grid{grid-template-columns:repeat(3,minmax(0,1fr));}#ex-sol-app .two-col{grid-template-columns:1fr;}}
+    @media(max-width:640px){#ex-sol-app .sol-grid{grid-template-columns:1fr 1fr;}#ex-sol-app .shell{width:calc(100vw - 24px);}#ex-sol-app .tools input,#ex-sol-app .tools select,#ex-sol-app .tools button{width:100%;}}
+    @media(max-width:420px){#ex-sol-app .sol-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
-
 <body>
-<div style="background:#ffb830;color:#111;padding:0.75rem 1.25rem;font-size:13px;font-weight:600;text-align:center;">STATUS NOTICE: this Solana explorer demo is decommissioned &mdash; it never indexed live data (block height 0) and is retained as a historical UI demo only. LNES-03 Solana settlement itself is under investigation (see <a href="proof.html" style="color:#111;">verification status</a>).</div>
-<canvas id="circuit-canvas"></canvas>
-<div class="site-wrap">
-  <div class="shell">
-    <header>
-      <div>
-        <h1>EXERGYNET L0 EXPLORER</h1>
-        <div class="subtitle">
-          Live network substrate telemetry. Reads ExergyNet L0 blocks, miner identities,
-          verification weights, derived yield, state hashes, and ledger balances.
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+  <div id="ex-sol-app">
+    <div class="shell">
+      <div class="sol-banner" role="status">
+        <strong>HISTORICAL ARCHIVE · DECOMMISSIONED DEMO:</strong> This Solana L0 Explorer demo is decommissioned — it never indexed live block height data (block height <code>0</code>) and is retained solely as a historical UI archive. LNES-03 Solana settlement remains under investigation; see <a href="explorer.html">L0 Explorer (Base)</a> and <a href="proof.html">Verification &amp; Proof Status</a>.
+      </div>
+
+      <div class="sol-head">
+        <div>
+          <h1 style="margin:0;font-size:clamp(1.6rem,3vw,2.4rem);">ExergyNet L0 Solana Explorer <span class="badge badge-amber" style="vertical-align:middle;">Historical Demo</span></h1>
+          <p style="color:var(--muted);margin:0.4rem 0 0;font-size:13.5px;">Legacy Solana L0 telemetry viewer preserved for archival reference.</p>
         </div>
-      </div>
-      <div class="status-pill" id="connectionStatus">CONNECTING</div>
-    </header>
-
-    <section class="grid">
-      <div class="card">
-        <div class="card-label">Latest Block Height</div>
-        <div class="card-value" id="height">0</div>
-        <div class="card-sub" id="heightSub">awaiting blocks</div>
+        <div class="status-pill" id="connectionStatus">CONNECTING</div>
       </div>
 
-      <div class="card">
-        <div class="card-label">Unique Producers</div>
-        <div class="card-value" id="nodes">0</div>
-        <div class="card-sub">derived from block feed</div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Chain Integrity</div>
-        <div class="card-value" id="integrity">AWAITING</div>
-        <div class="card-sub" id="integritySub">height continuity check</div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Verification Weight</div>
-        <div class="card-value" id="flux">0 u</div>
-        <div class="card-sub">sum of visible anchors</div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Derived EXG Yield</div>
-        <div class="card-value" id="yield">0 $EXG</div>
-        <div class="card-sub">sum of visible rewards</div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">L1 Solana Membrane</div>
-        <div class="card-value" id="l1">AWAITING</div>
-        <div class="card-sub">program status endpoint</div>
-      </div>
-    </section>
-
-    <div class="two-col">
-      <section class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Exergonic Waveform · L0 Blocks</div>
-          <div class="tools">
-            <input id="search" placeholder="Search height, miner, hash..." />
-            <select id="limit">
-              <option value="25">25 blocks</option>
-              <option value="50">50 blocks</option>
-              <option value="100">100 blocks</option>
-              <option value="9999">All blocks</option>
-            </select>
-            <button id="searchBtn" type="button">Search</button>
-            <button id="refreshBtn" type="button">Refresh</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Height</th>
-                <th>Age</th>
-                <th>Miner</th>
-                <th>Heat</th>
-                <th>Reward</th>
-                <th>State Hash</th>
-                <th>ZK</th>
-              </tr>
-            </thead>
-            <tbody id="blockRows">
-              <tr><td colspan="7" class="mono-muted">Awaiting substrate telemetry...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <section class="sol-grid">
+        <div class="sol-card"><div class="card-label">Latest Block Height</div><div class="card-value" id="height">0</div><div class="card-sub" id="heightSub">awaiting blocks</div></div>
+        <div class="sol-card"><div class="card-label">Unique Producers</div><div class="card-value" id="nodes">0</div><div class="card-sub">derived from block feed</div></div>
+        <div class="sol-card"><div class="card-label">Chain Integrity</div><div class="card-value" id="integrity">AWAITING</div><div class="card-sub" id="integritySub">height continuity check</div></div>
+        <div class="sol-card"><div class="card-label">Verification Weight</div><div class="card-value" id="flux">0 u</div><div class="card-sub">sum of visible anchors</div></div>
+        <div class="sol-card"><div class="card-label">Derived EXG Yield</div><div class="card-value" id="yield">0 $EXG</div><div class="card-sub">sum of visible rewards</div></div>
+        <div class="sol-card"><div class="card-label">L1 Solana Membrane</div><div class="card-value" id="l1">AWAITING</div><div class="card-sub">program status endpoint</div></div>
       </section>
 
-      <aside>
+      <div class="two-col">
         <section class="panel">
           <div class="panel-head">
-            <div class="panel-title">Verification Weight Curve</div>
+            <div class="panel-title">Exergonic Waveform · L0 Blocks</div>
+            <div class="tools">
+              <input id="search" placeholder="Search height, miner, hash..." />
+              <select id="limit"><option value="25">25 blocks</option><option value="50">50 blocks</option><option value="100">100 blocks</option><option value="9999">All blocks</option></select>
+              <button id="searchBtn" type="button">Search</button>
+              <button id="refreshBtn" type="button">Refresh</button>
+            </div>
           </div>
-          <div class="detail">
-            <canvas id="fluxChart" width="700" height="220"></canvas>
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <div class="panel-title">Selected Block</div>
-          </div>
-          <div class="detail" id="blockDetail">
-            <div class="mono-muted">Click a block row to inspect its full state.</div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <div class="panel-title">Network Treasury</div>
-          </div>
-          <div class="table-wrap" style="max-height: 360px">
+          <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Miner Address</th>
-                  <th>Balance</th>
-                </tr>
-              </thead>
-              <tbody id="accountRows">
-                <tr><td colspan="2" class="mono-muted">Awaiting ledger state...</td></tr>
-              </tbody>
+              <thead><tr><th>Height</th><th>Age</th><th>Miner</th><th>Heat</th><th>Reward</th><th>State Hash</th><th>ZK</th></tr></thead>
+              <tbody id="blockRows"><tr><td colspan="7" class="mono-muted">Awaiting substrate telemetry...</td></tr></tbody>
             </table>
           </div>
         </section>
-      </aside>
-    </div>
 
-    <section class="panel">
-      <div class="panel-head">
-        <div class="panel-title">Raw API Snapshot</div>
-        <div class="tools">
-          <button onclick="copySnapshot()">Copy JSON</button>
+        <aside>
+          <section class="panel">
+            <div class="panel-head"><div class="panel-title">Verification Weight Curve</div></div>
+            <div class="detail"><canvas id="fluxChart" width="700" height="220"></canvas></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div class="panel-title">Selected Block</div></div>
+            <div class="detail" id="blockDetail"><div class="mono-muted">Click a block row to inspect its full state.</div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div class="panel-title">Network Treasury</div></div>
+            <div class="table-wrap" style="max-height:360px">
+              <table>
+                <thead><tr><th>Miner Address</th><th>Balance</th></tr></thead>
+                <tbody id="accountRows"><tr><td colspan="2" class="mono-muted">Awaiting ledger state...</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Raw API Snapshot</div>
+          <div class="tools"><button type="button" onclick="copySnapshot()">Copy JSON</button></div>
         </div>
-      </div>
-      <div class="detail">
-        <pre id="rawSnapshot">{}</pre>
-      </div>
-    </section>
-
-    <div class="footer">
-      <div>ExergyNet Omniscient Explorer · Local L0 telemetry plus L1 membrane status</div>
-      <div id="lastUpdated">Last update: never</div>
+        <div class="detail"><pre id="rawSnapshot">{}</pre></div>
+        <div id="lastUpdated" style="padding:0 16px 12px;font-size:11.5px;color:var(--muted);">Last update: never</div>
+      </section>
     </div>
   </div>
+</main>
 
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
 <script>
 const EXERGYNET_API_BASE = "https://explorer-api.exergynet.org";
 
@@ -903,8 +686,6 @@ $("limit").addEventListener("change", renderBlocks);
 
 setInterval(refreshNow, 2500);
 refreshNow();
-</script></div>
-
-  <script src="main.js"></script>
+</script>
 </body>
 </html>

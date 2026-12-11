@@ -1,6 +1,6 @@
 {
   "$schema": "https://exergynet.org/schemas/public-contracts-v1.json",
-  "lastVerified": "2026-12-03",
+  "lastVerified": "2026-12-11",
   "authority": "EXERGYNET_GOVERNED_COMMERCIAL_EXECUTION_LIVE_QUALIFIED",
   "networks": {
     "baseMainnet": {
@@ -13,6 +13,7 @@
         "jobEndpoint": "https://x402.exergynet.org/v1/job",
         "healthEndpoint": "https://x402.exergynet.org/health",
         "revenueReceiver": "0xD266542c0c0db02BbF6Bb2C4D792Ef1a72AD4857",
+        "payToVault": "0x78F155D2425aDA7eB2180cBa0a45C21b5cb749cc",
         "computePriceUSDC": "2.50",
         "v3EscrowUSDC": "2.00",
         "jobStatusPriceUSDC": "0.02",
@@ -24,7 +25,7 @@
         "LNES16_BiotechMembrane_V3": {
           "address": "0x42dfA2Df54D7f7685dC363C64C23Cb6b2be8cabD",
           "status": "LIVE_GOVERNED_COMMERCIAL_V3",
-          "standingPolicy": "pol-commercial-v3-002 ($10.00/24h rolling cap, $2.00/job escrow)",
+          "standingPolicy": "pol-commercial-v3-003 ($30.00/24h rolling cap, co-terminous 2027-03-03, $2.00/job escrow)",
           "risc0Router": "0x0b144E07A0826182B6b59788c34b32Bfa86Fb711",
           "activeVerifierSelector": "0xe71e6620",
           "activeVerifierAddress": "0x5144A37e65fd032F628663Cb21E16490378a8630",
@@ -32,7 +33,17 @@
           "qualifiedImageId": "0x01568c10bbb9792f10cf26533a9237e32451c4e9137fc2d805dac2216071dc88",
           "supersededImageId305": "0x8be6effa582e9ed205cced2533f6f76e99878893b4fd93e5d4c82ee4210dee01",
           "supersededVerifierSelector": "0x73c457ba",
-          "notes": "Live governed commercial compute settlement via x402.exergynet.org under standing policy pol-commercial-v3-002."
+          "notes": "Live governed commercial compute settlement via x402.exergynet.org under standing policy pol-commercial-v3-003. Selector 0x73c457ba was permanently estop()'d on 2026-11-19."
+        },
+        "LNES16_GovernedDisbursementVaultV1_1": {
+          "address": "0x78F155D2425aDA7eB2180cBa0a45C21b5cb749cc",
+          "status": "DEPLOYED_AND_LIVE_ON_BASE_MAINNET",
+          "notes": "Active x402 payTo recipient and governed disbursement vault."
+        },
+        "LNES16_PortalBatchSinkV1": {
+          "address": "0xd96fc85dED6aA0F210549c4f89d85D52ABA271ad",
+          "status": "DEPLOYED_AND_LIVE_ON_BASE_MAINNET",
+          "notes": "Governed portal fee-only batch settlement sink; third-party principal custody remains gated pending MSB & custody clearance."
         },
         "LNES16_RhoReserve": {
           "address": "0xd9529C607AA51330f9b5054F3D2DC19c411f32C8",
@@ -45,15 +56,15 @@
           "totalSupply": "0",
           "notes": "RHO minter revoked; mainnet RHO minting is not authorized."
         },
-        "PORTAL_DEPOSIT_01": {
-          "address": "0x4dDE002A2eEB580Af3176D2B1cF17980A557C4c4",
-          "status": "HELD_503_NEW_DEPOSIT_INTENTS_SUSPENDED",
-          "notes": "Direct Web3 USDC deposit intents suspended; Portal customer top-ups use live Stripe checkout."
+        "PORTAL_CUSTOMER_DEPOSIT_01": {
+          "address": "0xD5394Cb54aDb841C12069B22D6f44CA9a9A61C20",
+          "status": "READY_NEW_DEPOSITS_ENABLED",
+          "notes": "Segregated customer prepaid USDC deposit receiver (EDT_CUSTOMER_PREPAID_CUSTODY)."
         },
-        "LNES16_GovernedDisbursementVault": {
-          "address": null,
-          "status": "NOT_DEPLOYED",
-          "notes": "Governed disbursement vault pending separate Trustee authorization."
+        "PORTAL_DEPOSIT_01_RESERVE": {
+          "address": "0x4dDE002A2eEB580Af3176D2B1cF17980A557C4c4",
+          "status": "OPERATING_RESERVE_OLD_INTENTS_DISABLED",
+          "notes": "Operating reserve wallet; new direct deposit intents to this address are disabled in favor of PORTAL_CUSTOMER_DEPOSIT_01."
         },
         "LNES04Membrane_V5_Legacy": {
           "address": "0xbb14956a92f6c53ef59e5082e434ff48db1172be",
@@ -83,7 +94,7 @@
       "explorer": "https://solscan.io",
       "programs": {
         "LNES03UnidirectionalSump": {
-          "programId": "7BCPpUMB8d4hL5m5Qqyh71h2V6qX1n8Qqyh71h2V4CcCL",
+          "programId": "7BCPpUMBxQMPomsgTaJsQdLEfycNwPWqkQD1Cea4CcCL",
           "status": "DEPLOYED_UNDER_INVESTIGATION"
         }
       }

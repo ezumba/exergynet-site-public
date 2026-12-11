@@ -1,0 +1,728 @@
+{
+  "schema_version": "1.0.0",
+  "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
+  "total_html_routes": 103,
+  "routes": [
+    {
+      "path": "api-integration.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "apps.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "architecture.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "index.html#platform"
+    },
+    {
+      "path": "assurance.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "benchmarks.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "certificate_physical_presence.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "connect.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "continuity.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "design-partner.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "developers.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "docs.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "enterprise.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "epies-001-onboarding.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "epies.html"
+    },
+    {
+      "path": "epies-track-f.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "epies.html"
+    },
+    {
+      "path": "epies.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "epies.html"
+    },
+    {
+      "path": "exergycode.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "explorer-solana.html",
+      "disposition": "historical_archive",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": "proof.html"
+    },
+    {
+      "path": "explorer.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "proof.html"
+    },
+    {
+      "path": "faq.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "ghost-witness.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "glossary.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "index.html#platform"
+    },
+    {
+      "path": "infrastructure/amd.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/cisco.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/dell.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/gigaio.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/hpe.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/index.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/lenovo.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/liqid.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/memverge.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/nvidia.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "infrastructure/supermicro.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "intellectual-property.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "intellectual-property.html"
+    },
+    {
+      "path": "journals.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "launch-exergycode.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "legal.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "intellectual-property.html"
+    },
+    {
+      "path": "lnes06-release-notes.html",
+      "disposition": "historical_archive",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "lnes06.html",
+      "disposition": "historical_archive",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "lnes82c.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "machines.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "index.html#platform"
+    },
+    {
+      "path": "mcp.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "neocloud/coreweave.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "neocloud/crusoe.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "neocloud/fluidstack.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "neocloud/index.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "neocloud/lambda.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "neocloud/nebius.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "nodes.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "omega-carrier.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "orderbook.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "partials/ui-footer.html",
+      "disposition": "canonical_partial",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": null
+    },
+    {
+      "path": "partials/ui-header.html",
+      "disposition": "canonical_partial",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": null
+    },
+    {
+      "path": "partials/ui-search-dialog.html",
+      "disposition": "canonical_partial",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": null
+    },
+    {
+      "path": "proof.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "protocol.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "index.html#platform"
+    },
+    {
+      "path": "research-cdc.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-001.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-002.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-003.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-004.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-005-piq.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-006-aeq.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "research-edt-bench-007-competitive.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "research-edt-bench-007-pcq.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "research-edt-bench-008-acq.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "research-edt-bench-009-ergo.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-010-nvdriver-t4.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-011-c2c.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-012-physai.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-edt-bench-013-natureswarm.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research-h200-computational-integrity-2026.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "rho.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "roadmap.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "index.html#platform"
+    },
+    {
+      "path": "sdk.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "security.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "index.html#platform"
+    },
+    {
+      "path": "settlement.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "solutions/agent-platforms.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/decentralized-compute.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/financial-services.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/healthcare.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/insurance.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/jpmorgan.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/medidata.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/palantir.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/pharma.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/regulated-enterprise.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/research.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/robotics.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/salesforce.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/servicenow.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "solutions/sovereign-ai.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "enterprise.html"
+    },
+    {
+      "path": "space-listen.html",
+      "disposition": "interactive_operational_interface",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "space.html",
+      "disposition": "redirect",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "studio.html",
+      "disposition": "retired_product",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "token.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "vanguard.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "vmn.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "voice.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "exergycode.html"
+    },
+    {
+      "path": "whitepaper.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "x402-security-brief.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    }
+  ]
+}

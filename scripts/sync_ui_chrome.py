@@ -109,24 +109,21 @@ PAGES: dict[str, str] = {
     "solutions/salesforce.html": "enterprise.html",
     "solutions/jpmorgan.html": "enterprise.html",
     "solutions/palantir.html": "enterprise.html",
+    "explorer.html": "proof.html",
+    "explorer-solana.html": "proof.html",
+    "lnes06.html": "exergycode.html",
+    "space.html": "exergycode.html",
+    "space-listen.html": "exergycode.html",
+    "orderbook.html": "docs.html",
+    "ghost-witness.html": "exergycode.html",
+    "voice.html": "exergycode.html",
+    "certificate_physical_presence.html": "docs.html",
 }
 
-# Explicitly documented standalone operational SPAs / custom interactive interfaces
-STANDALONE_EXCEPTIONS: set[str] = {
-    "explorer.html",
-    "explorer-solana.html",
-    "lnes06.html",
-    "space.html",
-    "space-listen.html",
-    "orderbook.html",
-    "ghost-witness.html",
-    "voice.html",
-    "certificate_physical_presence.html",
-}
+# Zero blanket page exemptions permitted under EDT-EXERGYNET-WEB-UNIFICATION-003
+STANDALONE_EXCEPTIONS: set[str] = set()
 
 PARTIAL_FILES: set[str] = {
-    "header.html",
-    "footer.html",
     "partials/ui-header.html",
     "partials/ui-footer.html",
     "partials/ui-search-dialog.html",
@@ -139,9 +136,15 @@ BLOCKS = [
 ]
 
 LEGACY_PATTERNS = [
-    re.compile(r"""href=["'](?:assets/)?style\.css["']""", re.I),
-    re.compile(r"""href=["']exgn-web006\.css["']""", re.I),
-    re.compile(r"""src=["'](?:assets/)?main\.js["']""", re.I),
+    re.compile(r"""href=["'](?:\.\./)*(?:assets/)?style\.css["']""", re.I),
+    re.compile(r"""href=["'](?:\.\./)*exgn-web006\.css["']""", re.I),
+    re.compile(r"""src=["'](?:\.\./)*(?:assets/)?main\.js["']""", re.I),
+    re.compile(r"""class=["'][^"']*\bnav-logo-mark\b""", re.I),
+    re.compile(r"""class=["'][^"']*\bfooter-pulse\b""", re.I),
+    re.compile(r"""fetch\(['"]header\.html['"]""", re.I),
+    re.compile(r"""fetch\(['"]footer\.html['"]""", re.I),
+    re.compile(r"""team@exergynet\.org""", re.I),
+    re.compile(r"""fill="#0a3d0a" """, re.I),
 ]
 
 

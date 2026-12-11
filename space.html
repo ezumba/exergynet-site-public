@@ -1,63 +1,239 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Space · ExergyNet</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-<link rel="shortcut icon" href="assets/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="🎙️ Live Space on ExergyNet">
-<meta property="og:description" content="A live audio Space is happening now. Get the app to listen in.">
-<meta property="og:type" content="website">
-<style>
-  :root { --bg:#0D1117; --surface:#161B22; --border:#222a35; --text:#e6edf3; --muted:#8b949e; --teal:#00A884; --red:#e05252; --amber:#E0A23B; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-  .card { width:100%; max-width:440px; background:var(--surface); border:.5px solid var(--border); border-radius:22px; padding:30px 26px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
-  .live { display:inline-flex; align-items:center; gap:8px; background:rgba(224,82,82,.14); color:var(--red); font-size:13px; font-weight:700; padding:6px 12px; border-radius:20px; letter-spacing:.5px; }
-  .live .dot { width:9px; height:9px; border-radius:50%; background:var(--red); animation:pulse 1.4s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
-  h1 { font-size:26px; font-weight:800; margin:18px 0 6px; line-height:1.2; }
-  .sub { color:var(--muted); font-size:14px; margin-bottom:4px; }
-  .room { font-family:monospace; font-size:13px; color:var(--teal); word-break:break-all; margin-top:10px; padding:10px 12px; background:rgba(0,168,132,.08); border-radius:10px; }
-  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:15px; border-radius:14px; font-size:15px; font-weight:700; text-decoration:none; margin-top:12px; border:none; cursor:pointer; }
-  .btn-primary { background:var(--teal); color:#031b14; }
-  .btn-android { background:#3ddc84; color:#06251a; }
-  .btn-ios { background:#fff; color:#111; }
-  .btn-ghost { background:transparent; color:var(--muted); border:.5px solid var(--border); }
-  .divider { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:12px; margin:22px 0 6px; }
-  .divider::before,.divider::after { content:''; flex:1; height:.5px; background:var(--border); }
-  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:22px; }
-  .speakers { display:flex; gap:-8px; margin:16px 0; justify-content:center; }
-</style>
-  <meta name="description" content="Live Space · ExergyNet — Verified state, evidence, and demand control infrastructure by EDT INC.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Space | ExergyNet</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="description" content="Join an ExergyNet Live Space audio room in the Edge Witness mobile app or listen via browser.">
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
   <link rel="canonical" href="https://exergynet.org/space.html">
+  <meta property="og:title" content="Live Space | ExergyNet">
+  <meta property="og:description" content="A live audio Space on the ExergyNet mesh — open in the Edge Witness app or download Android APK v2.30.11.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exergynet.org/space.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live Space · ExergyNet">
-  <meta name="twitter:description" content="Live Space · ExergyNet — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .space-stage {
+      padding: 3.5rem 0 4rem;
+      display: flex;
+      justify-content: center;
+    }
+    .space-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.75rem;
+    }
+    .space-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(224, 82, 82, 0.14);
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+    .space-live-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f87171;
+      animation: spacePulse 1.4s infinite;
+    }
+    @keyframes spacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .space-room-box {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--cyan);
+      word-break: break-all;
+      margin: 0.9rem 0 1.15rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .space-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .space-actions .btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+    .space-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 1rem 0 0.5rem;
+    }
+    .space-divider::before, .space-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  </style>
 </head>
 <body>
-  <div class="card">
-    <span class="live"><span class="dot"></span>LIVE SPACE</span> <span style="font-size:11px;color:var(--text-soft);">(live platform data — sessions are served at runtime; verify at runtime)</span>
-    <h1 id="title">A Space is live right now</h1>
-    <p class="sub">Hosted on the ExergyNet mesh — real-time audio.</p>
-    <div class="room" id="room">Loading room…</div>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <a class="btn btn-primary" id="open-app" href="#">🎙️ Open in ExergyNet app</a>
-
-    <div class="divider">Don't have the app yet?</div>
-    <a class="btn btn-android" id="dl-android" href="https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk">⬇ Download for Android</a>
-    <a class="btn btn-ios" id="dl-ios" href="#">⬇ Download for iOS (TestFlight)</a>
-    <a class="btn btn-ghost" id="copy" href="#">Copy invite link</a>
-
-    <p class="foot">After installing, reopen this link to join the Space as a listener. Raise your hand and the host can invite you up to speak.</p>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
   </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
 
+<main id="main" class="page">
+  <div class="container space-stage">
+    <div class="space-card">
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span class="space-live-pill"><span class="dot" aria-hidden="true"></span>LIVE SPACE</span>
+        <span style="font-size:11.5px;color:var(--muted);">Runtime room state loaded via URL parameters</span>
+      </div>
+      <h1 id="title" style="font-size:1.75rem;margin:1rem 0 0.35rem;">Join an ExergyNet Space</h1>
+      <p style="font-size:14px;color:var(--muted);margin:0;">Real-time audio room on the ExergyNet Spaces transport. Open directly in the mobile app or listen in browser.</p>
+
+      <div class="space-room-box" id="room">Loading room…</div>
+
+      <div class="space-actions">
+        <a class="btn btn-primary" id="open-app" href="#">Open in ExergyNet App</a>
+        <a class="btn btn-secondary" id="open-browser" href="space-listen.html">Listen in Browser &rarr;</a>
+
+        <div class="space-divider">Need the Android client?</div>
+        <a class="btn btn-secondary" id="dl-android" href="https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk" download>Download Android APK (v2.30.11 Closed Beta)</a>
+        <button class="btn btn-ghost" id="dl-ios" type="button" disabled aria-disabled="true">iOS App (Not Yet Published)</button>
+        <button class="btn btn-ghost" id="copy" type="button">Copy Invite Link</button>
+      </div>
+
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:1.15rem 0 0;">
+        See <a href="lnes06.html#integrity">LNES-06 Artifact Integrity</a> for APK SHA-256 verification.
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
 <script>
-  // Parse /space/<roomId>?h=<hostId>  (also supports ?room=&h=)
   var path = location.pathname.replace(/\/+$/,'');
   var roomId = '';
   var m = path.match(/\/space\/([^\/?#]+)/);
@@ -66,24 +242,20 @@
   if (!roomId) roomId = params.get('room') || '';
   var host = params.get('h') || '';
 
-  document.getElementById('room').textContent = roomId ? ('Room: ' + roomId) : 'No room specified';
+  document.getElementById('room').textContent = roomId ? ('Room: ' + roomId) : 'No room ID specified — pass ?room=<id> or listen via Space Listen.';
   if (roomId) {
-    // Custom-scheme deep link the installed app registers for.
     var deep = 'exergynet://space/' + encodeURIComponent(roomId) + (host ? ('?h=' + encodeURIComponent(host)) : '');
     document.getElementById('open-app').href = deep;
+    document.getElementById('open-browser').href = 'space-listen.html?room=' + encodeURIComponent(roomId) + (host ? ('&h=' + encodeURIComponent(host)) : '');
   }
 
   document.getElementById('copy').addEventListener('click', function(e){
-    e.preventDefault();
-    navigator.clipboard.writeText(location.href).then(function(){
-      e.target.textContent = 'Copied!';
-      setTimeout(function(){ e.target.textContent = 'Copy invite link'; }, 1500);
-    });
-  });
-
-  // iOS not shipped yet — disable gracefully.
-  document.getElementById('dl-ios').addEventListener('click', function(e){
-    e.preventDefault(); alert('iOS app is coming soon. Android is available now.');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function(){
+        e.target.textContent = 'Copied!';
+        setTimeout(function(){ e.target.textContent = 'Copy Invite Link'; }, 1500);
+      });
+    }
   });
 </script>
 </body>

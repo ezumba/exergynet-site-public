@@ -1,17 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Live Space · ExergyNet</title>
+<meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="🎙️ Live Space on ExergyNet">
-<meta property="og:description" content="Listen to a live audio Space — no app needed.">
+<meta name="description" content="Live Space listener on ExergyNet — real-time audio room, live transcript, Space chat, and Vanguard AI assistant.">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="canonical" href="https://exergynet.org/space-listen.html">
+<meta property="og:title" content="Live Space · ExergyNet">
+<meta property="og:description" content="Listen to an ExergyNet live audio Space in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/space-listen.html">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js" crossorigin="anonymous"></script>
 <style>
+
 :root {
   --bg:#080d12; --surface:#0f1620; --surface2:#141d2b; --surface3:#1a2433;
   --border:#1e2c3d; --border2:#253349;
@@ -25,11 +46,12 @@
   --radius:18px; --radius-sm:12px;
   --nav-h:60px;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+
+
 
 /* ── Invite / landing ──────────────────────────────────────────────────────── */
-#invite-wrap{display:flex;align-items:center;justify-content:center;height:100vh;padding:20px;background:var(--bg)}
+#sl-app{--surface:var(--panel);--surface2:var(--panel2);--surface3:var(--bg-alt);--text:var(--ink);--teal:var(--cyan);--teal-d:rgba(104,233,227,.12);--teal-glow:rgba(104,233,227,.25);--gold:#f0b429;--gold-d:rgba(240,180,41,.12);--red:#e05252;--red-d:rgba(224,82,82,.12);--ghost:#9b8cc4;--ghost-d:rgba(155,140,196,.12);--host-col:var(--cyan);--cohost-col:#9b8cc4;--speaker-col:#f0b429;--radius:18px;--radius-sm:12px;--nav-h:60px;}
+#sl-app #invite-wrap{display:flex;align-items:center;justify-content:center;min-height:70vh;padding:28px 16px;}
 .invite-card{width:100%;max-width:420px;background:var(--surface);border:.5px solid var(--border2);border-radius:var(--radius);padding:28px 24px;box-shadow:0 24px 80px rgba(0,0,0,.7)}
 .live-chip{display:inline-flex;align-items:center;gap:8px;background:var(--red-d);color:var(--red);font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:.5px;border:.5px solid rgba(224,82,82,.25)}
 .live-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
@@ -37,7 +59,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .invite-card h1{font-size:22px;font-weight:800;margin:14px 0 5px;line-height:1.25}
 .invite-card .sub{color:var(--muted);font-size:13px;line-height:1.5}
 .room-pill{font-family:monospace;font-size:11px;color:var(--teal);background:var(--teal-d);border-radius:8px;padding:7px 12px;margin:10px 0;word-break:break-all}
-.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:13px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none;margin-top:8px;border:none;cursor:pointer;transition:opacity .15s,transform .1s}
+#sl-app .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:13px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none;margin-top:8px;border:none;cursor:pointer;transition:opacity .15s,transform .1s}
 .btn:active{transform:scale(.97)}
 .btn-teal{background:var(--teal);color:#031b14}
 .btn-ghost{background:var(--ghost-d);color:#c4b5fd;border:.5px solid var(--ghost)}
@@ -95,7 +117,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .pp-big-img img{max-width:92vw;max-height:90vh;border-radius:10px;object-fit:contain}
 
 /* ── Full-screen listener layout ──────────────────────────────────────────── */
-#listen-wrap{display:none;flex-direction:column;height:100vh;overflow:hidden}
+#sl-app #listen-wrap{display:none;flex-direction:column;min-height:75vh;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
 #listen-wrap.active{display:flex}
 
 /* Top bar */
@@ -262,17 +284,47 @@ img.emoji{width:1.1em;height:1.1em;vertical-align:-.15em;display:inline}
 .conn-spinner{width:40px;height:40px;border:3px solid var(--border2);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .conn-label{font-size:14px;color:var(--muted)}
+
 </style>
-  <meta name="description" content="Live Space · ExergyNet — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <link rel="canonical" href="https://exergynet.org/space-listen.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live Space · ExergyNet">
-  <meta name="twitter:description" content="Live Space · ExergyNet — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 </head>
 <body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ── Name modal ─────────────────────────────────────────────────────────── -->
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+  <div id="sl-app">
+    <!-- ── Name modal ─────────────────────────────────────────────────────────── -->
 <div id="modal-bg">
   <div class="modal-card">
     <h2>👻 Enter as Ghost Listener</h2>
@@ -310,7 +362,7 @@ img.emoji{width:1.1em;height:1.1em;vertical-align:-.15em;display:inline}
     <button class="btn btn-teal" id="sc-submit" style="width:100%;padding:13px" onclick="doSpaceSignIn()">Sign in →</button>
 
     <div class="sc-divider-h"></div>
-    <a class="btn btn-outline" href="https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk" style="width:100%;padding:12px;text-align:center;display:block;box-sizing:border-box">⬇ Get ExergyNet App</a>
+    <a class="btn btn-outline" href="https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk" style="width:100%;padding:12px;text-align:center;display:block;box-sizing:border-box">⬇ Get ExergyNet Android APK (v2.30.11)</a>
     <button class="btn btn-outline" id="signin-close-btn" style="margin-top:8px;padding:10px;width:100%">Not now</button>
   </div>
 </div>
@@ -394,7 +446,7 @@ img.emoji{width:1.1em;height:1.1em;vertical-align:-.15em;display:inline}
   <div class="speak-cta" id="ghost-gate">
     <p>Ghost mode — listen only. Want to speak or chat?</p>
     <button class="gate-btn" onclick="showSignInGate()">💬 Sign in</button>
-    <a class="cta-btn" href="https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk">⬇ Get App</a>
+    <a class="cta-btn" href="https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk">⬇ Android APK (v2.30.11)</a>
   </div>
 
 </div>
@@ -435,6 +487,78 @@ img.emoji{width:1.1em;height:1.1em;vertical-align:-.15em;display:inline}
   <div class="conn-label" id="conn-label">Connecting…</div>
 </div>
 
+
+  </div>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
 <!-- LiveKit SDK -->
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
 <script>

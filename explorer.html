@@ -1,187 +1,289 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ExergyNet L0 Enterprise Explorer</title>
+<title>ExergyNet L0 Enterprise Explorer | ExergyNet</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="ExergyNet L0 Enterprise Explorer — live Testnet/Mainnet L0 telemetry, transaction ledger, and Base Mainnet receipt viewer by EDT INC.">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="canonical" href="https://exergynet.org/explorer.html">
+<meta property="og:title" content="ExergyNet L0 Enterprise Explorer">
+<meta property="og:description" content="Live ExergyNet L0 telemetry, transaction ledger, and Base Mainnet receipt viewer by EDT INC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/explorer.html">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
 <style>
-:root{
-  --bg:#000;
-  --panel:#090b0d;
-  --panel2:#111519;
-  --border:#17333a;
-  --border2:#24505a;
-  --text:#e9fff4;
-  --muted:#7a8f88;
-  --green:#00ff41;
-  --green2:#00c934;
-  --cyan:#00d8ff;
-  --amber:#ffb020;
-  --red:#ff4d4d;
-  --shadow:0 0 28px rgba(0,255,65,.08);
+#ex-app{
+  --ex-panel:#101520;--ex-panel2:#131b29;--ex-border:rgba(194,211,245,.16);
+  --ex-green:#00e887;--ex-cyan:#68e9e3;--ex-amber:#ffb020;--ex-red:#ff4d4d;
+  padding:1.75rem 0 3.5rem;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at 20% 0%,rgba(0,255,65,.08),transparent 28%),radial-gradient(circle at 85% 10%,rgba(0,216,255,.08),transparent 26%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;opacity:.28}
-.mono{font-family:"Fira Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.shell{width:min(1480px,calc(100vw - 32px));margin:0 auto;padding:22px 0 40px;position:relative;z-index:1}
-.header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0 22px;border-bottom:1px solid rgba(0,216,255,.22)}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}.logo{width:48px;height:48px;flex-shrink:0;border:1px solid rgba(0,255,65,.45);box-shadow:0 0 18px rgba(0,255,65,.12)}
-.brand h1{font-size:22px;letter-spacing:.02em;line-height:1.1}.brand p{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.18em;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.live{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,255,65,.35);border-radius:999px;padding:8px 12px;color:var(--green);background:rgba(0,255,65,.06);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.2s infinite}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.42;transform:scale(1.55)}}
-.site-link,.export-btn{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(0,216,255,.28);background:rgba(0,216,255,.06);color:var(--text);text-decoration:none;padding:0 12px;font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer}.site-link:hover,.export-btn:hover{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,216,255,.15)}
-.network-toggle{display:flex;align-items:center;background:#050707;border:1px solid rgba(0,216,255,.32);border-radius:999px;padding:3px;gap:3px}.network-btn{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;letter-spacing:.08em;cursor:pointer}.network-btn.active{background:rgba(0,255,65,.14);color:var(--green);box-shadow:inset 0 0 0 1px rgba(0,255,65,.38)}.network-btn.mainnet.active{background:rgba(0,216,255,.14);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(0,216,255,.38)}
-.status-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px;color:var(--muted);font-size:12px}.endpoint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.env-badge{color:var(--green);border:1px solid rgba(0,255,65,.28);background:rgba(0,255,65,.06);border-radius:8px;padding:5px 8px;font-weight:900}.env-badge.mainnet{color:var(--cyan);border-color:rgba(0,216,255,.34);background:rgba(0,216,255,.06)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}.vital{background:linear-gradient(180deg,rgba(17,21,25,.94),rgba(5,7,8,.96));border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-height:94px}.vital .k{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.vital .v{font-size:24px;color:var(--text);font-weight:900;margin-top:10px}.vital .s{font-size:11px;color:var(--green);margin-top:6px}.vital .s.cyan{color:var(--cyan)}.vital .s.amber{color:var(--amber)}
-.toolbar{display:flex;align-items:center;gap:10px;margin:18px 0 12px}.search{flex:1;background:#030505;border:1px solid rgba(0,216,255,.25);color:var(--text);border-radius:12px;height:44px;padding:0 14px;font-size:13px;outline:none}.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,216,255,.08)}.small-btn{height:44px;border-radius:12px;border:1px solid rgba(0,255,65,.32);background:rgba(0,255,65,.06);color:var(--green);padding:0 14px;font-weight:900;font-size:12px;letter-spacing:.04em;cursor:pointer}.small-btn:hover{box-shadow:0 0 16px rgba(0,255,65,.14)}
-.panel{background:linear-gradient(180deg,rgba(10,13,15,.96),rgba(4,5,6,.98));border:1px solid rgba(0,216,255,.18);border-radius:18px;overflow:hidden;box-shadow:0 16px 70px rgba(0,0,0,.35)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(0,216,255,.14);background:rgba(0,216,255,.035)}.panel-title{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.panel-sub{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:900;background:rgba(255,255,255,.018)}td{font-size:13px}.row-new{animation:rowIn .42s ease-out}@keyframes rowIn{from{opacity:0;transform:translateY(-7px);background:rgba(0,255,65,.11)}to{opacity:1;transform:translateY(0);background:transparent}}.hash-btn{font-family:"Fira Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--cyan);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(0,216,255,.28);font-size:13px}.hash-btn:hover{color:var(--green);text-decoration-color:var(--green)}.badge{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.04em}.badge.ok{background:rgba(0,255,65,.1);color:var(--green);border:1px solid rgba(0,255,65,.28)}.badge.pending{background:rgba(255,176,32,.1);color:var(--amber);border:1px solid rgba(255,176,32,.28)}.badge.fail{background:rgba(255,77,77,.1);color:var(--red);border:1px solid rgba(255,77,77,.28)}.copy{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--muted);border-radius:8px;padding:6px 8px;cursor:pointer;font-size:11px}.copy:hover{color:var(--text);border-color:rgba(0,216,255,.38)}
-.empty{padding:36px;text-align:center;color:var(--muted)}.footer{color:#52615d;font-size:11px;margin-top:18px;text-align:center}.toast{position:fixed;right:18px;bottom:18px;background:#08100b;border:1px solid rgba(0,255,65,.3);color:var(--green);border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:100;display:none}.toast.show{display:block;animation:toastIn .2s ease-out}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);z-index:90;align-items:center;justify-content:center;padding:18px}.modal.active{display:flex}.modal-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#0b0f11,#030405);border:1px solid rgba(0,216,255,.26);border-radius:20px;box-shadow:0 0 48px rgba(0,216,255,.08),0 30px 90px rgba(0,0,0,.62)}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px;border-bottom:1px solid rgba(0,216,255,.15)}.modal-head h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}.modal-head p{font-size:12px;color:var(--muted);margin-top:6px}.x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font-size:18px}.modal-body{padding:18px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-box{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;min-width:0}.detail-k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:7px}.detail-v{font-size:13px;color:var(--text);word-break:break-all}.detail-v.green{color:var(--green)}.detail-v.cyan{color:var(--cyan)}.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.warn{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.55;border-left:2px solid rgba(0,216,255,.35);padding-left:12px}
-
-
-/* Light / Dark mode system */
-.theme-toggle{display:flex;align-items:center;background:#050707;border:1px solid rgba(0,216,255,.32);border-radius:999px;padding:3px;gap:3px}
-.theme-btn{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:900;letter-spacing:.08em;cursor:pointer}
-.theme-btn.active{background:rgba(0,216,255,.14);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(0,216,255,.38)}
-body.light-mode{
-  --bg:#f4fbf7;
-  --panel:#ffffff;
-  --panel2:#eef7f2;
-  --border:#b9d9cf;
-  --border2:#7bbeb0;
-  --text:#102018;
-  --muted:#5f746d;
-  --green:#008f2d;
-  --green2:#007a26;
-  --cyan:#007f9f;
-  --amber:#b97000;
-  --red:#c92f2f;
-  --shadow:0 14px 36px rgba(12,63,38,.08);
-  background:radial-gradient(circle at 20% 0%,rgba(0,143,45,.12),transparent 28%),radial-gradient(circle at 85% 10%,rgba(0,127,159,.12),transparent 26%),var(--bg);
-  color:var(--text);
+:root[data-theme="light"] #ex-app{
+  --ex-panel:#ffffff;--ex-panel2:#f1f5f9;--ex-border:rgba(15,23,42,.13);
+  --ex-green:#047857;--ex-cyan:#0d9488;--ex-amber:#b45309;--ex-red:#c92f2f;
 }
-body.light-mode::before{background:linear-gradient(rgba(10,61,10,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,61,10,.035) 1px,transparent 1px);opacity:.42}
-body.light-mode .header{border-bottom-color:rgba(0,127,159,.24)}
-body.light-mode .logo{border-color:rgba(0,143,45,.35);box-shadow:0 0 18px rgba(0,143,45,.08)}
-body.light-mode .network-toggle,body.light-mode .theme-toggle{background:#ffffff;border-color:rgba(0,127,159,.28);box-shadow:0 8px 20px rgba(13,61,31,.05)}
-body.light-mode .network-btn.active{background:rgba(0,143,45,.13);color:var(--green);box-shadow:inset 0 0 0 1px rgba(0,143,45,.3)}
-body.light-mode .network-btn.mainnet.active,body.light-mode .theme-btn.active{background:rgba(0,127,159,.12);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(0,127,159,.3)}
-body.light-mode .site-link,body.light-mode .export-btn{background:#ffffff;border-color:rgba(0,127,159,.24);color:var(--text);box-shadow:0 8px 22px rgba(13,61,31,.04)}
-body.light-mode .live{background:rgba(0,143,45,.08);border-color:rgba(0,143,45,.28);color:var(--green)}
-body.light-mode .env-badge{color:var(--green);border-color:rgba(0,143,45,.24);background:rgba(0,143,45,.08)}
-body.light-mode .env-badge.mainnet{color:var(--cyan);border-color:rgba(0,127,159,.28);background:rgba(0,127,159,.08)}
-body.light-mode .vital{background:linear-gradient(180deg,#ffffff,#eef7f2);border-color:var(--border);box-shadow:var(--shadow)}
-body.light-mode .search{background:#ffffff;border-color:rgba(0,127,159,.24);color:var(--text)}
-body.light-mode .small-btn{background:rgba(0,143,45,.08);border-color:rgba(0,143,45,.28);color:var(--green)}
-body.light-mode .panel{background:linear-gradient(180deg,#ffffff,#f7fcf9);border-color:rgba(0,127,159,.2);box-shadow:0 18px 60px rgba(12,63,38,.08)}
-body.light-mode .panel-head{background:rgba(0,127,159,.055);border-bottom-color:rgba(0,127,159,.15)}
-body.light-mode th{background:rgba(0,127,159,.06)}
-body.light-mode th,body.light-mode td{border-bottom-color:rgba(12,63,38,.09)}
-body.light-mode .copy{background:#ffffff;border-color:rgba(12,63,38,.14);color:var(--muted)}
-body.light-mode .toast{background:#ffffff;border-color:rgba(0,143,45,.28);color:var(--green);box-shadow:0 12px 28px rgba(12,63,38,.16)}
-body.light-mode .modal{background:rgba(244,251,247,.74)}
-body.light-mode .modal-card{background:linear-gradient(180deg,#ffffff,#f7fcf9);border-color:rgba(0,127,159,.22);box-shadow:0 24px 80px rgba(12,63,38,.16)}
-body.light-mode .modal-head{border-bottom-color:rgba(0,127,159,.14)}
-body.light-mode .x{background:#ffffff;border-color:rgba(12,63,38,.14);color:var(--text)}
-body.light-mode .detail-box{background:#ffffff;border-color:rgba(12,63,38,.1)}
-body.light-mode .footer{color:#71847d}
-body.light-mode .warn{border-left-color:rgba(0,127,159,.32)}
-
-@media(max-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.header{align-items:flex-start;flex-direction:column;gap:10px;padding:12px 0}.top-actions{justify-content:flex-start;gap:6px;width:100%}.grid{grid-template-columns:1fr 1fr}.toolbar{flex-direction:column}.search,.small-btn,.export-btn{width:100%}.panel,.status-line,.status-line > *{min-width:0;max-width:100%}.endpoint{white-space:normal;word-break:break-all}table{min-width:850px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.detail-grid{grid-template-columns:1fr}.status-line{flex-direction:column;align-items:flex-start}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.shell{width:min(100vw - 20px,1480px);padding-top:10px}.brand h1{font-size:18px}.network-toggle,.theme-toggle{flex:1 1 auto}.network-btn,.theme-btn{flex:1;padding:6px 8px;font-size:11px}.site-link{height:34px;padding:0 10px;font-size:11px;width:auto}.live{padding:5px 10px;font-size:10px}.top-actions{width:100%}}
+#ex-app .shell{width:min(1380px,calc(100vw - 32px));margin:0 auto}
+#ex-app .ex-toolbar-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border)}
+#ex-app .ex-sub-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ex-app .network-toggle,#ex-app .ex-theme-toggle{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:3px}
+#ex-app .network-btn,#ex-app .theme-btn{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+#ex-app .network-btn.active{background:rgba(0,232,135,.14);color:var(--ex-green)}
+#ex-app .network-btn.mainnet.active,#ex-app .theme-btn.active{background:rgba(104,233,227,.14);color:var(--ex-cyan)}
+#ex-app .live{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,232,135,.35);border-radius:999px;padding:7px 12px;color:var(--ex-green);background:rgba(0,232,135,.07);font-size:11px;font-weight:700;text-transform:uppercase}
+#ex-app .live-dot{width:8px;height:8px;border-radius:50%;background:var(--ex-green);animation:exPulse 1.2s infinite}
+@keyframes exPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+#ex-app .status-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:12px}
+#ex-app .endpoint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#ex-app .env-badge{color:var(--ex-green);border:1px solid rgba(0,232,135,.3);background:rgba(0,232,135,.08);border-radius:8px;padding:4px 8px;font-weight:800;font-size:11px}
+#ex-app .env-badge.mainnet{color:var(--ex-cyan);border-color:rgba(104,233,227,.35);background:rgba(104,233,227,.08)}
+#ex-app .ex-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
+#ex-app .vital{background:var(--ex-panel);border:1px solid var(--ex-border);border-radius:14px;padding:14px;min-width:0}
+#ex-app .vital .k{font-size:10.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+#ex-app .vital .v{font-size:21px;color:var(--ink);font-weight:800;margin-top:8px;word-break:break-word}
+#ex-app .vital .s{font-size:11px;color:var(--ex-green);margin-top:5px}
+#ex-app .vital .s.cyan{color:var(--ex-cyan)}#ex-app .vital .s.amber{color:var(--ex-amber)}
+#ex-app .toolbar{display:flex;align-items:center;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+#ex-app .search{flex:1;min-width:220px;background:var(--ex-panel);border:1px solid var(--ex-border);color:var(--ink);border-radius:10px;height:42px;padding:0 14px;font-size:13px;outline:none}
+#ex-app .small-btn{height:42px;border-radius:10px;border:1px solid var(--ex-border);background:var(--ex-panel2);color:var(--ink);padding:0 14px;font-weight:700;font-size:12px;cursor:pointer}
+#ex-app .panel{background:var(--ex-panel);border:1px solid var(--ex-border);border-radius:16px;overflow:hidden}
+#ex-app .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--ex-panel2)}
+#ex-app .panel-title{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#ex-app .panel-sub{font-size:12px;color:var(--muted)}
+#ex-app .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#ex-app table{width:100%;border-collapse:collapse;min-width:760px}
+#ex-app th,#ex-app td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+#ex-app th{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:800}
+#ex-app td{font-size:13px}
+#ex-app .hash-btn{font-family:var(--mono);color:var(--ex-cyan);background:none;border:0;cursor:pointer;text-decoration:underline;font-size:12.5px}
+#ex-app .ex-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800}
+#ex-app .ex-badge.ok{background:rgba(0,232,135,.12);color:var(--ex-green)}
+#ex-app .ex-badge.pending{background:rgba(255,176,32,.14);color:var(--ex-amber)}
+#ex-app .ex-badge.fail{background:rgba(255,77,77,.14);color:var(--ex-red)}
+#ex-app .copy{border:1px solid var(--border);background:var(--ex-panel2);color:var(--muted);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:11px}
+#ex-app .empty{padding:32px;text-align:center;color:var(--muted)}
+#ex-app .ex-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:18px}
+#ex-app .ex-modal.active{display:flex}
+#ex-app .modal-card{width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--ex-panel);border:1px solid var(--ex-border);border-radius:18px}
+#ex-app .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px;border-bottom:1px solid var(--border)}
+#ex-app .modal-body{padding:18px}
+#ex-app .x{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--ex-panel2);color:var(--ink);cursor:pointer;font-size:18px}
+#ex-app .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ex-app .detail-box{background:var(--ex-panel2);border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}
+#ex-app .detail-k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+#ex-app .detail-v{font-size:12.5px;color:var(--ink);word-break:break-all}
+#ex-app .detail-v.green{color:var(--ex-green)}#ex-app .detail-v.cyan{color:var(--ex-cyan)}
+#ex-app .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#ex-app .warn{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.55;border-left:2px solid var(--ex-cyan);padding-left:12px}
+#ex-toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--border);color:var(--ink);border-radius:12px;padding:12px 14px;z-index:250;display:none}
+#ex-toast.show{display:block}
+@media(max-width:1100px){#ex-app .ex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#ex-app .ex-grid{grid-template-columns:1fr 1fr}#ex-app .detail-grid{grid-template-columns:1fr}#ex-app .endpoint{white-space:normal;word-break:break-all}}
+@media(max-width:480px){#ex-app .ex-grid{grid-template-columns:1fr}#ex-app .shell{width:calc(100vw - 24px)}#ex-app .small-btn{width:100%}}
 </style>
-  <meta name="description" content="ExergyNet L0 Enterprise Explorer — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <link rel="canonical" href="https://exergynet.org/explorer.html">
-  <meta property="og:title" content="ExergyNet L0 Enterprise Explorer">
-  <meta property="og:description" content="ExergyNet L0 Enterprise Explorer — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://exergynet.org/explorer.html">
-  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ExergyNet L0 Enterprise Explorer">
-  <meta name="twitter:description" content="ExergyNet L0 Enterprise Explorer — Verified state, evidence, and demand control infrastructure by EDT INC.">
-  <meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 </head>
 <body>
-<div class="shell">
-  <header class="header">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 680 680" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="ExergyNet logo"><rect fill="#0a3d0a" width="680" height="680"/><rect fill="#fff" x="90" y="90" width="500" height="500" rx="48"/><circle cx="340" cy="355" r="180" fill="none" stroke="#0a3d0a" stroke-width="2.5" opacity=".15"/><circle cx="340" cy="355" r="215" fill="none" stroke="#0a3d0a" stroke-width="2.5" opacity=".15"/><circle cx="340" cy="355" r="250" fill="none" stroke="#0a3d0a" stroke-width="2.5" opacity=".15"/><circle fill="#0a3d0a" cx="340" cy="355" r="140"/><path d="M 255 295 A 140 140 0 0 1 340 215" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.12" stroke-linecap="round"/></svg>
-      <div><h1>ExergyNet L0 Enterprise Sequencer</h1><p>Network Proof Explorer</p></div>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
     </div>
-    <div class="top-actions">
-      <div class="network-toggle" role="group" aria-label="Network toggle">
-        <button class="network-btn active" id="testnet-btn" onclick="setNetwork('testnet')">TESTNET</button>
-        <button class="network-btn mainnet" id="mainnet-btn" onclick="setNetwork('mainnet')">MAINNET</button>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+  <div id="ex-app">
+    <div class="shell">
+      <div class="ex-toolbar-top">
+        <div>
+          <div class="hero-pill" style="margin-bottom:0.6rem;"><span class="pulse" aria-hidden="true"></span>ExergyNet L0 Sequencer · Live Feed</div>
+          <h1 style="font-size:clamp(1.75rem,3vw,2.4rem);margin:0;">L0 Enterprise Explorer</h1>
+          <p style="font-size:13.5px;color:var(--muted);margin:0.35rem 0 0;">Live Testnet/Mainnet telemetry from <code>explorer-api.exergynet.org</code>. Synthetic demo rows are never shown unless <code>?demo=1</code> is explicitly set.</p>
+        </div>
+        <div class="ex-sub-actions">
+          <div class="network-toggle" role="group" aria-label="Network toggle">
+            <button class="network-btn active" id="testnet-btn" type="button" onclick="setNetwork('testnet')">TESTNET</button>
+            <button class="network-btn mainnet" id="mainnet-btn" type="button" onclick="setNetwork('mainnet')">MAINNET</button>
+          </div>
+          <div class="ex-theme-toggle" role="group" aria-label="Explorer theme toggle">
+            <button class="theme-btn" id="dark-theme-btn" type="button" onclick="setExplorerTheme('dark')">DARK</button>
+            <button class="theme-btn" id="light-theme-btn" type="button" onclick="setExplorerTheme('light')">LIGHT</button>
+          </div>
+          <div class="live"><span class="live-dot"></span><span id="live-label">Live Testnet</span></div>
+        </div>
       </div>
-      <div class="theme-toggle" role="group" aria-label="Theme toggle">
-        <button class="theme-btn" id="dark-theme-btn" onclick="setExplorerTheme('dark')">DARK</button>
-        <button class="theme-btn" id="light-theme-btn" onclick="setExplorerTheme('light')">LIGHT</button>
+
+      <div class="status-line">
+        <div><span class="env-badge" id="network-badge">TESTNET</span> <span id="network-note">Non-production settlement environment</span></div>
+        <div class="mono endpoint" id="endpoint-label">API: https://explorer-api.exergynet.org/api/l0/transactions</div>
       </div>
-      <a class="site-link" href="https://exergynet.org/" target="_blank" rel="noopener">ExergyNet.org ↗</a>
-      <div class="live"><span class="live-dot"></span><span id="live-label">Live Testnet</span></div>
-    </div>
-  </header>
 
-  <div class="status-line">
-    <div><span class="env-badge" id="network-badge">TESTNET</span> <span id="network-note">Non-production settlement environment</span></div>
-    <div class="mono endpoint" id="endpoint-label">API: https://explorer-api.exergynet.org/api/l0/transactions</div>
+      <section class="ex-grid" aria-label="Network vital signs">
+        <div class="vital"><div class="k">L0 Network Status</div><div class="v" id="v-status">ONLINE</div><div class="s">sequencer responsive</div></div>
+        <div class="vital"><div class="k">Latest Block Time</div><div class="v" id="v-block">--</div><div class="s cyan">rolling average</div></div>
+        <div class="vital"><div class="k">Active Aggregator Nodes</div><div class="v" id="v-nodes">--</div><div class="s">cluster count</div></div>
+        <div class="vital"><div class="k">Cryptographic Standard</div><div class="v" id="v-crypto">RISC-V</div><div class="s amber">Groth16 / STARK-ready</div></div>
+        <div class="vital"><div class="k">Total Proofs Ingested</div><div class="v" id="v-proofs">--</div><div class="s">lifetime verified</div></div>
+        <div class="vital"><div class="k">Avg Block Interval</div><div class="v" id="v-interval">--</div><div class="s cyan">seconds between proofs</div></div>
+      </section>
+
+      <div class="toolbar">
+        <input class="search mono" id="search" type="text" placeholder="Search by Job ID, miner ID, payment address, or proof hash..." oninput="_currentPage=1;renderLedger()" />
+        <button class="small-btn" type="button" onclick="exportJSON()">Export JSON Receipt</button>
+        <button class="small-btn" type="button" onclick="exportCSV()">Export CSV</button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Exergonic Waveform</div><div class="panel-sub" id="ledger-sub">Polling every 3 seconds. Click a TX / Job ID for full details.</div></div>
+          <div class="mono panel-sub" id="last-updated">last update: pending</div>
+        </div>
+        <div id="demo-banner" style="display:none;margin:12px 16px;padding:10px 14px;border:1.5px solid #e0a800;border-radius:8px;background:rgba(224,168,0,.12);color:#e0a800;font-weight:800;font-size:12.5px;letter-spacing:.03em;">⚠ DEMO DATA — synthetic sample rows, not live verified evidence. Enabled only via ?demo=1.</div>
+        <div class="table-wrap">
+          <table aria-label="L0 transaction ledger">
+            <thead><tr><th>Age</th><th>TX / Job ID</th><th>Miner / Witness</th><th>Payment Address</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="6" class="empty">Booting telemetry ingest...</td></tr></tbody>
+          </table>
+        </div>
+        <div id="pagination-bar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+          <button id="pg-prev" type="button" onclick="changePage(-1)" style="height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--border);background:var(--ex-panel2);color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;">&larr; Prev</button>
+          <span id="pg-label">Page 1</span>
+          <button id="pg-next" type="button" onclick="changePage(1)" style="height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--border);background:var(--ex-panel2);color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;">Next &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ex-modal" id="details-modal" role="dialog" aria-modal="true" aria-label="Transaction details">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div><h2 style="margin:0;font-size:16px;">Transaction Details</h2><p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Full L0 record from selected network feed.</p></div>
+          <button class="x" type="button" onclick="closeDetails()" aria-label="Close details">&times;</button>
+        </div>
+        <div class="modal-body" id="details-body"></div>
+      </div>
+    </div>
+    <div id="ex-toast"></div>
   </div>
+</main>
 
-  <section class="grid" aria-label="Network vital signs">
-    <div class="vital"><div class="k">L0 Network Status</div><div class="v" id="v-status">ONLINE</div><div class="s">sequencer responsive</div></div>
-    <div class="vital"><div class="k">Latest Block Time</div><div class="v" id="v-block">--</div><div class="s cyan">rolling average</div></div>
-    <div class="vital"><div class="k">Active Aggregator Nodes</div><div class="v" id="v-nodes">--</div><div class="s">testnet cluster</div></div>
-    <div class="vital"><div class="k">Cryptographic Standard</div><div class="v" id="v-crypto">RISC-V</div><div class="s amber">Groth16 / STARK-ready</div></div>
-    <div class="vital"><div class="k">Total Proofs Ingested</div><div class="v" id="v-proofs">--</div><div class="s">lifetime verified</div></div>
-    <div class="vital"><div class="k">Avg Block Interval</div><div class="v" id="v-interval">--</div><div class="s cyan">seconds between proofs</div></div>
-  </section>
-
-  <div class="toolbar">
-    <input class="search mono" id="search" type="text" placeholder="Search by Job ID, miner ID, payment address, or proof hash..." oninput="_currentPage=1;renderLedger()" />
-    <button class="small-btn" onclick="exportJSON()">Export JSON Receipt</button>
-    <button class="small-btn" onclick="exportCSV()">Export CSV</button>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
   </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
 
-  <section class="panel">
-    <div class="panel-head">
-      <div><div class="panel-title">Exergonic Waveform</div><div class="panel-sub" id="ledger-sub">Polling every 3 seconds. Click a TX / Job ID for full details.</div></div>
-      <div class="mono panel-sub" id="last-updated">last update: pending</div>
-    </div>
-    <div id="demo-banner" style="display:none;margin:0 16px 14px;padding:10px 14px;border:1.5px solid #e0a800;border-radius:8px;background:rgba(224,168,0,.12);color:#e0a800;font-weight:800;font-size:12.5px;letter-spacing:.03em;">⚠ DEMO DATA — synthetic sample rows, not live verified evidence. Enabled only via ?demo=1.</div>
-    <div class="table-wrap">
-      <table aria-label="L0 transaction ledger">
-        <thead><tr><th>Age</th><th>TX / Job ID</th><th>Miner / Witness</th><th>Payment Address</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody id="ledger-body"><tr><td colspan="6" class="empty">Booting telemetry ingest...</td></tr></tbody>
-      </table>
-    </div>
-    <div id="pagination-bar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid rgba(0,216,255,.14);font-size:12px;color:var(--muted);">
-      <button id="pg-prev" onclick="changePage(-1)" style="height:34px;padding:0 14px;border-radius:9px;border:1px solid rgba(0,216,255,.28);background:rgba(0,216,255,.06);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;">← Prev</button>
-      <span id="pg-label">Page 1</span>
-      <button id="pg-next" onclick="changePage(1)" style="height:34px;padding:0 14px;border-radius:9px;border:1px solid rgba(0,216,255,.28);background:rgba(0,216,255,.06);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;">Next →</button>
-    </div>
-  </section>
-
-  <div class="footer">ExergyNet L0 Explorer · Testnet/Mainnet switch · Enterprise receipt layer · Data reflects the selected network endpoint.</div>
-</div>
-
-<div class="modal" id="details-modal" role="dialog" aria-modal="true" aria-label="Transaction details">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div><h2>Transaction Details</h2><p>Full L0 record from selected network feed.</p></div>
-      <button class="x" onclick="closeDetails()" aria-label="Close details">×</button>
-    </div>
-    <div class="modal-body" id="details-body"></div>
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
   </div>
-</div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
 
-<div class="toast" id="toast"></div>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
 
+<script src="app.js"></script>
+<script>
+window.__syncExgTheme = function(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('exg-theme', theme); } catch(e) {}
+  var m = document.getElementById('meta-theme-color');
+  if (m) m.setAttribute('content', theme === 'light' ? '#f8fafc' : '#080b12');
+};
+</script>
 <script>
 const NETWORKS = {
   testnet: {
@@ -339,7 +441,7 @@ function renderLedger(){
       <td><button class="hash-btn" onclick="openDetails('${escapeAttr(tx.job_id_hex)}')">${truncateHash(tx.job_id_hex)}</button></td>
       <td class="mono">${truncateHash(tx.miner_id)}</td>
       <td class="mono">${truncateHash(tx.payment_address)}</td>
-      <td><span class="badge ${badgeClass(tx.status)}">${tx.status}</span></td>
+      <td><span class="ex-badge ${badgeClass(tx.status)}">${tx.status}</span></td>
       <td><button class="copy" onclick="copyText('${escapeAttr(tx.job_id_hex)}')">copy id</button></td>
     </tr>`;
   }).join('');
@@ -410,9 +512,9 @@ function exportCSV(){
 function downloadSingle(id){ const tx=findTx(id); downloadBlob(JSON.stringify(tx,null,2), `exergynet-${activeNetwork}-${id.slice(0,12)}.json`, 'application/json'); }
 function downloadBlob(text,name,type){ const blob=new Blob([text],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast('Export ready.'); }
 async function copyText(text){ try{ await navigator.clipboard.writeText(text); toast('Copied to clipboard.'); }catch(e){ toast('Copy unavailable in this browser.'); }}
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),2400); }
+function toast(msg){ const t=document.getElementById('ex-toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),2400); }
 
-function setExplorerTheme(theme){
+function setExplorerTheme(theme){ if(typeof window.__syncExgTheme==='function') window.__syncExgTheme(theme);
   const safeTheme = theme === 'light' ? 'light' : 'dark';
   document.body.classList.toggle('light-mode', safeTheme === 'light');
   document.body.dataset.theme = safeTheme;
@@ -423,8 +525,8 @@ function setExplorerTheme(theme){
   if(lightBtn) lightBtn.classList.toggle('active', safeTheme === 'light');
 }
 function initializeExplorerTheme(){
-  let stored = 'dark';
-  try{ stored = localStorage.getItem('exergy_explorer_theme') || 'dark'; }catch(e){}
+  let stored = document.documentElement.getAttribute('data-theme') || 'dark';
+  try{ stored = localStorage.getItem('exg-theme') || localStorage.getItem('exergy_explorer_theme') || stored; }catch(e){}
   setExplorerTheme(stored);
 }
 

@@ -308,6 +308,72 @@ const SEARCH_INDEX = [
     url: 'solutions/agent-platforms',
     keywords: 'agent platforms servicenow salesforce uipath crewai economics simulator',
   },
+  {
+    title: 'Edge Witness & Desktop Prover (LNES-06 / LNES-03)',
+    description: 'Verified Android APK (v2.30.11), archived Desktop Prover (v1.2.0), SHA-256 integrity, and simulated demos.',
+    url: 'lnes06.html',
+    keywords: 'lnes06 edge witness desktop prover apk msi exe sha256 downloads',
+  },
+  {
+    title: 'ExergyCode CLI & TUI',
+    description: 'Developer engineering runtime with managed Vanguard inference, VMN memory, and connected Codex/Claude runtimes.',
+    url: 'exergycode.html',
+    keywords: 'exergycode cli tui install linux windows vanguard vmn',
+  },
+  {
+    title: 'L0 Enterprise Explorer',
+    description: 'Live Testnet and Mainnet L0 sequencer telemetry and transaction receipt viewer.',
+    url: 'explorer.html',
+    keywords: 'explorer l0 sequencer transactions telemetry receipts',
+  },
+  {
+    title: '10-Vector Job Orderbook',
+    description: 'Deterministic 10-vector (0x01–0x0A) agent job schema and pricing model reference.',
+    url: 'orderbook.html',
+    keywords: 'orderbook 10-vector schema opcode pricing lnes-06',
+  },
+  {
+    title: 'Ghost-Witness (LNES-05)',
+    description: 'Logical consistency checking layer and CLC public verifier for AI agent conversations.',
+    url: 'ghost-witness.html',
+    keywords: 'ghost-witness lnes-05 clc verifier consistency audit',
+  },
+  {
+    title: 'On-Premise Voice Stack',
+    description: 'Local GPU-accelerated Whisper STT, structured extraction, and Piper TTS voice pipeline.',
+    url: 'voice.html',
+    keywords: 'voice whisper stt piper tts on-premise hipaa twilio websocket',
+  },
+  {
+    title: 'Certificate of Physical Presence',
+    description: 'Cryptographic witness record schema binding physical address, sensors, and timestamp.',
+    url: 'certificate_physical_presence.html',
+    keywords: 'physical presence certificate schema witness gps nfc',
+  },
+  {
+    title: 'EDT-BENCH-009 R3: Amazon Ergo 1.0 GEN0',
+    description: 'Disjoint N=30 LongMemEval evaluation with unmodified VMN@2.1.2 (20.88x lower $/correct).',
+    url: 'research-edt-bench-009-ergo.html',
+    keywords: 'bench-009 ergo gen0 vmn 2.1.2 benchmark',
+  },
+  {
+    title: 'EDT-BENCH-011: Context-to-Correctness (C2C)',
+    description: 'Context-to-Correctness evaluation across long-horizon reasoning baselines.',
+    url: 'research-edt-bench-011-c2c.html',
+    keywords: 'bench-011 c2c context correctness benchmark',
+  },
+  {
+    title: 'EDT-BENCH-012: Physical AI Infrastructure',
+    description: 'Physical AI and embodied agent telemetry benchmark.',
+    url: 'research-edt-bench-012-physai.html',
+    keywords: 'bench-012 physical ai robotics infrastructure benchmark',
+  },
+  {
+    title: 'EDT-BENCH-013: Production GEN1 Multi-Drone NatureSwarm',
+    description: 'Authenticated production GEN1 RescueEnv multi-drone swarm benchmark with fail-closed LNES-22 enforcement.',
+    url: 'research-edt-bench-013-natureswarm.html',
+    keywords: 'bench-013 natureswarm drone gen1 lnes-22 benchmark',
+  },
 ];
 
 function resolveRootHref(url) {

@@ -493,20 +493,7 @@
 <!-- CANONICAL:SEARCH:END -->
 <script src="app.js"></script>
 
-<div id="footer-container"></div>
-
 <script>
-// ── Load nav + footer ──────────────────────────────────────────────────────
-fetch('header.html').then(r => r.text()).then(h => {
-  var el = document.getElementById('nav-container');
-  if (el) { el.innerHTML = '<nav id="main-nav">' + h.replace(/^<!--.*?-->\s*/,'').replace(/^<nav[^>]*>/,'').replace(/<\/nav>\s*$/,'') + '</nav>'; }
-  if (window.initNav) window.initNav();
-});
-fetch('footer.html').then(r => r.text()).then(h => {
-  var el = document.getElementById('footer-container');
-  if (el) el.innerHTML = h;
-});
-
 // ── State ──────────────────────────────────────────────────────────────────
 var PAGE_SIZE = 12;
 var state = { tag: '', sort: 'newest', loaded: 0, total: 0, hasMore: false, articles: [] };

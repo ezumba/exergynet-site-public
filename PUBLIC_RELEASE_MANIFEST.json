@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
+  "verified_at": "2026-12-11T14:20:00Z",
+  "governance_invariant": "IMPLEMENTED != QUALIFIED != DEPLOYED != ACTIVATED != AUTHORIZED",
+  "products": {
+    "exergycode": {
+      "product_name": "ExergyCode",
+      "category": "CLI & TUI Developer Engineering Runtime",
+      "release_version": "1.0.0-exergycode.4-009e.2-adopt.1",
+      "release_date": "2026-12-07T12:28:00Z",
+      "manifest_url": "https://portal.exergynet.org/downloads/exergycode/latest.json",
+      "qualification_status": "PUBLIC_GA_QUALIFIED",
+      "public_distribution_authorized": true,
+      "settlement_status": "VANGUARD_PORTAL_BILLING_ACTIVE; LOCAL_ADMIN_WALLET_HARD_DISABLED",
+      "internal_development_note": "Newer internal build 1.0.0-exergycode.4-009e.22 exists internally for operator/development validation and is not yet promoted to public latest.json.",
+      "artifacts": [
+        {
+          "platform": "linux-x64",
+          "embedded_version": "1.0.0-exergycode.4-009e.2-adopt.1",
+          "release_version": "1.0.0-exergycode.4-009e.2-adopt.1",
+          "release_date": "2026-12-07T12:28:00Z",
+          "size_bytes": 65057465,
+          "sha256": "e2d2904f2e09538e5c4b05a0339813b25fa43bfc825353a32bb601afd611ac2b",
+          "source_repo": "ezumba/exergycode-private",
+          "signature_status": "SHA256_VERIFIED_INSTALLER",
+          "qualification_status": "QUALIFIED",
+          "public_distribution_authorized": true,
+          "download_url": "https://portal.exergynet.org/downloads/exergycode/releases/1.0.0-exergycode.4-009e.2-adopt.1/exergycode-1.0.0-exergycode.4-009e.2-adopt.1-linux-x64.tar.gz",
+          "installer_url": "https://portal.exergynet.org/downloads/exergycode/install.sh"
+        },
+        {
+          "platform": "win32-x64",
+          "embedded_version": "1.0.0-exergycode.4-009e.2-adopt.1",
+          "release_version": "1.0.0-exergycode.4-009e.2-adopt.1",
+          "release_date": "2026-12-07T12:28:00Z",
+          "size_bytes": 53595468,
+          "sha256": "d5c4d69cb108d80fbc52024a4f81f0f931926a82199d3cecc60fcf6f39fcf713",
+          "source_repo": "ezumba/exergycode-private",
+          "signature_status": "SHA256_VERIFIED_INSTALLER",
+          "qualification_status": "QUALIFIED",
+          "public_distribution_authorized": true,
+          "download_url": "https://portal.exergynet.org/downloads/exergycode/releases/1.0.0-exergycode.4-009e.2-adopt.1/exergycode-1.0.0-exergycode.4-009e.2-adopt.1-win32-x64.zip",
+          "installer_url": "https://portal.exergynet.org/downloads/exergycode/install.ps1"
+        },
+        {
+          "platform": "macos-arm64-x64",
+          "embedded_version": null,
+          "release_version": null,
+          "release_date": null,
+          "size_bytes": null,
+          "sha256": null,
+          "source_repo": "ezumba/exergycode-private",
+          "signature_status": "NOT_BUILT",
+          "qualification_status": "PLANNED_NOT_PUBLISHED",
+          "public_distribution_authorized": false,
+          "download_url": null
+        }
+      ]
+    },
+    "edge_witness_mobile": {
+      "product_name": "ExergyNet Edge Witness (LNES-06 Mobile)",
+      "category": "Mobile Witness & ExergyNet Spaces Client",
+      "release_version": "2.30.11",
+      "embedded_binary_version": "2.30.11 (versionCode 296)",
+      "release_date": "2026-08-03T22:34:44Z",
+      "qualification_status": "CLOSED_BETA_SIDELOAD_LIVE_APP_SERVED; RELEASE_NOTES_HISTORY_THROUGH_V2_1_0",
+      "public_distribution_authorized": true,
+      "settlement_status": "SETTLEMENT_DISABLED_HISTORICAL_ARCHIVE (LNES-06 mining/USDC payouts disabled)",
+      "reconciliation_notes": "Previously website text stated v2.11.5 while GitHub Release archive stopped at v2.0.2 and itemized release notes stopped at v2.1.0. Direct AndroidManifest.xml inspection of the live served APK confirms embedded versionName=2.30.11 (versionCode=296, commit 5c3d00edfe2158faaf527441a21471595e425633).",
+      "artifacts": [
+        {
+          "platform": "android-apk-current",
+          "package_id": "com.exergynet.myapplication",
+          "embedded_version": "2.30.11",
+          "version_code": 296,
+          "release_version": "2.30.11",
+          "release_date": "2026-08-03T22:34:44Z",
+          "size_bytes": 237880804,
+          "sha256": "a770e870704b07fc1d82d0d0abf282dfdb518ee1ba0883946210688b8a47a0f8",
+          "source_repo": "ezumba/lnes06-edge-witness",
+          "source_commit": "5c3d00edfe2158faaf527441a21471595e425633",
+          "signature_status": "APKSIG_V2_V3_BETA_SIDELOAD_NO_V1_JAR_SIG",
+          "qualification_status": "CLOSED_BETA_SIDELOAD",
+          "public_distribution_authorized": true,
+          "settlement_status": "DISABLED",
+          "download_url": "https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk"
+        },
+        {
+          "platform": "android-apk-github-archive",
+          "embedded_version": "2.0.2",
+          "release_version": "v2.0.2",
+          "release_date": "2026-06-12T05:37:48Z",
+          "size_bytes": 97989221,
+          "sha256": "df22d25640591ecffc864978a465a5ea5cc81b03ca12ead11f566f75fcd35c42",
+          "source_repo": "ezumba/exergynet-site",
+          "source_commit": "tag:v2.0.2",
+          "signature_status": "HISTORICAL_GITHUB_RELEASE",
+          "qualification_status": "SUPERSEDED_HISTORICAL_ARCHIVE",
+          "public_distribution_authorized": true,
+          "settlement_status": "DISABLED",
+          "download_url": "https://github.com/ezumba/exergynet-site/releases/download/v2.0.2/exergynet-edge-witness-v2.0.2.apk"
+        },
+        {
+          "platform": "ios-testflight",
+          "embedded_version": null,
+          "release_version": null,
+          "release_date": null,
+          "size_bytes": null,
+          "sha256": null,
+          "source_repo": "ezumba/lnes06-edge-witness",
+          "signature_status": "NOT_PUBLISHED",
+          "qualification_status": "NOT_PUBLISHED",
+          "public_distribution_authorized": false,
+          "settlement_status": "DISABLED",
+          "download_url": null
+        }
+      ]
+    },
+    "desktop_prover": {
+      "product_name": "ExergyNet Desktop Prover (LNES-03)",
+      "category": "Desktop ZK Proving Node",
+      "release_version": "1.2.0",
+      "release_date": "2026-05-17T20:33:49Z",
+      "qualification_status": "HISTORICAL_ARCHIVE_ONLY",
+      "public_distribution_authorized": true,
+      "settlement_status": "SETTLEMENT_DISABLED_HISTORICAL_ARCHIVE",
+      "internal_build_status": {
+        "version": "1.3.5",
+        "product_code": "DT-036B",
+        "repo": "ezumba/lnes03-desktop-prover (private)",
+        "signature_status": "NotSigned",
+        "qualification_status": "PARTIAL_HOST_ZKVM_3_1_0_QUALIFIED; WINDOWS_SIGNING_AND_QA_PENDING",
+        "blocker_id": "BLK-DESKTOP030-WIN-DISK",
+        "public_distribution_authorized": false,
+        "published": false
+      },
+      "artifacts": [
+        {
+          "platform": "windows-x64-nsis-exe",
+          "embedded_version": "1.2.0",
+          "release_version": "v1.2.0",
+          "release_date": "2026-05-17T20:33:49Z",
+          "size_bytes": 1916888,
+          "sha256": "efc87482ab33e528ec02af1e64f289bcef52cd799a0aaa0af698ea005da8b2b8",
+          "source_repo": "ezumba/exergynet-site",
+          "source_commit": "tag:v1.2.0",
+          "signature_status": "UNSIGNED_NSIS_INSTALLER",
+          "qualification_status": "HISTORICAL_ARCHIVE",
+          "public_distribution_authorized": true,
+          "settlement_status": "DISABLED",
+          "download_url": "https://github.com/ezumba/exergynet-site/releases/download/v1.2.0/ExergyNet-LNES03-Prover-v1.2.0-x64-setup.exe"
+        },
+        {
+          "platform": "windows-x64-msi",
+          "embedded_version": "1.2.0",
+          "release_version": "v1.2.0",
+          "release_date": "2026-05-17T20:33:49Z",
+          "size_bytes": 2650112,
+          "sha256": "312cf4c8c409f19ec45f18cc66d81089d1dcc6ddfa8ee21bd9a9b959fd3eea3f",
+          "source_repo": "ezumba/exergynet-site",
+          "source_commit": "tag:v1.2.0",
+          "signature_status": "UNSIGNED_MSI_INSTALLER",
+          "qualification_status": "HISTORICAL_ARCHIVE",
+          "public_distribution_authorized": true,
+          "settlement_status": "DISABLED",
+          "download_url": "https://github.com/ezumba/exergynet-site/releases/download/v1.2.0/ExergyNet-LNES03-Prover-v1.2.0-x64.msi"
+        },
+        {
+          "platform": "windows-x64-msi-zip",
+          "embedded_version": "1.2.0",
+          "release_version": "v1.2.0",
+          "release_date": "2026-05-17T20:33:49Z",
+          "size_bytes": 2945210,
+          "sha256": "3ce62e668a145fc3638491097275e22be5b863453ef8ee953d0d1539294a6c49",
+          "source_repo": "ezumba/exergynet-site",
+          "source_commit": "tag:v1.2.0",
+          "signature_status": "UNSIGNED_ARCHIVE",
+          "qualification_status": "HISTORICAL_ARCHIVE",
+          "public_distribution_authorized": true,
+          "settlement_status": "DISABLED",
+          "download_url": "https://github.com/ezumba/exergynet-site/releases/download/v1.2.0/ExergyNet-LNES03-Prover-v1.2.0-x64.msi.zip"
+        },
+        {
+          "platform": "windows-x64-nsis-zip",
+          "embedded_version": "1.2.0",
+          "release_version": "v1.2.0",
+          "release_date": "2026-05-17T20:33:49Z",
+          "size_bytes": 2155554,
+          "sha256": "ec18d17645ef76018e8656269de8a084d27e1383aa23803e31ea4f6a8720adee",
+          "source_repo": "ezumba/exergynet-site",
+          "source_commit": "tag:v1.2.0",
+          "signature_status": "UNSIGNED_ARCHIVE",
+          "qualification_status": "HISTORICAL_ARCHIVE",
+          "public_distribution_authorized": true,
+          "settlement_status": "DISABLED",
+          "download_url": "https://github.com/ezumba/exergynet-site/releases/download/v1.2.0/ExergyNet-LNES03-Prover-v1.2.0-x64-setup.nsis.zip"
+        },
+        {
+          "platform": "macos-universal",
+          "embedded_version": null,
+          "release_version": null,
+          "release_date": null,
+          "size_bytes": null,
+          "sha256": null,
+          "source_repo": "ezumba/lnes03-desktop-prover",
+          "signature_status": "NOT_PUBLISHED",
+          "qualification_status": "NO_QUALIFIED_ARTIFACT",
+          "public_distribution_authorized": false,
+          "settlement_status": "DISABLED",
+          "download_url": null
+        }
+      ]
+    },
+    "vanguard_memory_node": {
+      "product_name": "Vanguard Memory Node (@lnes/vanguard-memory-node)",
+      "release_version": "2.1.2",
+      "registry": "npm",
+      "qualification_status": "QUALIFIED_PRODUCTION_OPEN_SOURCE",
+      "public_distribution_authorized": true,
+      "download_url": "https://www.npmjs.com/package/@lnes/vanguard-memory-node"
+    },
+    "exergynet_python_sdk": {
+      "product_name": "ExergyNet Python SDK (exergynet)",
+      "release_version": "0.1.3",
+      "registry": "PyPI",
+      "qualification_status": "QUALIFIED_PRODUCTION_OPEN_SOURCE",
+      "public_distribution_authorized": true,
+      "download_url": "https://pypi.org/project/exergynet/"
+    },
+    "exergynet_gbench": {
+      "product_name": "ExergyNet gBench & EPIES-001 Validator (exergynet-gbench)",
+      "release_version": "0.2.1",
+      "registry": "PyPI",
+      "qualification_status": "QUALIFIED_PRODUCTION_OPEN_SOURCE",
+      "public_distribution_authorized": true,
+      "download_url": "https://pypi.org/project/exergynet-gbench/0.2.1/"
+    },
+    "agent_continuity": {
+      "product_name": "ExergyNet Agent Continuity",
+      "release_version": "0.4.0-beta.3",
+      "qualification_status": "RC_VERIFIED_PENDING_PUBLIC_ARCHIVE_DISTRIBUTION",
+      "public_distribution_authorized": false
+    },
+    "exergymail": {
+      "product_name": "ExergyMail",
+      "url": "https://exergymail.com",
+      "commercial_status_url": "https://exergymail.com/v1/public/commercial-status",
+      "entity": "EDT INC",
+      "qualification_status": "ACTIVE_SHADOW_BILLING_ONLY",
+      "live_charges_enabled": false,
+      "financial_execution": "HARD_DISABLED"
+    }
+  }
+}
