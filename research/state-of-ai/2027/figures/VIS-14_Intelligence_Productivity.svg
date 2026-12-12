@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440" style="font-family:Inter, 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1160" height="440" fill="#ffffff"/>
+  <rect x="0" y="0" width="1160" height="5" fill="#047857"/>
+  <text x="32" y="34" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="1.2">FIG. 14 (VIS-14)  ·  EXERGYNET STATE OF AI 2027</text>
+  <text x="32" y="60" font-size="20" font-weight="800" fill="#0f172a">The Intelligence Productivity Transition: From Raw Tokens to Verified Outcomes per Dollar and Joule</text>
+  <text x="32" y="82" font-size="12.5" fill="#475569">Competitive infrastructure evaluation shifts from token output rate toward verified outcome efficiency and instrumented energy.</text>
+  <line x1="32" y1="96" x2="1128" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="32" y="122" width="342" height="258" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+  <text x="48" y="148" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">ERA 1: CAPACITY METRIC</text>
+  <text x="48" y="180" font-size="19" font-weight="900" fill="#0f172a">Tokens / Dollar</text>
+  <text x="48" y="202" font-size="11.8" fill="#475569">Measures generation volume per unit spend</text>
+  <line x1="48" y1="218" x2="358" y2="218" stroke="#cbd5e1"/>
+  <circle cx="54" cy="242" r="3" fill="#475569"/>
+  <text x="66" y="246" font-size="11.5" fill="#0f172a">Rewards verbose re-reads &amp; redundant loops</text>
+  <circle cx="54" cy="276" r="3" fill="#475569"/>
+  <text x="66" y="280" font-size="11.5" fill="#0f172a">Blinded to task failure or hallucination</text>
+  <circle cx="54" cy="310" r="3" fill="#475569"/>
+  <text x="66" y="314" font-size="11.5" fill="#0f172a">Inadequate once agentic tokens reach 79%</text>
+  <path d="M378 252 L398 252" stroke="#047857" stroke-width="2.5"/>
+  <polygon points="398,246 408,252 398,258" fill="#047857"/>
+  <rect x="409" y="122" width="342" height="258" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="425" y="148" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#1d4ed8">ERA 2: ECONOMIC PRODUCTIVITY</text>
+  <text x="425" y="180" font-size="19" font-weight="900" fill="#0f172a">Verified Outcomes / Dollar</text>
+  <text x="425" y="202" font-size="11.8" fill="#475569">Cost per verified successful outcome</text>
+  <line x1="425" y1="218" x2="735" y2="218" stroke="#cbd5e1"/>
+  <circle cx="431" cy="242" r="3" fill="#1d4ed8"/>
+  <text x="443" y="246" font-size="11.5" fill="#0f172a">Measures end-to-end economic utility</text>
+  <circle cx="431" cy="276" r="3" fill="#1d4ed8"/>
+  <text x="443" y="280" font-size="11.5" fill="#0f172a">Includes retrieval, verification &amp; retry spend</text>
+  <circle cx="431" cy="310" r="3" fill="#1d4ed8"/>
+  <text x="443" y="314" font-size="11.5" fill="#0f172a">Reveals 3.56x–20.88x $/correct gaps in benchmarks</text>
+  <path d="M755 252 L775 252" stroke="#047857" stroke-width="2.5"/>
+  <polygon points="775,246 785,252 775,258" fill="#047857"/>
+  <rect x="786" y="122" width="342" height="258" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="802" y="148" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#047857">ERA 3: THERMODYNAMIC PRODUCTIVITY</text>
+  <text x="802" y="180" font-size="19" font-weight="900" fill="#0f172a">Verified Outcomes / Joule (η_I)</text>
+  <text x="802" y="202" font-size="11.8" fill="#475569">Verified successful outcomes per unit energy</text>
+  <line x1="802" y1="218" x2="1112" y2="218" stroke="#cbd5e1"/>
+  <circle cx="808" cy="242" r="3" fill="#047857"/>
+  <text x="820" y="246" font-size="11.5" fill="#0f172a">Captures compute, memory, network &amp; verify power</text>
+  <circle cx="808" cy="276" r="3" fill="#047857"/>
+  <text x="820" y="280" font-size="11.5" fill="#0f172a">Requires direct physical instrumentation (NVML/PDU)</text>
+  <circle cx="808" cy="310" r="3" fill="#047857"/>
+  <text x="820" y="314" font-size="11.5" fill="#0f172a">Never equates token cuts directly to Joules unmeasured</text>
+  <line x1="32" y1="404" x2="1128" y2="404" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="424" font-size="10.5" fill="#64748b">Methodological requirement: provider-token reductions must not be equated to physical energy savings without full-boundary power metrology.</text>
+  <text x="1128" y="424" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" fill="#64748b">EDT INC | ExergyNet Research · Dec 2026</text>
+</svg>

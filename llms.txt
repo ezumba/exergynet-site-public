@@ -1,7 +1,12 @@
 # ExergyNet — Execution Infrastructure for Machine Intelligence
 # llms.txt — Machine-readable canonical description
 # https://exergynet.org/llms.txt
-# Updated: 2026-12-11
+# Updated: 2026-12-12
+
+## Annual Industry Outlook (2026-12-12)
+
+- **ExergyNet State of AI 2027: The Emergence of Persistent Intelligence (Report ID `EDT-STATE-OF-AI-2027`, v1.0.0, DOI `10.5281/zenodo.25136205`):**
+  Inaugural annual outlook examining the transition from generative, reasoning, and agentic systems toward persistent, verified, and governable intelligence. Synthesizes verified 2026 telemetry (OpenRouter 3.13Q tokens, 79% agentic share, 8.3x agent-to-human ratio; Meta PSIVal 27.6% max rollout pass; IEA +17% data center / +50% AI electricity growth), analytical decoupling economics, twelve accountable 2027 forecasts, interactive simulator, and cleared ExergyNet benchmark evidence. Page: https://exergynet.org/research/state-of-ai/2027
 
 ## Scientific Integrity Requalification & PUB-GATE-01..08 Synchronization (2026-12-08)
 

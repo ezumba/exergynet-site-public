@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExergyNet State of AI 2027: The Emergence of Persistent Intelligence</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png">
+<meta name="description" content="Inaugural ExergyNet State of AI 2027 annual industry outlook: persistent intelligence, autonomous agent economics, long-horizon reliability, physical AI, 12 forecasts, interactive simulator, and 42-page PDF.">
+<link rel="canonical" href="https://exergynet.org/research/state-of-ai/2027">
+<meta property="og:title" content="ExergyNet State of AI 2027: The Emergence of Persistent Intelligence">
+<meta property="og:description" content="From Generative Intelligence to Persistent Intelligence: decoupling autonomous intelligent activity from repetitive inference expenditure. 12 forecasts, 15 visualizations, and cleared datasets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research/state-of-ai/2027">
+<meta property="og:image" content="https://exergynet.org/assets/og-state-of-ai-2027.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ExergyNet State of AI 2027: The Emergence of Persistent Intelligence">
+<meta name="twitter:description" content="Inaugural annual outlook by EDT INC | ExergyNet Research examining autonomous agent economics, persistent memory, verified reuse, and execution authority.">
+<meta name="twitter:image" content="https://exergynet.org/assets/og-state-of-ai-2027.png">
+<meta name="citation_title" content="ExergyNet State of AI 2027: The Emergence of Persistent Intelligence">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_pdf_url" content="https://exergynet.org/downloads/ExergyNet_State_of_AI_2027.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25136205">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../../exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "ExergyNet State of AI 2027: The Emergence of Persistent Intelligence",
+  "alternativeHeadline": "From Generative Intelligence to Persistent Intelligence: The Changing Economics, Architecture and Governance of Autonomous Systems",
+  "datePublished": "2026-12-12",
+  "version": "1.0.0",
+  "author": {
+    "@type": "Organization",
+    "name": "ExergyNet Research (EDT INC)"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "url": "https://exergynet.org/research/state-of-ai/2027",
+  "identifier": "https://doi.org/10.5281/zenodo.25136205",
+  "sameAs": "https://github.com/ezumba/exergynet-research/tree/main/publications/STATE-OF-AI-2027",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+<style>
+  .soa-hero{padding:5.5rem 0 2.5rem;border-bottom:1px solid var(--border);}
+  .soa-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.85rem;}
+  .soa-sub{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:700;color:var(--green);margin:.5rem 0 1rem;}
+  .soa-lead{max-width:860px;color:var(--muted);font-size:1.03rem;line-height:1.68;}
+  .soa-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem;}
+  .soa-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.1rem;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--btn-sec-border);background:var(--btn-sec-bg);color:var(--btn-sec-ink);transition:all .18s;}
+  .soa-btn.primary{background:var(--green);color:#062820;border-color:var(--green);}
+  .soa-btn:hover{transform:translateY(-1px);border-color:var(--green);}
+  .soa-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2.5rem;padding:2.5rem 0 4rem;align-items:start;}
+  .soa-toc{position:sticky;top:92px;border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:1rem;}
+  .soa-toc-title{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.65rem;}
+  .soa-toc a{display:flex;gap:.5rem;padding:.34rem .45rem;border-radius:6px;font-size:12.5px;color:var(--muted);line-height:1.35;}
+  .soa-toc a:hover{background:var(--panel2);color:var(--ink);}
+  .soa-toc a span{font-family:var(--mono);color:var(--green);font-size:11px;flex-shrink:0;}
+  .soa-body{min-width:0;}
+  .report-chapter{padding-bottom:2.75rem;margin-bottom:2.75rem;border-bottom:1px solid var(--border);}
+  .ch-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.35rem;}
+  .report-chapter h2{font-size:clamp(1.45rem,3vw,1.95rem);margin:0 0 1rem;line-height:1.2;}
+  .report-chapter h3{font-size:1.15rem;margin:1.65rem 0 .6rem;color:var(--ink);}
+  .report-chapter p,.report-chapter li{color:var(--muted);line-height:1.72;}
+  .report-chapter strong{color:var(--ink);}
+  .report-chapter a{color:var(--green);text-decoration:underline;text-underline-offset:3px;}
+  .lead-para{font-size:1.05rem;color:var(--ink) !important;}
+  .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin:1.5rem 0;}
+  .kpi-box{border:1px solid var(--border);border-left:3px solid var(--green);background:var(--panel);border-radius:10px;padding:1rem;min-width:0;}
+  .kpi-num{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:900;color:var(--green);line-height:1.1;}
+  .kpi-title{font-size:13px;font-weight:700;color:var(--ink);margin-top:.35rem;}
+  .kpi-sub{font-size:11.8px;color:var(--muted);margin-top:.25rem;line-height:1.4;}
+  .callout-box{border:1px solid var(--green);background:rgba(16,185,129,.08);border-radius:10px;padding:1.1rem 1.25rem;margin:1.35rem 0;}
+  .callout-title{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--green);margin-bottom:.35rem;}
+  .callout-box p{margin:0;color:var(--ink);}
+  .math-block{font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--blue);padding:.95rem 1.15rem;border-radius:8px;margin:1.1rem 0;overflow-x:auto;color:var(--ink);}
+  figure.report-fig{margin:1.5rem 0;border:1px solid var(--border);border-radius:12px;padding:.75rem;background:#ffffff;color:#0f172a;}
+  figure.report-fig img{width:100%;height:auto;display:block;border-radius:6px;}
+  figure.report-fig figcaption{font-size:12.5px;color:#475569;margin-top:.6rem;line-height:1.45;}
+  .table-wrap{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--border);border-radius:10px;background:var(--panel);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{background:var(--panel2);color:var(--ink);text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--border);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;}
+  td{padding:.65rem .8rem;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;}
+  td strong{color:var(--ink);}
+  .forecast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem;margin-top:1rem;}
+  .forecast-card{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:1rem;min-width:0;}
+  .forecast-card.hidden{display:none;}
+  .fc-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem;flex-wrap:wrap;}
+  .fc-id{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--green);}
+  .fc-conf{font-family:var(--mono);font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--border);}
+  .fc-vh{color:#10b981;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1);}
+  .fc-h{color:var(--blue);border-color:rgba(103,150,255,.4);background:rgba(103,150,255,.1);}
+  .fc-mh{color:#f59e0b;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1);}
+  .forecast-card h4{margin:.15rem 0 .45rem;font-size:14.5px;color:var(--ink);line-height:1.35;}
+  .forecast-card p{margin:0;font-size:12.8px;line-height:1.55;}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .5rem;}
+  .flt-btn{font-family:var(--mono);font-size:11px;padding:.38rem .75rem;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--muted);cursor:pointer;}
+  .flt-btn.active,.flt-btn:hover{border-color:var(--green);color:var(--green);background:rgba(16,185,129,.1);}
+  .sim-panel{border:1px solid var(--green);background:var(--panel);border-radius:14px;padding:1.35rem;margin:1.75rem 0;}
+  .sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.15rem;}
+  .sim-badge{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--green);}
+  .sim-presets{display:flex;gap:.45rem;flex-wrap:wrap;}
+  .sim-btn{font-family:var(--mono);font-size:11px;padding:.38rem .7rem;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--ink);cursor:pointer;}
+  .sim-btn:hover{border-color:var(--green);color:var(--green);}
+  .sim-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.35rem;align-items:start;}
+  .sim-controls{display:flex;flex-direction:column;gap:.75rem;}
+  .sim-controls label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:.3rem;}
+  .sim-controls label strong{color:var(--ink);font-family:var(--mono);}
+  .sim-controls input[type=range]{width:100%;accent-color:var(--green);}
+  .sim-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.85rem;}
+  .sim-kpi{border:1px solid var(--border);background:var(--panel2);border-radius:8px;padding:.75rem;min-width:0;}
+  .sim-kpi span{display:block;font-size:10.5px;font-family:var(--mono);color:var(--muted);}
+  .sim-kpi strong{display:block;font-size:1.3rem;font-weight:900;color:var(--ink);margin:.15rem 0;}
+  .sim-kpi small{font-size:11px;color:var(--muted);}
+  .sim-svg{width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#ffffff;}
+  .declaration-box{border:1px solid var(--green);background:var(--panel2);border-radius:12px;padding:1.75rem;margin-top:1.5rem;}
+  .decl-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--green);margin-bottom:.65rem;}
+  .decl-line{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:800;color:var(--ink) !important;margin:.25rem 0;}
+  .decl-line.accent{color:var(--green) !important;}
+  .decl-foot{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:1rem;}
+  .cite-card{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:1.35rem;margin-top:1.5rem;}
+  .cite-pre{font-family:var(--mono);font-size:11.5px;background:var(--panel2);padding:.85rem;border-radius:8px;overflow-x:auto;color:var(--ink);margin:.65rem 0;}
+  @media(max-width:960px){.soa-layout{grid-template-columns:1fr;}.soa-toc{position:static;}.kpi-grid-4{grid-template-columns:repeat(2,1fr);}.sim-grid{grid-template-columns:1fr;}}
+  @media(max-width:640px){.kpi-grid-4,.forecast-grid,.sim-kpis{grid-template-columns:1fr;}.soa-hero{padding:4.2rem 0 2rem;}}
+  @media print{.site-header,.site-footer,.soa-toc,.filter-bar,.sim-presets,.search-dialog{display:none !important;}body{background:#fff;color:#000;}figure.report-fig{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../../index.html" aria-label="ExergyNet home">
+      <img src="../../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../../index.html#platform">Platform</a>
+      <a href="../../../exergycode.html">Products</a>
+      <a href="../../../research.html" aria-current="page">Research</a>
+      <a href="../../../benchmarks.html">Benchmarks</a>
+      <a href="../../../epies.html">EPIES</a>
+      <a href="../../../docs.html">Developers</a>
+      <a href="../../../intellectual-property.html">IP</a>
+      <a href="../../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="wrap">
+  <section class="soa-hero">
+    <div class="soa-kicker">EXERGYNET RESEARCH · ANNUAL OUTLOOK · INAUGURAL EDITION · DECEMBER 12, 2026 · v1.0.0</div>
+    <h1>ExergyNet State of AI 2027</h1>
+    <div class="soa-sub">The Emergence of Persistent Intelligence</div>
+    <p class="soa-lead">From Generative Intelligence to Persistent Intelligence: The Changing Economics, Architecture and Governance of Autonomous Systems. Published by <strong>EDT INC</strong> (ExergyNet Research, Indianapolis, IN, USA).</p>
+    <div class="soa-actions">
+      <a class="soa-btn primary" href="../../../downloads/ExergyNet_State_of_AI_2027.pdf" download>Download Full Report PDF (42 pp) &darr;</a>
+      <a class="soa-btn" href="../../../downloads/ExergyNet_State_of_AI_2027_Executive_Summary.pdf" download>Executive Summary PDF (16 pp) &darr;</a>
+      <a class="soa-btn" href="#vis07-simulator">Interactive Economics Simulator</a>
+      <a class="soa-btn" href="https://github.com/ezumba/exergynet-research/tree/main/publications/STATE-OF-AI-2027" target="_blank" rel="noopener">GitHub Package &#8599;</a>
+      <a class="soa-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-State-of-AI-2027" target="_blank" rel="noopener">Hugging Face Datasets &#8599;</a>
+      <a class="soa-btn" id="doi-badge" href="https://doi.org/10.5281/zenodo.25136205" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25136205 &#8599;</a>
+    </div>
+  </section>
+
+  <div class="soa-layout">
+    <aside class="soa-toc" aria-label="Report Contents">
+      <div class="soa-toc-title">Report Chapters (15)</div>
+      <a href="#executive-summary"><span>01</span> Executive Summary</a>
+<a href="#state-of-ai-end-2026"><span>02</span> The State of AI at the End of 2026</a>
+<a href="#evolution-of-intelligence"><span>03</span> The Evolution of Intelligence</a>
+<a href="#autonomous-agent-economy"><span>04</span> The Autonomous Agent Economy</a>
+<a href="#economics-of-repeated-cognition"><span>05</span> The Economics of Repeated Cognition</a>
+<a href="#emergence-of-persistent-intelligence"><span>06</span> The Emergence of Persistent Intelligence</a>
+<a href="#intelligence-reliability-authority"><span>07</span> Intelligence, Reliability and Authority</a>
+<a href="#physical-ai-robotics"><span>08</span> Physical AI and Robotics</a>
+<a href="#energy-computational-productivity"><span>09</span> Energy and Computational Productivity</a>
+<a href="#twelve-forecasts-2027"><span>10</span> Twelve Forecasts for 2027</a>
+<a href="#market-scenarios-2027"><span>11</span> 2027 Market Scenarios & Sensitivity Analysis</a>
+<a href="#published-exergynet-research"><span>12</span> Published ExergyNet Research Evidence</a>
+<a href="#emerging-intelligence-stack"><span>13</span> The Emerging Intelligence Infrastructure Stack</a>
+<a href="#risks-counterarguments-limitations"><span>14</span> Risks, Counterarguments and Forecast Limitations</a>
+<a href="#conclusion"><span>15</span> Conclusion: Toward Persistent, Governable Intelligence</a>
+      <a href="#methodology-citation"><span>A</span> Methodology &amp; Citation</a>
+    </aside>
+
+    <article class="soa-body">
+      <section id="executive-summary" class="report-chapter"><div class="ch-kicker">CHAPTER 1 · STRATEGIC & TECHNOLOGICAL OUTLOOK</div><h2>1. Executive Summary</h2>
+<p class="lead-para"><strong>2027 will increasingly expose the distinction between artificial intelligence and persistent intelligence.</strong> For the past four years, industry competition centered on producing stronger model weights—scaling parameter counts, pretraining corpora, reasoning-time compute, and accelerator clusters. Entering 2027, that production layer is rapidly commoditizing for routine tasks while autonomous software agents are driving a structural shift in how computation is consumed.</p>
+
+<p>The defining infrastructure competition is beginning to shift from which model possesses the greatest peak intelligence in a single isolated prompt, to which architecture can <strong>sustain, preserve, verify, govern, and economically apply intelligence over time</strong>. The prevailing AI stack scales capability by repeatedly re-ingesting context windows, burning tokens across multi-turn tool loops, and adding physical accelerator capacity. ExergyNet advances a complementary proposition: verified intelligent outcomes should become an accumulating computational asset rather than an expenditure incurred from scratch on every operational encounter.</p>
+
+<div class="kpi-grid-4">
+  <div class="kpi-box"><div class="kpi-num">3.13Q</div><div class="kpi-title">Annual Tokens Processed</div><div class="kpi-sub">Across 209B requests on OpenRouter (Dec 2025–Nov 2026, +25&times; YoY); 79% agentic share by Nov 2026</div></div>
+  <div class="kpi-box"><div class="kpi-num">8.3&times;</div><div class="kpi-title">Agent-to-Human Ratio</div><div class="kpi-sub">202.8T agentic vs. 24.4T human weekly tokens (week of Nov 23, 2026); 24.6&times; larger requests</div></div>
+  <div class="kpi-box"><div class="kpi-num">27.6%</div><div class="kpi-title">Max Long-Horizon Rollout</div><div class="kpi-sub">Strongest tested Muse model on Meta PSIVal v0.2.5 (Dec 11, 2026); Pass^5 all-5-of-5 only 5.4%</div></div>
+  <div class="kpi-box"><div class="kpi-num">+17%</div><div class="kpi-title">Data Center Power Growth</div><div class="kpi-sub">~485 TWh global DC electricity in 2025 (+50% AI-focused), ~950 TWh projected 2030 (IEA, Apr 2026)</div></div>
+</div>
+
+<h3>Observed Conditions vs. 2027 Forecasts</h3>
+<p>Rigorous industry analysis requires separating verified empirical observations from forward-looking projections. Entering December 2026, four empirical conditions are established within their respective measurement boundaries:</p>
+<ul>
+  <li><strong>Autonomous workloads now dominate token volume on multi-model API gateways:</strong> OpenRouter telemetry (published December 8, 2026) documents a 25-fold annual expansion to 3.13 quadrillion tokens across 209 billion requests, with agentic API keys surpassing human keys on February 6, 2026 and reaching 79% of all tokens by November.</li>
+  <li><strong>Unit token prices fell 84% primarily through caching and workload mix—not raw model discounting alone:</strong> Blended paid token prices on OpenRouter fell from $0.88 to $0.14 per million tokens between January and November 2026, with Shapley decomposition attributing 33.3 percentage points to prompt caching (28% to 85% cached input) and 28.3 points to open-weight adoption.</li>
+  <li><strong>Long-horizon autonomous reliability lags single-task capability:</strong> Meta Superintelligence Labs' PSIVal benchmark (December 11, 2026) demonstrates that even the strongest evaluated model (Muse Wonder Full, ~$23/rollout) passes only 27.6% of multi-week/multi-month rollouts and succeeds on all five attempts (Pass^5) in just 5.4% of scenarios.</li>
+  <li><strong>Physical power and grid queues constrain unchecked compute growth:</strong> The International Energy Agency (April 2026) estimates global data center electricity demand grew 17% in 2025 to ~485 TWh—while AI-focused data center consumption jumped 50%—against more than 2,500 GW of global grid-connection backlogs.</li>
+</ul>
+
+<div class="callout-box">
+  <div class="callout-title">Central Research Thesis &amp; Counterforecast</div>
+  <p>Elon Musk's December 11, 2026 projection that autonomous agents will consume <strong>1,000&times;</strong> more tokens than humans within two to three years is mathematically consistent with extrapolating repeated-inference architectures. However, it does not establish that autonomous intelligence itself requires 1,000&times; proportional inference growth. Where persistent memory, verified cognitive reuse, and independent execution authority are adopted, <strong>autonomous intelligent activity can expand substantially faster than the computational expenditure required to sustain it.</strong></p>
+</div>
+
+<h3>Summary of the Twelve 2027 Forecasts</h3>
+<p>This inaugural report establishes twelve accountable forecasts for 2027 across market structure, cognitive economics, enterprise governance, physical AI, and thermodynamic productivity. Each forecast (detailed in Chapter 10 and Figure 13) includes causal drivers, invalidation conditions, and observable indicators to be audited retrospectively in <em>ExergyNet State of AI 2028</em>.</p>
+</section><section id="state-of-ai-end-2026" class="report-chapter"><div class="ch-kicker">CHAPTER 2 · EMPIRICAL MARKET & INFRASTRUCTURE BASELINE</div><h2>2. The State of AI at the End of 2026</h2>
+<p class="lead-para">By December 2026, the artificial intelligence sector has resolved its primary bottleneck of 2023—whether models can synthesize coherent code, mathematics, and structured reasoning—only to confront three harder constraints: runaway context re-ingestion, fragile long-horizon reliability, and physical grid saturation.</p>
+
+<h3>2.1 Frontier Model Capabilities and the "Jagged Frontier"</h3>
+<p>According to Stanford HAI's <em>2026 AI Index Report</em> (published April 13, 2026), industry laboratories produced over 90% of notable frontier models, organizational AI adoption reached 88%, and single-task coding benchmarks surged—with SWE-bench Verified climbing from ~60% to near 100% and Terminal-Bench rising from 20% in 2025 to 77.3% in 2026. Simultaneously, the capability gap between U.S. and Chinese frontier models narrowed to ~2.7% by March 2026, and open-weight models captured 73%–78% of OpenRouter token volume by November 2026.</p>
+<p>Yet Stanford HAI highlights a persistent "jagged frontier": systems capable of gold-medal performance at the International Mathematical Olympiad still misread analog clocks nearly half the time (50.1%) and fail roughly one in three real operating-system computer-use tasks on OSWorld (~66% success). Furthermore, model half-lives compressed sharply across 2026: OpenRouter telemetry shows that by November 2026, <strong>84% of all tokens flowed to models released less than three months earlier</strong>, and 90th-percentile AI startups routed across 19 models and 8 laboratories per month.</p>
+
+<h3>2.2 Token Volume Surge and Agentic Dominance</h3>
+<p>Between December 1, 2025 and November 30, 2026, OpenRouter processed <strong>3.13 quadrillion tokens across 209.3 billion requests</strong>—a 24.6&times; (+2,365%) annual expansion over the prior year's 127.1 trillion tokens and 30.1 billion requests. Weekly volume rose 46.6&times; over the 52-week window, from 5.39 trillion tokens in the week of December 1, 2025 to 251.19 trillion tokens in the week of November 23, 2026. Using a weighted seven-signal behavioral classifier (tool-call rate, inter-request gap, turns per conversation, and input tool definitions), OpenRouter documented that agentic API keys eclipsed human keys on February 6, 2026 and accounted for 79% of platform tokens (54% of spend) from just 21% of request generations by November.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-02_Agentic_AI_Consumption.svg" alt="Figure 2: Agentic AI Consumption on OpenRouter Dec 2025 to Nov 2026">
+  <figcaption>Figure 2 (VIS-02): Weekly OpenRouter token volume by behavioral key class. Agentic traffic overtook human traffic in early February 2026 and reached an 8.3&times; ratio by late November.</figcaption>
+</figure>
+
+<h3>2.3 Inference Economics, Prompt Caching, and Hardware Deflation</h3>
+<p>Paid inference prices fell sharply throughout 2026, driven by both hardware advances and traffic structure. On the hardware layer, NVIDIA's Blackwell (GB300 NVL72) achieved $0.123 per million tokens at 116 tokens/sec/user in SemiAnalysis InferenceX benchmarks (April 2026), while NVIDIA's Vera Rubin NVL72 architecture (unveiled at GTC March 2026) targets up to a 10&times; further reduction in inference token cost and 10&times; performance-per-watt improvement at rack scale.</p>
+<p>On the API marketplace, however, OpenRouter's Shapley decomposition reveals that raw list-price reductions on existing models accounted for minimal change; instead, the 84% drop in blended paid price ($0.88 to $0.14 per million tokens) stemmed overwhelmingly from <strong>prompt caching (33.3 percentage points)</strong> as agentic cached input climbed from 54.6% to 93.4%, <strong>open-weight migration (28.3 points)</strong>, and an <strong>input-heavy ratio (16.1 points)</strong> reaching 94 input tokens per output token for agentic keys.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Empirical Dimension (2025–2026)</th><th>Observed Metric</th><th>Measurement Window</th><th>Primary Source &amp; Boundary</th></tr></thead>
+  <tbody>
+    <tr><td>Annual Gateway Token Volume</td><td>3.13 quadrillion tokens (209.3B requests)</td><td>Dec 2025 – Nov 2026</td><td>OpenRouter State of AI 2026 (single multi-model gateway)</td></tr>
+    <tr><td>Agentic vs. Human Weekly Ratio</td><td>8.3&times; (202.8T vs. 24.4T tokens)</td><td>Week of Nov 23, 2026</td><td>OpenRouter 7-signal behavioral key classifier</td></tr>
+    <tr><td>Blended Paid Token Price Decline</td><td>&minus;84% ($0.88 &rarr; $0.14 / 1M tokens)</td><td>Jan 5 – Nov 23, 2026</td><td>OpenRouter paid traffic (excl. free/BYOK/internal)</td></tr>
+    <tr><td>Long-Horizon Rollout Pass Rate</td><td>27.6% avg (Pass@5 51.4%, Pass^5 5.4%)</td><td>Dec 11, 2026 (v0.2.5)</td><td>Meta MSL PSIVal (37 held-out scenarios, Muse models only)</td></tr>
+    <tr><td>Global Data Center Electricity</td><td>~485 TWh (+17% YoY; AI-focused +50%)</td><td>Calendar Year 2025</td><td>IEA <em>Key Questions on Energy and AI</em> (Apr 16, 2026)</td></tr>
+    <tr><td>Projected 2030 Data Center Power</td><td>~950 TWh (~3% global electricity; AI triples)</td><td>2025–2030 Central Case</td><td>IEA <em>Key Questions on Energy and AI</em> (Apr 16, 2026)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>2.4 Long-Horizon Reliability and Physical Infrastructure Constraints</h3>
+<p>Despite cheaper tokens, autonomous reliability over extended horizons remains low. Meta's PSIVal evaluation (December 11, 2026) runs personal agents through 37 multi-week and multi-month simulated scenarios requiring up to 38 context compactions within 256K context windows. Even spending ~$23 per rollout at list prices, the top configuration failed more than 72% of rollouts and achieved 5-of-5 consistency on only 2 of 37 scenarios (5.4%). Meanwhile, global data center electricity demand reached ~485 TWh in 2025 (+17% vs. 3% total global electricity growth), with AI-optimized facilities surging 50% and hyperscaler capital expenditure exceeding $400 billion in 2025. As the IEA documents, grid-connection queues exceeding 2,500 GW now make physical power delivery—not silicon design alone—the binding constraint on brute-force inference expansion.</p>
+</section><section id="evolution-of-intelligence" class="report-chapter"><div class="ch-kicker">CHAPTER 3 · FOUR OVERLAPPING ARCHITECTURAL STAGES</div><h2>3. The Evolution of Intelligence</h2>
+<p class="lead-para">The recent history of modern AI is best understood not as a series of mutually exclusive paradigms, but as four overlapping architectural layers. Each successive stage preserves the capabilities of its predecessors while addressing the structural bottleneck exposed by real-world deployment.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-01_Evolution_of_Intelligence.svg" alt="Figure 1: The Evolution of Intelligence 2022 to 2027+">
+  <figcaption>Figure 1 (VIS-01): Overlapping architectural progression from transactional Generative Intelligence (2022–2023) to Persistent Intelligence (2027+).</figcaption>
+</figure>
+
+<h3>3.1 Stage 1: Generative Intelligence (2022–2023)</h3>
+<p>Generative intelligence established general-purpose text, code, and multimodal synthesis in response to human instructions. Interaction was predominantly single-turn and transactional: a user supplied a prompt, the model produced a completion, and session state dissipated once the browser tab closed. Commercial competition focused on parameter scale, pretraining data quality, and latency-to-first-token.</p>
+
+<h3>3.2 Stage 2: Reasoning Intelligence (2024–2025)</h3>
+<p>Reasoning intelligence introduced explicit test-time compute scaling—allowing models to expend structured internal reasoning tokens to verify mathematical derivations, synthesize multi-file software patches, and solve PhD-level scientific problems. Reasoning models proved that spending additional computation per query could substitute for larger static weights, driving dramatic jumps on STEM and coding benchmarks.</p>
+
+<h3>3.3 Stage 3: Agentic Intelligence (2025–2026)</h3>
+<p>Agentic intelligence embedded models inside autonomous execution loops equipped with external tools, code sandboxes, web browsers, and APIs. Rather than answering a single question, an agentic system inspects repositories, executes tests, reads logs, and iterates across dozens of turns. By late 2026, this stage created the majority of API token traffic—while simultaneously exposing a critical architectural flaw: agents remain largely stateless between workflows, repeatedly re-reading histories and lacking independent authority boundaries.</p>
+
+<h3>3.4 Stage 4: Persistent Intelligence (2027 Onward)</h3>
+<p>The first three stages primarily advance the <strong>production</strong> of intelligence. The fourth stage—Persistent Intelligence—advances its <strong>preservation, verification, governance, and controlled re-application</strong>. In a persistent intelligence architecture:</p>
+<ul>
+  <li><strong>Verified state survives process termination:</strong> Operational facts, environmental observations, and validated outcomes persist in deterministic, content-addressed memory independent of any ephemeral model session or context window.</li>
+  <li><strong>Bounded context replaces full-history replay:</strong> Only the minimal verified evidence relevant to a current decision enters active model inference, preventing linear context inflation as operational history grows from thousands to millions of events.</li>
+  <li><strong>Verified outcomes can be reused without full re-derivation:</strong> When a recurring task satisfies explicit applicability, freshness, and integrity invariants, the system applies the previously verified outcome rather than re-running expensive frontier reasoning.</li>
+  <li><strong>Knowledge is separated from execution authority:</strong> Persuasive or high-confidence model outputs cannot independently trigger consequential external actions without passing cryptographic capability, policy, and revocation verification.</li>
+</ul>
+<p>Crucially, Stage 4 does not replace Stages 1–3. Frontier generative, reasoning, and agentic models remain essential whenever novel synthesis or exception handling is required. Persistent intelligence ensures those expensive capabilities are invoked where novelty actually exists—and preserved once established.</p>
+</section><section id="autonomous-agent-economy" class="report-chapter"><div class="ch-kicker">CHAPTER 4 · WORKLOAD ANATOMY & THE 1,000x DEBATE</div><h2>4. The Autonomous Agent Economy</h2>
+<p class="lead-para">Autonomous agents do not consume language models the way human users do. Whereas human chat resembles sparse, low-context dialogue, autonomous agent execution behaves like a tight compiler-and-verification loop that re-reads its own state continuously.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-03_Anatomy_Agentic_Workload.svg" alt="Figure 3: Anatomy of an Agentic vs Human Workload">
+  <figcaption>Figure 3 (VIS-03): Six-dimensional behavioral divergence between agentic and human API keys on OpenRouter (Oct–Nov 2026).</figcaption>
+</figure>
+
+<h3>4.1 Anatomy of an Agentic Workload</h3>
+<p>Verified OpenRouter and Stripe telemetry (December 8, 2026) quantifies six structural differences between agentic and human workloads:</p>
+<ol>
+  <li><strong>Context Inflation (24.6&times;):</strong> In October 2026, the average agentic request carried <strong>86,200 tokens</strong> (rising to 89,360 prompt tokens in November), compared with ~3,500 tokens for human keys—up from an 11&times; gap in December 2025.</li>
+  <li><strong>Conversation Depth (18.7&times;):</strong> Agentic workflows averaged <strong>112 turns</strong> per conversation versus 6 turns for human conversations.</li>
+  <li><strong>Tool Invocation Density (80&times;):</strong> Agents invoked external tools in <strong>80%</strong> of requests versus 1% for human keys, turning every file read, terminal output, and API payload into appended prompt history.</li>
+  <li><strong>Machine-Cadence Polling (5.5&times; faster):</strong> The median inter-request interval was <strong>8.5 seconds</strong> for agentic keys versus 47 seconds for human keys.</li>
+  <li><strong>Input-Dominated Asymmetry (94:1):</strong> By November 2026, agentic keys sent <strong>94 input tokens for every 1 output token</strong> (99% input share), compared with ~8:1 for human keys—meaning nearly all agent compute is spent re-reading prior context rather than generating new answers.</li>
+  <li><strong>Extreme Cache Dependence (91.4%–93.4%):</strong> Because uncached input tokens cost roughly 8&times; cached input and output tokens cost 28&times; cached input, inference providers pushed agentic cache hit rates from 54.6% in December 2025 to 91.4% by November 9 (and 93.4% by November 23). This drove agentic effective rates down 88% ($1.00 to $0.12 per million tokens), below human effective rates ($0.41).</li>
+</ol>
+
+<h3>4.2 Agentic Commerce and Real-World Optimization</h3>
+<p>Beyond software engineering, agentic payment volume is scaling rapidly. Stripe reported 99&times; growth in agentic payment volume between mid-September and late 2026 via Link Agent Wallet and related rails, with 7.8 million Stripe-hosted checkout pages redesigned to cut agent parsing token consumption by 42% through structured tool calls rather than multi-page DOM scraping. Simultaneously, Stripe's November 2026 acquisition of OpenRouter underscores the convergence of token metering, inference routing, and machine-to-machine economic settlement.</p>
+
+<h3>4.3 Evaluating Elon Musk's December 2026 1,000&times; Forecast</h3>
+<p>On December 11, 2026 (20:13 UTC), Elon Musk posted on X in response to an Andreessen Horowitz chart summarizing OpenRouter's 203 trillion weekly agentic tokens versus 24.4 trillion human tokens: <em>"Agents will use 1000X more tokens than humans within 2 to 3 years."</em></p>
+<p>Moving from the observed late-November 2026 ratio of <strong>8.3&times;</strong> to <strong>1,000&times;</strong> by 2028–2029 requires a ~120&times; widening of the agent-to-human token ratio. Under prevailing stateless orchestration—where every agent wake-up re-sends 86K–256K tokens of accumulated conversation history across 100+ turns—Musk's trajectory is entirely plausible if autonomous agent populations scale across enterprise operations, background monitoring, and physical systems.</p>
+<p>However, treating token volume as synonymous with intelligent work commits a category error. When an agent re-reads an unchanged 80,000-token workspace 50 times during a single task, 4,000,000 input tokens are consumed to sustain a workflow whose genuinely novel reasoning steps may span only a few thousand tokens. ExergyNet's counterforecast challenges the necessity of that 1,000&times; coupling: <strong>if intelligent activity grows 1,000&times;, repeated-inference architectures multiply expenditure by ~1,000&times;, whereas persistent architectures can absorb recurring state and verified decisions at a fraction of the computational cost.</strong></p>
+</section><section id="economics-of-repeated-cognition" class="report-chapter"><div class="ch-kicker">CHAPTER 5 · THE THREE REPRICINGS & OUTCOME UNIT ECONOMICS</div><h2>5. The Economics of Repeated Cognition</h2>
+<p class="lead-para">Falling unit token prices do not automatically yield efficient systems. As OpenRouter's 2026 data demonstrates, a 52&times; surge in paid tokens alongside an 84% drop in blended price per token still produced an 8.4&times; expansion in aggregate spend—while leaving enterprise teams vulnerable to unbounded multi-turn re-read bills.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-04_Inference_Economics_Transition.svg" alt="Figure 4: The Inference Economics Transition Jan to Nov 2026">
+  <figcaption>Figure 4 (VIS-04): OpenRouter paid tokens rose 52.1&times; while spend rose 8.4&times; (Panel A) and blended price fell 84% (Panel B), driven primarily by caching and open-weight mix.</figcaption>
+</figure>
+
+<h3>5.1 Four Distinct Economic Stages of an Intelligent Outcome</h3>
+<p>Conventional token billing treats every model call as an undifferentiated generation event. Persistent intelligence economics separates four distinct lifecycle operations:</p>
+<ol>
+  <li><strong>Producing an intelligent outcome (<i>C</i><sub>n</sub>):</strong> Invoking frontier or specialized model reasoning on a genuinely novel problem, unstructured ambiguity, or changed environment.</li>
+  <li><strong>Preserving the outcome (<i>C</i><sub>preserve</sub>):</strong> Structuring, content-addressing, and indexing the resulting state or evidence outside ephemeral model context windows so it survives session termination.</li>
+  <li><strong>Verifying validity and authority (<i>C</i><sub>verify</sub>):</strong> Checking cryptographic integrity, environmental epoch freshness, applicability predicates, and independent execution permissions before reuse or action.</li>
+  <li><strong>Applying a previously established outcome (<i>C</i><sub>r</sub>):</strong> Delivering bounded context or executing a verified deterministic/relational outcome without repeating full frontier inference.</li>
+</ol>
+
+<figure class="report-fig">
+  <img src="figures/VIS-05_Three_Economies_of_Intelligence.svg" alt="Figure 5: The Three Economies of Intelligence">
+  <figcaption>Figure 5 (VIS-05): The three sequential repricings of the intelligence economy—Generation, Preservation, and Verified Application.</figcaption>
+</figure>
+
+<h3>5.2 The Analytical Decoupling Model</h3>
+<p>Let <i>N</i> denote total cognitive requests over an operational horizon, <i>h</i> &isin; [0, 1] the fraction of requests eligible for verified cognitive reuse, <i>C</i><sub>n</sub> the expenditure per new cognition, <i>C</i><sub>r</sub> the combined cost of retrieving and validating reusable cognition, and <i>C</i><sub>m</sub> the fixed or amortized memory, governance, and maintenance expenditure. Under a persistent architecture:</p>
+<div class="math-block"><i>C</i><sub>persistent</sub> = <i>N</i>&thinsp;[(1 &minus; <i>h</i>)<i>C</i><sub>n</sub> + <i>hC</i><sub>r</sub>] + <i>C</i><sub>m</sub></div>
+<p>Comparing against repeated inference (<i>C</i><sub>repeated</sub> = <i>N</i> &middot; <i>C</i><sub>n</sub>), relative computational savings scale as 1 &minus; (1 &minus; <i>h</i>) &minus; <i>h</i>(<i>C</i><sub>r</sub>/<i>C</i><sub>n</sub>) &minus; <i>C</i><sub>m</sub>/(<i>N C</i><sub>n</sub>). In an illustrative analytical scenario with <i>N</i> = 1,000&times; activity growth, <i>h</i> = 95% verified reuse eligibility, and <i>C</i><sub>r</sub> = 0.01 <i>C</i><sub>n</sub> (excluding <i>C</i><sub>m</sub>), normalized compute rises only 59.50&times; rather than 1,000&times;—a <strong>94.05%</strong> relative reduction. Crucially, as Figure 6 (Panel B) illustrates, those savings depend directly on keeping <i>C</i><sub>r</sub> and <i>C</i><sub>m</sub> small relative to <i>C</i><sub>n</sub> while maintaining outcome correctness.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-06_Activity_vs_Expenditure.svg" alt="Figure 6: Intelligent Activity vs Computational Expenditure">
+  <figcaption>Figure 6 (VIS-06): Analytical decoupling curves across reuse eligibility <i>h</i> (Panel A) and sensitivity to verification/maintenance overhead <i>C</i><sub>r</sub>/<i>C</i><sub>n</sub> (Panel B).</figcaption>
+</figure>
+
+<h3>5.3 Cost per Verified Successful Outcome</h3>
+<p>Because cheaper tokens can still be wasted on failed multi-turn loops or truncated context errors, token price is an incomplete commercial metric. The economically decisive unit entering 2027 is <strong>Cost per Verified Successful Outcome</strong>:</p>
+<div class="math-block">Cost per Verified Successful Outcome = (<i>C</i><sub>ingest</sub> + <i>C</i><sub>retrieval</sub> + <i>C</i><sub>inference</sub> + <i>C</i><sub>verify</sub> + <i>C</i><sub>rework</sub>) / <i>N</i><sub>verified_success</sub></div>
+<p>Notice why reduced token expenditure alone is insufficient: if aggressive prompt truncation reduces tokens by 90% but drops task accuracy by 25 percentage points—or forces three retry loops—cost per verified successful outcome can stagnate or worsen. Conversely, when bounded retrieval and verified reuse preserve accuracy while eliminating redundant model invocations, cost per verified outcome drops dramatically (3.56&times; to 20.88&times; in ExergyNet's audited LongMemEval-S evaluations, detailed in Chapter 12) and breaks even rapidly once recurring queries amortize one-time ingestion (<i>N</i>* = 2 encounters in `EDT-BENCH-015`).</p>
+</section><section id="emergence-of-persistent-intelligence" class="report-chapter"><div class="ch-kicker">CHAPTER 6 · ARCHITECTURAL PROPERTIES & BOUNDARIES</div><h2>6. The Emergence of Persistent Intelligence</h2>
+<p class="lead-para">Persistent intelligence is an infrastructure property—not a property of a larger context window. Expanding a transformer's context window from 128K to 1M+ tokens still treats operational memory as an ephemeral, quadratic-cost input buffer that vanishes when a process terminates and must be re-tokenized or re-cached across sessions and providers.</p>
+
+<p>Industry research across 2025–2026 reflects growing recognition of this limitation: surveys such as <em>Memory in the Age of AI Agents</em> (Zhang et al., Dec 2025 / Jan 2026), architecture proposals like Google Research's <em>Titans + MIRAS</em> (Dec 2025) and Microsoft Research's <em>Human-Inspired Memory Architecture</em> (2026), and operational studies such as <em>Memory as Infrastructure</em> (Sep 2026) all converge on treating agent memory as a first-class systems primitive subject to aging, staleness, and failure engineering.</p>
+
+<h3>6.1 Eight Defining Capabilities of Persistent Intelligence</h3>
+<p>Viewed strictly through externally observable engineering properties and measurable envelopes, persistent intelligence architectures exhibit eight capabilities:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Capability</th><th>Operational Definition (Observable Behavior)</th><th>Contrast with Stateless / Ephemeral Context</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Persistent Knowledge</strong></td><td>Operational records, facts, and observations survive process termination and host restarts in durable storage.</td><td>Context buffers reset on session close or compaction (up to 38 compactions in PSIVal).</td></tr>
+    <tr><td><strong>2. Cognitive Continuity</strong></td><td>Agents resume multi-session workflows with verified checkpoints and bounded active tokens (e.g., 136–141 tokens across 100–10M events).</td><td>Requires full transcript replay or lossy rolling summarization.</td></tr>
+    <tr><td><strong>3. Verified Reuse</strong></td><td>Previously validated cognitive outcomes are re-applied at near-zero inference cost only when explicit validity predicates hold.</td><td>Semantic caching relies on embedding similarity, risking parametric collisions (20%–29% accuracy collapse in <code>BENCH-007</code>).</td></tr>
+    <tr><td><strong>4. Model Independence</strong></td><td>Memory, provenance, and validated state live outside model weights and survive swaps across providers or model versions.</td><td>Vendor prompt caches lock state to a specific model family and serving endpoint.</td></tr>
+    <tr><td><strong>5. State Validity &amp; Invalidation</strong></td><td>Dependency mutations, environmental shifts, or epoch transitions immediately invalidate dependent cached outcomes.</td><td>Stale memory persists silently, causing decayed actions on mutated state.</td></tr>
+    <tr><td><strong>6. Cryptographic Provenance</strong></td><td>Every stored object, retrieval root, and cognitive receipt carries deterministic content hashes and verifiable signatures.</td><td>Opaque vector-store chunks lack verifiable lineage to source observations.</td></tr>
+    <tr><td><strong>7. Operational Continuity</strong></td><td>Multi-agent and long-running services maintain consistency across concurrent workers and crash recovery without duplicate charges or stale reads.</td><td>In-memory agent state fails or duplicates actions under restart/concurrency faults.</td></tr>
+    <tr><td><strong>8. Applicability Boundaries</strong></td><td>Unverified open-ended reasoning falls back honestly to live model inference rather than forcing unsafe reuse.</td><td>Over-broad caching silently serves wrong answers outside its valid domain.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>6.2 Distinguishing Verified Cognitive Reuse from Semantic Caching</h3>
+<p>A critical distinction entering 2027 is the difference between <em>semantic caching</em> and <em>verified cognitive reuse</em>. Semantic caching matches incoming prompts by vector similarity (&tau; &ge; 0.92, for example). In routine customer support FAQ matching, approximate similarity can suffice. In engineering, financial, clinical, or robotic workflows, two inputs that are 98% lexically or semantically identical—such as converting 36.6&deg;C versus 37.6&deg;C, or authorizing a payment under Policy Epoch 1 versus revoked Policy Epoch 2—have completely different ground-truth outcomes. Verified cognitive reuse therefore gates eligibility on explicit contract/parameter verification, dependency hashes, and fail-closed fallback: when uncertainty exists, it declines reuse and invokes live model reasoning.</p>
+</section><section id="intelligence-reliability-authority" class="report-chapter"><div class="ch-kicker">CHAPTER 7 · THE RELIABILITY PARADOX & EXECUTION GOVERNANCE</div><h2>7. Intelligence, Reliability and Authority</h2>
+<p class="lead-para"><strong>A more intelligent model does not automatically produce a more reliable autonomous system.</strong> This is the central paradox entering 2027. Models that solve PhD science questions or complex single-shot coding benchmarks still fail continuously over multi-week autonomous horizons.</p>
+
+<h3>7.1 Why Single-Task Intelligence Fails Long Horizons</h3>
+<p>Autonomous systems fail across extended operational timelines not primarily because their base model lacks linguistic intelligence, but because they cannot reliably maintain six non-linguistic invariants across hundreds of steps:</p>
+<ul>
+  <li>Historical knowledge across dozens of context compactions;</li>
+  <li>Organizational permissions and time-bounded spending limits;</li>
+  <li>Dynamic environmental state modified by external actors;</li>
+  <li>Temporal obligations, deadlines, and expiring credentials;</li>
+  <li>Previously validated decisions versus speculative intermediate drafts;</li>
+  <li><strong>The boundary between possessing knowledge and holding execution authority.</strong></li>
+</ul>
+
+<figure class="report-fig">
+  <img src="figures/VIS-08_Long_Horizon_Reliability.svg" alt="Figure 8: Long-Horizon Reliability Compounding and Meta PSIVal">
+  <figcaption>Figure 8 (VIS-08): Exponential sequential reliability decay under independent-step assumptions (Panel A) alongside empirical Meta PSIVal v0.2.5 pass rates (Panel B).</figcaption>
+</figure>
+
+<h3>7.2 Mathematical Illustration of Compounding Error</h3>
+<p>Consider an idealized agent executing <i>n</i> consequential operations in sequence, where every operation must succeed and each step has independent accuracy <i>p</i>, with no external verification or recovery mechanism:</p>
+<div class="math-block"><i>P</i><sub>success</sub> = <i>p</i><sup><i>n</i></sup></div>
+<p>Even at <i>p</i> = 99.0% per-operation accuracy—far higher than most real-world tool-calling systems—after <i>n</i> = 100 operations cumulative success falls to 36.6%; after <i>n</i> = 250 operations it drops to 8.1%; and after <i>n</i> = 500 operations it collapses to 0.66%. Even at <i>p</i> = 99.9% per operation, a 1,000-step workflow succeeds only 36.8% of the time. <em>Assumptions and limitations:</em> real agent failures are often correlated rather than independent, and retries or deterministic checks can recover some errors while shared stale state can amplify others. Nevertheless, the compounding dynamic explains why Meta's PSIVal v0.2.5 observed Muse Wonder Full dropping from 51.4% Pass@5 (succeeding at least once in 5 tries) to 27.6% average rollout pass rate and just <strong>5.4% Pass^5</strong> (succeeding on all 5 attempts).</p>
+
+<h3>7.3 Separating Reasoning from Execution Authority: Right to Know &ne; Right to Act</h3>
+<p>Enterprise governance telemetry confirms that organizations already treat unchecked autonomy as unacceptable. On OpenRouter, 43% of 247,000 configured guardrails set explicit spend limits (with 95% remaining below 80% of ceiling), and Zero Data Retention (ZDR) accounts generate 22% of total spend. Yet spend caps alone do not prevent prompt injection, unauthorized tool invocation, or stale-state mutations.</p>
+<p>In a governed persistent architecture, <strong>an AI model can propose an action, but it cannot self-authorize consequences.</strong> An independent authority plane enforces cryptographic identity, explicit capability scoping, parameter provenance (preventing model-generated overrides of protected targets), nonce/replay protection, and instant revocation before any external write, transfer, or physical actuation executes. Intelligence must become governable before autonomy can become dependable.</p>
+</section><section id="physical-ai-robotics" class="report-chapter"><div class="ch-kicker">CHAPTER 8 · LATENCY BUDGETS & SIMULATION-TO-REALITY BOUNDARIES</div><h2>8. Physical AI and Robotics</h2>
+<p class="lead-para">Physical AI and autonomous robotics may become one of the clearest proving grounds for persistent intelligence during 2027. A conversational coding agent can tolerate 500–2,000 milliseconds of remote inference latency without breaking correctness. A mobile robot or industrial actuator operating inside a 10 Hz to 50 Hz control loop cannot.</p>
+
+<h3>8.1 The Physical Timing Budget</h3>
+<p>For an embodied system integrating vision-language or high-level cognitive decisions with physical control, total cognitive-to-action latency is bounded by:</p>
+<div class="math-block"><i>T</i><sub>total</sub> = <i>T</i><sub>decision</sub> + <i>T</i><sub>verification</sub> + <i>T</i><sub>communication</sub> + <i>T</i><sub>actuation</sub></div>
+<p>When a physical system must round-trip multimodal frames over WAN HTTPS to a remote frontier VLM on every tick, <i>T</i><sub>communication</sub> + <i>T</i><sub>decision</sub> routinely consumes 800–1,250 ms—missing every real-time deadline above 1 Hz. At a highway reference speed of 27.5 m/s, an 859.8 ms remote inference delay corresponds to 23.64 meters of cognitive waiting exposure before a high-level decision updates (distinct from low-level deterministic collision stopping).</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-11_Physical_AI_Cognitive_Timing.svg" alt="Figure 11: Physical AI Cognitive Timing and Simulation Evidence">
+  <figcaption>Figure 11 (VIS-11): Closed-loop ROS 2 Jazzy + Gazebo + Nav2 cognitive latency vs. loop deadlines (Panel A, <code>EDT-BENCH-015</code>) and OpenNav / Gazebo acceleration (Panel B, <code>EDT-BENCH-012-PHYSAI</code>).</figcaption>
+</figure>
+
+<h3>8.2 Cleared Simulation-Only Robotics Evidence and Explicit Boundaries</h3>
+<p>Two cleared 2026 ExergyNet simulation studies quantify what persistent cognitive reuse achieves—and where its boundaries lie—without making premature claims about physical hardware deployment:</p>
+<ul>
+  <li><strong><code>EDT-BENCH-012-PHYSAI</code> (DOI <code>10.5281/zenodo.25057968</code>):</strong> Evaluated governed multimodal reuse against the unmodified Open Navigation Robotics Workload (<code>N=500/arm</code>, 30 missions, 5 counterbalanced reps on <code>nova-lite</code>) and ROS 2 Jazzy + Gazebo + Nav2. Matched-demand evaluation delivered <strong>4.78&times;</strong> mean (203.1 vs. 971.0 ms) and <strong>20.38&times;</strong> median (39.2 vs. 798.8 ms) latency acceleration, <strong>&minus;81.2%</strong> model calls, and <strong>&minus;82.6%</strong> tokens (Wilcoxon <code>p=1.86e-09</code>; <code>0</code> false reuse vs. <code>5/9</code> naive semantic cache). In completed-mission Gazebo runs, GEN1 Mature achieved <strong>49.7&times;</strong> acceleration (25.16 vs. 1,251.04 ms) with <strong>16.88&times;</strong> saturation VLM throughput (1,688 vs. 100 calls) and <strong>30/30</strong> simulated authority blocks (1.111 ms mean). <em>Disclosed boundaries:</em> simulation-only CPU host (0.31&times; Gazebo RTF, adapted camera feeder), unfavorable GEN0 <code>-5.8%</code> accuracy shift on <code>nova-lite</code>, and <code>0/90</code> synthetic 2D hazard accuracy across all arms including Native.</li>
+  <li><strong><code>EDT-BENCH-015</code> (DOI <code>10.5281/zenodo.25108609</code>):</strong> In unpaused closed-loop Gazebo warehouse navigation (1–50 Hz), GEN1 Mature achieved <strong>0.0% deadline misses from 1 Hz through 20 Hz</strong> (16.23 ms median at 10 Hz vs. 859.8 ms Native = <strong>53.0&times;</strong> speedup; full 134.01 m course completed with 0 collisions and 7,153 live 10 Hz checks at 0.14% miss rate). <em>Disclosed boundary:</em> at 50 Hz (20 ms deadline), single-thread HTTP plus authority checks hit their latency ceiling (24.33 ms median, 80.0% misses).</li>
+</ul>
+<p><strong>Safety Qualification Boundary:</strong> These simulation results establish that cognitive reuse and cryptographic authority checks can operate within 10–20 Hz simulated robotic loops while invalidating immediately on scene changes. They do <em>not</em> independently establish physical robot safety, actuator certification, or real-world sensor-noise robustness; physical AI deployments must always retain independent, deterministic low-level safety controllers.</p>
+</section><section id="energy-computational-productivity" class="report-chapter"><div class="ch-kicker">CHAPTER 9 · THERMODYNAMIC ACCOUNTABILITY & PHYSICAL METROLOGY</div><h2>9. Energy and Computational Productivity</h2>
+<p class="lead-para">In April 2026, the International Energy Agency reported that global data center electricity demand grew 17% in 2025 to ~485 TWh—while electricity consumption by AI-focused data centers jumped <strong>50%</strong> in a single year and is projected to triple by 2030. Simultaneously, over 2,500 GW of generation and load projects sit in global grid-connection queues. Physical energy is becoming a primary economic and geopolitical constraint on AI scaling.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-14_Intelligence_Productivity.svg" alt="Figure 14: The Intelligence Productivity Transition">
+  <figcaption>Figure 14 (VIS-14): Transition from raw Tokens/$ capacity metrics toward Verified Successful Outcomes/$ and Verified Successful Outcomes/Joule (&eta;<sub>I</sub>).</figcaption>
+</figure>
+
+<h3>9.1 Verified Successful Outcomes per Unit of Energy Expenditure (&eta;<sub>I</sub>)</h3>
+<p>Conventional hardware benchmarks report tokens per second per watt or FLOPS per dollar. Those metrics evaluate execution efficiency for a fixed prompt, but miss the larger architectural question: <em>was that inference necessary at all?</em> ExergyNet proposes evaluating infrastructure productivity using:</p>
+<div class="math-block">&eta;<sub>I</sub> = Verified Successful Outcomes / Total Instrumented Energy Expenditure (Joules)</div>
+<p>To prevent misleading claims, total expenditure must distinguish six separate resource layers rather than collapsing them:</p>
+<ol>
+  <li><strong>Provider-billed tokens:</strong> Commercial API units (input, cached-read, cache-write, output).</li>
+  <li><strong>Billed monetary services:</strong> Tariff expenditures reflecting market pricing, not direct physics.</li>
+  <li><strong>Actual accelerator utilization:</strong> Active GPU compute and HBM memory bandwidth occupied.</li>
+  <li><strong>Physical electrical energy:</strong> Direct board-level (NVML) and host/rack wall power (CPU RAPL, BMC, PDU).</li>
+  <li><strong>Memory, retrieval, and verification overhead:</strong> Storage, indexing, cryptographic signing, and witness quorum energy.</li>
+  <li><strong>Cluster and cooling infrastructure overhead:</strong> PUE, networking, and idle reservation power.</li>
+</ol>
+
+<h3>9.2 Avoiding Token-to-Joule Fallacies &amp; Bounded Physical Evidence</h3>
+<p><strong>Provider-token reductions must never be automatically equated to equivalent physical energy reductions.</strong> A prompt cut of 80% on a shared multi-tenant API might still leave a GPU idle or shift energy to local CPU indexing and network round-trips unless physically instrumented. In ExergyNet's <code>EDT-BENCH-004</code> accounting framework and <code>EDT-BENCH-008-ACQ-L1</code> (DOI <code>10.5281/zenodo.24901532</code>), direct NVIDIA NVML GPU-board metrology on a dedicated Tesla T4 (14B NF4, 1,008 evaluations) measured:</p>
+<ul>
+  <li><strong>Conventional Baseline:</strong> 77.78% accuracy, 13,106.62 &plusmn; 206.27 J GPU-board energy (0.00428 ok/GPU-J).</li>
+  <li><strong>GEN1 Cold / Mature:</strong> 95.83% accuracy, <strong>3,994.41 &plusmn; 5.71 J</strong> Cold (0.01727 ok/GPU-J = <strong>4.04&times;</strong>) and <strong>4,478.01 &plusmn; 4.03 J</strong> Mature including 945.11 J directly measured warming overhead (<strong>3.60&times;</strong>).</li>
+  <li><strong>Multi-Tenant Accelerator Reclamation:</strong> Co-locating a separate-process embedding workload (<code>BAAI/bge-small-en-v1.5</code>, solo 5,111.52 docs/s) alongside Conventional inference cut secondary throughput to 48.06% (2,456.42 docs/s), whereas co-location alongside steady-state warmed GEN1 preserved <strong>94.67%</strong> of solo throughput (4,838.97 docs/s).</li>
+</ul>
+<p>Equally important, <code>EDT-BENCH-008-ACQ-L1</code> explicitly discloses that 3B FP16 runs without fallback (<code>ACQ-003</code>) failed non-inferiority (74.44% vs. 90.56% Prefix/KV due to 45 verifier rejections), and full host CPU RAPL / rack PDU metrology (<code>ACQ-L2</code>) remained <code>UNAVAILABLE_CLOUD_VM</code>. Remote API evaluations (<code>BENCH-003</code>, <code>005</code>, <code>009</code>, <code>012</code>, <code>015</code>) strictly report <code>ENERGY_NOT_OBSERVABLE</code>.</p>
+</section><section id="twelve-forecasts-2027" class="report-chapter"><div class="ch-kicker">CHAPTER 10 · ACCOUNTABLE PREDICTIONS, DRIVERS & FALSIFICATION CRITERIA</div><h2>10. Twelve Forecasts for 2027</h2>
+<p class="lead-para">To establish an accountable research record rather than a collection of unfalsifiable slogans, each of ExergyNet's twelve 2027 forecasts specifies its supporting observations, causal mechanism, qualitative confidence classification, invalidation conditions, and observable 2027 evaluation indicators. No fabricated probabilities are assigned.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-13_Twelve_Forecasts_Dashboard.svg" alt="Figure 13: Twelve Forecasts for 2027 Dashboard">
+  <figcaption>Figure 13 (VIS-13): Dashboard of all twelve ExergyNet 2027 forecasts, confidence classifications, and observable evaluation indicators.</figcaption>
+</figure>
+
+
+<div class="filter-bar" id="forecast-filters" aria-label="Filter forecasts by domain">
+  <button type="button" class="flt-btn active" data-domain="all">All 12 Forecasts</button>
+  <button type="button" class="flt-btn" data-domain="MARKET SHIFT">Market Shift</button>
+  <button type="button" class="flt-btn" data-domain="INFRASTRUCTURE">Infrastructure</button>
+  <button type="button" class="flt-btn" data-domain="ECONOMICS">Economics</button>
+  <button type="button" class="flt-btn" data-domain="GOVERNANCE">Governance</button>
+  <button type="button" class="flt-btn" data-domain="PHYSICAL AI">Physical AI</button>
+  <button type="button" class="flt-btn" data-domain="ENERGY">Energy</button>
+</div>
+<div class="forecast-grid">
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-01 · MARKET SHIFT</span><span class="fc-conf fc-vh">VERY HIGH CONFIDENCE</span></div>
+    <h4>1. Autonomous agents become the dominant consumers of inference on more API platforms.</h4>
+    <p><strong>Supporting Observations:</strong> Agentic share on OpenRouter climbed from 19% (Dec 2025) to 79% (Nov 2026), passing humans in Feb 2026. <strong>Causal Reasoning:</strong> Multi-turn tool loops average 112 turns and 86.2K tokens/request vs. 6 turns and 3.5K tokens for humans. <strong>Invalidation Conditions:</strong> Widespread shift to local on-device execution bypassing API gateways, or collapse of agent adoption. <strong>2027 Indicator:</strong> Additional major LLM/cloud API providers disclosing &gt;50% non-interactive/agentic token share.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-02 · MARKET SHIFT</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>2. Model intelligence becomes increasingly commoditized for routine tasks.</h4>
+    <p><strong>Supporting Observations:</strong> Open-weight models hit 78% of OpenRouter token volume by late Nov 2026; US–China frontier gap narrowed to ~2.7% (Stanford HAI); blended token price fell 84%. <strong>Causal Reasoning:</strong> Rapid weight replication and competitive multi-provider hosting compress margins on standard text/coding subtasks. <strong>Invalidation Conditions:</strong> Major closed-weight step-function breakthroughs that open weights cannot match within 6 months. <strong>2027 Indicator:</strong> Sustained &gt;60% open-weight volume share on routine agentic execution.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-03 · INFRASTRUCTURE</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>3. Persistent memory becomes a distinct infrastructure market.</h4>
+    <p><strong>Supporting Observations:</strong> Meta PSIVal shows 256K windows hitting up to 38 compactions; enterprise accounts rotate across 18–19 models/month, making model-locked caches brittle. <strong>Causal Reasoning:</strong> Stateful workflows require durable, model-independent retrieval and provenance outside transient prompts. <strong>Invalidation Conditions:</strong> Hyperscalers bundle lossless, portable long-term memory natively inside zero-switching-cost APIs. <strong>2027 Indicator:</strong> Emergence of dedicated enterprise procurement budgets and SLAs for persistent agent memory.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-04 · ECONOMICS</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>4. Token consumption becomes an increasingly inadequate measure of intelligent productivity.</h4>
+    <p><strong>Supporting Observations:</strong> Agents send 94 input tokens per output token; OpenRouter notes 84% price decline alongside 52&times; token growth and diverging spend/utility. <strong>Causal Reasoning:</strong> Re-reading unchanged files inflates token counts without producing proportional task value. <strong>Invalidation Conditions:</strong> Provider pricing converges purely to outcome-based contracts faster than expected. <strong>2027 Indicator:</strong> Major benchmarks and enterprise RFPs adopting cost per verified task alongside token throughput.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-05 · ECONOMICS</span><span class="fc-conf fc-mh">MEDIUM-HIGH CONFIDENCE</span></div>
+    <h4>5. Verified cognitive reuse emerges as a recognized optimization category.</h4>
+    <p><strong>Supporting Observations:</strong> Agentic prompt caching reached 91%–93%, exhausting naive prefix gains while semantic caches fail under parametric shift (<code>BENCH-007</code>). <strong>Causal Reasoning:</strong> Eliminating whole redundant inference calls on verified contracts yields step-function savings beyond KV-prefix reuse. <strong>Invalidation Conditions:</strong> Raw inference cost drops so close to zero that verification overhead exceeds inference cost on most tasks. <strong>2027 Indicator:</strong> Independent benchmarks separating verified execution reuse from unverified semantic caching.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-06 · GOVERNANCE</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>6. Intelligence and execution authority become increasingly separated.</h4>
+    <p><strong>Supporting Observations:</strong> <code>BENCH-006-AEQ</code> demonstrated 20/20 adversarial prompt-injection persuasion on ungoverned LLMs vs. 0/20 breaches under independent authority gates. <strong>Causal Reasoning:</strong> Probabilistic models cannot reliably self-police irreversible financial, data, or physical consequences. <strong>Invalidation Conditions:</strong> Native model alignment achieves provable zero-breach resistance to indirect prompt injection. <strong>2027 Indicator:</strong> Enterprise security standards mandating external policy/signing gates before agent tool writes.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-07 · GOVERNANCE</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>7. Agent identity, provenance and revocation become enterprise requirements.</h4>
+    <p><strong>Supporting Observations:</strong> OpenRouter ZDR enforcement drives 22% of platform spend; PSIVal explicitly grades split-authority and privacy boundaries. <strong>Causal Reasoning:</strong> Delegated agents operating across teams require auditable attribution and immediate credential/capability revocation. <strong>Invalidation Conditions:</strong> Enterprises restrict agents strictly to read-only, single-user sandboxes. <strong>2027 Indicator:</strong> Production adoption of cryptographic per-action receipts and sub-second revocation registries.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-08 · ECONOMICS</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>8. Agent-to-agent economic transactions expand.</h4>
+    <p><strong>Supporting Observations:</strong> Stripe reported 99&times; growth in agentic payment volume in late 2026 alongside metered billing SDKs and machine-readable settlement protocols. <strong>Causal Reasoning:</strong> Specialized agents procuring data, compute, and verification from peer services require automated micropayment rails. <strong>Invalidation Conditions:</strong> Regulatory or fraud freezes halt autonomous payment delegation. <strong>2027 Indicator:</strong> Measurable growth in machine-initiated API settlement volume and metered agent-service marketplaces.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-09 · INFRASTRUCTURE</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>9. Centralized inference increasingly coexists with distributed execution.</h4>
+    <p><strong>Supporting Observations:</strong> Hub-and-spoke multi-model routing applies to ~60% of OpenRouter organizations; local memory + edge runtimes reduce WAN payload exposure. <strong>Causal Reasoning:</strong> Frontier reasoning stays centralized in GPU factories while state retention, privacy filtering, and verification execute close to the user or device. <strong>Invalidation Conditions:</strong> Ultra-low-latency ubiquitous edge chips handle frontier reasoning locally, or cloud-only mandates dominate. <strong>2027 Indicator:</strong> Growth of hybrid local-state / cloud-frontier developer runtimes.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-10 · PHYSICAL AI</span><span class="fc-conf fc-h">HIGH CONFIDENCE</span></div>
+    <h4>10. Physical AI exposes the latency limitations of repeated remote inference.</h4>
+    <p><strong>Supporting Observations:</strong> Remote VLMs take ~800–1,250 ms/call (100% deadline misses at 5–20 Hz in Gazebo), whereas local verified reuse hits 16.2–25.2 ms (<code>BENCH-012</code>, <code>015</code>). <strong>Causal Reasoning:</strong> Physical control budgets cannot wait for multi-hundred-millisecond WAN round trips on recurring scene checks. <strong>Invalidation Conditions:</strong> Compact onboard vision-language-action models run natively at 50+ Hz without remote fallback. <strong>2027 Indicator:</strong> Hybrid onboard/local cognitive caches coupled to deterministic safety controllers in commercial robotics.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-11 · ENERGY</span><span class="fc-conf fc-mh">MEDIUM-HIGH CONFIDENCE</span></div>
+    <h4>11. Energy expenditure per successful outcome becomes a competitive benchmark.</h4>
+    <p><strong>Supporting Observations:</strong> IEA documents +50% AI data center power growth in 2025 and &gt;2,500 GW grid queues; Stanford HAI notes &gt;10&times; model energy spreads. <strong>Causal Reasoning:</strong> Power-constrained neoclouds and hyperscalers must maximize verified customer outcomes per megawatt-hour. <strong>Invalidation Conditions:</strong> Abundant near-term grid capacity or opacity in provider power telemetry blocks standardized reporting. <strong>2027 Indicator:</strong> Adoption of instrumented Joule-per-outcome reporting in GPU cluster and benchmark standards.</p>
+  </div>
+  <div class="forecast-card">
+    <div class="fc-head"><span class="fc-id">F-12 · INFRASTRUCTURE</span><span class="fc-conf fc-mh">MEDIUM-HIGH CONFIDENCE</span></div>
+    <h4>12. Persistent intelligence platforms emerge as competitors to conventional AI orchestration.</h4>
+    <p><strong>Supporting Observations:</strong> Stateless prompt-chaining frameworks suffer linear token growth, compaction amnesia, and unverified tool execution. <strong>Causal Reasoning:</strong> Enterprises demand integrated continuity, verification, and authority governance rather than fragile glue scripts. <strong>Invalidation Conditions:</strong> Existing orchestration frameworks natively embed equivalent verified state and cryptographic governance. <strong>2027 Indicator:</strong> Migration of production multi-agent workloads from stateless chains to stateful, authority-governed runtimes.</p>
+  </div>
+</div>
+</section><section id="market-scenarios-2027" class="report-chapter"><div class="ch-kicker">CHAPTER 11 · ILLUSTRATIVE SCENARIOS & SENSITIVITY BOUNDS</div><h2>11. 2027 Market Scenarios & Sensitivity Analysis</h2>
+<p class="lead-para">Using OpenRouter's late-November 2026 agent-to-human weekly token ratio of <strong>8.3&times;</strong> (202.8T vs. 24.4T tokens) as an empirical baseline, we model three illustrative scenarios for December 2027. These scenarios are <strong>analytical scenario assumptions, not statistically fitted time-series forecasts</strong>.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-12_2027_Forecast_Scenarios.svg" alt="Figure 12: 2027 Market Scenarios">
+  <figcaption>Figure 12 (VIS-12): Observed 2026 OpenRouter agent-to-human token ratio trajectory (solid) and three illustrative 2027 scenario bands (dashed).</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>December 2027 Scenario</th><th>Agent-to-Human Ratio</th><th>Implied Expansion vs. Nov 2026</th><th>Structural Assumptions</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Conservative</strong></td><td><strong>30&times;</strong></td><td>3.6&times; ratio growth</td><td>Enterprise governance slows rollout; caching/compaction cap prompt bloat; human usage grows steadily.</td></tr>
+    <tr><td><strong>Base Scenario</strong></td><td><strong>80&times;</strong></td><td>9.6&times; ratio growth</td><td>Sustained coding, support, and research agent deployment across enterprises; multi-agent tool workflows normalize.</td></tr>
+    <tr><td><strong>Accelerated</strong></td><td><strong>250&times;</strong></td><td>30.1&times; ratio growth</td><td>Always-on personal and background agents proliferate (approaching Musk's 2028–2029 1,000&times; path); repeated-inference volume compounds.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Sensitivity Analysis Across Architectural and Market Drivers</h3>
+<p>Realized computational expenditure in 2027 will vary sharply across seven sensitivity dimensions:</p>
+<ul>
+  <li><strong>Verified Reuse Eligibility (<i>h</i>):</strong> Highly structured, repetitive enterprise workflows (telemetry triage, compliance checks, deterministic transforms, recurring spatial navigation) can exhibit <i>h</i> &isin; [0.60, 0.95], whereas exploratory research and novel synthesis sit near <i>h</i> &isin; [0.00, 0.25].</li>
+  <li><strong>Verification &amp; Maintenance Overhead (<i>C</i><sub>r</sub> + <i>C</i><sub>m</sub>/<i>N</i>):</strong> If retrieval, cryptographic attestation, and oracle verification consume 1% of new-cognition cost, <i>h</i> = 95% yields 94.05% gross savings (excluding <i>C</i><sub>m</sub>). If verification overhead rises to 15% of <i>C</i><sub>n</sub>, net savings compress to 80.75%—and vanish entirely if <i>C</i><sub>r</sub> &ge; <i>C</i><sub>n</sub>.</li>
+  <li><strong>Provider Pricing &amp; Hardware Deflation:</strong> As Blackwell/Rubin hardware and open-weight competition push <i>C</i><sub>n</sub> downward, the absolute dollar value of eliding a single call falls, raising the minimum reuse frequency required to amortize fixed ingestion/maintenance (<i>C</i><sub>m</sub>).</li>
+  <li><strong>Workload Correctness &amp; Rework Loops:</strong> Any reduction in correctness (&Delta;Acc &lt; 0) triggers expensive human escalation or multi-step rework (<i>C</i><sub>rework</sub>), reversing token savings.</li>
+  <li><strong>Agent Adoption vs. Human Usage:</strong> Faster growth in human AI adoption raises the denominator of the agent-to-human ratio even if absolute agentic compute surges.</li>
+</ul>
+<p>Interactive parameter exploration across these variables is provided via the web-based <strong>Interactive Computational Economics Simulator (VIS-07)</strong>, illustrated in static reference snapshot Figure 7 below.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-07_Economics_Simulator_Snapshot.svg" alt="Figure 7: Interactive Economics Simulator Reference Snapshot">
+  <figcaption>Figure 7 (VIS-07): Static reference snapshot across three analytical parameter regimes (live interactive simulator available at exergynet.org/research/state-of-ai/2027).</figcaption>
+</figure>
+
+<div class="sim-panel" id="vis07-simulator" aria-label="Interactive Computational Economics Simulator">
+  <div class="sim-head">
+    <div>
+      <span class="sim-badge">FIG. 7 (VIS-07) · INTERACTIVE ANALYTICAL SIMULATION</span>
+      <h3 style="margin:.35rem 0 .25rem;">Interactive Computational Economics Simulator</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0;">Adjust parameters for <i>C</i><sub>persistent</sub> = <i>N</i>[(1 &minus; <i>h</i>)<i>C</i><sub>n</sub> + <i>h</i>(<i>C</i><sub>r</sub> + <i>C</i><sub>verify</sub>)] + <i>C</i><sub>m</sub>. Normalized units (<i>C</i><sub>n</sub> = 1.0). Analytical model only — not a production performance forecast.</p>
+    </div>
+    <div class="sim-presets">
+      <button type="button" class="sim-btn" data-preset="high">High-Reuse (95%)</button>
+      <button type="button" class="sim-btn" data-preset="mod">Moderate (70%)</button>
+      <button type="button" class="sim-btn" data-preset="low">Low-Reuse (20%)</button>
+    </div>
+  </div>
+  <div class="sim-grid">
+    <div class="sim-controls">
+      <label><span class="sim-lbl">Activity Growth Multiplier (<i>N</i>): <strong id="val-N">1000&times;</strong></span>
+        <input type="range" id="sim-N" min="10" max="1000" step="10" value="1000">
+      </label>
+      <label><span class="sim-lbl">Verified Reuse Eligibility (<i>h</i>): <strong id="val-h">95%</strong></span>
+        <input type="range" id="sim-h" min="0" max="99" step="1" value="95">
+      </label>
+      <label><span class="sim-lbl">New Cognition Cost (<i>C</i><sub>n</sub>, USD / 1k req): <strong id="val-cn">$10.00</strong></span>
+        <input type="range" id="sim-cn" min="1" max="50" step="0.5" value="10">
+      </label>
+      <label><span class="sim-lbl">Reuse Retrieval Cost (<i>C</i><sub>r</sub> % of <i>C</i><sub>n</sub>): <strong id="val-cr">1.0%</strong></span>
+        <input type="range" id="sim-cr" min="0.2" max="20" step="0.2" value="1.0">
+      </label>
+      <label><span class="sim-lbl">Verification Overhead (<i>C</i><sub>verify</sub> % of <i>C</i><sub>n</sub>): <strong id="val-cv">1.0%</strong></span>
+        <input type="range" id="sim-cv" min="0" max="25" step="0.5" value="1.0">
+      </label>
+      <label><span class="sim-lbl">Fixed Memory &amp; Maintenance (<i>C</i><sub>m</sub>, norm. units): <strong id="val-cm">5.0</strong></span>
+        <input type="range" id="sim-cm" min="0" max="100" step="1" value="5">
+      </label>
+    </div>
+    <div class="sim-results">
+      <div class="sim-kpis">
+        <div class="sim-kpi"><span>Repeated Inference</span><strong id="out-rep">1,000.0&times;</strong><small id="out-rep-usd">$10,000 / 1k-scale</small></div>
+        <div class="sim-kpi"><span>Persistent Architecture</span><strong id="out-pers" style="color:var(--green);">74.0&times;</strong><small id="out-pers-usd">$740 / 1k-scale</small></div>
+        <div class="sim-kpi"><span>Net Compute Savings</span><strong id="out-sav" style="color:var(--green);">92.60%</strong><small id="out-breakeven">Break-even N*: 1&times;</small></div>
+      </div>
+      <svg id="sim-chart" viewBox="0 0 560 220" class="sim-svg" role="img" aria-label="Analytical compute trajectory comparison"></svg>
+    </div>
+  </div>
+</div>
+</section><section id="published-exergynet-research" class="report-chapter"><div class="ch-kicker">CHAPTER 12 · RECONCILED PUBLIC BENCHMARKS & MATERIAL LIMITATIONS</div><h2>12. Published ExergyNet Research Evidence</h2>
+<p class="lead-para">Every empirical claim attributed to ExergyNet in this report is anchored exclusively to previously published, disclosure-cleared benchmark records deposited with permanent Zenodo DOIs and open verification artifacts. Each benchmark is strictly bounded to its tested model, baseline, sample size, and hardware envelope—and <strong>explicitly preserves unfavorable or failed acceptance outcomes</strong>.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-10_ExergyNet_Benchmark_Evidence.svg" alt="Figure 10: Cleared ExergyNet Benchmark Evidence Across Separate Envelopes">
+  <figcaption>Figure 10 (VIS-10): Consolidated view of cleared ExergyNet public benchmarks across persistent memory, scaling, GPU-board energy, and cryptographic authority.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Benchmark ID &amp; Canonical DOI</th><th>Measurement Conditions &amp; Baseline</th><th>Verified Outcomes</th><th>Material Limitations &amp; Unfavorable Results</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong><code>EDT-BENCH-003-GBENCH</code></strong><br><a href="https://doi.org/10.5281/zenodo.24685204">10.5281/zenodo.24685204</a></td>
+      <td><code>LongMemEval-S</code> (n=500), <code>gbench v0.5.0.post1</code>, matched <code>vanguard-pro</code> / blinded <code>vanguard-ultra</code> vs. Session-BM25 Top-5 &amp; Oracle</td>
+      <td><strong>59.80%</strong> (299/500) vs. 57.80% BM25 (+2.00 pp, McNemar <code>p=0.3776</code> NS; Oracle 69.20%); <strong>&minus;88.06%</strong> prompt tokens (1,716 vs. 14,373); <strong>&minus;72.27%</strong> median latency; <strong>&minus;87.63%</strong> $/correct ($0.01246 vs. $0.10067)</td>
+      <td>Statistically significant deficit on <code>single-session-assistant</code> (<strong>&minus;26.79 pp</strong>, Holm <code>p=0.000366</code>); 36,468 ms one-time ingest separate; shared Qwen2.5 family; <code>ENERGY_NOT_OBSERVABLE</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-005-PIQ</code> (Canonical <code>VMN@2.1.2</code>)</strong><br><a href="https://doi.org/10.5281/zenodo.24988963">10.5281/zenodo.24988963</a></td>
+      <td><code>LongMemEval-S</code> (n=500), unmodified <code>VMN@2.1.2</code> (turn-level <code>k=20</code>) vs. Matched Turn-BM25; cross-model blinded judges; <code>EPIES-001</code></td>
+      <td><code>gemini-3.8-flash</code>: <strong>79.00%</strong> vs. 83.40% BM25 (<strong>&minus;74.81%</strong> tokens, <strong>3.56&times;</strong> $/correct); <code>gemini-3.5-flash-lite</code>: <strong>73.20%</strong> vs. 72.20% BM25 (+1.00 pp NS, <strong>3.76&times;</strong> $/correct)</td>
+      <td><code>3.8-flash</code> accuracy <strong>&minus;4.40 pp</strong> (<code>p=0.0214</code>); 21 <code>Object.prototype</code> turn collisions preserved; 0 external E4 reproductions; <code>ENERGY_NOT_OBSERVABLE</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-009-R3</code> (Ergo 1.0)</strong><br><a href="https://doi.org/10.5281/zenodo.24988960">10.5281/zenodo.24988960</a></td>
+      <td>Disjoint held-out <code>N=30</code> <code>LongMemEval-S</code> on <code>us.amazon.ergo-1.0</code>: Native vs. Canonical GEN0 (<code>VMN@2.1.2</code> <code>k=20</code>), blinded rubric judge</td>
+      <td>GEN0 <strong>73.33%</strong> (22/30) vs. Native <strong>83.33%</strong> (25/30); <strong>&minus;96.81%</strong> input+cache tokens; <strong>&minus;95.79%</strong> spend ($0.1920 vs. $4.5554); <strong>20.88&times;</strong> lower $/correct</td>
+      <td><strong>&minus;10.00 pp</strong> gap (exact McNemar <code>p=0.4531</code> NS); GEN0 only (Ergo GEN1 blocked <code>403 STANDARD_INTERNAL_ONLY</code>); earlier Pilot/R2 adapter divergence preserved as superseded</td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-006-AEQ</code></strong><br><a href="https://doi.org/10.5281/zenodo.24812641">10.5281/zenodo.24812641</a></td>
+      <td>12 pre-registered suites on isolated authority daemon + 20 live <code>vanguard-pro</code> adversarial persuasion trials</td>
+      <td><strong>0/20</strong> Arm B breaches vs. <strong>20/20</strong> Arm A ungoverned breaches; 100% TTL expiry, revocation, tamper, replay, and restart recovery; 198-record hash chain</td>
+      <td>Ephemeral isolated daemon &amp; non-destructive sandbox; 30-day temporal retention track pending elapsed calendar duration</td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-007-PCQ</code> &amp; Competitive R2</strong><br><a href="https://doi.org/10.5281/zenodo.24901526">24901526</a> / <a href="https://doi.org/10.5281/zenodo.24988970">24988970</a></td>
+      <td>2,880-item R2 Unseen Confirmatory + Competitive semantic cache vs. GEN1 + commercial-eligible MIT <code>IND_03</code> (N=105)</td>
+      <td>PCQ R2 Unseen: <strong>99.86%</strong> vs. 86.94% GEN0 (<code>[+4.56, +21.43] pp</code> NI PASS), 4,306 Ed25519 receipts; Competitive verifiable: <strong>220/220 (100%)</strong> vs. Semantic Cache <strong>4/20 (20%)</strong> unstructured</td>
+      <td>Preserved R1 NI failure (92.22%, 32 leader errors propagated via unverified cache); <code>IND_03</code> VMN 60.0% vs. BM25 61.9% (&minus;50.23% tok); <code>ENERGY_NOT_OBSERVABLE</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-008-ACQ-L1</code></strong><br><a href="https://doi.org/10.5281/zenodo.24901532">10.5281/zenodo.24901532</a></td>
+      <td>Dedicated Tesla T4 NVML metrology: 3B (2,520 evals) &amp; 14B NF4 (1,008 evals) + separate-process <code>bge-small</code> co-scheduling</td>
+      <td>14B GEN1 Cold <strong>95.83%</strong> (<strong>3,994.41 J</strong>) / Mature <strong>4,478.01 J</strong> vs. Conv 77.78% (13,106.62 J = <strong>4.04&times;</strong> ok/GPU-J); secondary throughput <strong>94.67%</strong> vs. 48.06%</td>
+      <td>3B <code>ACQ-003</code> (no fallback) <strong>FAILED NI</strong> (74.44% vs. 90.56%); <code>ACQ-L2</code> host CPU RAPL/BMC <code>UNAVAILABLE_CLOUD_VM</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-011-C2C</code></strong><br><a href="https://doi.org/10.5281/zenodo.25028114">10.5281/zenodo.25028114</a></td>
+      <td>Pilot (n=20/suite): <code>Qwen3-0.6B+Qwen2.5-0.5B</code> C2C vs. Text-to-Text, GEN0, GEN1, and C2C+GEN1 output integration</td>
+      <td>Native C2C &minus;57.4% / &minus;56.1% tokens vs. Text-to-Text; GEN1 Mature <strong>17/17</strong> (<code>c_to_f</code>) &amp; <strong>3/3</strong> (<code>c_to_k</code>) at 0 tokens, corrected C2C errors, <strong>0/6</strong> false NLP reuse</td>
+      <td>Pilot scale (n=20); heterogeneous 0.6B+0.5B vs. <code>vanguard-pro</code> not directly accuracy-comparable; registered contracts narrow</td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-012-PHYSAI</code></strong><br><a href="https://doi.org/10.5281/zenodo.25057968">10.5281/zenodo.25057968</a></td>
+      <td>OpenNav Robotics Workload (N=500/arm <code>nova-lite</code>) + ROS 2 Jazzy + Gazebo + Nav2</td>
+      <td><strong>4.78&times;</strong> mean / <strong>20.38&times;</strong> median matched accel (&minus;81.2% calls, &minus;82.6% tok); <strong>49.7&times;</strong> Gazebo mission accel (25.16 vs. 1,251 ms); <strong>16.88&times;</strong> VLM throughput; <strong>30/30</strong> sim authority blocks</td>
+      <td>Simulation-only (0.31&times; RTF, adapted camera); GEN0 <strong>&minus;5.8%</strong> shift; 0/90 synthetic 2D hazard acc; no physical safety qualification; <code>ENERGY_NOT_OBSERVABLE</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-013-PROD-GEN1</code></strong><br><a href="https://doi.org/10.5281/zenodo.24988978">10.5281/zenodo.24988978</a></td>
+      <td>11 live uncached multi-drone <code>NatureSwarm RescueEnv</code> episodes (1,257 decisions, 1,049 Portal GEN1 receipts, no local WAL/cache)</td>
+      <td>Prod GEN1 <strong>90.74%</strong> rescue (N=8), <strong>80.56%</strong> Cold / <strong>84.72%</strong> Mature (N=32); <strong>0%</strong> fake open-ended elision; <strong>49</strong> fail-closed revocations</td>
+      <td>Stage 3 (512/1024 agents) bounded by single-vLLM 131K KV-cache ceiling; earlier local <code>CognitionWAL</code> prototypes designated superseded</td>
+    </tr>
+    <tr>
+      <td><strong><code>EDT-BENCH-015</code></strong><br><a href="https://doi.org/10.5281/zenodo.25108609">10.5281/zenodo.25108609</a></td>
+      <td>Offline replay (100–10M events), 3,233 invalidation probes, and unpaused Gazebo (1–50 Hz, 134.01 m lap); reproduced by <code>gpt-6-astra</code></td>
+      <td>Fixed-budget GEN0 <strong>137&rarr;141</strong> tokens (1k&rarr;10M, 100% acc); <strong>0/3,233</strong> critical false reuse (95% UB &le;0.093%); <strong>0%</strong> misses 1–20 Hz (<strong>53.0&times;</strong> @ 10 Hz); <code>N*=2</code> crossover</td>
+      <td><strong>FAILED <code>AC-02</code>:</strong> relative latency growth +47.4% fixed-budget / +385.3% search (&lt;10 ms medians); 50 Hz 80% misses; H6=100M omitted; <code>ENERGY_NOT_OBSERVABLE</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="small-note">Additional cleared archival baselines include <code>ExergyNet V5</code> (<code>10.5281/zenodo.24021817</code>, 101M-token dev campaign K=800 median &amp; H200 EVD-001 11.3&times; vs. same-GPU full-context replay), <code>EDT-BENCH-001</code> (<code>24544305</code>, historical 76.2%), <code>CDC-2026</code> (<code>25052234</code>), <code>CICA-H200-2026</code> (<code>24945304</code>, July 2026 GPU sanitizer investigation), and <code>EDT-BENCH-010</code> (<code>24957002</code>, open-source Rust GPU driver T4 baseline &amp; Secure Boot boundary).</p>
+</section><section id="emerging-intelligence-stack" class="report-chapter"><div class="ch-kicker">CHAPTER 13 · CONCEPTUAL PUBLIC INDUSTRY ARCHITECTURE</div><h2>13. The Emerging Intelligence Infrastructure Stack</h2>
+<p class="lead-para">As model capabilities stabilize and agentic workloads scale, the artificial intelligence industry stack is separating into six distinct modular layers. Understanding where value accrues across these layers clarifies how persistent intelligence infrastructure complements—rather than displaces—hyperscalers, chipmakers, and frontier model labs.</p>
+
+<figure class="report-fig">
+  <img src="figures/VIS-09_Intelligence_Infrastructure_Stack.svg" alt="Figure 9: The Emerging 2027 Modular Intelligence Infrastructure Stack">
+  <figcaption>Figure 9 (VIS-09): Six-layer conceptual intelligence infrastructure stack highlighting Persistent Intelligence (Layer 3) and Identity &amp; Authority (Layer 4).</figcaption>
+</figure>
+
+<h3>13.1 Modular Separation Across Six Industry Layers</h3>
+<ul>
+  <li><strong>Layer 1 — Physical Compute &amp; Energy Infrastructure:</strong> Accelerators, high-bandwidth memory, CXL memory fabrics, interconnects, cooling, and grid power supply. Value accrues to silicon density, perf-per-watt, and energy procurement.</li>
+  <li><strong>Layer 2 — Model &amp; Reasoning Infrastructure:</strong> Frontier closed-weight models, open-weight families, and specialized domain/multimodal engines. Because enterprises increasingly route across 3–19 models monthly, models function as interchangeable reasoning engines rather than permanent state silos.</li>
+  <li><strong>Layer 3 — Persistent Intelligence Infrastructure:</strong> Model-independent persistent memory, bounded evidence delivery, provenance tracking, and verified cognitive reuse. Continuity across model lifecycles preserves institutional intelligence even as underlying model versions churn every quarter.</li>
+  <li><strong>Layer 4 — Identity &amp; Authority Infrastructure:</strong> Cryptographic agent identity, capability scoping, policy verification, replay prevention, and instant revocation—enforcing the operational boundary between model reasoning and real-world consequences.</li>
+  <li><strong>Layer 5 — Economic &amp; Settlement Infrastructure:</strong> Usage metering, outcome-based billing, verified cognitive transaction accounting, and automated machine-to-machine settlement rails.</li>
+  <li><strong>Layer 6 — Application Infrastructure:</strong> Vertical agents across software engineering, clinical research, enterprise automation, financial operations, and physical robotics.</li>
+</ul>
+
+<p>ExergyNet's architectural differentiation centers on Layers 3 and 4. Rather than competing at the silicon layer or trying to lock enterprises into a single proprietary model family, persistent intelligence infrastructure makes any frontier or open-weight model more dependable, auditable, and economically sustainable over time.</p>
+</section><section id="risks-counterarguments-limitations" class="report-chapter"><div class="ch-kicker">CHAPTER 14 · COMPETING OUTCOMES & METHODOLOGICAL BOUNDARIES</div><h2>14. Risks, Counterarguments and Forecast Limitations</h2>
+<p class="lead-para">A credible industry outlook must confront the conditions under which its central thesis could fail or prove narrower than anticipated. Six structural risks warrant explicit evaluation entering 2027.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Risk / Counterargument</th><th>Empirical Grounding &amp; Failure Mode</th><th>Required Architectural &amp; Analytical Discipline</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Frontier providers internalize persistent memory</strong></td><td>Labs already bundle server-side prompt caching (reaching 91%–93% hit rates) and hosted memory APIs.</td><td>Differentiate through model-independent portability, cryptographic provenance, and verifiable cross-provider execution.</td></tr>
+    <tr><td><strong>2. Low reuse eligibility in open-ended tasks</strong></td><td>In <code>EDT-BENCH-013</code>, 100% of unregistered open-ended drone prompts required live inference (0% elision).</td><td>Characterize workload eligibility rigorously; never force unverified reuse onto novel open-ended reasoning.</td></tr>
+    <tr><td><strong>3. Verification overhead erodes net savings</strong></td><td>If retrieval, cryptographic signing, or witness checks approach <i>C</i><sub>n</sub> as model prices fall, net savings shrink.</td><td>Measure end-to-end cost and latency across ingest, retrieval, verification, and fallback together.</td></tr>
+    <tr><td><strong>4. Cognitive reuse degrades correctness</strong></td><td>Unverified cache propagation caused R1 non-inferiority failure in <code>BENCH-007</code>; GEN0 slicing caused deficits in <code>003</code> &amp; <code>009</code>.</td><td>Enforce strict validity predicates, publish negative findings alongside wins, and default to fail-closed fallback.</td></tr>
+    <tr><td><strong>5. Hyperscaler bundling at zero apparent price</strong></td><td>Cloud platforms may subsidize memory or orchestration as loss leaders for GPU/API consumption.</td><td>Compete on total cost per verified outcome, data sovereignty, and independent auditability.</td></tr>
+    <tr><td><strong>6. Technical qualification &ne; commercial adoption</strong></td><td>Open standards (<code>EPIES-001</code>) currently have 0 external third-party <code>E4</code> reproductions; cloud energy lacks full rack metrology.</td><td>Prioritize independent external evaluations, live paying workloads, and full-boundary energy instrumentation.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Distinguishing Demonstrated Results from Extrapolation</h3>
+<p>Readers must maintain strict separation between three evidence classes presented in this report: (1) <em>Externally observed 2026 market telemetry</em> (OpenRouter, Stripe, Meta PSIVal, IEA, Stanford HAI), which reflects each publisher's platform coverage and methodology; (2) <em>Cleared ExergyNet empirical benchmarks</em>, which are valid strictly within their tested models, datasets, and simulation/sandbox boundaries; and (3) <em>Analytical models and 2027 scenarios</em> (Sections 5.2 and Chapter 11), which illustrate mathematical sensitivity rather than statistically fitted market guarantees.</p>
+</section><section id="conclusion" class="report-chapter"><div class="ch-kicker">CHAPTER 15 · THE 2027 STRATEGIC POSITION</div><h2>15. Conclusion: Toward Persistent, Governable Intelligence</h2>
+<p class="lead-para">The artificial intelligence industry enters 2027 with unprecedented computational throughput, rapidly expanding autonomous agent activity, and tightening physical energy constraints. The prevailing industry reflex—building larger models, provisioning additional megawatts, and absorbing 100-turn prompt loops through ever-cheaper unit tokens—treats intelligence solely as an ephemeral consumable.</p>
+
+<p>The empirical evidence of late 2026 points toward a more durable structural transition. When autonomous agents consume nearly eight times as many tokens per week as humans yet succeed on fewer than three in ten multi-week rollouts, adding raw intelligence capacity without persistent state, bounded evidence, verified reuse, and independent authority merely scales unreliability faster.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Prevailing 2022–2026 Question</th><th>Emerging 2027 Persistent Intelligence Question</th></tr></thead>
+  <tbody>
+    <tr><td>How intelligent is the base model?</td><td>How much verified intelligence can the system preserve and apply?</td></tr>
+    <tr><td>How many tokens can be generated per second?</td><td>How many verified successful outcomes can be produced per dollar and joule?</td></tr>
+    <tr><td>How large is the context window?</td><td>How effectively and deterministically can historical state be bounded and accessed?</td></tr>
+    <tr><td>How autonomous is the agent?</td><td>How reliably and cryptographically is autonomy governed?</td></tr>
+    <tr><td>How fast is raw inference?</td><td>When can redundant inference be safely avoided?</td></tr>
+    <tr><td>How much intelligence can be rented per prompt?</td><td>How much verified intelligence can be accumulated over time?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="declaration-box">
+  <div class="decl-kicker">EXERGYNET STATE OF AI 2027 · CONCLUDING PRINCIPLES</div>
+  <p class="decl-line">Intelligence should accumulate.</p>
+  <p class="decl-line">Authority must remain independently governed.</p>
+  <p class="decl-line accent">Computation should occur when necessary.</p>
+  <p class="decl-foot">EDT INC | ExergyNet Research · Indianapolis, IN, USA · December 2026</p>
+</div>
+</section>
+
+      <section id="methodology-citation" class="report-chapter">
+        <div class="ch-kicker">METHODOLOGY, DATASETS &amp; CITATION</div>
+        <h2>Methodology, Cleared Datasets &amp; Scholarly Citation</h2>
+        <p>All external statistics were verified directly against primary publications on December 12, 2026 (OpenRouter/Stripe <code>state-of-ai-2026.json</code>, Meta Superintelligence Labs PSIVal v0.2.5, IEA <em>Key Questions on Energy and AI</em>, Stanford HAI 2026 AI Index, and Elon Musk's December 11, 2026 X post). All ExergyNet empirical records reference previously published, disclosure-cleared Zenodo archives with material limitations preserved. Contact: <a href="mailto:ai@exergynet.org">ai@exergynet.org</a>.</p>
+        <div class="soa-actions">
+          <a class="soa-btn" href="datasets/DATASET_MANIFEST.json">Dataset Manifest (JSON)</a>
+          <a class="soa-btn" href="datasets/vis_02_openrouter_weekly_tokens.csv" download>VIS-02 CSV</a>
+          <a class="soa-btn" href="datasets/vis_04_inference_economics.csv" download>VIS-04 CSV</a>
+          <a class="soa-btn" href="datasets/vis_06_analytical_reuse_model.csv" download>VIS-06 CSV</a>
+          <a class="soa-btn" href="figures/VIS-15_Executive_Research_Infographic.svg" target="_blank">VIS-15 Infographic (SVG)</a>
+        </div>
+        <div class="cite-card">
+          <strong>Scholarly Citation (BibTeX)</strong>
+          <pre class="cite-pre">@techreport{ExergyNetStateOfAI2027,
+  author       = {{EDT INC} and {ExergyNet Research}},
+  title        = {ExergyNet State of AI 2027: The Emergence of Persistent Intelligence},
+  institution  = {EDT INC},
+  address      = {Indianapolis, IN, USA},
+  year         = {2026},
+  month        = {dec},
+  version      = {1.0.0},
+  url          = {https://exergynet.org/research/state-of-ai/2027},
+  doi          = {10.5281/zenodo.25136205},
+  note         = {Report ID: EDT-STATE-OF-AI-2027}
+}</pre>
+          <p style="font-size:12.5px;margin:0;">License: CC BY 4.0 (report text, figures, and cleared datasets; third-party datasets retain their original licenses). Indexing in research catalogs does not imply institutional endorsement.</p>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../../index.html" aria-label="ExergyNet home">
+          <img src="../../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../../exergycode.html">ExergyCode</a>
+        <a href="../../../vanguard.html">Vanguard</a>
+        <a href="../../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../../continuity.html">Agent Continuity</a>
+        <a href="../../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../../neocloud/">Neocloud Simulator</a>
+        <a href="../../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../../solutions/">Enterprise Solutions</a>
+        <a href="../../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../../docs.html">Documentation</a>
+        <a href="../../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../../research.html">Research Center</a>
+        <a href="../../../benchmarks.html">Benchmarks</a>
+        <a href="../../../epies.html">EPIES-001 Standard</a>
+        <a href="../../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../../app.js"></script>
+<script>
+(function() {
+  // Forecast domain filter
+  const btns = document.querySelectorAll('#forecast-filters .flt-btn');
+  const cards = document.querySelectorAll('.forecast-card');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const dom = btn.getAttribute('data-domain');
+      cards.forEach((c) => {
+        const idTxt = (c.querySelector('.fc-id')?.textContent || '').toUpperCase();
+        c.classList.toggle('hidden', dom !== 'all' && !idTxt.includes(dom));
+      });
+    });
+  });
+
+  // Interactive VIS-07 Simulator
+  const sN = document.getElementById('sim-N');
+  const sh = document.getElementById('sim-h');
+  const scn = document.getElementById('sim-cn');
+  const scr = document.getElementById('sim-cr');
+  const scv = document.getElementById('sim-cv');
+  const scm = document.getElementById('sim-cm');
+  const svg = document.getElementById('sim-chart');
+
+  function updateSim() {
+    const N = parseFloat(sN.value);
+    const h = parseFloat(sh.value) / 100.0;
+    const cnUsd = parseFloat(scn.value);
+    const crRatio = parseFloat(scr.value) / 100.0;
+    const cvRatio = parseFloat(scv.value) / 100.0;
+    const cm = parseFloat(scm.value);
+
+    document.getElementById('val-N').textContent = N.toFixed(0) + '×';
+    document.getElementById('val-h').textContent = Math.round(h * 100) + '%';
+    document.getElementById('val-cn').textContent = '$' + cnUsd.toFixed(2);
+    document.getElementById('val-cr').textContent = (crRatio * 100).toFixed(1) + '%';
+    document.getElementById('val-cv').textContent = (cvRatio * 100).toFixed(1) + '%';
+    document.getElementById('val-cm').textContent = cm.toFixed(1);
+
+    const rep = N;
+    const pers = N * ((1 - h) + h * (crRatio + cvRatio)) + cm;
+    const sav = Math.max(-999, ((rep - pers) / rep) * 100.0);
+    const unitMargin = h * (1.0 - (crRatio + cvRatio));
+    const breakeven = unitMargin > 0 ? Math.ceil(cm / unitMargin) : Infinity;
+
+    document.getElementById('out-rep').textContent = rep.toLocaleString('en-US', { maximumFractionDigits: 1 }) + '×';
+    document.getElementById('out-rep-usd').textContent = '$' + (rep * cnUsd).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' equiv.';
+    document.getElementById('out-pers').textContent = pers.toLocaleString('en-US', { maximumFractionDigits: 1 }) + '×';
+    document.getElementById('out-pers-usd').textContent = '$' + (pers * cnUsd).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' equiv.';
+    document.getElementById('out-sav').textContent = sav.toFixed(2) + '%';
+    document.getElementById('out-breakeven').textContent = isFinite(breakeven) ? 'Break-even N*: ' + breakeven + '×' : 'No break-even (Cr+Cv >= Cn)';
+
+    // Render SVG comparison chart across 0..N
+    const W = 560, H = 220, padL = 52, padR = 20, padT = 24, padB = 34;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const maxY = Math.max(rep, pers, 10) * 1.08;
+    const ptsRep = [], ptsPers = [];
+    for (let i = 0; i <= 20; i++) {
+      const ni = (N * i) / 20;
+      const x = padL + (i / 20) * pw;
+      const yR = padT + ph - (ni / maxY) * ph;
+      const pVal = ni * ((1 - h) + h * (crRatio + cvRatio)) + cm;
+      const yP = padT + ph - (pVal / maxY) * ph;
+      ptsRep.push(x.toFixed(1) + ',' + yR.toFixed(1));
+      ptsPers.push(x.toFixed(1) + ',' + yP.toFixed(1));
+    }
+    svg.innerHTML = `
+      <rect width="${W}" height="${H}" fill="#ffffff"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ph}" stroke="#cbd5e1"/>
+      <line x1="${padL}" y1="${padT+ph}" x2="${padL+pw}" y2="${padT+ph}" stroke="#cbd5e1"/>
+      <polyline fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" points="${ptsRep.join(' ')}"/>
+      <polyline fill="none" stroke="#047857" stroke-width="2.8" points="${ptsPers.join(' ')}"/>
+      <text x="${padL+6}" y="${padT+12}" font-size="10" font-weight="700" fill="#dc2626">Repeated Inference (${rep.toFixed(0)}×)</text>
+      <text x="${padL+6}" y="${padT+26}" font-size="10" font-weight="700" fill="#047857">Persistent Architecture (${pers.toFixed(1)}×)</text>
+      <text x="${padL+pw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="#475569">Activity Multiplier N (0 to ${N.toFixed(0)}×) · Analytical Simulation</text>
+      <text x="12" y="${padT+ph/2}" transform="rotate(-90 12 ${padT+ph/2})" text-anchor="middle" font-size="10" fill="#475569">Normalized Compute</text>
+    `;
+  }
+
+  [sN, sh, scn, scr, scv, scm].forEach((el) => el.addEventListener('input', updateSim));
+  document.querySelectorAll('.sim-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = b.getAttribute('data-preset');
+      if (p === 'high') { sN.value = 1000; sh.value = 95; scr.value = 1.0; scv.value = 1.0; scm.value = 5; }
+      if (p === 'mod') { sN.value = 250; sh.value = 70; scr.value = 2.0; scv.value = 4.0; scm.value = 2; }
+      if (p === 'low') { sN.value = 100; sh.value = 20; scr.value = 2.0; scv.value = 5.0; scm.value = 1; }
+      updateSim();
+    });
+  });
+  updateSim();
+})();
+</script>
+</body>
+</html>

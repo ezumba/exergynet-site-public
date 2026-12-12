@@ -1,0 +1,50 @@
+{
+  "dataset_id": "VIS-03",
+  "title": "Anatomy of an Agentic vs. Human Workload (OpenRouter Telemetry, Oct-Nov 2026)",
+  "source": "OpenRouter State of AI 2026 & Stripe Blog (Dec 8, 2026)",
+  "source_url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+  "metrics": [
+    {
+      "metric": "Mean tokens per request (Oct 2026)",
+      "agentic": 86200,
+      "human": 3500,
+      "unit": "tokens",
+      "ratio": "24.6x"
+    },
+    {
+      "metric": "Mean turns per conversation (Oct 2026)",
+      "agentic": 112,
+      "human": 6,
+      "unit": "turns",
+      "ratio": "18.7x"
+    },
+    {
+      "metric": "Tool utilization share of requests (Oct 2026)",
+      "agentic": 80.0,
+      "human": 1.0,
+      "unit": "percent",
+      "ratio": "80.0x"
+    },
+    {
+      "metric": "Median inter-request gap (Oct 2026)",
+      "agentic": 8.5,
+      "human": 47.0,
+      "unit": "seconds",
+      "ratio": "0.18x"
+    },
+    {
+      "metric": "Prompt cache read share (Week of Nov 9, 2026)",
+      "agentic": 91.4,
+      "human": 26.8,
+      "unit": "percent",
+      "ratio": "3.41x"
+    },
+    {
+      "metric": "Effective blended price per 1M tokens (Nov 9, 2026)",
+      "agentic": 0.12,
+      "human": 0.41,
+      "unit": "USD/1M",
+      "ratio": "0.29x"
+    }
+  ]
+}

@@ -374,10 +374,19 @@ const SEARCH_INDEX = [
     url: 'research-edt-bench-013-natureswarm.html',
     keywords: 'bench-013 natureswarm drone gen1 lnes-22 benchmark',
   },
+  {
+    title: 'ExergyNet State of AI 2027: The Emergence of Persistent Intelligence',
+    description: 'Inaugural annual outlook on persistent intelligence, autonomous agent economics, long-horizon reliability, physical AI, and 12 forecasts for 2027.',
+    url: 'research/state-of-ai/2027',
+    keywords: 'state of ai 2027 persistent intelligence openrouter psival iea forecasts simulator',
+  },
 ];
 
 function resolveRootHref(url) {
   if (/^(https?:|mailto:|\/|#)/.test(url)) return url;
+  if (window.location.pathname.indexOf('/research/state-of-ai/2027') === 0) {
+    return '../../../' + url;
+  }
   if (
     window.location.pathname.indexOf('/neocloud') === 0 ||
     window.location.pathname.indexOf('/infrastructure') === 0 ||

@@ -31,6 +31,7 @@ const PAGES = [
   'exergycode.html',
   'docs.html',
   'research.html',
+  'research/state-of-ai/2027/index.html',
   'neocloud/index.html',
   'infrastructure/index.html',
   'solutions/index.html',

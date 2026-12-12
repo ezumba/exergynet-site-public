@@ -1,0 +1,59 @@
+{
+  "dataset_id": "VIS-12",
+  "title": "Agent-to-Human Token Ratio: 2026 Observed OpenRouter Baseline & Illustrative 2027 Scenarios",
+  "observed_points": [
+    {
+      "date": "2025-12-01",
+      "label": "Dec 2025 (Obs.)",
+      "ratio": 0.32
+    },
+    {
+      "date": "2026-02-02",
+      "label": "Feb 2026 Crossover (Obs.)",
+      "ratio": 1.07
+    },
+    {
+      "date": "2026-06-01",
+      "label": "Jun 2026 (Obs.)",
+      "ratio": 2.59
+    },
+    {
+      "date": "2026-11-23",
+      "label": "Nov 2026 (Obs.)",
+      "ratio": 8.31
+    }
+  ],
+  "illustrative_2027_scenarios": [
+    {
+      "quarter": "Nov 2026 (Baseline)",
+      "conservative": 8.3,
+      "base": 8.3,
+      "accelerated": 8.3
+    },
+    {
+      "quarter": "Q1 2027",
+      "conservative": 11.5,
+      "base": 14.8,
+      "accelerated": 19.6
+    },
+    {
+      "quarter": "Q2 2027",
+      "conservative": 15.9,
+      "base": 26.2,
+      "accelerated": 46.1
+    },
+    {
+      "quarter": "Q3 2027",
+      "conservative": 21.8,
+      "base": 46.0,
+      "accelerated": 107.5
+    },
+    {
+      "quarter": "Q4 2027 (Dec 2027 Target)",
+      "conservative": 30.0,
+      "base": 80.0,
+      "accelerated": 250.0
+    }
+  ],
+  "disclaimer": "2027 trajectories are illustrative exponential scenario interpolations between the observed Nov 2026 OpenRouter baseline (8.3x) and analytical Dec 2027 endpoints (30x / 80x / 250x). Not statistically fitted forecasts."
+}

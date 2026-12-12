@@ -1,0 +1,127 @@
+{
+  "dataset_id": "VIS-06",
+  "title": "Analytical Model: Intelligent Activity Growth vs. Normalized Computational Expenditure",
+  "disclaimer": "Illustrative analytical model assuming C_n=1, C_r=0.01*C_n (base) and 0.05*C_n (sensitivity), excluding fixed baseline maintenance overhead. Not a production forecast.",
+  "rows": [
+    {
+      "activity_multiplier_N": 1,
+      "repeated_inference_demand": 1.0,
+      "persistent_h_0pct_base": 1.0,
+      "persistent_h_0pct_5pct_overhead": 1.0,
+      "persistent_h_50pct_base": 0.505,
+      "persistent_h_50pct_5pct_overhead": 0.525,
+      "persistent_h_80pct_base": 0.208,
+      "persistent_h_80pct_5pct_overhead": 0.24,
+      "persistent_h_95pct_base": 0.06,
+      "persistent_h_95pct_5pct_overhead": 0.098
+    },
+    {
+      "activity_multiplier_N": 2,
+      "repeated_inference_demand": 2.0,
+      "persistent_h_0pct_base": 2.0,
+      "persistent_h_0pct_5pct_overhead": 2.0,
+      "persistent_h_50pct_base": 1.01,
+      "persistent_h_50pct_5pct_overhead": 1.05,
+      "persistent_h_80pct_base": 0.416,
+      "persistent_h_80pct_5pct_overhead": 0.48,
+      "persistent_h_95pct_base": 0.119,
+      "persistent_h_95pct_5pct_overhead": 0.195
+    },
+    {
+      "activity_multiplier_N": 5,
+      "repeated_inference_demand": 5.0,
+      "persistent_h_0pct_base": 5.0,
+      "persistent_h_0pct_5pct_overhead": 5.0,
+      "persistent_h_50pct_base": 2.525,
+      "persistent_h_50pct_5pct_overhead": 2.625,
+      "persistent_h_80pct_base": 1.04,
+      "persistent_h_80pct_5pct_overhead": 1.2,
+      "persistent_h_95pct_base": 0.298,
+      "persistent_h_95pct_5pct_overhead": 0.488
+    },
+    {
+      "activity_multiplier_N": 10,
+      "repeated_inference_demand": 10.0,
+      "persistent_h_0pct_base": 10.0,
+      "persistent_h_0pct_5pct_overhead": 10.0,
+      "persistent_h_50pct_base": 5.05,
+      "persistent_h_50pct_5pct_overhead": 5.25,
+      "persistent_h_80pct_base": 2.08,
+      "persistent_h_80pct_5pct_overhead": 2.4,
+      "persistent_h_95pct_base": 0.595,
+      "persistent_h_95pct_5pct_overhead": 0.975
+    },
+    {
+      "activity_multiplier_N": 25,
+      "repeated_inference_demand": 25.0,
+      "persistent_h_0pct_base": 25.0,
+      "persistent_h_0pct_5pct_overhead": 25.0,
+      "persistent_h_50pct_base": 12.625,
+      "persistent_h_50pct_5pct_overhead": 13.125,
+      "persistent_h_80pct_base": 5.2,
+      "persistent_h_80pct_5pct_overhead": 6.0,
+      "persistent_h_95pct_base": 1.488,
+      "persistent_h_95pct_5pct_overhead": 2.438
+    },
+    {
+      "activity_multiplier_N": 50,
+      "repeated_inference_demand": 50.0,
+      "persistent_h_0pct_base": 50.0,
+      "persistent_h_0pct_5pct_overhead": 50.0,
+      "persistent_h_50pct_base": 25.25,
+      "persistent_h_50pct_5pct_overhead": 26.25,
+      "persistent_h_80pct_base": 10.4,
+      "persistent_h_80pct_5pct_overhead": 12.0,
+      "persistent_h_95pct_base": 2.975,
+      "persistent_h_95pct_5pct_overhead": 4.875
+    },
+    {
+      "activity_multiplier_N": 100,
+      "repeated_inference_demand": 100.0,
+      "persistent_h_0pct_base": 100.0,
+      "persistent_h_0pct_5pct_overhead": 100.0,
+      "persistent_h_50pct_base": 50.5,
+      "persistent_h_50pct_5pct_overhead": 52.5,
+      "persistent_h_80pct_base": 20.8,
+      "persistent_h_80pct_5pct_overhead": 24.0,
+      "persistent_h_95pct_base": 5.95,
+      "persistent_h_95pct_5pct_overhead": 9.75
+    },
+    {
+      "activity_multiplier_N": 250,
+      "repeated_inference_demand": 250.0,
+      "persistent_h_0pct_base": 250.0,
+      "persistent_h_0pct_5pct_overhead": 250.0,
+      "persistent_h_50pct_base": 126.25,
+      "persistent_h_50pct_5pct_overhead": 131.25,
+      "persistent_h_80pct_base": 52.0,
+      "persistent_h_80pct_5pct_overhead": 60.0,
+      "persistent_h_95pct_base": 14.875,
+      "persistent_h_95pct_5pct_overhead": 24.375
+    },
+    {
+      "activity_multiplier_N": 500,
+      "repeated_inference_demand": 500.0,
+      "persistent_h_0pct_base": 500.0,
+      "persistent_h_0pct_5pct_overhead": 500.0,
+      "persistent_h_50pct_base": 252.5,
+      "persistent_h_50pct_5pct_overhead": 262.5,
+      "persistent_h_80pct_base": 104.0,
+      "persistent_h_80pct_5pct_overhead": 120.0,
+      "persistent_h_95pct_base": 29.75,
+      "persistent_h_95pct_5pct_overhead": 48.75
+    },
+    {
+      "activity_multiplier_N": 1000,
+      "repeated_inference_demand": 1000.0,
+      "persistent_h_0pct_base": 1000.0,
+      "persistent_h_0pct_5pct_overhead": 1000.0,
+      "persistent_h_50pct_base": 505.0,
+      "persistent_h_50pct_5pct_overhead": 525.0,
+      "persistent_h_80pct_base": 208.0,
+      "persistent_h_80pct_5pct_overhead": 240.0,
+      "persistent_h_95pct_base": 59.5,
+      "persistent_h_95pct_5pct_overhead": 97.5
+    }
+  ]
+}

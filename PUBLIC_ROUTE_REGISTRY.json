@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 103,
+  "total_html_routes": 105,
   "routes": [
     {
       "path": "api-integration.html",
@@ -516,6 +516,13 @@
     },
     {
       "path": "research.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research/state-of-ai/2027/index.html",
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",

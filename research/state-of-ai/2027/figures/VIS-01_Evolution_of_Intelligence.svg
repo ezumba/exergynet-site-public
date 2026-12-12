@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" style="font-family:Inter, 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1160" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="1160" height="5" fill="#047857"/>
+  <text x="32" y="34" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="1.2">FIG. 1 (VIS-01)  ·  EXERGYNET STATE OF AI 2027</text>
+  <text x="32" y="60" font-size="20" font-weight="800" fill="#0f172a">The Evolution of Artificial Intelligence Toward Persistent Intelligence (2022–2027+)</text>
+  <text x="32" y="82" font-size="12.5" fill="#475569">Stages 1–3 scale the generation of intelligence; Stage 4 scales its preservation, verification, and governed reuse.</text>
+  <line x1="32" y1="96" x2="1128" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="122" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#475569">OVERLAPPING ARCHITECTURAL PROGRESSION (EACH STAGE AUGMENTS RATHER THAN REPLACES PRIOR LAYERS)</text>
+  <rect x="32" y="138" width="1096" height="14" rx="7" fill="#1d4ed8" opacity="0.35"/>
+  <text x="42" y="148.5" font-size="9.5" font-weight="700" fill="#0f172a">Generative Intelligence</text>
+  <rect x="300" y="158" width="828" height="14" rx="7" fill="#0d9488" opacity="0.45"/>
+  <text x="310" y="168.5" font-size="9.5" font-weight="700" fill="#0f172a">Reasoning Intelligence</text>
+  <rect x="560" y="178" width="568" height="14" rx="7" fill="#475569" opacity="0.5"/>
+  <text x="570" y="188.5" font-size="9.5" font-weight="700" fill="#0f172a">Agentic Intelligence</text>
+  <rect x="820" y="198" width="308" height="14" rx="7" fill="#047857" opacity="0.9"/>
+  <text x="830" y="208.5" font-size="9.5" font-weight="700" fill="#ffffff">Persistent Intelligence</text>
+  <rect x="32" y="232" width="258" height="252" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="46" y="246" width="102" height="20" rx="4" fill="#1d4ed8"/>
+  <text x="97" y="259.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#ffffff">2022–2023</text>
+  <text x="276" y="259.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">STAGE 1</text>
+  <text x="46" y="290" font-size="15.5" font-weight="800" fill="#0f172a">Generative Intelligence</text>
+  <text x="46" y="309" font-size="11.5" font-weight="600" fill="#1d4ed8">Production of outputs</text>
+  <line x1="46" y1="321" x2="276" y2="321" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="52" cy="340" r="2.8" fill="#1d4ed8"/>
+  <text x="62" y="344" font-size="11.3" fill="#0f172a">Prompt-response interaction</text>
+  <circle cx="52" cy="366" r="2.8" fill="#1d4ed8"/>
+  <text x="62" y="370" font-size="11.3" fill="#0f172a">Predominantly single-turn</text>
+  <circle cx="52" cy="392" r="2.8" fill="#1d4ed8"/>
+  <text x="62" y="396" font-size="11.3" fill="#0f172a">Stateless text &amp; code synthesis</text>
+  <circle cx="52" cy="418" r="2.8" fill="#1d4ed8"/>
+  <text x="62" y="422" font-size="11.3" fill="#0f172a">Unit: tokens generated</text>
+  <rect x="46" y="448" width="230" height="24" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-opacity="0.35"/>
+  <text x="161.0" y="464" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d4ed8">Continues as base layer</text>
+  <path d="M293 357 L307 357" stroke="#475569" stroke-width="2"/>
+  <polygon points="307,353 313,357 307,361" fill="#475569"/>
+  <rect x="311" y="232" width="258" height="252" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+  <rect x="325" y="246" width="102" height="20" rx="4" fill="#0d9488"/>
+  <text x="376" y="259.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#ffffff">2024–2025</text>
+  <text x="555" y="259.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0d9488">STAGE 2</text>
+  <text x="325" y="290" font-size="15.5" font-weight="800" fill="#0f172a">Reasoning Intelligence</text>
+  <text x="325" y="309" font-size="11.5" font-weight="600" fill="#0d9488">Test-time compute scaling</text>
+  <line x1="325" y1="321" x2="555" y2="321" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="331" cy="340" r="2.8" fill="#0d9488"/>
+  <text x="341" y="344" font-size="11.3" fill="#0f172a">Multi-step chain-of-thought</text>
+  <circle cx="331" cy="366" r="2.8" fill="#0d9488"/>
+  <text x="341" y="370" font-size="11.3" fill="#0f172a">Higher compute per query</text>
+  <circle cx="331" cy="392" r="2.8" fill="#0d9488"/>
+  <text x="341" y="396" font-size="11.3" fill="#0f172a">Science, math &amp; code gains</text>
+  <circle cx="331" cy="418" r="2.8" fill="#0d9488"/>
+  <text x="341" y="422" font-size="11.3" fill="#0f172a">Unit: reasoning tokens</text>
+  <rect x="325" y="448" width="230" height="24" rx="6" fill="#ffffff" stroke="#0d9488" stroke-opacity="0.35"/>
+  <text x="440.0" y="464" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d9488">Powers complex planning</text>
+  <path d="M572 357 L586 357" stroke="#475569" stroke-width="2"/>
+  <polygon points="586,353 592,357 586,361" fill="#475569"/>
+  <rect x="590" y="232" width="258" height="252" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+  <rect x="604" y="246" width="102" height="20" rx="4" fill="#475569"/>
+  <text x="655" y="259.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#ffffff">2025–2026</text>
+  <text x="834" y="259.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#475569">STAGE 3</text>
+  <text x="604" y="290" font-size="15.5" font-weight="800" fill="#0f172a">Agentic Intelligence</text>
+  <text x="604" y="309" font-size="11.5" font-weight="600" fill="#475569">Autonomous tool workflows</text>
+  <line x1="604" y1="321" x2="834" y2="321" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="610" cy="340" r="2.8" fill="#475569"/>
+  <text x="620" y="344" font-size="11.3" fill="#0f172a">80% tool-use rate (OpenRouter)</text>
+  <circle cx="610" cy="366" r="2.8" fill="#475569"/>
+  <text x="620" y="370" font-size="11.3" fill="#0f172a">112 avg turns vs 6 human</text>
+  <circle cx="610" cy="392" r="2.8" fill="#475569"/>
+  <text x="620" y="396" font-size="11.3" fill="#0f172a">79% of platform tokens by Nov</text>
+  <circle cx="610" cy="418" r="2.8" fill="#475569"/>
+  <text x="620" y="422" font-size="11.3" fill="#0f172a">27.6% max PSIVal rollout rate</text>
+  <rect x="604" y="448" width="230" height="24" rx="6" fill="#ffffff" stroke="#475569" stroke-opacity="0.35"/>
+  <text x="719.0" y="464" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">Exposes state &amp; reliability gaps</text>
+  <path d="M851 357 L865 357" stroke="#475569" stroke-width="2"/>
+  <polygon points="865,353 871,357 865,361" fill="#475569"/>
+  <rect x="869" y="232" width="258" height="252" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <rect x="883" y="246" width="102" height="20" rx="4" fill="#047857"/>
+  <text x="934" y="259.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#ffffff">2027 ONWARD</text>
+  <text x="1113" y="259.5" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#047857">STAGE 4</text>
+  <text x="883" y="290" font-size="15.5" font-weight="800" fill="#0f172a">Persistent Intelligence</text>
+  <text x="883" y="309" font-size="11.5" font-weight="600" fill="#047857">Preservation &amp; governed reuse</text>
+  <line x1="883" y1="321" x2="1113" y2="321" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="889" cy="340" r="2.8" fill="#047857"/>
+  <text x="899" y="344" font-size="11.3" fill="#0f172a">Retains verified, bounded state</text>
+  <circle cx="889" cy="366" r="2.8" fill="#047857"/>
+  <text x="899" y="370" font-size="11.3" fill="#0f172a">Elides redundant model inference</text>
+  <circle cx="889" cy="392" r="2.8" fill="#047857"/>
+  <text x="899" y="396" font-size="11.3" fill="#0f172a">Separates knowledge vs authority</text>
+  <circle cx="889" cy="418" r="2.8" fill="#047857"/>
+  <text x="899" y="422" font-size="11.3" fill="#0f172a">Unit: verified outcomes / $ &amp; J</text>
+  <rect x="883" y="448" width="230" height="24" rx="6" fill="#ffffff" stroke="#047857" stroke-opacity="0.35"/>
+  <text x="998.0" y="464" text-anchor="middle" font-size="10.2" font-weight="700" fill="#047857">Emerging infrastructure frontier</text>
+  <line x1="32" y1="504" x2="1128" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="524" font-size="10.5" fill="#64748b">Conceptual industry taxonomy. Telemetry anchors: OpenRouter State of AI 2026 (Dec 8, 2026); Meta PSIVal v0.2.5 (Dec 11, 2026).</text>
+  <text x="1128" y="524" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" fill="#64748b">EDT INC | ExergyNet Research · Dec 2026</text>
+</svg>

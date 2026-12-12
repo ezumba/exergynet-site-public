@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 480" width="1160" height="480" style="font-family:Inter, 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1160" height="480" fill="#ffffff"/>
+  <rect x="0" y="0" width="1160" height="5" fill="#047857"/>
+  <text x="32" y="34" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="1.2">FIG. 5 (VIS-05)  ·  EXERGYNET STATE OF AI 2027</text>
+  <text x="32" y="60" font-size="20" font-weight="800" fill="#0f172a">The Three Economies of Intelligence: Generation -&gt; Preservation -&gt; Verified Application</text>
+  <text x="32" y="82" font-size="12.5" fill="#475569">As unit token prices fall, durable economic value shifts from generating raw tokens to preserving and verifying outcomes.</text>
+  <line x1="32" y1="96" x2="1128" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="32" y="122" width="342" height="302" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="48" y="146" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#1d4ed8">REPRICING 1 (ACTIVE 2025–2026)</text>
+  <text x="48" y="172" font-size="17" font-weight="800" fill="#0f172a">1. Generation Economy</text>
+  <text x="48" y="192" font-size="11.8" font-weight="600" fill="#475569">Intelligence becomes cheaper to produce</text>
+  <line x1="48" y1="206" x2="358" y2="206" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="228" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">MECHANISM</text>
+  <text x="48" y="243" font-size="11.2" fill="#0f172a">Hardware, quantization, open-weight KV prefix</text>
+  <text x="48" y="257" font-size="11.2" fill="#0f172a">competition, caching</text>
+  <text x="48" y="276" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">EMPIRICAL EVIDENCE</text>
+  <text x="48" y="291" font-size="11.2" fill="#0f172a">Blended OpenRouter price -84% ($0.88 -&gt; 2026</text>
+  <text x="48" y="305" font-size="11.2" fill="#0f172a">$0.14/1M) Jan–Nov</text>
+  <text x="48" y="324" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">COMMERCIAL UNIT</text>
+  <text x="48" y="339" font-size="11.2" fill="#0f172a">$ per 1,000,000 input/output/cached tokens</text>
+  <text x="48" y="372" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">STRATEGIC LIMIT</text>
+  <text x="48" y="387" font-size="11.2" fill="#0f172a">Commoditizes raw inference; leaves multi-turn</text>
+  <text x="48" y="401" font-size="11.2" fill="#0f172a">re-read waste intact</text>
+  <path d="M378 272 L398 272" stroke="#047857" stroke-width="2.5"/>
+  <polygon points="398,266 408,272 398,278" fill="#047857"/>
+  <rect x="409" y="122" width="342" height="302" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="425" y="146" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#0d9488">REPRICING 2 (EMERGING 2027)</text>
+  <text x="425" y="172" font-size="17" font-weight="800" fill="#0f172a">2. Preservation Economy</text>
+  <text x="425" y="192" font-size="11.8" font-weight="600" fill="#475569">Intelligence becomes cheaper to retain &amp; bound</text>
+  <line x1="425" y1="206" x2="735" y2="206" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="425" y="228" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0d9488">MECHANISM</text>
+  <text x="425" y="243" font-size="11.2" fill="#0f172a">Persistent memory, provenance, bounded</text>
+  <text x="425" y="257" font-size="11.2" fill="#0f172a">content-addressed retrieval</text>
+  <text x="425" y="276" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0d9488">EMPIRICAL EVIDENCE</text>
+  <text x="425" y="291" font-size="11.2" fill="#0f172a">-74.8% to -96.8% prompt tokens across &amp; events</text>
+  <text x="425" y="305" font-size="11.2" fill="#0f172a">LongMemEval-S 100–10M</text>
+  <text x="425" y="324" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0d9488">COMMERCIAL UNIT</text>
+  <text x="425" y="339" font-size="11.2" fill="#0f172a">$ per bounded retrieval / retained state</text>
+  <text x="425" y="353" font-size="11.2" fill="#0f172a">lifecycle</text>
+  <text x="425" y="372" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0d9488">STRATEGIC LIMIT</text>
+  <text x="425" y="387" font-size="11.2" fill="#0f172a">Still invokes downstream model reasoning on</text>
+  <text x="425" y="401" font-size="11.2" fill="#0f172a">every recurring decision</text>
+  <path d="M755 272 L775 272" stroke="#047857" stroke-width="2.5"/>
+  <polygon points="775,266 785,272 775,278" fill="#047857"/>
+  <rect x="786" y="122" width="342" height="302" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="802" y="146" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#047857">REPRICING 3 (FRONTIER 2027+)</text>
+  <text x="802" y="172" font-size="17" font-weight="800" fill="#0f172a">3. Verified Application Economy</text>
+  <text x="802" y="192" font-size="11.8" font-weight="600" fill="#475569">Intelligence becomes cheaper to re-apply</text>
+  <line x1="802" y1="206" x2="1112" y2="206" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="802" y="228" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#047857">MECHANISM</text>
+  <text x="802" y="243" font-size="11.2" fill="#0f172a">Verified cognitive reuse + independent gates</text>
+  <text x="802" y="257" font-size="11.2" fill="#0f172a">execution authority</text>
+  <text x="802" y="276" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#047857">EMPIRICAL EVIDENCE</text>
+  <text x="802" y="291" font-size="11.2" fill="#0f172a">0 model calls on verified repeats; 4.04x (14B</text>
+  <text x="802" y="305" font-size="11.2" fill="#0f172a">ok/GPU-J ACQ-L1)</text>
+  <text x="802" y="324" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#047857">COMMERCIAL UNIT</text>
+  <text x="802" y="339" font-size="11.2" fill="#0f172a">$ per verified successful outcome (and /</text>
+  <text x="802" y="353" font-size="11.2" fill="#0f172a">outcomes Joule)</text>
+  <text x="802" y="372" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#047857">STRATEGIC LIMIT</text>
+  <text x="802" y="387" font-size="11.2" fill="#0f172a">Requires strict applicability bounds, &amp; oracle</text>
+  <text x="802" y="401" font-size="11.2" fill="#0f172a">invalidation checks</text>
+  <line x1="32" y1="444" x2="1128" y2="444" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="464" font-size="10.5" fill="#64748b">Sources: OpenRouter State of AI 2026 (-84% blended price); ExergyNet public benchmarks (Zenodo DOIs 24685204, 24988963, 24901532, 25108609).</text>
+  <text x="1128" y="464" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" fill="#64748b">EDT INC | ExergyNet Research · Dec 2026</text>
+</svg>

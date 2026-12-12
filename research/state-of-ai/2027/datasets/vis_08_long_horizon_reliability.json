@@ -1,0 +1,129 @@
+{
+  "dataset_id": "VIS-08",
+  "title": "Cumulative Sequential Reliability P_success = p^n and Meta PSIVal v0.2.5 Reference",
+  "model_assumptions": "Independent per-operation probability p, zero error-correction mechanisms, and strict all-operations-must-succeed requirement.",
+  "psival_source": "Meta Superintelligence Labs, PSIVal: Measuring Personal Superintelligence Over Long Horizons (Dec 11, 2026, https://research.meta.ai/blog/psival)",
+  "psival_limitation": "Vendor-reported evaluation on Muse models only; scenarios and graders held out.",
+  "mathematical_curves": [
+    {
+      "operations_n": 1,
+      "p_0.95": 0.95,
+      "p_0.99": 0.99,
+      "p_0.995": 0.995,
+      "p_0.999": 0.999
+    },
+    {
+      "operations_n": 10,
+      "p_0.95": 0.598737,
+      "p_0.99": 0.904382,
+      "p_0.995": 0.95111,
+      "p_0.999": 0.990045
+    },
+    {
+      "operations_n": 25,
+      "p_0.95": 0.27739,
+      "p_0.99": 0.777821,
+      "p_0.995": 0.88222,
+      "p_0.999": 0.975298
+    },
+    {
+      "operations_n": 50,
+      "p_0.95": 0.076945,
+      "p_0.99": 0.605006,
+      "p_0.995": 0.778313,
+      "p_0.999": 0.951206
+    },
+    {
+      "operations_n": 100,
+      "p_0.95": 0.005921,
+      "p_0.99": 0.366032,
+      "p_0.995": 0.60577,
+      "p_0.999": 0.904792
+    },
+    {
+      "operations_n": 200,
+      "p_0.95": 3.5e-05,
+      "p_0.99": 0.13398,
+      "p_0.995": 0.366958,
+      "p_0.999": 0.818649
+    },
+    {
+      "operations_n": 300,
+      "p_0.95": 0.0,
+      "p_0.99": 0.049041,
+      "p_0.995": 0.222292,
+      "p_0.999": 0.740707
+    },
+    {
+      "operations_n": 500,
+      "p_0.95": 0.0,
+      "p_0.99": 0.00657,
+      "p_0.995": 0.081572,
+      "p_0.999": 0.606379
+    },
+    {
+      "operations_n": 750,
+      "p_0.95": 0.0,
+      "p_0.99": 0.000533,
+      "p_0.995": 0.023298,
+      "p_0.999": 0.472189
+    },
+    {
+      "operations_n": 1000,
+      "p_0.95": 0.0,
+      "p_0.99": 4.3e-05,
+      "p_0.995": 0.006654,
+      "p_0.999": 0.367695
+    }
+  ],
+  "psival_v025_results": [
+    {
+      "model": "Muse Wonder Full (max)",
+      "avg_pass_pct": 27.6,
+      "pass_at_5_pct": 51.4,
+      "pass_pow_5_pct": 5.4,
+      "cost_per_rollout_usd": 23.0,
+      "max_compactions": 38
+    },
+    {
+      "model": "Muse Wonder (max)",
+      "avg_pass_pct": 17.8,
+      "pass_at_5_pct": 40.5,
+      "pass_pow_5_pct": 0.0,
+      "cost_per_rollout_usd": 20.0,
+      "max_compactions": 22
+    },
+    {
+      "model": "Muse Spark 1.3 (max)",
+      "avg_pass_pct": 16.8,
+      "pass_at_5_pct": 32.4,
+      "pass_pow_5_pct": 2.7,
+      "cost_per_rollout_usd": 13.0,
+      "max_compactions": 14
+    },
+    {
+      "model": "Muse Ember 1.1 (max)",
+      "avg_pass_pct": 10.9,
+      "pass_at_5_pct": 32.4,
+      "pass_pow_5_pct": 0.0,
+      "cost_per_rollout_usd": 0.25,
+      "max_compactions": 13
+    },
+    {
+      "model": "Muse Spark 1.3 (xhigh)",
+      "avg_pass_pct": 9.7,
+      "pass_at_5_pct": 13.5,
+      "pass_pow_5_pct": 5.4,
+      "cost_per_rollout_usd": 9.6,
+      "max_compactions": 9
+    },
+    {
+      "model": "Muse Ember 1.0 (max)",
+      "avg_pass_pct": 8.1,
+      "pass_at_5_pct": 16.2,
+      "pass_pow_5_pct": 2.7,
+      "cost_per_rollout_usd": 0.4,
+      "max_compactions": 11
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 740" width="1160" height="740" style="font-family:Inter, 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1160" height="740" fill="#ffffff"/>
+  <rect x="0" y="0" width="1160" height="5" fill="#047857"/>
+  <text x="32" y="34" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="1.2">FIG. 13 (VIS-13)  ·  EXERGYNET STATE OF AI 2027</text>
+  <text x="32" y="60" font-size="20" font-weight="800" fill="#0f172a">Twelve ExergyNet Forecasts for 2027: Confidence Classifications &amp; Evaluation Indicators</text>
+  <text x="32" y="82" font-size="12.5" fill="#475569">Accountable forecasting framework: each prediction carries explicit observable indicators to be audited in State of AI 2028.</text>
+  <line x1="32" y1="96" x2="1128" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="32" y="112" width="1096" height="32" rx="6" fill="#0f172a"/>
+  <text x="44" y="132" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">ID</text>
+  <text x="94" y="132" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">DOMAIN</text>
+  <text x="206" y="132" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2027 FORECAST</text>
+  <text x="610" y="132" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">CONFIDENCE</text>
+  <text x="720" y="132" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">OBSERVABLE 2027 EVALUATION INDICATOR</text>
+  <rect x="32" y="150" width="1096" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="176" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-01</text>
+  <text x="94" y="176" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Market Shift</text>
+  <text x="206" y="169" font-size="11.0" font-weight="600" fill="#0f172a">Autonomous agents become the dominant consumers of</text>
+  <text x="206" y="184" font-size="11.0" font-weight="600" fill="#0f172a">inference on more API platforms.</text>
+  <rect x="606" y="160" width="96" height="22" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="0.9"/>
+  <text x="654" y="175" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#047857">VERY HIGH</text>
+  <text x="720" y="176" font-size="11" fill="#475569">Agentic token share &gt;50% across major multi-model gateways</text>
+  <rect x="32" y="197" width="1096" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="223" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-02</text>
+  <text x="94" y="223" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Market Shift</text>
+  <text x="206" y="216" font-size="11.0" font-weight="600" fill="#0f172a">Model intelligence becomes increasingly commoditized</text>
+  <text x="206" y="231" font-size="11.0" font-weight="600" fill="#0f172a">for routine tasks.</text>
+  <rect x="606" y="207" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="222" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="223" font-size="11" fill="#475569">Open-weight models sustaining &gt;60% routine inference share</text>
+  <rect x="32" y="244" width="1096" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="270" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-03</text>
+  <text x="94" y="270" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Infrastructure</text>
+  <text x="206" y="263" font-size="11.0" font-weight="600" fill="#0f172a">Persistent memory becomes a distinct infrastructure</text>
+  <text x="206" y="278" font-size="11.0" font-weight="600" fill="#0f172a">market.</text>
+  <rect x="606" y="254" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="269" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="270" font-size="11" fill="#475569">Standalone memory SLAs &amp; cross-model state portability</text>
+  <rect x="32" y="291" width="1096" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="317" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-04</text>
+  <text x="94" y="317" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Economics</text>
+  <text x="206" y="310" font-size="11.0" font-weight="600" fill="#0f172a">Token consumption becomes an inadequate measure of</text>
+  <text x="206" y="325" font-size="11.0" font-weight="600" fill="#0f172a">intelligent productivity.</text>
+  <rect x="606" y="301" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="316" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="317" font-size="11" fill="#475569">Enterprise procurement shifting to cost per verified task</text>
+  <rect x="32" y="338" width="1096" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="364" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-05</text>
+  <text x="94" y="364" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Economics</text>
+  <text x="206" y="357" font-size="11.0" font-weight="600" fill="#0f172a">Verified cognitive reuse emerges as a recognized</text>
+  <text x="206" y="372" font-size="11.0" font-weight="600" fill="#0f172a">optimization category.</text>
+  <rect x="606" y="348" width="96" height="22" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="0.9"/>
+  <text x="654" y="363" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b45309">MEDIUM-HIGH</text>
+  <text x="720" y="364" font-size="11" fill="#475569">Audited benchmarks separating verified reuse from semantic cache</text>
+  <rect x="32" y="385" width="1096" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="411" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-06</text>
+  <text x="94" y="411" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Governance</text>
+  <text x="206" y="404" font-size="11.0" font-weight="600" fill="#0f172a">Intelligence and execution authority become</text>
+  <text x="206" y="419" font-size="11.0" font-weight="600" fill="#0f172a">increasingly separated.</text>
+  <rect x="606" y="395" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="410" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="411" font-size="11" fill="#475569">Independent policy/signing gates required for agent tool calls</text>
+  <rect x="32" y="432" width="1096" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="458" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-07</text>
+  <text x="94" y="458" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Governance</text>
+  <text x="206" y="451" font-size="11.0" font-weight="600" fill="#0f172a">Agent identity, provenance and revocation become</text>
+  <text x="206" y="466" font-size="11.0" font-weight="600" fill="#0f172a">enterprise requirements.</text>
+  <rect x="606" y="442" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="457" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="458" font-size="11" fill="#475569">Cryptographic per-action receipts &amp; revocation SLAs</text>
+  <rect x="32" y="479" width="1096" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="505" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-08</text>
+  <text x="94" y="505" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Economics</text>
+  <text x="206" y="505" font-size="11.0" font-weight="600" fill="#0f172a">Agent-to-agent economic transactions expand.</text>
+  <rect x="606" y="489" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="504" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="505" font-size="11" fill="#475569">Automated machine-to-machine settlement volume growth</text>
+  <rect x="32" y="526" width="1096" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="552" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-09</text>
+  <text x="94" y="552" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Infrastructure</text>
+  <text x="206" y="545" font-size="11.0" font-weight="600" fill="#0f172a">Centralized inference increasingly coexists with</text>
+  <text x="206" y="560" font-size="11.0" font-weight="600" fill="#0f172a">distributed execution.</text>
+  <rect x="606" y="536" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="551" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="552" font-size="11" fill="#475569">Hybrid local-memory + cloud-frontier agent architectures</text>
+  <rect x="32" y="573" width="1096" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="599" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-10</text>
+  <text x="94" y="599" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Physical AI</text>
+  <text x="206" y="592" font-size="11.0" font-weight="600" fill="#0f172a">Physical AI exposes the latency limitations of</text>
+  <text x="206" y="607" font-size="11.0" font-weight="600" fill="#0f172a">repeated remote inference.</text>
+  <rect x="606" y="583" width="96" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.9"/>
+  <text x="654" y="598" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">HIGH</text>
+  <text x="720" y="599" font-size="11" fill="#475569">Local verified cognitive caches paired with safety controllers</text>
+  <rect x="32" y="620" width="1096" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="646" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-11</text>
+  <text x="94" y="646" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Energy</text>
+  <text x="206" y="639" font-size="11.0" font-weight="600" fill="#0f172a">Energy expenditure per successful outcome becomes a</text>
+  <text x="206" y="654" font-size="11.0" font-weight="600" fill="#0f172a">competitive benchmark.</text>
+  <rect x="606" y="630" width="96" height="22" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="0.9"/>
+  <text x="654" y="645" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b45309">MEDIUM-HIGH</text>
+  <text x="720" y="646" font-size="11" fill="#475569">Full-boundary joule/outcome telemetry in infrastructure tenders</text>
+  <rect x="32" y="667" width="1096" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="44" y="693" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">F-12</text>
+  <text x="94" y="693" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#475569">Infrastructure</text>
+  <text x="206" y="686" font-size="11.0" font-weight="600" fill="#0f172a">Persistent intelligence platforms emerge as</text>
+  <text x="206" y="701" font-size="11.0" font-weight="600" fill="#0f172a">competitors to conventional orchestration.</text>
+  <rect x="606" y="677" width="96" height="22" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="0.9"/>
+  <text x="654" y="692" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b45309">MEDIUM-HIGH</text>
+  <text x="720" y="693" font-size="11" fill="#475569">Stateful, authority-governed runtimes displacing stateless chains</text>
+  <line x1="32" y1="704" x2="1128" y2="704" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="724" font-size="10.5" fill="#64748b">Confidence classifications are qualitative assessments of technical direction, not statistically calibrated probabilities.</text>
+  <text x="1128" y="724" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" fill="#64748b">EDT INC | ExergyNet Research · Dec 2026</text>
+</svg>

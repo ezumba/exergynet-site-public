@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" width="1200" height="627" style="font-family:Inter, 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;background:#080b12;">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080b12"/>
+      <stop offset="60%" stop-color="#0e1726"/>
+      <stop offset="100%" stop-color="#062820"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="627" fill="url(#ogBg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#00e887"/>
+  <text x="64" y="84" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="15" font-weight="700" fill="#80dbb5" letter-spacing="2">EXERGYNET RESEARCH  ·  ANNUAL OUTLOOK  ·  DECEMBER 2026</text>
+  <text x="64" y="168" font-size="56" font-weight="900" fill="#f8fafc">ExergyNet State of AI 2027</text>
+  <text x="64" y="222" font-size="28" font-weight="700" fill="#80dbb5">The Emergence of Persistent Intelligence</text>
+  <text x="64" y="276" font-size="18" fill="#cbd5e1">From Generative Intelligence to Persistent Intelligence: Decoupling Autonomous Activity from Repetitive Inference</text>
+
+  <rect x="64" y="334" width="250" height="158" rx="12" fill="#101827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="86" y="388" font-size="38" font-weight="900" fill="#80dbb5">3.13Q</text>
+  <text x="86" y="420" font-size="14" font-weight="700" fill="#f8fafc">Tokens (OpenRouter 2026)</text>
+  <text x="86" y="446" font-size="12" fill="#94a3b8">79% agentic by Nov 2026</text>
+  <text x="86" y="466" font-size="12" fill="#94a3b8">8.3x agent-to-human ratio</text>
+
+  <rect x="338" y="334" width="250" height="158" rx="12" fill="#101827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="360" y="388" font-size="38" font-weight="900" fill="#6796ff">27.6%</text>
+  <text x="360" y="420" font-size="14" font-weight="700" fill="#f8fafc">Max PSIVal Rollout Pass</text>
+  <text x="360" y="446" font-size="12" fill="#94a3b8">Long-horizon reliability</text>
+  <text x="360" y="466" font-size="12" fill="#94a3b8">Pass^5 only 5.4% (Meta MSL)</text>
+
+  <rect x="612" y="334" width="250" height="158" rx="12" fill="#101827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="634" y="388" font-size="38" font-weight="900" fill="#68e9e3">+17%</text>
+  <text x="634" y="420" font-size="14" font-weight="700" fill="#f8fafc">DC Electricity (IEA 2025)</text>
+  <text x="634" y="446" font-size="12" fill="#94a3b8">485 TWh (+50% AI-focused)</text>
+  <text x="634" y="466" font-size="12" fill="#94a3b8">~950 TWh projected 2030</text>
+
+  <rect x="886" y="334" width="250" height="158" rx="12" fill="#062820" stroke="#00e887" stroke-width="1.5"/>
+  <text x="908" y="388" font-size="38" font-weight="900" fill="#00e887">12</text>
+  <text x="908" y="420" font-size="14" font-weight="700" fill="#f8fafc">Forecasts for 2027</text>
+  <text x="908" y="446" font-size="12" fill="#cbd5e1">Persistent memory, verified</text>
+  <text x="908" y="466" font-size="12" fill="#cbd5e1">reuse &amp; governed authority</text>
+
+  <line x1="64" y1="538" x2="1136" y2="538" stroke="#1e293b" stroke-width="1"/>
+  <text x="64" y="576" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="14" fill="#94a3b8">EDT INC  |  exergynet.org/research/state-of-ai/2027</text>
+  <text x="1136" y="576" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="14" font-weight="700" fill="#80dbb5">15 Visualizations · Cleared Datasets · Interactive Simulator</text>
+</svg>

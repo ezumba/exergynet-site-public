@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" style="font-family:Inter, 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1160" height="620" fill="#ffffff"/>
+  <rect x="0" y="0" width="1160" height="5" fill="#047857"/>
+  <text x="32" y="34" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="1.2">FIG. 9 (VIS-09)  ·  EXERGYNET STATE OF AI 2027</text>
+  <text x="32" y="60" font-size="20" font-weight="800" fill="#0f172a">The Emerging 2027 Modular Intelligence Infrastructure Stack</text>
+  <text x="32" y="82" font-size="12.5" fill="#475569">Persistent intelligence and independent execution authority emerge as distinct layers above models and below applications.</text>
+  <line x1="32" y1="96" x2="1128" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="32" y="116" width="1096" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="46" y="130" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="88" y="145" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">LAYER 6</text>
+  <text x="148" y="145" font-size="16" font-weight="800" fill="#0f172a">Application Infrastructure</text>
+  <text x="148" y="166" font-size="11.8" fill="#475569">Personal agents, clinical research systems, enterprise automation, robotics &amp; physical AI</text>
+  <rect x="760" y="132" width="352" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-opacity="0.5"/>
+  <text x="936" y="154" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">Consumes governed intelligence</text>
+  <rect x="32" y="194" width="1096" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="46" y="208" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="88" y="223" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">LAYER 5</text>
+  <text x="148" y="223" font-size="16" font-weight="800" fill="#0f172a">Economic &amp; Settlement Infrastructure</text>
+  <text x="148" y="244" font-size="11.8" fill="#475569">Metering, outcome billing, cognitive transaction settlement, machine-to-machine rails</text>
+  <rect x="760" y="210" width="352" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-opacity="0.5"/>
+  <text x="936" y="232" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">Prices verified outcomes</text>
+  <rect x="32" y="272" width="1096" height="68" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2.2"/>
+  <rect x="46" y="286" width="84" height="22" rx="4" fill="#047857"/>
+  <text x="88" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">LAYER 4</text>
+  <text x="148" y="301" font-size="16" font-weight="800" fill="#0f172a">Identity &amp; Authority Infrastructure</text>
+  <text x="148" y="322" font-size="11.8" fill="#475569">Cryptographic identity, capability scoping, policy verification, revocation, execution boundaries</text>
+  <rect x="760" y="288" width="352" height="36" rx="6" fill="#ffffff" stroke="#047857" stroke-opacity="0.5"/>
+  <text x="936" y="310" text-anchor="middle" font-size="11.2" font-weight="700" fill="#047857">Core Differentiation: Right to Know != Right to Act</text>
+  <rect x="32" y="350" width="1096" height="68" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2.2"/>
+  <rect x="46" y="364" width="84" height="22" rx="4" fill="#047857"/>
+  <text x="88" y="379" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">LAYER 3</text>
+  <text x="148" y="379" font-size="16" font-weight="800" fill="#0f172a">Persistent Intelligence Infrastructure</text>
+  <text x="148" y="400" font-size="11.8" fill="#475569">Bounded persistent memory, verified cognitive state, provenance, model-independent reuse</text>
+  <rect x="760" y="366" width="352" height="36" rx="6" fill="#ffffff" stroke="#047857" stroke-opacity="0.5"/>
+  <text x="936" y="388" text-anchor="middle" font-size="11.2" font-weight="700" fill="#047857">Core Differentiation: Accumulates across model lifecycles</text>
+  <rect x="32" y="428" width="1096" height="68" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.1"/>
+  <rect x="46" y="442" width="84" height="22" rx="4" fill="#1d4ed8"/>
+  <text x="88" y="457" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">LAYER 2</text>
+  <text x="148" y="457" font-size="16" font-weight="800" fill="#0f172a">Model &amp; Reasoning Infrastructure</text>
+  <text x="148" y="478" font-size="11.8" fill="#475569">Frontier closed-weight models, open-weight families, reasoning &amp; specialized models</text>
+  <rect x="760" y="444" width="352" height="36" rx="6" fill="#f1f5f9" stroke="#1d4ed8" stroke-opacity="0.5"/>
+  <text x="936" y="466" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1d4ed8">Suppliers, partners &amp; interchangeable engines</text>
+  <rect x="32" y="506" width="1096" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="46" y="520" width="84" height="22" rx="4" fill="#475569"/>
+  <text x="88" y="535" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">LAYER 1</text>
+  <text x="148" y="535" font-size="16" font-weight="800" fill="#0f172a">Physical Compute &amp; Energy Infrastructure</text>
+  <text x="148" y="556" font-size="11.8" fill="#475569">Accelerators (Hopper/Blackwell/Rubin/MI350), CXL memory, networking, grid power</text>
+  <rect x="760" y="522" width="352" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-opacity="0.5"/>
+  <text x="936" y="544" text-anchor="middle" font-size="11.2" font-weight="700" fill="#475569">485 TWh (2025) -&gt; ~950 TWh (2030) IEA outlook</text>
+  <line x1="32" y1="584" x2="1128" y2="584" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="604" font-size="10.5" fill="#64748b">Conceptual public industry architecture (WHAT-not-HOW). Continuity across model lifecycles avoids lock-in to any single frontier model provider.</text>
+  <text x="1128" y="604" text-anchor="end" font-family="'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace" font-size="10" fill="#64748b">EDT INC | ExergyNet Research · Dec 2026</text>
+</svg>

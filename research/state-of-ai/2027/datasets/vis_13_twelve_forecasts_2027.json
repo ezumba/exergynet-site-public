@@ -1,0 +1,101 @@
+{
+  "dataset_id": "VIS-13",
+  "forecasts": [
+    {
+      "id": "F-01",
+      "domain": "Market Shift",
+      "forecast": "Autonomous agents become the dominant consumers of inference on more API platforms.",
+      "confidence": "Very high",
+      "driver": "Multi-turn tool loops (80% tool rate, 24x request size)",
+      "indicator_2027": "Agentic token share >50% across major multi-model gateways"
+    },
+    {
+      "id": "F-02",
+      "domain": "Market Shift",
+      "forecast": "Model intelligence becomes increasingly commoditized for routine tasks.",
+      "confidence": "High",
+      "driver": "Open-weight parity & 84% annual blended price drop",
+      "indicator_2027": "Open-weight models sustaining >60% routine inference share"
+    },
+    {
+      "id": "F-03",
+      "domain": "Infrastructure",
+      "forecast": "Persistent memory becomes a distinct infrastructure market.",
+      "confidence": "High",
+      "driver": "Context inflation & cross-session state continuity",
+      "indicator_2027": "Standalone memory SLAs & cross-model state portability"
+    },
+    {
+      "id": "F-04",
+      "domain": "Economics",
+      "forecast": "Token consumption becomes an inadequate measure of intelligent productivity.",
+      "confidence": "High",
+      "driver": "Repeated re-reads inflate tokens without raising outcome utility",
+      "indicator_2027": "Enterprise procurement shifting to cost per verified task"
+    },
+    {
+      "id": "F-05",
+      "domain": "Economics",
+      "forecast": "Verified cognitive reuse emerges as a recognized optimization category.",
+      "confidence": "Medium-high",
+      "driver": "Prompt caching plateaus at repeat prefill; reuse elides whole calls",
+      "indicator_2027": "Audited benchmarks separating verified reuse from semantic cache"
+    },
+    {
+      "id": "F-06",
+      "domain": "Governance",
+      "forecast": "Intelligence and execution authority become increasingly separated.",
+      "confidence": "High",
+      "driver": "Long-horizon compounding errors & prompt-injection exposure",
+      "indicator_2027": "Independent policy/signing gates required for agent tool calls"
+    },
+    {
+      "id": "F-07",
+      "domain": "Governance",
+      "forecast": "Agent identity, provenance and revocation become enterprise requirements.",
+      "confidence": "High",
+      "driver": "Zero Data Retention & auditability mandates in regulated sectors",
+      "indicator_2027": "Cryptographic per-action receipts & revocation SLAs"
+    },
+    {
+      "id": "F-08",
+      "domain": "Economics",
+      "forecast": "Agent-to-agent economic transactions expand.",
+      "confidence": "High",
+      "driver": "Metered sub-cent API settlement & agentic commerce rails",
+      "indicator_2027": "Automated machine-to-machine settlement volume growth"
+    },
+    {
+      "id": "F-09",
+      "domain": "Infrastructure",
+      "forecast": "Centralized inference increasingly coexists with distributed execution.",
+      "confidence": "High",
+      "driver": "Hub-and-spoke multi-model routing & local edge state",
+      "indicator_2027": "Hybrid local-memory + cloud-frontier agent architectures"
+    },
+    {
+      "id": "F-10",
+      "domain": "Physical AI",
+      "forecast": "Physical AI exposes the latency limitations of repeated remote inference.",
+      "confidence": "High",
+      "driver": "Closed-loop control budgets (10-50 Hz) vs ~800-1200 ms WAN RTT",
+      "indicator_2027": "Local verified cognitive caches paired with safety controllers"
+    },
+    {
+      "id": "F-11",
+      "domain": "Energy",
+      "forecast": "Energy expenditure per successful outcome becomes a competitive benchmark.",
+      "confidence": "Medium-high",
+      "driver": "17% DC / 50% AI electricity surge & 2,500 GW grid queues",
+      "indicator_2027": "Full-boundary joule/outcome telemetry in infrastructure tenders"
+    },
+    {
+      "id": "F-12",
+      "domain": "Infrastructure",
+      "forecast": "Persistent intelligence platforms emerge as competitors to conventional orchestration.",
+      "confidence": "Medium-high",
+      "driver": "Stateless orchestration costs scale linearly with history & turns",
+      "indicator_2027": "Stateful, authority-governed runtimes displacing stateless chains"
+    }
+  ]
+}

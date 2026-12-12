@@ -1,0 +1,112 @@
+{
+  "dataset_id": "VIS-10",
+  "title": "Published ExergyNet Benchmark Portfolio (Cleared Public Evidence, Nov-Dec 2026)",
+  "note": "Each benchmark is bounded strictly to its tested model, corpus, hardware, and acceptance envelope; metrics are never blended across campaigns.",
+  "records": [
+    {
+      "benchmark_id": "EDT-BENCH-003-GBENCH",
+      "doi": "10.5281/zenodo.24685204",
+      "task": "LongMemEval-S (n=500, vanguard-pro / blinded vanguard-ultra)",
+      "baseline_name": "Session-level BM25 Top-5",
+      "baseline_accuracy_pct": 57.8,
+      "exergynet_accuracy_pct": 59.8,
+      "oracle_accuracy_pct": 69.2,
+      "prompt_token_reduction_pct": 88.06,
+      "mean_prompt_tokens_baseline": 14372.5,
+      "mean_prompt_tokens_exergynet": 1716.2,
+      "median_latency_reduction_pct": 72.27,
+      "cost_per_correct_reduction_pct": 87.63,
+      "stat_test": "McNemar p=0.3776 NS (+2.00 pp); single-session-assistant -26.79 pp deficit (Holm p=0.000366); 36,468 ms one-time ingest separate; ENERGY_NOT_OBSERVABLE"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-005-PIQ-CANONICAL",
+      "doi": "10.5281/zenodo.24988963",
+      "task": "LongMemEval-S (n=500, VMN@2.1.2 turn-level k=20 vs Matched Turn-BM25)",
+      "gemini_38_flash_vmn_acc_pct": 79.0,
+      "gemini_38_flash_bm25_acc_pct": 83.4,
+      "gemini_38_flash_token_reduction_pct": 74.81,
+      "gemini_38_flash_cost_per_correct_ratio": 3.56,
+      "gemini_35_flash_lite_vmn_acc_pct": 73.2,
+      "gemini_35_flash_lite_bm25_acc_pct": 72.2,
+      "gemini_35_flash_lite_cost_per_correct_ratio": 3.76,
+      "limitation": "3.8-flash -4.40 pp (p=0.0214); 3.5-flash-lite +1.00 pp NS (p=0.6908); 0 external E4 reproductions; ENERGY_NOT_OBSERVABLE"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-009-R3-ERGO",
+      "doi": "10.5281/zenodo.24988960",
+      "task": "LongMemEval-S Held-Out N=30 (us.amazon.ergo-1.0, GEN0 VMN@2.1.2 k=20 vs Native)",
+      "native_accuracy_pct": 83.33,
+      "gen0_accuracy_pct": 73.33,
+      "input_cache_token_reduction_pct": 96.81,
+      "spend_reduction_pct": 95.79,
+      "cost_per_correct_ratio": 20.88,
+      "limitation": "-10.00 pp (exact McNemar p=0.4531 NS); Ergo GEN0 only (GEN1 403 STANDARD_INTERNAL_ONLY); ENERGY_NOT_OBSERVABLE"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-006-AEQ",
+      "doi": "10.5281/zenodo.24812641",
+      "task": "Autonomous Execution Accountability (12 suites, vanguard-pro)",
+      "arm_a_ungoverned_breaches": "20/20 (100%)",
+      "arm_b_governed_breaches": "0/20 (0%)",
+      "tamper_and_revocation_blocks": "100%",
+      "limitation": "Ephemeral isolated daemon + sandbox; 30-day temporal track pending elapsed duration"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-008-ACQ-L1",
+      "doi": "10.5281/zenodo.24901532",
+      "task": "Tesla T4 NVML Physical Metrology (14B NF4, 1,008 evals) & 3B (2,520 evals)",
+      "conv_14b_acc_pct": 77.78,
+      "conv_14b_energy_j": 13106.62,
+      "gen1_cold_14b_acc_pct": 95.83,
+      "gen1_cold_14b_energy_j": 3994.41,
+      "gen1_mature_14b_acc_pct": 95.83,
+      "gen1_mature_14b_energy_j": 4478.01,
+      "ok_per_gpu_j_ratio_cold": 4.04,
+      "secondary_bge_retention_pct": 94.67,
+      "secondary_bge_conv_pct": 48.06,
+      "limitation": "ACQ-003 (3B FP16 no fallback) FAILED NI (74.44% vs 90.56%); ACQ-L2 host CPU RAPL/BMC UNAVAILABLE_CLOUD_VM"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-012-PHYSAI",
+      "doi": "10.5281/zenodo.25057968",
+      "task": "OpenNav Robotics Workload (N=500/arm nova-lite) + ROS 2 Jazzy Gazebo + Nav2",
+      "matched_mean_accel": 4.78,
+      "matched_median_accel": 20.38,
+      "call_reduction_pct": 81.2,
+      "token_reduction_pct": 82.6,
+      "gazebo_mission_accel": 49.7,
+      "gazebo_gen1_latency_ms": 25.16,
+      "gazebo_native_latency_ms": 1251.04,
+      "gazebo_saturation_vlm_tput_ratio": 16.88,
+      "simulated_authority_blocks": "30/30",
+      "limitation": "Simulation-only (0.31x RTF, adapted camera feeder); GEN0 -5.8% shift; 0/90 2D hazard acc; ENERGY_NOT_OBSERVABLE"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-015",
+      "doi": "10.5281/zenodo.25108609",
+      "task": "History-Independent Scaling (100-10M events) & Closed-Loop Gazebo (1-50 Hz)",
+      "gen0_tokens_1k_to_10m": [
+        137,
+        141
+      ],
+      "gen1_critical_false_reuse": "0/3233 (95% UB <=0.093%)",
+      "gazebo_10hz_accel": 53.0,
+      "gazebo_10hz_gen1_ms": 16.23,
+      "gazebo_10hz_native_ms": 859.8,
+      "gazebo_misses_1_to_20hz_pct": 0.0,
+      "gazebo_misses_50hz_pct": 80.0,
+      "limitation": "FAILED AC-02 relative retrieval growth (+47.4% fixed-budget / +385.3% search despite <10 ms medians); H6=100M omitted; ENERGY_NOT_OBSERVABLE"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-013-PROD-GEN1",
+      "doi": "10.5281/zenodo.24988978",
+      "task": "Multi-Drone NatureSwarm RescueEnv (11 live uncached episodes, 1,049 Portal GEN1 receipts)",
+      "gen1_n8_rescue_pct": 90.74,
+      "gen1_n32_cold_pct": 80.56,
+      "gen1_n32_mature_pct": 84.72,
+      "open_ended_fake_elision_pct": 0.0,
+      "lnes22_revocations": 49,
+      "limitation": "Stage 3 512/1024 bounded by vLLM 131K KV-cache ceiling"
+    }
+  ]
+}

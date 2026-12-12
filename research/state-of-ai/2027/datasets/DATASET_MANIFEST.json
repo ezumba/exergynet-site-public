@@ -1,0 +1,20 @@
+{
+  "publication_id": "EDT-STATE-OF-AI-2027",
+  "version": "1.0.0",
+  "date": "2026-12-12",
+  "publisher": "EDT INC (ExergyNet Research)",
+  "disclosure_standard": "WHAT-not-HOW",
+  "files": [
+    "vis_02_openrouter_weekly_tokens.csv",
+    "vis_02_openrouter_weekly_tokens.json",
+    "vis_03_workload_anatomy.json",
+    "vis_04_inference_economics.csv",
+    "vis_04_inference_economics.json",
+    "vis_06_analytical_reuse_model.csv",
+    "vis_06_analytical_reuse_model.json",
+    "vis_08_long_horizon_reliability.json",
+    "vis_10_exergynet_benchmarks.json",
+    "vis_12_market_scenarios_2027.json",
+    "vis_13_twelve_forecasts_2027.json"
+  ]
+}
