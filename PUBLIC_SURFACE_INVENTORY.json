@@ -1101,6 +1101,15 @@
       "type": "external_app",
       "classification": "Retired product",
       "disposition": "Controlled ExergyNet Studio retirement holding notice redirecting to ExergyCode"
+    },
+    {
+      "surface": "research-edt-bench-022.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 canonical public informational / research / product page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/research-edt-bench-022.html"
     }
   ]
 }

@@ -737,6 +737,13 @@
       "indexable": true,
       "design_generation": "GEN3",
       "nav_section": "docs.html"
+    },
+    {
+      "path": "research-edt-bench-022.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
     }
   ]
 }

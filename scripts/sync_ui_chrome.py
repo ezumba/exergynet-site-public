@@ -93,6 +93,7 @@ PAGES: dict[str, str] = {
     "research-edt-bench-012-physai.html": "research.html",
     "research-edt-bench-013-natureswarm.html": "research.html",
     "research-edt-bench-015.html": "research.html",
+    "research-edt-bench-022.html": "research.html",
     "research/state-of-ai/2027/index.html": "research.html",
     "epies-track-f.html": "epies.html",
     "solutions/index.html": "enterprise.html",
