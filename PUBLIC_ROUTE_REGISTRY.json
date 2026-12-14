@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 105,
+  "total_html_routes": 133,
   "routes": [
     {
       "path": "api-integration.html",
@@ -33,6 +33,167 @@
     },
     {
       "path": "benchmarks.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/cdc-2026/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/cica-h200-2026/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-001/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-002/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-003/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-004/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-005/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-006/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-007-competitive/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-007-pcq/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-008/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-009/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-010/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-011/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-012/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-013/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-014/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-015/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-022/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-state-of-ai-2027/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/epies-001-track-f/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/epies-001/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/exergynet-v5/index.html",
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
@@ -396,6 +557,13 @@
       "nav_section": "index.html#platform"
     },
     {
+      "path": "research-admin.html",
+      "disposition": "authorized_admin_console",
+      "indexable": false,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
       "path": "research-cdc.html",
       "disposition": "current_public_page",
       "indexable": true,
@@ -508,6 +676,13 @@
       "nav_section": "research.html"
     },
     {
+      "path": "research-edt-bench-022.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
       "path": "research-h200-computational-integrity-2026.html",
       "disposition": "current_public_page",
       "indexable": true,
@@ -516,6 +691,20 @@
     },
     {
       "path": "research.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research/publications/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "research.html"
+    },
+    {
+      "path": "research/standards/index.html",
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
@@ -690,6 +879,13 @@
       "nav_section": "exergycode.html"
     },
     {
+      "path": "standards-exdf.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "epies.html"
+    },
+    {
       "path": "studio.html",
       "disposition": "retired_product",
       "indexable": false,
@@ -737,13 +933,6 @@
       "indexable": true,
       "design_generation": "GEN3",
       "nav_section": "docs.html"
-    },
-    {
-      "path": "research-edt-bench-022.html",
-      "disposition": "current_public_page",
-      "indexable": true,
-      "design_generation": "GEN3",
-      "nav_section": "research.html"
     }
   ]
 }

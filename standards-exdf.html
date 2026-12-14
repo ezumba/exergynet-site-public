@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXDF Candidate Standard v1.0-RC1 (EXDF-001 to EXDF-005) | ExergyNet</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="EXDF (Exergy Document Format) Candidate Standard v1.0-RC1 is an open, platform-independent document interoperability specification (EXDF-001 to EXDF-005) published by EDT INC.">
+<link rel="canonical" href="https://exergynet.org/standards-exdf.html">
+<meta property="og:title" content="EXDF Candidate Standard v1.0-RC1 (EXDF-001 to EXDF-005)">
+<meta property="og:description" content="Portable .exdf containers, .exdfref referenced manifests, RFC 8785 JCS, Ed25519/X25519 security, Universal PDF/DOCX/MD/JSON wrappers, and standalone exdf-validator.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/standards-exdf.html">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EXDF Candidate Standard v1.0-RC1">
+<meta name="twitter:description" content="Open document interoperability specification, Draft 2020-12 schemas, and independent exdf-validator by EDT INC.">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="citation_title" content="EXDF Candidate Standard v1.0-RC1 (EXDF-001 to EXDF-005)">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026-12-13">
+<meta name="citation_doi" content="10.5281/zenodo.25173745">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "EXDF Candidate Standard v1.0-RC1: Portable Cryptographic and Cognitive Document Interoperability Specification",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-14",
+  "author": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "publisher": { "@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org" },
+  "identifier": "https://doi.org/10.5281/zenodo.25173745",
+  "url": "https://exergynet.org/standards-exdf.html",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "description": "Open, platform-independent candidate document interoperability standard (EXDF-001 through EXDF-005) with Draft 2020-12 JSON Schemas and standalone reference validator."
+}
+</script>
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<style>
+  .exdf-hero{position:relative;overflow:hidden;padding:6rem 0 3rem;}
+  .exdf-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .exdf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.25rem;}
+  .exdf-card{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;min-width:0;}
+  .exdf-card h3{margin-bottom:.5rem;font-size:1.05rem;}
+  .exdf-card p{font-size:13.5px;color:var(--text-soft);line-height:1.6;}
+  .data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem;}
+  .data-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);padding:.6rem .65rem;border-bottom:1px solid var(--border-mid);text-align:left;}
+  .data-table td{padding:.55rem .65rem;border-bottom:1px solid var(--border);color:var(--text);word-break:break-word;}
+  .stat-box{border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;overflow-x:auto;}
+  pre.code-block{background:rgba(0,0,0,.35);border:1px solid var(--border-mid);border-radius:var(--radius);padding:1rem;overflow-x:auto;font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.55;}
+  .exdf-hash{font-family:var(--mono);font-size:12px;word-break:break-all;}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html" aria-current="page">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main">
+  <section class="exdf-hero">
+    <div class="wrap">
+      <div class="exdf-kicker">EDT INC Candidate Standard · EXDF-v1.0-RC1 · DOI 10.5281/zenodo.25173745</div>
+      <h1>EXDF Candidate Standard.<br><span class="gradient">Portable, Verifiable Documents.</span></h1>
+      <p class="lead">EXDF (Exergy Document Format) is an open, platform-independent candidate document interoperability standard (<code>EXDF-001</code> through <code>EXDF-005</code>) published by <strong>EDT INC</strong>. Any developer, AI system, or document platform can parse, verify, and exchange EXDF containers independently without adopting ExergyNet.</p>
+      <div class="hero-actions" style="margin-top:1.5rem;">
+        <a class="button primary" href="https://doi.org/10.5281/zenodo.25173745" target="_blank" rel="noopener">Zenodo DOI Archive ↗</a>
+        <a class="button" href="https://github.com/ezumba/exergynet-research/tree/main/standards/EXDF-001" target="_blank" rel="noopener">GitHub Spec &amp; Schemas ↗</a>
+        <a class="button" href="https://huggingface.co/datasets/exergynet/ExergyNet-EXDF-v1.0-RC1-Conformance" target="_blank" rel="noopener">Hugging Face Dataset ↗</a>
+        <a class="button" href="https://pypi.org/project/exdf-validator/1.0.0rc1/" target="_blank" rel="noopener">PyPI exdf-validator ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Standards Family</span>
+      <h2>EXDF-001 through EXDF-005 (Proposed Candidate Identifiers)</h2>
+      <p class="section-sub">External standards-body approval (ISO, IANA, W3C) is not claimed. Proprietary memory sharding, cognitive compilation, and internal authority engines remain strictly excluded under WHAT-not-HOW disclosure boundaries.</p>
+      <div class="exdf-grid">
+        <div class="exdf-card">
+          <h3>EXDF-001 · Core Document</h3>
+          <p>Defines portable <code>.exdf</code> ZIP containers, <code>.exdfref</code> manifests, RFC 8785 JCS canonicalization, 10 canonical block types, and fail-closed rejection of legacy <code>.xdf</code> collisions.</p>
+        </div>
+        <div class="exdf-card">
+          <h3>EXDF-002 · Cryptographic Integrity</h3>
+          <p>SHA-256 content/version digests, Ed25519 signatures (<code>ed25519-jcs-sha256-v1</code>), X25519+HKDF-SHA256+AES-256-GCM encryption (<code>EXDFENC1\x00</code>), and strict version non-inheritance.</p>
+        </div>
+        <div class="exdf-card">
+          <h3>EXDF-003 · Cognitive Interop</h3>
+          <p>Interface-only section retrieval, confidentiality authority gating, and standards-compliant Universal PDF, DOCX, Markdown, and JSON compatibility wrappers.</p>
+        </div>
+        <div class="exdf-card">
+          <h3>EXDF-004 · Referenced Documents</h3>
+          <p>Network-gated <code>.exdfref</code> pointer manifests (<code>offline_recoverable=false</code>, offline fail-closed <code>503</code>) with post-retrieval cryptographic digest verification.</p>
+        </div>
+        <div class="exdf-card">
+          <h3>EXDF-005 · Conformance &amp; Vectors</h3>
+          <p><code>C0</code>–<code>C4</code> conformance tiers (current external <code>C4</code> count: <code>0</code>), six Draft 2020-12 JSON Schemas, standalone <code>exdf-validator</code>, and 11 security test vectors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Reference Validator &amp; Cross-Language Verification</span>
+      <h2>Quick Start with <code>exdf-validator</code></h2>
+      <div class="stat-box">
+        <pre class="code-block">pip install "exdf-validator==1.0.0rc1"
+exdf-validator verify sample_clear.exdf</pre>
+        <p style="margin-top:.85rem;font-size:13.5px;color:var(--text-soft);">Independent verification prior to release confirmed <strong>7/7</strong> Python conformance tests, <strong>11/11</strong> EXDF-005 security vectors, <strong>6/6</strong> Draft 2020-12 schemas, <strong>42/42</strong> clean-room Node.js specification-only tests, <strong>30/30</strong> RFC 8785 JCS cross-language parity, and bidirectional three-way exchange.</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Sealed Release Artifacts (66 Public Files)</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Artifact</th><th>SHA-256 Digest</th><th>Channel</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>PUBLIC_SHA256SUMS.txt</code></td><td class="exdf-hash">5dc77b5dd2014533620ed38ff2fc938ecf757672f44b745474a55b64dd8735d3</td><td>Zenodo / GitHub / HF</td></tr>
+            <tr><td><code>exdf-v1.0-rc1-public.tar.gz</code></td><td class="exdf-hash">325ac1be643f04b39c135dfb50478838d65f6165c6b856dca274b2d81d160aa5</td><td>Zenodo (`10.5281/zenodo.25173745`)</td></tr>
+            <tr><td><code>exdf-v1.0-rc1-public.zip</code></td><td class="exdf-hash">e70f7b6543414b181b26d795326212065fd4c12c8813367ada559807b5fd430b</td><td>Zenodo (`10.5281/zenodo.25173745`)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stat-box">
+        <h3>Licensing, Patent Boundary &amp; Empirical Envelopes</h3>
+        <p style="font-size:13.5px;color:var(--text-soft);line-height:1.65;"><strong>Dual Public Licensing:</strong> Normative specifications, adoption guides, and benchmark summaries are licensed under <code>CC-BY-4.0</code>; Draft 2020-12 JSON Schemas, <code>exdf-validator</code>, samples, and test vectors are licensed under <code>BSD-3-Clause</code>. Neither license conveys any patent grant; all EDT INC patent rights remain strictly reserved under <code>PATENT_NOTICE.md</code>.<br><br><strong>Empirical Benchmark Scope:</strong> Referenced summaries from <code>EDT-BENCH-017</code>, <code>EDT-BENCH-018</code>, and <code>EDT-BENCH-020</code> remain strictly non-blended and bounded within their tested container size ceilings and telemetry envelopes (host energy unobservable).</p>
+        <div class="hero-actions" style="margin-top:1rem;">
+          <a class="button" href="research/standards/">Standards Hub</a>
+          <a class="button" href="epies.html">EPIES-001 Evaluation Standard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+</body>
+</html>
