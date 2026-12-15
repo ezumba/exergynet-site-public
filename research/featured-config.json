@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-14T00:32:06Z",
+  "hero_kpis": [
+    {
+      "benchmark_id": "EDT-BENCH-003",
+      "value": "-88.06%",
+      "label": "Prompt token reduction",
+      "context": "EDT-BENCH-003 \u00b7 1,716.2 vs 14,372.5 mean tokens (n=500 matched vanguard-pro)",
+      "url": "benchmarks/edt-bench-003/"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-009",
+      "value": "104\u00d7",
+      "label": "Median latency acceleration",
+      "context": "EDT-BENCH-009 \u00b7 Relational Oracle (12.53 ms vs ~1,303 ms Native)",
+      "url": "benchmarks/edt-bench-009/"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-012",
+      "value": "49.7\u00d7",
+      "label": "Cognitive acceleration",
+      "context": "EDT-BENCH-012-PHYSAI \u00b7 ROS 2 Gazebo + Nav2 mission (simulation-only)",
+      "url": "benchmarks/edt-bench-012/"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-009",
+      "value": "0",
+      "label": "Model calls during mature reuse",
+      "context": "EDT-BENCH-009 \u00b7 9/9 verified queries (excludes 1 cold formation request)",
+      "url": "benchmarks/edt-bench-009/"
+    }
+  ],
+  "featured_benchmark_ids": [
+    "EDT-BENCH-009",
+    "EDT-BENCH-003",
+    "EDT-BENCH-012",
+    "EDT-BENCH-006",
+    "EDT-BENCH-005"
+  ]
+}

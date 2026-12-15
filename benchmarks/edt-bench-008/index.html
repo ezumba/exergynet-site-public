@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-008: Accelerator Capacity &amp; GPU-Board Physical Qualification (Bounded ACQ-L1) | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Direct NVIDIA NVML GPU-board metrology (ACQ-L1) and separate-process CUDA co-scheduling on Tesla T4: 14B GEN1 achieved 95.83% accuracy with 4.04x (Cold) / 3.60x (Mature) higher ok/GPU-J (3,994 J / 4,478 J vs 13,107 J Conventional) and reclaimed 94.67% solo secondary embedding thr">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-008">
+<meta property="og:title" content="EDT-BENCH-008 — Accelerator Capacity &amp; GPU-Board Physical Qualification (Bounded ACQ-L1)">
+<meta property="og:description" content="Direct NVIDIA NVML GPU-board metrology (ACQ-L1) and separate-process CUDA co-scheduling on Tesla T4: 14B GEN1 achieved 95.83% accuracy with 4.04x (Cold) / 3.60x (Mature) higher ok/GPU-J (3,994 J / 4,478 J vs 13,107 J Conventional) and recla">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-008">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-008 — Accelerator Capacity &amp; GPU-Board Physical Qualification (Bounded ACQ-L1)">
+<meta name="twitter:description" content="Direct NVIDIA NVML GPU-board metrology (ACQ-L1) and separate-process CUDA co-scheduling on Tesla T4: 14B GEN1 achieved 95.83% accuracy with 4.04x (Cold) / 3.60x (Mature) higher ok/GPU-J (3,994 J / 4,4">
+<meta name="citation_title" content="Accelerator Capacity &amp; GPU-Board Physical Qualification (Bounded ACQ-L1)">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_publication_date" content="2026-12-06">
+<meta name="citation_doi" content="10.5281/zenodo.24901532">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "EDT-BENCH-008: Accelerator Capacity & GPU-Board Physical Qualification (Bounded ACQ-L1)",
+  "headline": "Accelerator Capacity & GPU-Board Physical Qualification (Bounded ACQ-L1)",
+  "description": "Direct NVIDIA NVML GPU-board metrology (ACQ-L1) and separate-process CUDA co-scheduling on Tesla T4: 14B GEN1 achieved 95.83% accuracy with 4.04x (Cold) / 3.60x (Mature) higher ok/GPU-J (3,994 J / 4,478 J vs 13,107 J Conventional) and reclaimed 94.67% solo secondary embedding throughput (vs 48.06%), while preserving ACQ-003 3B NI failure.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "version": "1.1.0",
+  "url": "https://exergynet.org/benchmarks/edt-bench-008",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Ezumba, Seven",
+    "sameAs": "https://orcid.org/0009-0008-4212-1739",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+    }
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.24901532",
+  "sameAs": "https://doi.org/10.5281/zenodo.24901532"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Infrastructure</span>
+      <span>/</span>
+      <span>EDT-BENCH-008</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-008 · Infrastructure · Bounded ACQ-L1 NVML · 2026-12-06</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">Accelerator Capacity &amp; GPU-Board Physical Qualification (Bounded ACQ-L1)</h1>
+    <p class="rc-lead">Direct NVIDIA NVML GPU-board metrology (ACQ-L1) and separate-process CUDA co-scheduling on Tesla T4: 14B GEN1 achieved 95.83% accuracy with 4.04x (Cold) / 3.60x (Mature) higher ok/GPU-J (3,994 J / 4,478 J vs 13,107 J Conventional) and reclaimed 94.67% solo secondary embedding throughput (vs 48.06%), while preserving ACQ-003 3B NI failure.</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.24901532" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24901532) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.24901532" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/publications/GEN1-ACQ-2026" target="_blank" rel="noopener">GitHub Package ↗</a><a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-008-ACQ-L1" target="_blank" rel="noopener">Hugging Face Dataset ↗</a><a class="rc-btn" href="https://exergynet.org/research-edt-bench-008-acq.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../research-edt-bench-008-acq.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">4.04×</div>
+          <div class="rc-kpi-lbl">14B GPU Energy Efficiency <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">0.01727 ok/GPU-J Cold (3,994.41 J) &amp; 3.60× Mature (4,478.01 J incl. warming) vs 0.00428 Conv (13,106.62 J)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">95.83%</div>
+          <div class="rc-kpi-lbl">14B Accuracy (GEN1) <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">69/72 (NI PASS [+3.85, +32.90] pp vs Conventional 77.78%)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">94.67%</div>
+          <div class="rc-kpi-lbl">Secondary Workload Capacity <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">4,838.97 docs/s with warmed GEN1 vs 2,456.42 docs/s (48.06%) with Conventional</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">74.44% (FAIL)</div>
+          <div class="rc-kpi-lbl">Preserved 3B Negative Gate <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">ACQ-003 (3B FP16 no fallback) FAILED NI vs 90.56% Prefix/KV (45 HTTP 422 rejections)</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;Measured Tesla T4 GPU-Board Energy Consumption (ACQ-004, 14B NF4)&quot;,&quot;subtitle&quot;:&quot;Lower is better \u00b7 Direct NVML telemetry across 72 tasks/arm&quot;,&quot;envelope&quot;:&quot;Azure Standard_NC8as_T4_v3 (Tesla T4 15,360 MiB), counterbalanced R=2, 11,667/11,667 Ed25519 receipts&quot;,&quot;units&quot;:&quot;GPU-Board Joules (J)&quot;,&quot;sample_size&quot;:&quot;1,008 evaluations (72 tasks \u00d7 2 reps \u00d7 7 arms)&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.24901532&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Conventional Baseline&quot;,&quot;value&quot;:13106.62,&quot;display_value&quot;:&quot;13,106.62 J&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;GEN0 xLMP&quot;,&quot;value&quot;:6939.91,&quot;display_value&quot;:&quot;6,939.91 J&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;GEN1 Mature (incl. warming)&quot;,&quot;value&quot;:4478.01,&quot;display_value&quot;:&quot;4,478.01 J&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;GEN1 Cold&quot;,&quot;value&quot;:3994.41,&quot;display_value&quot;:&quot;3,994.41 J (4.04\u00d7 ok/J)&quot;,&quot;highlight&quot;:true}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Measure physical GPU-board energy efficiency (ok/GPU-Joule) and multi-tenant accelerator capacity reclamation under real separate-process CUDA co-scheduling.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Counterbalanced 7-arm 1,008-evaluation run on Qwen2.5-14B-Instruct NF4 with Tesla T4 NVML power telemetry, co-scheduled alongside BAAI/bge-small-en-v1.5 embedding throughput, plus 2,520-eval 3B FP16 ACQ-003 control.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> ACQ-L1 GPU-board NVML metrology on cloud Tesla T4; 14B NF4 (1,008 evals) + 3B FP16 (2,520 evals) + loopback 3-Ed25519 witnesses.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Azure Tesla T4 (NVML)</code> · <strong>Version:</strong> <code>1.1.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.1.0</code></td>
+          <td>2026-12-06</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24901532" target="_blank" rel="noopener">10.5281/zenodo.24901532 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>Bounded ACQ-L1 Tesla T4 NVML physical metrology across 3B (2,520 evals, preserved NI failure) and 14B (1,008 evals, 4.04x ok/GPU-J, 94.67% secondary embedding throughput).</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>Qwen2.5-14B NF4 (Conv / Prefix KV / GEN0 / GEN1 Cold / GEN1 Mature)</li><li>Qwen2.5-3B FP16 (ACQ-003)</li><li>BAAI/bge-small-en-v1.5 Co-Scheduled</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>ACQ-003 (3B FP16, no fallback) failed noninferiority vs Prefix/KV (74.44% vs 90.56%).</li><li>ACQ-L2 host CPU RAPL and BMC/PDU wall power remain UNAVAILABLE_CLOUD_VM.</li><li>3-Ed25519 witnesses ran on loopback; WAN witness latency is measured separately in PCQ R2.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/tree/main/publications/GEN1-ACQ-2026" target="_blank" rel="noopener">ACQ Public Manuscript ↗</a> <span class="rc-card-meta">(pdf)</span></li><li><a class="rc-link" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-008-ACQ-L1" target="_blank" rel="noopener">Hugging Face Dataset ↗</a> <span class="rc-card-meta">(dataset)</span></li><li><a class="rc-link" href="https://exergynet.org/research-edt-bench-008-acq.html" target="_blank" rel="noopener">Legacy Full HTML Report ↗</a> <span class="rc-card-meta">(html)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

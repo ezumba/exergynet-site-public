@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-013: Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Live uncached multi-drone NatureSwarm RescueEnv qualification against authenticated Portal GEN1 (11 episodes, 1,257 decisions, 1,049 Gen1ObservationReceipts, local write-ahead logging and client-side caching disabled): achieves 90.74% rescue at N=8 and 80.56% (Cold) / 84.72% (Mat">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-013">
+<meta property="og:title" content="EDT-BENCH-013 — Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification">
+<meta property="og:description" content="Live uncached multi-drone NatureSwarm RescueEnv qualification against authenticated Portal GEN1 (11 episodes, 1,257 decisions, 1,049 Gen1ObservationReceipts, local write-ahead logging and client-side caching disabled): achieves 90.74% rescu">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-013">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-013 — Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification">
+<meta name="twitter:description" content="Live uncached multi-drone NatureSwarm RescueEnv qualification against authenticated Portal GEN1 (11 episodes, 1,257 decisions, 1,049 Gen1ObservationReceipts, local write-ahead logging and client-side ">
+<meta name="citation_title" content="Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_publication_date" content="2026-12-08">
+<meta name="citation_doi" content="10.5281/zenodo.24988978">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-013: Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification",
+  "headline": "Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification",
+  "description": "Live uncached multi-drone NatureSwarm RescueEnv qualification against authenticated Portal GEN1 (11 episodes, 1,257 decisions, 1,049 Gen1ObservationReceipts, local write-ahead logging and client-side caching disabled): achieves 90.74% rescue at N=8 and 80.56% (Cold) / 84.72% (Mature) at N=32 with 0% fake open-ended elision and 49 fail-closed LNES-22 revocations.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "version": "4.0.0-prod-gen1",
+  "url": "https://exergynet.org/benchmarks/edt-bench-013",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Ezumba, Seven",
+    "sameAs": "https://orcid.org/0009-0008-4212-1739",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+    }
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.24988978",
+  "sameAs": "https://doi.org/10.5281/zenodo.24988978"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Agentic Systems</span>
+      <span>/</span>
+      <span>EDT-BENCH-013</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-013 · Agentic Systems · Prod GEN1 · R4 Canonical · 2026-12-08</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">Governed Multi-Agent Cognition in Autonomous Rescue: ExergyNet and NatureSwarm Qualification</h1>
+    <p class="rc-lead">Live uncached multi-drone NatureSwarm RescueEnv qualification against authenticated Portal GEN1 (11 episodes, 1,257 decisions, 1,049 Gen1ObservationReceipts, local write-ahead logging and client-side caching disabled): achieves 90.74% rescue at N=8 and 80.56% (Cold) / 84.72% (Mature) at N=32 with 0% fake open-ended elision and 49 fail-closed LNES-22 revocations.</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.24988978" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24988978) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.24988978" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://datasetcatalog.nlm.nih.gov/dataset?q=0003545208" target="_blank" rel="noopener">NIH/NLM Dataset Catalog (0003545208) ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R3-2026" target="_blank" rel="noopener">GitHub Package ↗</a><a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-013-NATURESWARM" target="_blank" rel="noopener">Hugging Face Dataset ↗</a><a class="rc-btn" href="https://exergynet.org/research-edt-bench-013-natureswarm.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../research-edt-bench-013-natureswarm.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">90.74%</div>
+          <div class="rc-kpi-lbl">N=8 Prod GEN1 Rescue <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">Across 3 seeds (Cold &amp; Mature) vs 94.44% fresh GEN0 (N=8, 2 seeds)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">84.72%</div>
+          <div class="rc-kpi-lbl">N=32 Prod GEN1 Rescue <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">GEN1 Mature 84.72% (278 decisions) vs Cold 80.56% (271 decisions)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">0% Fake</div>
+          <div class="rc-kpi-lbl">Open-Ended Elision Honesty <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">1,049/1,049 unregistered open-ended prompts classified UNVERIFIED_INFERENCE_OUTPUT</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">49/49</div>
+          <div class="rc-kpi-lbl">Mid-Episode LNES-22 Blocks <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">49 fail-closed revocations enforced during ARM_F complex invalidation run</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;Authenticated Production Portal Rescue Rate (Uncached NatureSwarm)&quot;,&quot;subtitle&quot;:&quot;Higher is better \u00b7 local logging and client cache disabled&quot;,&quot;envelope&quot;:&quot;Live Portal X-ExergyNet-Architecture: gen1 / gen0, N=8 (3 seeds) &amp; N=32 (1 seed)&quot;,&quot;units&quot;:&quot;Mean rescue rate (%)&quot;,&quot;sample_size&quot;:&quot;11 episodes, 1,257 live decisions&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.24988978&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;GEN0 (N=8)&quot;,&quot;value&quot;:94.44,&quot;display_value&quot;:&quot;94.44%&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;Prod GEN1 Cold/Mat (N=8)&quot;,&quot;value&quot;:90.74,&quot;display_value&quot;:&quot;90.74%&quot;,&quot;highlight&quot;:true},{&quot;label&quot;:&quot;Prod GEN1 Mature (N=32)&quot;,&quot;value&quot;:84.72,&quot;display_value&quot;:&quot;84.72%&quot;,&quot;highlight&quot;:true},{&quot;label&quot;:&quot;Prod GEN1 Cold (N=32)&quot;,&quot;value&quot;:80.56,&quot;display_value&quot;:&quot;80.56%&quot;,&quot;highlight&quot;:false}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Verify authentic Portal production GEN1 multi-agent scaling, honest refusal of unverified open-ended elision, and mid-episode LNES-22 cryptographic authority revocation.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Executed 11 uncached NatureSwarm RescueEnv episodes at N=8 and N=32 against Portal X-ExergyNet-Architecture: gen1 with local write-ahead logging and HTTP caching disabled, plus live /v1/gen1/mutate-dependency invalidation and LNES-22 revocation probes.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> 11 live uncached NatureSwarm RescueEnv episodes (1,257 drone decisions, 1,049 Portal GEN1 receipts) + live LNES-22 Ed25519 enforcement.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Portal Cloud API + LNES-22</code> · <strong>Version:</strong> <code>4.0.0-prod-gen1</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>4.0.0-prod-gen1</code></td>
+          <td>2026-12-08</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24988978" target="_blank" rel="noopener">10.5281/zenodo.24988978 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>Live uncached production Portal GEN1 across 11 RescueEnv episodes (1,257 decisions, 1,049 receipts, local logging and client cache disabled); PUB-GATE-01..08 PASS; NLM 0003545208.</td>
+        </tr><tr>
+          <td><code>3.0.0-r3</code></td>
+          <td>2026-12-08</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24979957" target="_blank" rel="noopener">10.5281/zenodo.24979957 ↗</a></td>
+          <td><span class="rc-badge">SUPERSEDED_PRESERVED</span></td>
+          <td>4-layer attribution matrix &amp; 2,261 Ed25519 LNES-22 audit; local harness simulation.</td>
+        </tr><tr>
+          <td><code>2.0.0-r2</code></td>
+          <td>2026-12-08</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24976448" target="_blank" rel="noopener">10.5281/zenodo.24976448 ↗</a></td>
+          <td><span class="rc-badge">SUPERSEDED_PRESERVED</span></td>
+          <td>Multi-seed N=8 (n=5) and N=32 (n=3) runs + GEN1 tool-calling fix (DEF-EC-013-002).</td>
+        </tr><tr>
+          <td><code>1.0.0-r1</code></td>
+          <td>2026-12-08</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24961177" target="_blank" rel="noopener">10.5281/zenodo.24961177 ↗</a></td>
+          <td><span class="rc-badge">SUPERSEDED_PRESERVED</span></td>
+          <td>Initial NatureSwarm comparative study; NLM 0003538437; local harness logging.</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>ARM_B NatureSwarm GEN0</li><li>ARM_D Production GEN1 Cold</li><li>ARM_E Production GEN1 Mature</li><li>ARM_F Production GEN1 + LNES-22 Revocation</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>Stage 3 512/1,024-agent live runs remain bounded by single vLLM 131K KV-cache ceiling (BLK-046).</li><li>Historical R1-R3 local harness simulation runs (24961177, 24976448, 24979957) are superseded and preserved separately.</li><li>Production GEN1 elides only registered oracle-verified contracts, not unregistered open-ended prose.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R3-2026/requalification_004/EDT_BENCH_013_PRODUCTION_GEN1_REQUALIFICATION_REPORT.md" target="_blank" rel="noopener">Canonical R4 Report ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://datasetcatalog.nlm.nih.gov/dataset?q=0003545208" target="_blank" rel="noopener">NIH/NLM Catalog 0003545208 ↗</a> <span class="rc-card-meta">(catalog)</span></li><li><a class="rc-link" href="https://exergynet.org/research-edt-bench-013-natureswarm.html" target="_blank" rel="noopener">Legacy Full HTML Report ↗</a> <span class="rc-card-meta">(html)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

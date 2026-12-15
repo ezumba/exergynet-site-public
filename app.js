@@ -380,12 +380,49 @@ const SEARCH_INDEX = [
     url: 'research/state-of-ai/2027',
     keywords: 'state of ai 2027 persistent intelligence openrouter psival iea forecasts simulator',
   },
+  {
+    title: 'Research Publications & Consolidated DOI Registry',
+    description: 'Complete Order-M-cleared publication catalog with Zenodo DOIs, DataCite links, and NIH/NLM Dataset Catalog entries.',
+    url: 'research/publications/',
+    keywords: 'publications doi zenodo datacite nlm catalog benchmark index',
+  },
+  {
+    title: 'Research Standards & Interoperability (EPIES-001)',
+    description: 'Open Draft 2020-12 evaluation standards and Track F executable cognition specification.',
+    url: 'research/standards/',
+    keywords: 'standards epies-001 track f interoperability validator schema',
+  },
+  {
+    title: 'EDT-BENCH-010: nvdriver v0.2.0 Tesla T4 Qualification',
+    description: 'Independent qualification of nvdriver on Cloud Hyper-V DDA Tesla T4 alongside stock NVIDIA 595.84 baseline.',
+    url: 'benchmarks/edt-bench-010/',
+    keywords: 'bench-010 nvdriver t4 gpu cuda secure boot',
+  },
+  {
+    title: 'EDT-BENCH-015: History-Independent Scaling & Physical AI',
+    description: '100 to 10M event replay and ROS 2 Gazebo + Nav2 closed-loop simulation (AC-02 limit disclosed).',
+    url: 'benchmarks/edt-bench-015/',
+    keywords: 'bench-015 scaling 10m gazebo physical ai ac-02',
+  },
+  {
+    title: 'EDT-BENCH-022: Memory Indexing & Evidence Preservation',
+    description: 'Isolated VMN 2.2.1-rc.2 acceleration (14.52x), 10/10 GEN1 persistence, and 0-suppression fusion.',
+    url: 'benchmarks/edt-bench-022/',
+    keywords: 'bench-022 vmn 2.2.1 indexing acceleration evidence preservation',
+  },
 ];
 
 function resolveRootHref(url) {
   if (/^(https?:|mailto:|\/|#)/.test(url)) return url;
   if (window.location.pathname.indexOf('/research/state-of-ai/2027') === 0) {
     return '../../../' + url;
+  }
+  if (
+    window.location.pathname.indexOf('/benchmarks/') === 0 ||
+    window.location.pathname.indexOf('/research/publications') === 0 ||
+    window.location.pathname.indexOf('/research/standards') === 0
+  ) {
+    return '../../' + url;
   }
   if (
     window.location.pathname.indexOf('/neocloud') === 0 ||

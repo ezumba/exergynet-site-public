@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exergynet.org/research/EDT_RESEARCH_MANIFEST_SCHEMA.json",
+  "title": "ExergyNet Research & Benchmark Center Public Manifest Schema",
+  "description": "Authoritative public-safe metadata contract for the ExergyNet Research & Benchmark Center. Requires Order M clearance and publication authorization on every entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "manifest_id",
+    "generated_utc",
+    "organization",
+    "total_records",
+    "domains",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "manifest_id": {
+      "type": "string",
+      "const": "EDT-RESEARCH-PUBLIC-MANIFEST"
+    },
+    "generated_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "organization": {
+      "type": "string",
+      "const": "EDT INC"
+    },
+    "total_records": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "description", "record_count"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "record_count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/benchmarkRecord" }
+    }
+  },
+  "$defs": {
+    "benchmarkRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_id",
+        "slug",
+        "title",
+        "domain",
+        "category",
+        "publication_status",
+        "qualification_status",
+        "qualification_badge",
+        "publication_date",
+        "updated_at",
+        "version",
+        "version_history",
+        "public_summary",
+        "objective",
+        "methodology",
+        "evaluated_systems",
+        "featured",
+        "headline_metric",
+        "metrics",
+        "experimental_envelope",
+        "environment",
+        "limitations",
+        "publications",
+        "approved_public_artifacts",
+        "canonical_url",
+        "relative_url",
+        "disclosure_gate"
+      ],
+      "properties": {
+        "benchmark_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "parent_benchmark_id": {
+          "type": ["string", "null"]
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 240
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "Persistent Intelligence",
+            "Computational Efficiency",
+            "Physical Intelligence",
+            "Agentic Systems",
+            "Knowledge Architecture",
+            "Infrastructure",
+            "Security and Authority",
+            "Economic Systems",
+            "Standards and Interoperability"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "publication_status": {
+          "type": "string",
+          "enum": ["published", "published_historical", "published_sanitized_overview"]
+        },
+        "qualification_status": {
+          "type": "string",
+          "enum": [
+            "canonical_qualified",
+            "verified_with_limitations",
+            "qualified_historical",
+            "qualified_pilot",
+            "partial_qualification",
+            "isolated_qualification",
+            "analytical_readiness_only",
+            "candidate_standard",
+            "proposed_extension",
+            "published_annual_outlook"
+          ]
+        },
+        "qualification_badge": {
+          "type": "string",
+          "minLength": 2
+        },
+        "publication_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "updated_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version_history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["version", "date", "status", "notes"],
+            "properties": {
+              "version": { "type": "string" },
+              "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+              "doi": { "type": ["string", "null"] },
+              "status": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "public_summary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 20
+        },
+        "methodology": {
+          "type": "string",
+          "minLength": 20
+        },
+        "evaluated_systems": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "featured": { "type": "boolean" },
+        "featured_order": { "type": ["integer", "null"] },
+        "headline_metric": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit_label", "context"],
+          "properties": {
+            "value": { "type": "string" },
+            "unit_label": { "type": "string" },
+            "context": { "type": "string" }
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value", "detail", "provenance"],
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "string" },
+              "detail": { "type": "string" },
+              "provenance": {
+                "type": "string",
+                "enum": ["MEASURED", "DERIVED", "PILOT", "SIMULATION", "SANDBOX", "OVERVIEW"]
+              }
+            }
+          }
+        },
+        "chart": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["chart_type", "title", "subtitle", "envelope", "units", "sample_size", "series"],
+          "properties": {
+            "chart_type": {
+              "type": "string",
+              "enum": ["comparison_bar", "scaling_curve", "lifecycle_bar", "throughput_bar"]
+            },
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "envelope": { "type": "string" },
+            "units": { "type": "string" },
+            "sample_size": { "type": "string" },
+            "source_doi": { "type": ["string", "null"] },
+            "series": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "value", "display_value"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "value": { "type": "number" },
+                  "display_value": { "type": "string" },
+                  "highlight": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "experimental_envelope": {
+          "type": "string",
+          "minLength": 10
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 2
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "publications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "url"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["zenodo", "datacite", "github", "huggingface", "nlm_catalog", "pypi", "exergynet_report"]
+              },
+              "label": { "type": "string" },
+              "doi": { "type": ["string", "null"] },
+              "concept_doi": { "type": ["string", "null"] },
+              "nlm_dataset_id": { "type": ["string", "null"] },
+              "url": { "type": "string", "pattern": "^https?://" }
+            }
+          }
+        },
+        "approved_public_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "url", "kind"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string" },
+              "kind": { "type": "string" }
+            }
+          }
+        },
+        "canonical_url": {
+          "type": "string",
+          "pattern": "^https://exergynet\\.org/"
+        },
+        "relative_url": {
+          "type": "string"
+        },
+        "legacy_url": {
+          "type": ["string", "null"]
+        },
+        "schema_org_type": {
+          "type": "string",
+          "enum": ["Dataset", "ScholarlyArticle", "TechArticle"]
+        },
+        "creators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "name_type"],
+            "properties": {
+              "name": { "type": "string" },
+              "name_type": { "type": "string", "enum": ["Personal", "Organizational"] },
+              "affiliation": { "type": ["string", "null"] },
+              "orcid": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "disclosure_gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["order_m_cleared", "publication_authorized"],
+          "properties": {
+            "order_m_cleared": { "type": "boolean", "const": true },
+            "publication_authorized": { "type": "boolean", "const": true }
+          }
+        }
+      }
+    }
+  }
+}

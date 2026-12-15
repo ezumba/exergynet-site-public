@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Administration | ExergyNet</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://exergynet.org/research-admin.html">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="exergynet-ui.css">
+<link rel="stylesheet" href="research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="rc-page" data-rc-base="">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="exergycode.html">Products</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-eyebrow">Governed Publication Pipeline · Authorized Interface</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4vw,3.1rem);">Research Administration</h1>
+    <p class="rc-lead">Manage featured research, inspect registry-to-website synchronization state, trigger Order-M-gated publication builds, and review audit history without modifying frontend source code.</p>
+
+    <div class="rc-panel" style="margin-top:1.75rem;">
+      <h2 style="margin-bottom:0.5rem;">Administrator Authorization</h2>
+      <p style="margin:0 0 1rem;">Counts and internal registry records are strictly withheld until an authorized Trustee or publication administrator authenticates with the Research Administration API.</p>
+      <div class="rc-controls" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) auto auto;margin-bottom:0;">
+        <label class="sr-only" for="adm-endpoint">Admin API Endpoint</label>
+        <input id="adm-endpoint" class="rc-input" type="url" value="" placeholder="https://admin.example.org (operator endpoint)">
+        <label class="sr-only" for="adm-token">Administrator Bearer Token</label>
+        <input id="adm-token" class="rc-input" type="password" placeholder="Enter Research Admin Bearer token">
+        <button id="adm-connect" class="rc-btn rc-btn-primary" type="button">Authenticate &amp; Load</button>
+        <button id="adm-reconcile" class="rc-btn" type="button" disabled>Reconcile &amp; Rebuild</button>
+      </div>
+      <div id="adm-status" class="rc-caption" style="margin-top:0.75rem;">Status: UNAUTHENTICATED — internal registry counts withheld (no fabricated figures).</div>
+    </div>
+
+    <div class="rc-kpi-strip" aria-label="Publication pipeline status counts">
+      <div class="rc-kpi-cell">
+        <div id="kpi-registered" class="rc-kpi-num">—</div>
+        <div class="rc-kpi-lbl">Registered benchmarks</div>
+        <div class="rc-kpi-ctx">Canonical EDT registry</div>
+      </div>
+      <div class="rc-kpi-cell">
+        <div id="kpi-published" class="rc-kpi-num">—</div>
+        <div class="rc-kpi-lbl">Publicly published</div>
+        <div class="rc-kpi-ctx">Order-M cleared &amp; authorized</div>
+      </div>
+      <div class="rc-kpi-cell">
+        <div id="kpi-synced" class="rc-kpi-num">—</div>
+        <div class="rc-kpi-lbl">Website synchronized</div>
+        <div class="rc-kpi-ctx">Verified in manifest &amp; routes</div>
+      </div>
+      <div class="rc-kpi-cell">
+        <div id="kpi-missing" class="rc-kpi-num">—</div>
+        <div class="rc-kpi-lbl">Missing from website</div>
+        <div class="rc-kpi-ctx">Authorized but unsynchronized</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section">
+  <div class="rc-wrap">
+    <div class="rc-section-head">
+      <div>
+        <div class="rc-eyebrow">Featured &amp; Visibility Management</div>
+        <h2 class="rc-h2">Authorized Public Research Records</h2>
+        <p class="rc-lead">Toggle homepage featured status and preview permanent generated pages. Public manifest fallback preview is read-only until authenticated.</p>
+      </div>
+      <a class="rc-btn" href="benchmarks.html">Preview Benchmark Center →</a>
+    </div>
+    <div class="rc-table-wrap">
+      <table class="rc-table">
+        <thead>
+          <tr>
+            <th>Benchmark ID</th>
+            <th>Domain</th>
+            <th>Publication Status</th>
+            <th>Qualification</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adm-table-body">
+          <tr><td colspan="6" style="color:var(--rc-muted);">Connect to Research Administration API or inspect public manifest below…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-grid-2">
+    <div class="rc-panel">
+      <div class="rc-eyebrow">Discrepancy Review</div>
+      <h3>Publication Discrepancies</h3>
+      <ul id="adm-discrepancies">
+        <li>Authenticate with the Research Administration API to inspect live registry-vs-website discrepancies.</li>
+      </ul>
+    </div>
+    <div class="rc-panel">
+      <div class="rc-eyebrow">Governance Trail</div>
+      <h3>Publication Audit History</h3>
+      <ul id="adm-history">
+        <li>Authenticate to inspect append-only synchronization and featured-configuration audit logs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="app.js"></script>
+<script>
+'use strict';
+(function(){
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const endpointEl = document.getElementById('adm-endpoint');
+  const tokenEl = document.getElementById('adm-token');
+  const connectBtn = document.getElementById('adm-connect');
+  const reconcileBtn = document.getElementById('adm-reconcile');
+  const statusEl = document.getElementById('adm-status');
+  const tbodyEl = document.getElementById('adm-table-body');
+  const discEl = document.getElementById('adm-discrepancies');
+  const histEl = document.getElementById('adm-history');
+
+  const apiCall = async (path, method = 'GET', body = null) => {
+    const base = endpointEl.value.replace(/\/+$/, '');
+    const tok = tokenEl.value.trim();
+    const opts = {
+      method,
+      headers: { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' }
+    };
+    if (body !== null) opts.body = JSON.stringify(body);
+    const r = await fetch(base + path, opts);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  };
+
+  const renderState = (st) => {
+    document.getElementById('kpi-registered').textContent = String(st.counts.registered);
+    document.getElementById('kpi-published').textContent = String(st.counts.publicly_published);
+    document.getElementById('kpi-synced').textContent = String(st.counts.website_synchronized);
+    document.getElementById('kpi-missing').textContent = String(st.counts.missing_from_website);
+    reconcileBtn.disabled = false;
+    statusEl.textContent = `Status: AUTHORIZED (${st.verified_utc})`;
+
+    tbodyEl.innerHTML = (st.records || []).map((r) => `
+      <tr>
+        <td><strong>${esc(r.canonical_id)}</strong></td>
+        <td>${esc(r.domain)}</td>
+        <td><code>${esc(r.publication_status)}</code></td>
+        <td><code>${esc(r.qualification_status)}</code></td>
+        <td>${r.public_authorized ? (r.featured ? 'Featured' : 'Standard') : 'Internal only'}</td>
+        <td>
+          ${r.public_authorized ? `<a class="rc-link" href="${esc(r.relative_url)}" target="_blank" rel="noopener">Preview</a> · <button type="button" class="rc-btn" style="padding:0.25rem 0.55rem;font-size:12px;" data-toggle-feat="${esc(r.canonical_id)}" data-next="${!r.featured}">${r.featured ? 'Unfeature' : 'Feature'}</button>` : '<span class="rc-card-meta">Withheld (Order M)</span>'}
+        </td>
+      </tr>
+    `).join('');
+
+    discEl.innerHTML = (st.discrepancies || []).length
+      ? st.discrepancies.map((d) => `<li>${esc(d)}</li>`).join('')
+      : '<li>0 active discrepancies: all authorized public benchmarks are synchronized.</li>';
+
+    histEl.innerHTML = (st.audit_history || []).length
+      ? st.audit_history.slice(0, 12).map((h) => `<li><code>${esc(h.timestamp_utc)}</code> · <strong>${esc(h.action)}</strong> — ${esc(h.detail)}</li>`).join('')
+      : '<li>No administrative mutations recorded yet.</li>';
+  };
+
+  connectBtn.addEventListener('click', async () => {
+    try {
+      const st = await apiCall('/api/research-admin/state');
+      renderState(st);
+    } catch (err) {
+      statusEl.textContent = 'Status: AUTHORIZATION FAILED (' + err.message + ')';
+      reconcileBtn.disabled = true;
+    }
+  });
+
+  reconcileBtn.addEventListener('click', async () => {
+    try {
+      reconcileBtn.disabled = true;
+      statusEl.textContent = 'Running reconciliation and automated manifest rebuild…';
+      const st = await apiCall('/api/research-admin/reconcile', 'POST', {});
+      renderState(st);
+    } catch (err) {
+      statusEl.textContent = 'Reconcile error: ' + err.message;
+      reconcileBtn.disabled = false;
+    }
+  });
+
+  tbodyEl.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-toggle-feat]');
+    if (!btn) return;
+    try {
+      const bid = btn.getAttribute('data-toggle-feat');
+      const featured = btn.getAttribute('data-next') === 'true';
+      const st = await apiCall('/api/research-admin/featured', 'POST', { benchmark_id: bid, featured });
+      renderState(st);
+    } catch (err) {
+      statusEl.textContent = 'Featured update error: ' + err.message;
+    }
+  });
+})();
+</script>
+</body>
+</html>

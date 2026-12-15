@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXERGYNET-V5: Memory Grows. Context Does Not Have To. (ExergyNet V5 &amp; LNES-82C Scaling) | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Foundational V5 architecture and scaling record: characterizes N-&gt;K up to 10.1M sealed holdout (K=895.96 mean, 39.5% Q_BEND accuracy, b approx 0), a separate 101M-token development campaign (K=800 median, 220.5x retrieval speedup), and separate H200 EVD-001 throughput (11.3x vs H">
+<link rel="canonical" href="https://exergynet.org/benchmarks/exergynet-v5">
+<meta property="og:title" content="EXERGYNET-V5 — Memory Grows. Context Does Not Have To. (ExergyNet V5 &amp; LNES-82C Scaling)">
+<meta property="og:description" content="Foundational V5 architecture and scaling record: characterizes N-&gt;K up to 10.1M sealed holdout (K=895.96 mean, 39.5% Q_BEND accuracy, b approx 0), a separate 101M-token development campaign (K=800 median, 220.5x retrieval speedup), and sepa">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/exergynet-v5">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EXERGYNET-V5 — Memory Grows. Context Does Not Have To. (ExergyNet V5 &amp; LNES-82C Scaling)">
+<meta name="twitter:description" content="Foundational V5 architecture and scaling record: characterizes N-&gt;K up to 10.1M sealed holdout (K=895.96 mean, 39.5% Q_BEND accuracy, b approx 0), a separate 101M-token development campaign (K=800 med">
+<meta name="citation_title" content="Memory Grows. Context Does Not Have To. (ExergyNet V5 &amp; LNES-82C Scaling)">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_author" content="BONTU, VEENA">
+<meta name="citation_publication_date" content="2026-11-06">
+<meta name="citation_doi" content="10.5281/zenodo.24021817">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "EXERGYNET-V5: Memory Grows. Context Does Not Have To. (ExergyNet V5 & LNES-82C Scaling)",
+  "headline": "Memory Grows. Context Does Not Have To. (ExergyNet V5 & LNES-82C Scaling)",
+  "description": "Foundational V5 architecture and scaling record: characterizes N->K up to 10.1M sealed holdout (K=895.96 mean, 39.5% Q_BEND accuracy, b approx 0), a separate 101M-token development campaign (K=800 median, 220.5x retrieval speedup), and separate H200 EVD-001 throughput (11.3x vs H200 full-context replay).",
+  "datePublished": "2026-11-06",
+  "dateModified": "2026-11-06",
+  "version": "5.0",
+  "url": "https://exergynet.org/benchmarks/exergynet-v5",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Ezumba, Seven",
+      "sameAs": "https://orcid.org/0009-0008-4212-1739",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "BONTU, VEENA",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ExergyNet Research"
+      }
+    }
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.24021817",
+  "sameAs": "https://doi.org/10.5281/zenodo.24021817"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Persistent Intelligence</span>
+      <span>/</span>
+      <span>EXERGYNET-V5</span>
+    </div>
+    <div class="rc-eyebrow">EXERGYNET-V5 · Persistent Intelligence · White Paper V5 · LNES-82C · 2026-11-06</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">Memory Grows. Context Does Not Have To. (ExergyNet V5 &amp; LNES-82C Scaling)</h1>
+    <p class="rc-lead">Foundational V5 architecture and scaling record: characterizes N-&gt;K up to 10.1M sealed holdout (K=895.96 mean, 39.5% Q_BEND accuracy, b approx 0), a separate 101M-token development campaign (K=800 median, 220.5x retrieval speedup), and separate H200 EVD-001 throughput (11.3x vs H200 full-context replay).</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24021817) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://exergynet.org/whitepaper.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../whitepaper.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">895.96 tok</div>
+          <div class="rc-kpi-lbl">10M Sealed Holdout Mean K <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">5/5 deterministic runs, 0 mismatches (10,116,589 est. tokens; Q_BEND 39.5% accuracy)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">800 tok</div>
+          <div class="rc-kpi-lbl">101M Dev Point Median K <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">Separate LNES-82C 101.15M campaign: 190/190 ok, 45.3% acc, 220.5× median retrieval speedup</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">11.3×</div>
+          <div class="rc-kpi-lbl">H200 Correct-Task Throughput <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">EVD-001 (~1,081 vs ~96 tasks/min vs H200 full-context replay on same GPU)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">b ≈ 0</div>
+          <div class="rc-kpi-lbl">32K-10M OLS Slope <span class="rc-badge" style="margin-left:.35rem;">DERIVED</span></div>
+          <div class="rc-kpi-ctx">b = 2.79e-6, 95% CI includes zero (not a proof of universal O(1) complexity)</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;H200 Correct-Task Throughput at Tested SLA Operating Point (EVD-001)&quot;,&quot;subtitle&quot;:&quot;Higher is better \u00b7 Same NVIDIA H200 GPU (NOT H200 vs A100)&quot;,&quot;envelope&quot;:&quot;Single dedicated NVIDIA H200, Nemotron model, 100 ten-step synthetic memory tasks, concurrency up to 50&quot;,&quot;units&quot;:&quot;Correct tasks / minute&quot;,&quot;sample_size&quot;:&quot;100 tasks, concurrency ramp to 50&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.24021817&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;H200 Full-Context Replay&quot;,&quot;value&quot;:96,&quot;display_value&quot;:&quot;~96 tasks/min&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;H200 ExergyNet xLMP&quot;,&quot;value&quot;:1081,&quot;display_value&quot;:&quot;~1,081 tasks/min (11.3\u00d7)&quot;,&quot;highlight&quot;:true}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Test whether active inference context K remains bounded as stored persistent corpus N scales from 32K toward 10M-101M tokens, while preserving authority-gate separation.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Ten-point 32K-10M development ladder + sealed 4M/10M holdouts (Nemotron-3-Nano-Omni-30B-A3B-Reasoning), separate 101,152,694-token development campaign, and separate single-H200 EVD-001 concurrency test.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> Three distinct separated campaigns: A100/WSL2 32K-10.1M LNES-82C ladder/holdout, 101M development campaign, and single-H200 EVD-001.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>NVIDIA A100 + H200 + WSL2</code> · <strong>Version:</strong> <code>5.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>5.0</code></td>
+          <td>2026-11-06</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24021817" target="_blank" rel="noopener">10.5281/zenodo.24021817 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>Foundational V5 whitepaper covering LNES-82C N-&gt;K scaling (32K-10.1M holdout + separate 101M development operating point) and separate H200 EVD-001 throughput.</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>ExergyNet xLMP (Nemotron-3-Nano-30B NIM)</li><li>Full-Context Replay (H200 EVD-001)</li><li>LNES-84.3x Sidecar</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>10M holdout crossed the 40% floor at 39.5% (Q_BEND, driven by Q3 temporal-authority adversarial queries).</li><li>101M campaign, 10M holdout, and H200 EVD-001 are separate experiments and must never be blended.</li><li>FAA Exemption No. 26214 belongs to KTX (VSG HL 01 Bolt UAS) and is NOT an FAA validation of ExergyNet.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://exergynet.org/whitepaper.html" target="_blank" rel="noopener">White Paper V5 (HTML) ↗</a> <span class="rc-card-meta">(html)</span></li><li><a class="rc-link" href="https://exergynet.org/downloads/EXERGYNET_WHITEPAPER_PUBLIC_V5.pdf" target="_blank" rel="noopener">White Paper V5 (PDF) ↗</a> <span class="rc-card-meta">(pdf)</span></li><li><a class="rc-link" href="https://exergynet.org/lnes82c.html" target="_blank" rel="noopener">LNES-82C Scaling Detail ↗</a> <span class="rc-card-meta">(html)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

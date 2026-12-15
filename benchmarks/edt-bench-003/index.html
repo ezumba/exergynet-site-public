@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-003: ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Matched-model evaluation across all 500 LongMemEval-S questions through Google DeepMind&#x27;s gBench framework on vanguard-pro: ExergyNet xLMP reduced prompt tokens by 88.06% (1,716.2 vs 14,372.5), median latency by 72.27% (4,673 vs 16,854 ms), and cost per correct answer by 87.63% w">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-003">
+<meta property="og:title" content="EDT-BENCH-003 — ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench">
+<meta property="og:description" content="Matched-model evaluation across all 500 LongMemEval-S questions through Google DeepMind&#x27;s gBench framework on vanguard-pro: ExergyNet xLMP reduced prompt tokens by 88.06% (1,716.2 vs 14,372.5), median latency by 72.27% (4,673 vs 16,854 ms),">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-003">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-003 — ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench">
+<meta name="twitter:description" content="Matched-model evaluation across all 500 LongMemEval-S questions through Google DeepMind&#x27;s gBench framework on vanguard-pro: ExergyNet xLMP reduced prompt tokens by 88.06% (1,716.2 vs 14,372.5), median">
+<meta name="citation_title" content="ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026-11-30">
+<meta name="citation_doi" content="10.5281/zenodo.24685204">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-003: ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench",
+  "headline": "ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench",
+  "description": "Matched-model evaluation across all 500 LongMemEval-S questions through Google DeepMind's gBench framework on vanguard-pro: ExergyNet xLMP reduced prompt tokens by 88.06% (1,716.2 vs 14,372.5), median latency by 72.27% (4,673 vs 16,854 ms), and cost per correct answer by 87.63% while maintaining 59.80% vs 57.80% accuracy (p=0.3776 NS).",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "version": "1.0.0",
+  "url": "https://exergynet.org/benchmarks/edt-bench-003",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.24685204",
+  "sameAs": "https://doi.org/10.5281/zenodo.24685204"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Computational Efficiency</span>
+      <span>/</span>
+      <span>EDT-BENCH-003</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-003 · Computational Efficiency · Published · gBench · 2026-11-30</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">ExergyNet: Controlled Evaluation of Model-Independent Context Delivery Through gBench</h1>
+    <p class="rc-lead">Matched-model evaluation across all 500 LongMemEval-S questions through Google DeepMind&#x27;s gBench framework on vanguard-pro: ExergyNet xLMP reduced prompt tokens by 88.06% (1,716.2 vs 14,372.5), median latency by 72.27% (4,673 vs 16,854 ms), and cost per correct answer by 87.63% while maintaining 59.80% vs 57.80% accuracy (p=0.3776 NS).</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24685204) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://datasetcatalog.nlm.nih.gov/dataset?q=0003517067" target="_blank" rel="noopener">NIH/NLM Dataset Catalog (0003517067) ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-003" target="_blank" rel="noopener">GitHub Package ↗</a><a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench" target="_blank" rel="noopener">Hugging Face Dataset ↗</a><a class="rc-btn" href="https://pypi.org/project/exergynet-gbench/" target="_blank" rel="noopener">PyPI Package ↗</a><a class="rc-btn" href="https://exergynet.org/research-edt-bench-003.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../research-edt-bench-003.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-88.06%</div>
+          <div class="rc-kpi-lbl">Prompt Token Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">1,716.2 vs 14,372.5 mean prompt tokens/query (8.37× fewer)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-72.27%</div>
+          <div class="rc-kpi-lbl">Median Latency Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">4,673 ms vs 16,854 ms end-to-end query latency (36,468 ms one-time ingest separate)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-87.63%</div>
+          <div class="rc-kpi-lbl">Cost / Correct Reduction <span class="rc-badge" style="margin-left:.35rem;">DERIVED</span></div>
+          <div class="rc-kpi-ctx">$0.01246 vs $0.10067 attributed inference tariff per correct answer</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">59.80%</div>
+          <div class="rc-kpi-lbl">Matched Accuracy <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">299/500 vs 57.80% (289/500) BM25 (+2.00 pp, McNemar p=0.3776 NS; Oracle 69.20%)</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;Mean Prompt Tokens per Query (LongMemEval-S, n = 500)&quot;,&quot;subtitle&quot;:&quot;Lower is better \u00b7 Matched vanguard-pro serving interface&quot;,&quot;envelope&quot;:&quot;n=500 LongMemEval-S via gbench==0.5.0.post1 on vanguard-pro; excludes 36,468 ms one-time ingest&quot;,&quot;units&quot;:&quot;Mean prompt tokens / query&quot;,&quot;sample_size&quot;:&quot;n = 500 questions&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.24685204&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Conventional BM25 Top-5&quot;,&quot;value&quot;:14372.5,&quot;display_value&quot;:&quot;14,372.5 tok&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;ExergyNet xLMP&quot;,&quot;value&quot;:1716.2,&quot;display_value&quot;:&quot;1,716.2 tok (-88.06%)&quot;,&quot;highlight&quot;:true}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Evaluate whether ExergyNet persistent-context preparation reduces token consumption, latency, and inference cost on a matched serving model without degrading LongMemEval-S task accuracy.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Interleaved A/B/C execution of all 500 LongMemEval-S questions via gbench==0.5.0.post1 on vanguard-pro (Qwen2.5-14B-Instruct-AWQ) with blinded vanguard-ultra (32B) judging against session-level BM25 Top-5 and Evidence-Only Oracle baselines.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> 500 LongMemEval-S questions, matched vanguard-pro (14B) serving interface, blinded vanguard-ultra (32B) judge, interleaved execution.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Portal Cloud API (L4/A100)</code> · <strong>Version:</strong> <code>1.0.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.0.0</code></td>
+          <td>2026-11-30</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24685204" target="_blank" rel="noopener">10.5281/zenodo.24685204 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>Full n=500 LongMemEval-S evaluation via gbench==0.5.0.post1 on matched vanguard-pro with blinded vanguard-ultra judge; indexed in NIH/NLM Dataset Catalog (0003517067).</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>ExergyNet xLMP + vanguard-pro</li><li>Conventional Session BM25 Top-5 + vanguard-pro</li><li>Evidence-Only Oracle + vanguard-pro</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>Granularity difference: Arm A retrieves top-5 full sessions whereas xLMP prepares bounded question-specific context after 36,468.3 ms mean one-time local ingestion.</li><li>Blinded judge vanguard-ultra (32B) shares the Qwen2.5 family with vanguard-pro (14B).</li><li>Single-session-assistant category deficit (-26.79 pp, Holm p=0.000366) preserved.</li><li>Direct GPU electrical energy is ENERGY_NOT_OBSERVABLE; attributed tariff uses promotional research credit.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-003/EDT_BENCH_003_PUBLIC_REPORT.md" target="_blank" rel="noopener">Public Report (GitHub) ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://datasetcatalog.nlm.nih.gov/dataset?q=0003517067" target="_blank" rel="noopener">NIH/NLM Catalog 0003517067 ↗</a> <span class="rc-card-meta">(catalog)</span></li><li><a class="rc-link" href="https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer" target="_blank" rel="noopener">Evidence Explorer Space ↗</a> <span class="rc-card-meta">(space)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

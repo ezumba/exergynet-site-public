@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-015: History-Independent Cognitive Scaling (100 to 10M Events) &amp; Physical AI Qualification | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Evaluates cognitive decoupling from 100 to 10,000,000 events and in closed-loop ROS 2 Gazebo + Nav2 (1-50 Hz, 134.01 m lap): fixed-budget GEN0 sustained 100% accuracy at 137-&gt;141 tokens (+2.92%) while GEN1 Mature achieved 0/3,233 critical false reuse and 0.0% misses up to 20 Hz (">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-015">
+<meta property="og:title" content="EDT-BENCH-015 — History-Independent Cognitive Scaling (100 to 10M Events) &amp; Physical AI Qualification">
+<meta property="og:description" content="Evaluates cognitive decoupling from 100 to 10,000,000 events and in closed-loop ROS 2 Gazebo + Nav2 (1-50 Hz, 134.01 m lap): fixed-budget GEN0 sustained 100% accuracy at 137-&gt;141 tokens (+2.92%) while GEN1 Mature achieved 0/3,233 critical f">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-015">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-015 — History-Independent Cognitive Scaling (100 to 10M Events) &amp; Physical AI Qualification">
+<meta name="twitter:description" content="Evaluates cognitive decoupling from 100 to 10,000,000 events and in closed-loop ROS 2 Gazebo + Nav2 (1-50 Hz, 134.01 m lap): fixed-budget GEN0 sustained 100% accuracy at 137-&gt;141 tokens (+2.92%) while">
+<meta name="citation_title" content="History-Independent Cognitive Scaling (100 to 10M Events) &amp; Physical AI Qualification">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026-12-11">
+<meta name="citation_doi" content="10.5281/zenodo.25108609">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-015: History-Independent Cognitive Scaling (100 to 10M Events) & Physical AI Qualification",
+  "headline": "History-Independent Cognitive Scaling (100 to 10M Events) & Physical AI Qualification",
+  "description": "Evaluates cognitive decoupling from 100 to 10,000,000 events and in closed-loop ROS 2 Gazebo + Nav2 (1-50 Hz, 134.01 m lap): fixed-budget GEN0 sustained 100% accuracy at 137->141 tokens (+2.92%) while GEN1 Mature achieved 0/3,233 critical false reuse and 0.0% misses up to 20 Hz (53.0x at 10 Hz). Explicitly discloses failed AC-02 relative retrieval growth (+47.4% / +385.3%).",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "version": "1.0.0-edt-bench-015",
+  "url": "https://exergynet.org/benchmarks/edt-bench-015",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.25108609",
+  "sameAs": "https://doi.org/10.5281/zenodo.25108609"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Physical Intelligence</span>
+      <span>/</span>
+      <span>EDT-BENCH-015</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-015 · Physical Intelligence · AC-02 Failure Disclosed · 2026-12-11</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">History-Independent Cognitive Scaling (100 to 10M Events) &amp; Physical AI Qualification</h1>
+    <p class="rc-lead">Evaluates cognitive decoupling from 100 to 10,000,000 events and in closed-loop ROS 2 Gazebo + Nav2 (1-50 Hz, 134.01 m lap): fixed-budget GEN0 sustained 100% accuracy at 137-&gt;141 tokens (+2.92%) while GEN1 Mature achieved 0/3,233 critical false reuse and 0.0% misses up to 20 Hz (53.0x at 10 Hz). Explicitly discloses failed AC-02 relative retrieval growth (+47.4% / +385.3%).</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.25108609" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.25108609) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.25108609" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-015" target="_blank" rel="noopener">GitHub Package ↗</a><a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-015" target="_blank" rel="noopener">Hugging Face Dataset ↗</a><a class="rc-btn" href="https://exergynet.org/research-edt-bench-015.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../research-edt-bench-015.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">137 → 141</div>
+          <div class="rc-kpi-lbl">Token Stability (1k -&gt; 10M) <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">+2.92% model-facing tokens across 10,000x history growth at 100% accuracy (p&lt;1e-7)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">0 / 3,233</div>
+          <div class="rc-kpi-lbl">Critical False Reuse <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">95% Clopper-Pearson upper bound &lt;= 0.093% across adversarial sweeps</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">53.0×</div>
+          <div class="rc-kpi-lbl">Gazebo 10 Hz Acceleration <span class="rc-badge" style="margin-left:.35rem;">SIMULATION</span></div>
+          <div class="rc-kpi-ctx">16.23 ms GEN1 Mature vs 859.8 ms Native; 0.0% deadline misses at 1-20 Hz</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">FAILED AC-02</div>
+          <div class="rc-kpi-lbl">Disclosed Failure (AC-02) <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">GEN0 retrieval grew +47.4% fixed-budget (5.38-&gt;7.94 ms) &amp; +385.3% search (&gt;20% target); 80% misses at 50 Hz</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;Closed-Loop 10 Hz Gazebo Cognitive Decision Latency&quot;,&quot;subtitle&quot;:&quot;Lower is better \u00b7 134.01 m warehouse course (0 collisions)&quot;,&quot;envelope&quot;:&quot;ROS 2 Jazzy + Gazebo + Nav2 EDT-NEW-134M-GAZEBO-V1 at 10 Hz loop rate&quot;,&quot;units&quot;:&quot;Milliseconds (ms)&quot;,&quot;sample_size&quot;:&quot;Closed-loop 10 Hz traversal (134.01 m)&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.25108609&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Native Full-History&quot;,&quot;value&quot;:859.8,&quot;display_value&quot;:&quot;859.80 ms&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;GEN1 Mature (0% misses)&quot;,&quot;value&quot;:16.23,&quot;display_value&quot;:&quot;16.23 ms (53.0\u00d7)&quot;,&quot;highlight&quot;:true}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Test whether persistent cognitive infrastructure keeps model-facing tokens and recurring decision latency bounded across 5 orders of magnitude of event history and real-time control loops.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Phase A offline multi-domain replay (H0=100 to H5=10,000,000 events) across Native Full-History, Current-Obs, BM25, FTS5 RAG, GEN0, and GEN1, plus Phase B closed-loop ROS 2 Jazzy + Gazebo + Nav2 (EDT-NEW-134M-GAZEBO-V1, 1-50 Hz) and 3,233 adversarial invalidation sweeps.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> Offline replay (100 to 10M events) + WSL2 ROS 2 Jazzy + Gazebo + Nav2 (1-50 Hz, EDT-NEW-134M-GAZEBO-V1); independent gpt-6-astra check at 1k &amp; 1M.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Simulation + Replay</code> · <strong>Version:</strong> <code>1.0.0-edt-bench-015</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.0.0-edt-bench-015</code></td>
+          <td>2026-12-11</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.25108609" target="_blank" rel="noopener">10.5281/zenodo.25108609 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>100 to 10M event scaling + Gazebo 1-50 Hz closed-loop + 3,233 invalidation probes; independently reproduced by gpt-6-astra; AC-02 relative growth failure explicitly disclosed.</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>Native Full-History</li><li>Current-Obs Only</li><li>Indexed FTS5 RAG</li><li>ExergyNet GEN0</li><li>ExergyNet GEN1 Cold &amp; Mature</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>Preregistered criterion AC-02 (&lt;=20% GEN0 retrieval latency growth H1-&gt;H4) FAILED (+47.4% fixed-budget, +385.3% search).</li><li>50 Hz real-time loop experienced 80.0% deadline misses.</li><li>H6=100M event point was omitted for storage/time bounds.</li><li>Simulation-only (not DrivingBench exact reproduction or physical vehicle); ENERGY_NOT_OBSERVABLE.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-015/TECHNICAL_REPORT_EDT_BENCH_015.md" target="_blank" rel="noopener">Technical Report (GitHub) ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-015" target="_blank" rel="noopener">Hugging Face Dataset ↗</a> <span class="rc-card-meta">(dataset)</span></li><li><a class="rc-link" href="https://exergynet.org/research-edt-bench-015.html" target="_blank" rel="noopener">Legacy Full HTML Report ↗</a> <span class="rc-card-meta">(html)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

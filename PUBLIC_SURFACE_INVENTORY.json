@@ -2,8 +2,44 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 131,
+  "total_surfaces": 160,
   "surfaces": [
+    {
+      "surface": ".well-known/ai-plugin.json",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "AI plugin manifest"
+    },
+    {
+      "surface": ".well-known/exergynet.json",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "Reconciled machine discovery metadata (2026-12-11)"
+    },
+    {
+      "surface": "PUBLIC_DESIGN_MANIFEST.json",
+      "type": "governance_registry",
+      "classification": "Current public page",
+      "disposition": "Authoritative GEN3 design registry"
+    },
+    {
+      "surface": "PUBLIC_RELEASE_MANIFEST.json",
+      "type": "governance_registry",
+      "classification": "Current public page",
+      "disposition": "Authoritative verified public release manifest"
+    },
+    {
+      "surface": "PUBLIC_ROUTE_REGISTRY.json",
+      "type": "governance_registry",
+      "classification": "Current public page",
+      "disposition": "Authoritative public route registry"
+    },
+    {
+      "surface": "PUBLIC_SURFACE_INVENTORY.json",
+      "type": "governance_registry",
+      "classification": "Current public page",
+      "disposition": "Exhaustive public surface inventory"
+    },
     {
       "surface": "api-integration.html",
       "type": "html_page",
@@ -32,6 +68,18 @@
       "url": "https://exergynet.org/architecture.html"
     },
     {
+      "surface": "assets/main.js",
+      "type": "legacy_asset",
+      "classification": "Retired product",
+      "disposition": "Removed from repo; legacy script retired"
+    },
+    {
+      "surface": "assets/style.css",
+      "type": "legacy_asset",
+      "classification": "Retired product",
+      "disposition": "Removed from repo; legacy stylesheet retired"
+    },
+    {
       "surface": "assurance.html",
       "type": "html_page",
       "classification": "Current public page",
@@ -48,6 +96,222 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/benchmarks.html"
+    },
+    {
+      "surface": "benchmarks/cdc-2026/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/cdc-2026/"
+    },
+    {
+      "surface": "benchmarks/cica-h200-2026/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/cica-h200-2026/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-001/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-001/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-002/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-002/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-003/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-003/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-004/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-004/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-005/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-005/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-006/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-006/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-007-competitive/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-007-competitive/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-007-pcq/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-007-pcq/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-008/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-008/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-009/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-009/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-010/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-010/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-011/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-011/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-012/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-012/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-013/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-013/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-014/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-014/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-015/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-015/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-022/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-022/"
+    },
+    {
+      "surface": "benchmarks/edt-state-of-ai-2027/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-state-of-ai-2027/"
+    },
+    {
+      "surface": "benchmarks/epies-001-track-f/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/epies-001-track-f/"
+    },
+    {
+      "surface": "benchmarks/epies-001/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/epies-001/"
+    },
+    {
+      "surface": "benchmarks/exdf-v1-0-rc1/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/exdf-v1-0-rc1/"
+    },
+    {
+      "surface": "benchmarks/exergynet-v5/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/exergynet-v5/"
     },
     {
       "surface": "certificate_physical_presence.html",
@@ -102,6 +366,12 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/docs.html"
+    },
+    {
+      "surface": "downloads/ExergyNet_V5_Whitepaper.pdf",
+      "type": "download_asset",
+      "classification": "Current public page",
+      "disposition": "Published V5 Whitepaper PDF (DOI 10.5281/zenodo.24021817)"
     },
     {
       "surface": "enterprise.html",
@@ -176,6 +446,12 @@
       "url": "https://exergynet.org/faq.html"
     },
     {
+      "surface": "footer.html",
+      "type": "legacy_partial",
+      "classification": "Retired product",
+      "disposition": "Removed from repo; legacy pre-GEN3 footer fragment retired"
+    },
+    {
       "surface": "ghost-witness.html",
       "type": "html_page",
       "classification": "Interactive operational interface",
@@ -192,6 +468,72 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/glossary.html"
+    },
+    {
+      "surface": "header.html",
+      "type": "legacy_partial",
+      "classification": "Retired product",
+      "disposition": "Removed from repo; legacy pre-GEN3 header fragment retired"
+    },
+    {
+      "surface": "https://eval.exergynet.org/evaluator",
+      "type": "external_app",
+      "classification": "Independently hosted application requiring coordinated remediation",
+      "disposition": "EPIES-001 evaluator console"
+    },
+    {
+      "surface": "https://exergymail.com",
+      "type": "external_app",
+      "classification": "Independently hosted application requiring coordinated remediation",
+      "disposition": "EDT INC ExergyMail (SHADOW_TEST_ONLY billing; financial execution HARD_DISABLED)"
+    },
+    {
+      "surface": "https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk",
+      "type": "external_download",
+      "classification": "Interactive operational interface",
+      "disposition": "Served Android Edge Witness APK v2.30.11 (versionCode 296, SHA-256 a770e870...)"
+    },
+    {
+      "surface": "https://explorer-api.exergynet.org/lnes06.html",
+      "type": "external_broken_link",
+      "classification": "Broken or unauthorized public surface",
+      "disposition": "Returns HTTP 404; legacy footer link removed from exergynet.org/lnes06.html"
+    },
+    {
+      "surface": "https://github.com/ezumba/exergynet-site/releases/tag/v1.2.0",
+      "type": "external_download",
+      "classification": "Historical archive",
+      "disposition": "Archived LNES-03 Desktop Prover v1.2.0 Windows EXE/MSI assets"
+    },
+    {
+      "surface": "https://github.com/ezumba/exergynet-site/releases/tag/v2.0.2",
+      "type": "external_download",
+      "classification": "Historical archive",
+      "disposition": "Archived Edge Witness v2.0.2 APK superseded by v2.30.11"
+    },
+    {
+      "surface": "https://portal.exergynet.org",
+      "type": "external_app",
+      "classification": "Independently hosted application requiring coordinated remediation",
+      "disposition": "Developer portal, auth, Stripe/USDC deposits, apps catalog"
+    },
+    {
+      "surface": "https://portal.exergynet.org/downloads/exergycode/latest.json",
+      "type": "external_download",
+      "classification": "Current public page",
+      "disposition": "ExergyCode 1.0.0-exergycode.4-009e.2-adopt.1 GA installer manifest"
+    },
+    {
+      "surface": "https://studio.exergynet.org/",
+      "type": "external_app",
+      "classification": "Retired product",
+      "disposition": "Controlled ExergyNet Studio retirement holding notice redirecting to ExergyCode"
+    },
+    {
+      "surface": "https://x402.exergynet.org",
+      "type": "external_app",
+      "classification": "Independently hosted application requiring coordinated remediation",
+      "disposition": "x402 V2 Base Mainnet compute intake gateway"
     },
     {
       "surface": "index.html",
@@ -338,6 +680,12 @@
       "url": "https://exergynet.org/legal.html"
     },
     {
+      "surface": "llms.txt",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "Reconciled machine-readable platform summary (2026-12-11)"
+    },
+    {
       "surface": "lnes06-release-notes.html",
       "type": "html_page",
       "classification": "Historical archive",
@@ -372,6 +720,12 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/machines.html"
+    },
+    {
+      "surface": "main.js",
+      "type": "legacy_asset",
+      "classification": "Retired product",
+      "disposition": "Removed from repo; legacy script retired"
     },
     {
       "surface": "mcp.html",
@@ -455,6 +809,12 @@
       "url": "https://exergynet.org/omega-carrier.html"
     },
     {
+      "surface": "openapi.yaml",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "Public OpenAPI specification"
+    },
+    {
       "surface": "orderbook.html",
       "type": "html_page",
       "classification": "Interactive operational interface",
@@ -501,6 +861,21 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/protocol.html"
+    },
+    {
+      "surface": "public-contracts.json",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "Reconciled Base Mainnet V3 / Vault / Sink / Deposit registry (2026-12-11)"
+    },
+    {
+      "surface": "research-admin.html",
+      "type": "html_page",
+      "classification": "Authorized administrative interface",
+      "disposition": "GEN3 noindex research administration console",
+      "design_generation": "GEN3",
+      "indexable": false,
+      "url": "https://exergynet.org/research-admin.html"
     },
     {
       "surface": "research-cdc.html",
@@ -647,6 +1022,15 @@
       "url": "https://exergynet.org/research-edt-bench-015.html"
     },
     {
+      "surface": "research-edt-bench-022.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 canonical public informational / research / product page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/research-edt-bench-022.html"
+    },
+    {
       "surface": "research-h200-computational-integrity-2026.html",
       "type": "html_page",
       "classification": "Current public page",
@@ -665,6 +1049,24 @@
       "url": "https://exergynet.org/research.html"
     },
     {
+      "surface": "research/publications/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/research/publications/"
+    },
+    {
+      "surface": "research/standards/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/research/standards/"
+    },
+    {
       "surface": "rho.html",
       "type": "html_page",
       "classification": "Current public page",
@@ -681,6 +1083,12 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/roadmap.html"
+    },
+    {
+      "surface": "robots.txt",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "Active crawler policy"
     },
     {
       "surface": "sdk.html",
@@ -708,6 +1116,12 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/settlement.html"
+    },
+    {
+      "surface": "sitemap.xml",
+      "type": "machine_manifest",
+      "classification": "Current public page",
+      "disposition": "Active XML sitemap synchronized with indexable routes"
     },
     {
       "surface": "solutions/agent-platforms.html",
@@ -881,6 +1295,12 @@
       "url": "https://exergynet.org/studio.html"
     },
     {
+      "surface": "style.css",
+      "type": "legacy_asset",
+      "classification": "Retired product",
+      "disposition": "Removed from repo; legacy stylesheet retired"
+    },
+    {
       "surface": "token.html",
       "type": "html_page",
       "classification": "Current public page",
@@ -933,183 +1353,6 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/x402-security-brief.html"
-    },
-    {
-      "surface": "sitemap.xml",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "Active XML sitemap synchronized with indexable routes"
-    },
-    {
-      "surface": "robots.txt",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "Active crawler policy"
-    },
-    {
-      "surface": "llms.txt",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "Reconciled machine-readable platform summary (2026-12-11)"
-    },
-    {
-      "surface": "openapi.yaml",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "Public OpenAPI specification"
-    },
-    {
-      "surface": "public-contracts.json",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "Reconciled Base Mainnet V3 / Vault / Sink / Deposit registry (2026-12-11)"
-    },
-    {
-      "surface": ".well-known/exergynet.json",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "Reconciled machine discovery metadata (2026-12-11)"
-    },
-    {
-      "surface": ".well-known/ai-plugin.json",
-      "type": "machine_manifest",
-      "classification": "Current public page",
-      "disposition": "AI plugin manifest"
-    },
-    {
-      "surface": "PUBLIC_DESIGN_MANIFEST.json",
-      "type": "governance_registry",
-      "classification": "Current public page",
-      "disposition": "Authoritative GEN3 design registry"
-    },
-    {
-      "surface": "PUBLIC_RELEASE_MANIFEST.json",
-      "type": "governance_registry",
-      "classification": "Current public page",
-      "disposition": "Authoritative verified public release manifest"
-    },
-    {
-      "surface": "PUBLIC_ROUTE_REGISTRY.json",
-      "type": "governance_registry",
-      "classification": "Current public page",
-      "disposition": "Authoritative public route registry"
-    },
-    {
-      "surface": "PUBLIC_SURFACE_INVENTORY.json",
-      "type": "governance_registry",
-      "classification": "Current public page",
-      "disposition": "Exhaustive public surface inventory"
-    },
-    {
-      "surface": "downloads/ExergyNet_V5_Whitepaper.pdf",
-      "type": "download_asset",
-      "classification": "Current public page",
-      "disposition": "Published V5 Whitepaper PDF (DOI 10.5281/zenodo.24021817)"
-    },
-    {
-      "surface": "header.html",
-      "type": "legacy_partial",
-      "classification": "Retired product",
-      "disposition": "Removed from repo; legacy pre-GEN3 header fragment retired"
-    },
-    {
-      "surface": "footer.html",
-      "type": "legacy_partial",
-      "classification": "Retired product",
-      "disposition": "Removed from repo; legacy pre-GEN3 footer fragment retired"
-    },
-    {
-      "surface": "style.css",
-      "type": "legacy_asset",
-      "classification": "Retired product",
-      "disposition": "Removed from repo; legacy stylesheet retired"
-    },
-    {
-      "surface": "main.js",
-      "type": "legacy_asset",
-      "classification": "Retired product",
-      "disposition": "Removed from repo; legacy script retired"
-    },
-    {
-      "surface": "assets/style.css",
-      "type": "legacy_asset",
-      "classification": "Retired product",
-      "disposition": "Removed from repo; legacy stylesheet retired"
-    },
-    {
-      "surface": "assets/main.js",
-      "type": "legacy_asset",
-      "classification": "Retired product",
-      "disposition": "Removed from repo; legacy script retired"
-    },
-    {
-      "surface": "https://explorer-api.exergynet.org/downloads/ExergyNet-latest.apk",
-      "type": "external_download",
-      "classification": "Interactive operational interface",
-      "disposition": "Served Android Edge Witness APK v2.30.11 (versionCode 296, SHA-256 a770e870...)"
-    },
-    {
-      "surface": "https://explorer-api.exergynet.org/lnes06.html",
-      "type": "external_broken_link",
-      "classification": "Broken or unauthorized public surface",
-      "disposition": "Returns HTTP 404; legacy footer link removed from exergynet.org/lnes06.html"
-    },
-    {
-      "surface": "https://github.com/ezumba/exergynet-site/releases/tag/v1.2.0",
-      "type": "external_download",
-      "classification": "Historical archive",
-      "disposition": "Archived LNES-03 Desktop Prover v1.2.0 Windows EXE/MSI assets"
-    },
-    {
-      "surface": "https://github.com/ezumba/exergynet-site/releases/tag/v2.0.2",
-      "type": "external_download",
-      "classification": "Historical archive",
-      "disposition": "Archived Edge Witness v2.0.2 APK superseded by v2.30.11"
-    },
-    {
-      "surface": "https://portal.exergynet.org/downloads/exergycode/latest.json",
-      "type": "external_download",
-      "classification": "Current public page",
-      "disposition": "ExergyCode 1.0.0-exergycode.4-009e.2-adopt.1 GA installer manifest"
-    },
-    {
-      "surface": "https://portal.exergynet.org",
-      "type": "external_app",
-      "classification": "Independently hosted application requiring coordinated remediation",
-      "disposition": "Developer portal, auth, Stripe/USDC deposits, apps catalog"
-    },
-    {
-      "surface": "https://x402.exergynet.org",
-      "type": "external_app",
-      "classification": "Independently hosted application requiring coordinated remediation",
-      "disposition": "x402 V2 Base Mainnet compute intake gateway"
-    },
-    {
-      "surface": "https://eval.exergynet.org/evaluator",
-      "type": "external_app",
-      "classification": "Independently hosted application requiring coordinated remediation",
-      "disposition": "EPIES-001 evaluator console"
-    },
-    {
-      "surface": "https://exergymail.com",
-      "type": "external_app",
-      "classification": "Independently hosted application requiring coordinated remediation",
-      "disposition": "EDT INC ExergyMail (SHADOW_TEST_ONLY billing; financial execution HARD_DISABLED)"
-    },
-    {
-      "surface": "https://studio.exergynet.org/",
-      "type": "external_app",
-      "classification": "Retired product",
-      "disposition": "Controlled ExergyNet Studio retirement holding notice redirecting to ExergyCode"
-    },
-    {
-      "surface": "research-edt-bench-022.html",
-      "type": "html_page",
-      "classification": "Current public page",
-      "disposition": "GEN3 canonical public informational / research / product page",
-      "design_generation": "GEN3",
-      "indexable": true,
-      "url": "https://exergynet.org/research-edt-bench-022.html"
     }
   ]
 }

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-007-COMPETITIVE: Competitive Cognitive Architecture Evaluation &amp; Matched Turn-Level VMN@2.1.2 Requalification | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Compares stateless inference, vLLM KV prefix caching, dense semantic caching, procedural/executable skills, Canonical GEN0 (VMN@2.1.2), and GEN1 across 240 Competitive items and matched Industry QA: GEN1 scored 220/220 (100%) on verifiable contracts (vs 20.91% semantic cache); Ca">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-007-competitive">
+<meta property="og:title" content="EDT-BENCH-007-COMPETITIVE — Competitive Cognitive Architecture Evaluation &amp; Matched Turn-Level VMN@2.1.2 Requalification">
+<meta property="og:description" content="Compares stateless inference, vLLM KV prefix caching, dense semantic caching, procedural/executable skills, Canonical GEN0 (VMN@2.1.2), and GEN1 across 240 Competitive items and matched Industry QA: GEN1 scored 220/220 (100%) on verifiable ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-007-competitive">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-007-COMPETITIVE — Competitive Cognitive Architecture Evaluation &amp; Matched Turn-Level VMN@2.1.2 Requalification">
+<meta name="twitter:description" content="Compares stateless inference, vLLM KV prefix caching, dense semantic caching, procedural/executable skills, Canonical GEN0 (VMN@2.1.2), and GEN1 across 240 Competitive items and matched Industry QA: G">
+<meta name="citation_title" content="Competitive Cognitive Architecture Evaluation &amp; Matched Turn-Level VMN@2.1.2 Requalification">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_publication_date" content="2026-12-08">
+<meta name="citation_doi" content="10.5281/zenodo.24988970">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "EDT-BENCH-007-COMPETITIVE: Competitive Cognitive Architecture Evaluation & Matched Turn-Level VMN@2.1.2 Requalification",
+  "headline": "Competitive Cognitive Architecture Evaluation & Matched Turn-Level VMN@2.1.2 Requalification",
+  "description": "Compares stateless inference, vLLM KV prefix caching, dense semantic caching, procedural/executable skills, Canonical GEN0 (VMN@2.1.2), and GEN1 across 240 Competitive items and matched Industry QA: GEN1 scored 220/220 (100%) on verifiable contracts (vs 20.91% semantic cache); Canonical VMN@2.1.2 matched Turn-BM25 on MIT IND_03 (60.00% vs 61.90%, -50.23% tokens).",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "version": "2.0.0-canonical",
+  "url": "https://exergynet.org/benchmarks/edt-bench-007-competitive",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Ezumba, Seven",
+    "sameAs": "https://orcid.org/0009-0008-4212-1739",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+    }
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.24988970",
+  "sameAs": "https://doi.org/10.5281/zenodo.24988970"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Computational Efficiency</span>
+      <span>/</span>
+      <span>EDT-BENCH-007-COMPETITIVE</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-007-COMPETITIVE · Computational Efficiency · R2 Canonical Requalified · 2026-12-08</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">Competitive Cognitive Architecture Evaluation &amp; Matched Turn-Level VMN@2.1.2 Requalification</h1>
+    <p class="rc-lead">Compares stateless inference, vLLM KV prefix caching, dense semantic caching, procedural/executable skills, Canonical GEN0 (VMN@2.1.2), and GEN1 across 240 Competitive items and matched Industry QA: GEN1 scored 220/220 (100%) on verifiable contracts (vs 20.91% semantic cache); Canonical VMN@2.1.2 matched Turn-BM25 on MIT IND_03 (60.00% vs 61.90%, -50.23% tokens).</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.24988970" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24988970) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.24988970" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/publications/GEN1-COMPETITIVE-2026" target="_blank" rel="noopener">GitHub Package ↗</a><a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-007-PCQ-COMPETITIVE" target="_blank" rel="noopener">Hugging Face Dataset ↗</a><a class="rc-btn" href="https://exergynet.org/research-edt-bench-007-competitive.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../research-edt-bench-007-competitive.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">100.0%</div>
+          <div class="rc-kpi-lbl">Competitive Verifiable Contracts <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">220/220 GEN1 (40/40 F4 dep mutation) vs 25/40 Exec Skill &amp; 20.91% Semantic Cache</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">80.0%</div>
+          <div class="rc-kpi-lbl">Blinded Unstructured Rescore <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">16/20 GEN1 Cold (15/20 Mature) vs 4/20 (20.0%) Semantic Cache under blinded rubric</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">60.00%</div>
+          <div class="rc-kpi-lbl">MIT IND_03 VMN@2.1.2 Parity <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">63/105 vs 61.90% (65/105) Turn-BM25 (p=0.8238 NS parity, -50.23% prompt tokens)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">32.00%</div>
+          <div class="rc-kpi-lbl">LoCoMo CC BY-NC 4.0 (Segregated) <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">32/100 VMN@2.1.2 vs 32/100 Turn-BM25 (p=1.0 exact parity; non-commercial only)</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;Competitive Verifiable Contract Accuracy (n = 220 verifiable items)&quot;,&quot;subtitle&quot;:&quot;Higher is better \u00b7 Includes parametric &amp; dependency-mutation shifts&quot;,&quot;envelope&quot;:&quot;PCQ Competitive 220 verifiable items on matched vanguard-pro (unstructured 20 items scored separately)&quot;,&quot;units&quot;:&quot;Accuracy (%)&quot;,&quot;sample_size&quot;:&quot;n = 220 verifiable items&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.24988970&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Semantic Cache (\u03c4*=0.6575)&quot;,&quot;value&quot;:20.91,&quot;display_value&quot;:&quot;20.91%&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;Conventional Baseline&quot;,&quot;value&quot;:90.91,&quot;display_value&quot;:&quot;90.91%&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;GEN1 Cold / Mature&quot;,&quot;value&quot;:100.0,&quot;display_value&quot;:&quot;100.00% (220/220)&quot;,&quot;highlight&quot;:true}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Establish why semantic caching fails under parametric and dependency shift, and compare Canonical VMN@2.1.2 against matched turn-level BM25 on commercial-eligible and non-commercial industry QA.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Executed 8 cognitive/caching architectures + deterministic control across Competitive (240 items incl. F4 dependency mutation and blinded unstructured rubric) and matched turn-level IND_03 (MIT, N=105) and segregated IND_04 LoCoMo (CC BY-NC 4.0, N=100) on vanguard-pro.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> 240 Competitive items + commercial-eligible MIT IND_03 (N=105) + segregated LoCoMo CC BY-NC 4.0 (N=100) on vanguard-pro.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Portal Cloud API</code> · <strong>Version:</strong> <code>2.0.0-canonical</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>2.0.0-canonical</code></td>
+          <td>2026-12-08</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24988970" target="_blank" rel="noopener">10.5281/zenodo.24988970 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>Blinded unstructured rubric rescoring + matched turn-level VMN@2.1.2 IND_03 (N=105) &amp; segregated IND_04 LoCoMo CC BY-NC 4.0.</td>
+        </tr><tr>
+          <td><code>1.1.0</code></td>
+          <td>2026-12-06</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24901528" target="_blank" rel="noopener">10.5281/zenodo.24901528 ↗</a></td>
+          <td><span class="rc-badge">SUPERSEDED_PRESERVED</span></td>
+          <td>Initial v1 competitive evaluation; unstructured auto-pass and 900-char BM25 substitutions superseded by R2.</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>Stateless Conventional</li><li>vLLM Prefix Caching</li><li>Semantic Cache</li><li>Procedural &amp; Exec Skills</li><li>Canonical VMN@2.1.2 (GEN0)</li><li>ExergyNet GEN1</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>LoCoMo (CC BY-NC 4.0) is strictly non-commercial and excluded from commercial claims.</li><li>SkillCraft remains permanently excluded due to licensing.</li><li>IND_05_UNSTRUCTURED returned 15/15 UNVERIFIED_INFERENCE_OUTPUT (0 false elisions).</li><li>ENERGY_NOT_OBSERVABLE.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/publications/GEN1-COMPETITIVE-2026/requalification_004/EDT_BENCH_007_CANONICAL_REQUALIFICATION_REPORT.md" target="_blank" rel="noopener">R2 Requalification Report ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-007-PCQ-COMPETITIVE" target="_blank" rel="noopener">Hugging Face Dataset ↗</a> <span class="rc-card-meta">(dataset)</span></li><li><a class="rc-link" href="https://exergynet.org/research-edt-bench-007-competitive.html" target="_blank" rel="noopener">Legacy Full HTML Report ↗</a> <span class="rc-card-meta">(html)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 133,
+  "total_html_routes": 134,
   "routes": [
     {
       "path": "api-integration.html",
@@ -187,6 +187,13 @@
     },
     {
       "path": "benchmarks/epies-001/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/exdf-v1-0-rc1/index.html",
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",

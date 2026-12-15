@@ -36,7 +36,6 @@ from disclosure_gate_check import FORBIDDEN_PATTERNS as DISCLOSURE_FORBIDDEN
 
 FORBIDDEN_PATTERNS = list(DISCLOSURE_FORBIDDEN) + [
     ("unpublished_internal_bench_id", re.compile(r"\bEDT-BENCH-0(16|17|18|19|20|21)\b")),
-    ("unpublished_internal_exdf", re.compile(r"\bEXDF-v1\.0-RC1\b")),
 ]
 
 THEME_SCRIPT = """<script>
@@ -103,6 +102,21 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
     doi = z_pub["doi"] if z_pub else None
     doi_url = z_pub["url"] if z_pub else None
 
+    raw_creators = rec.get("creators") or [{"name": "EDT INC", "name_type": "Organizational", "affiliation": "ExergyNet Research, Indianapolis, IN, USA"}]
+    ld_creators = []
+    highwire_authors = []
+    for c in raw_creators:
+        if c.get("name_type") == "Personal":
+            p_ld: dict[str, object] = {"@type": "Person", "name": c["name"]}
+            if c.get("orcid"):
+                p_ld["sameAs"] = f"https://orcid.org/{c['orcid']}"
+            if c.get("affiliation"):
+                p_ld["affiliation"] = {"@type": "Organization", "name": c["affiliation"]}
+            ld_creators.append(p_ld)
+        else:
+            ld_creators.append({"@type": "Organization", "name": c["name"], "url": "https://exergynet.org"})
+        highwire_authors.append(f'<meta name="citation_author" content="{esc(c["name"])}">')
+
     ld = {
         "@context": "https://schema.org",
         "@type": rec.get("schema_org_type", "Dataset"),
@@ -114,7 +128,7 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
         "version": rec["version"],
         "url": canon,
         "publisher": {"@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org"},
-        "creator": {"@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org"},
+        "creator": ld_creators[0] if len(ld_creators) == 1 else ld_creators,
     }
     if doi_url:
         ld["identifier"] = doi_url
@@ -122,7 +136,7 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
 
     highwire = [
         f'<meta name="citation_title" content="{esc(title)}">',
-        '<meta name="citation_author" content="EDT INC">',
+        *highwire_authors,
         f'<meta name="citation_publication_date" content="{esc(pub_date)}">',
     ]
     if doi:
@@ -384,6 +398,15 @@ def render_standards_hub(manifest: dict, prefix: str = "../../") -> str:
         </article>"""
         for s in standards
     )
+    pub_std_card = f"""<article class="rc-card">
+          <div class="rc-card-top"><span class="rc-id">EDT-PUB-STD-001 v1.2</span><span class="rc-badge">RATIFIED STANDARD</span></div>
+          <h3 class="rc-card-title">Canonical Scientific Publication Standard &amp; Design System (EDT-DESIGN-SYS-001)</h3>
+          <p class="rc-card-summary">Normative Draft 2020-12 metadata schema, scientific authorship preservation policy, Order M disclosure controls, and authenticated Ed25519 + LNES-22 publication quality gate.</p>
+          <div class="rc-card-foot">
+            <a class="rc-link" href="https://github.com/ezumba/exergynet-research/tree/main/standards/EDT-PUB-STD-001" target="_blank" rel="noopener">View specification on GitHub ↗</a>
+          </div>
+        </article>"""
+    cards = pub_std_card + cards
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>

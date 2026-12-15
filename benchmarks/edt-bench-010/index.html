@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-010: Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Independent qualification of open-source Rust NVIDIA driver nvdriver@900e2cf1 on cloud Hyper-V DDA Tesla T4 alongside a sealed stock NVIDIA 595.84-open / CUDA 13.2 baseline: Stage 1a/1b kernel module builds (6.17 &amp; 7.0) and 1,942 Rust tests passed; Stage 2 insertion stopped at Tr">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-010">
+<meta property="og:title" content="EDT-BENCH-010 — Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline">
+<meta property="og:description" content="Independent qualification of open-source Rust NVIDIA driver nvdriver@900e2cf1 on cloud Hyper-V DDA Tesla T4 alongside a sealed stock NVIDIA 595.84-open / CUDA 13.2 baseline: Stage 1a/1b kernel module builds (6.17 &amp; 7.0) and 1,942 Rust tests">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-010">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-010 — Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline">
+<meta name="twitter:description" content="Independent qualification of open-source Rust NVIDIA driver nvdriver@900e2cf1 on cloud Hyper-V DDA Tesla T4 alongside a sealed stock NVIDIA 595.84-open / CUDA 13.2 baseline: Stage 1a/1b kernel module ">
+<meta name="citation_title" content="Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_publication_date" content="2026-12-07">
+<meta name="citation_doi" content="10.5281/zenodo.24957002">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-010: Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline",
+  "headline": "Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline",
+  "description": "Independent qualification of open-source Rust NVIDIA driver nvdriver@900e2cf1 on cloud Hyper-V DDA Tesla T4 alongside a sealed stock NVIDIA 595.84-open / CUDA 13.2 baseline: Stage 1a/1b kernel module builds (6.17 & 7.0) and 1,942 Rust tests passed; Stage 2 insertion stopped at TrustedLaunch Secure Boot (-EKEYREJECTED, not bypassed).",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "version": "1.1.0",
+  "url": "https://exergynet.org/benchmarks/edt-bench-010",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Ezumba, Seven",
+    "sameAs": "https://orcid.org/0009-0008-4212-1739",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+    }
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.24957002",
+  "sameAs": "https://doi.org/10.5281/zenodo.24957002"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../exergycode.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Infrastructure</span>
+      <span>/</span>
+      <span>EDT-BENCH-010</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-010 · Infrastructure · Partial Qual · T4 · 2026-12-07</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">Independent Qualification of nvdriver: GPU Driver Build Validation and Tesla T4 Performance Baseline</h1>
+    <p class="rc-lead">Independent qualification of open-source Rust NVIDIA driver nvdriver@900e2cf1 on cloud Hyper-V DDA Tesla T4 alongside a sealed stock NVIDIA 595.84-open / CUDA 13.2 baseline: Stage 1a/1b kernel module builds (6.17 &amp; 7.0) and 1,942 Rust tests passed; Stage 2 insertion stopped at TrustedLaunch Secure Boot (-EKEYREJECTED, not bypassed).</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.24957002" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24957002) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.24957002" target="_blank" rel="noopener">DataCite DOI Metadata ↗</a><a class="rc-btn" href="https://datasetcatalog.nlm.nih.gov/dataset?q=0003541307" target="_blank" rel="noopener">NIH/NLM Dataset Catalog (0003541307) ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/publications/NVDRIVER-T4-QUALIFICATION-010-2026" target="_blank" rel="noopener">GitHub Package ↗</a><a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-010-NVDRIVER-T4" target="_blank" rel="noopener">Hugging Face Dataset ↗</a><a class="rc-btn" href="https://exergynet.org/research-edt-bench-010-nvdriver-t4.html" target="_blank" rel="noopener">Detailed Archive Page ↗</a><a class="rc-btn" href="../../research-edt-bench-010-nvdriver-t4.html">Full Legacy Report →</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">44.72 TF</div>
+          <div class="rc-kpi-lbl">Native FP16 Tensor Core <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">Stock 595.84-open T4 (0.3842 ms 2048x2048; max_abs_err=0; 26.45-&gt;70.50 W NVML)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">146.10 GB/s</div>
+          <div class="rc-kpi-lbl">Native Memory Bandwidth <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">D2D 146.10 GB/s; pinned H2D 13.03 GB/s, D2H 13.11 GB/s</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">6/6 · 1,942</div>
+          <div class="rc-kpi-lbl">Kernel Build &amp; Rust Tests <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">6 .ko modules built cleanly on 6.17 &amp; 7.0 kernels; 1,942/1,942 Rust lib tests PASS</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-EKEYREJECTED</div>
+          <div class="rc-kpi-lbl">Stage 2 Module Insertion <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">Reproducible TrustedLaunch EFI Secure Boot rejection (platform controls preserved)</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;Sealed Tesla T4 Stock 595.84-Open Memory Bandwidth Baseline&quot;,&quot;subtitle&quot;:&quot;Higher is better \u00b7 Cloud Hyper-V DDA Tesla T4 (CUDA 13.2)&quot;,&quot;envelope&quot;:&quot;Azure Standard_NC4as_T4_v3, Ubuntu 24.04.4 LTS, Linux 6.17.0-1022-azure, stock nvidia-driver-595-open&quot;,&quot;units&quot;:&quot;GB/s&quot;,&quot;sample_size&quot;:&quot;t4_native_bench_v2.cu&quot;,&quot;source_doi&quot;:&quot;10.5281/zenodo.24957002&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Pinned H2D&quot;,&quot;value&quot;:13.03,&quot;display_value&quot;:&quot;13.03 GB/s&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;Pinned D2H&quot;,&quot;value&quot;:13.11,&quot;display_value&quot;:&quot;13.11 GB/s&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;Device-to-Device (D2D)&quot;,&quot;value&quot;:146.1,&quot;display_value&quot;:&quot;146.10 GB/s&quot;,&quot;highlight&quot;:true}]}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Qualify nvdriver v0.2.0 build, test suite, and live module load readiness on cloud Tesla T4 against a sealed stock NVIDIA baseline without weakening platform security controls.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Created pre-test snapshot on Azure Standard_NC4as_T4_v3, captured stock 595.84-open CUDA 13.2 baseline (GEMM, H2D/D2H/D2D, NVML power), built 6 .ko modules on 6.17.0-1022-azure and 7.0.0-1020-azure, ran 1,942 Rust unit tests, and attempted Stage 2 module insertion under TrustedLaunch Secure Boot.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> Azure Standard_NC4as_T4_v3 (Hyper-V DDA Tesla T4), Linux 6.17.0-1022-azure &amp; 7.0.0-1020-azure headers; TrustedLaunch Secure Boot enabled.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Azure Tesla T4 (Cloud DDA)</code> · <strong>Version:</strong> <code>1.1.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.1.0</code></td>
+          <td>2026-12-07</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24957002" target="_blank" rel="noopener">10.5281/zenodo.24957002 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>v1.1 audit reclassifying 17.7127 TF FP32 cublasSgemm under CUBLAS_TENSOR_OP_MATH; NLM 0003541307; Stage 2 Secure Boot -EKEYREJECTED preserved.</td>
+        </tr><tr>
+          <td><code>1.0.0</code></td>
+          <td>2026-12-07</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.24954708" target="_blank" rel="noopener">10.5281/zenodo.24954708 ↗</a></td>
+          <td><span class="rc-badge">SUPERSEDED_PRESERVED</span></td>
+          <td>Initial v1 release prior to Item 8 cublasSgemm tensor-op math classification audit.</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>Stock NVIDIA 595.84-open / CUDA 13.2 (Tesla T4)</li><li>nvdriver/nvdriver@900e2cf1 (Rust 1.100.0)</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>Stage 2 module insertion stopped at TrustedLaunch Secure Boot (-EKEYREJECTED); not bypassed.</li><li>Live CUDA parity under nvidia_rs.ko and matched ExergyNet execution remain blocked on a MOK-enrolled or non-Secure-Boot T4 host (BLK-043).</li><li>17.7127 TF FP32 cublasSgemm reflects CUBLAS_TENSOR_OP_MATH mode (reclassified in v1.1 audit).</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://datasetcatalog.nlm.nih.gov/dataset?q=0003541307" target="_blank" rel="noopener">NIH/NLM Catalog 0003541307 ↗</a> <span class="rc-card-meta">(catalog)</span></li><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/tree/main/publications/NVDRIVER-T4-QUALIFICATION-010-2026" target="_blank" rel="noopener">GitHub Report &amp; CUDA Code ↗</a> <span class="rc-card-meta">(code)</span></li><li><a class="rc-link" href="https://exergynet.org/research-edt-bench-010-nvdriver-t4.html" target="_blank" rel="noopener">Legacy Full HTML Report ↗</a> <span class="rc-card-meta">(html)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>
