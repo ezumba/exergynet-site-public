@@ -196,12 +196,14 @@ body.rc-page {
 }
 
 .rc-kpi-num {
-  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-size: clamp(1.35rem, 2.15vw, 2.25rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   color: var(--rc-accent);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .rc-kpi-lbl {
