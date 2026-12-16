@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ExergyDocs — Create Documents With Intelligence | ExergyNet</title>
+  <meta name="description" content="ExergyDocs delivers structured document authoring, portable cryptographic EXDF packages, native signature fields, and universal PDF/DOCX interoperability.">
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
+  <link rel="icon" href="assets/nav-logo-green.png" type="image/png">
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <link rel="stylesheet" href="products-ui.css">
+  <link rel="canonical" href="https://exergynet.org/exergydocs.html">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="xp-page">
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="synthetic-gpu/">Synthetic GPU</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main-content">
+  <section class="xp-wrap xp-hero">
+    <div>
+      <div class="xp-eyebrow">Structured documents &amp; EXDF · Preview</div>
+      <h1>ExergyDocs.<br><span>Create documents</span><br>with intelligence.</h1>
+      <p>Structured document authoring with portable cryptographic EXDF packaging, universal PDF/DOCX exports, and native ExergySign signature workflows.</p>
+      <div class="xp-buttons">
+        <a class="xp-btn primary" href="https://exergymail.com" target="_blank" rel="noopener">Open in ExergyMail ↗</a>
+        <a class="xp-btn secondary" href="standards-exdf.html">EXDF v1.0-RC1 Standard →</a>
+      </div>
+    </div>
+    <svg class="xp-orbit" viewBox="0 0 500 390" role="img" aria-label="ExergyDocs structured authoring and EXDF packaging">
+      <circle cx="250" cy="195" r="142" fill="none" stroke="#80ddc5" stroke-opacity=".22"/>
+      <rect x="160" y="64" width="166" height="226" rx="14" fill="#0c2935" stroke="#80ddc5" stroke-width="2.5"/>
+      <path d="M192 108h102M192 134h102M192 160h74M192 186h102M192 212h82" fill="none" stroke="#92ebd0" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="m286 244 74-86 19 16-74 86-26 7z" fill="#8ae8ce" stroke="#8ae8ce" stroke-width="2" stroke-linejoin="round"/>
+      <text x="250" y="330" text-anchor="middle" fill="#c9f4e8" font-size="12" font-weight="700">AUTHOR · PACKAGE .EXDF · SIGN</text>
+    </svg>
+  </section>
+
+  <section class="xp-wrap xp-section">
+    <div class="xp-grid">
+      <article class="xp-product xp-blue">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="57" y="13" width="112" height="140" rx="7"/><path d="M76 41h73M76 58h73M76 75h50"/></svg>
+          <span class="xp-art-label">EXDF native</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>Document Format</span><span class="xp-status">v1.0-RC1</span></div>
+          <h3>Cryptographic .exdf Packaging</h3>
+          <h4>Verifiable structure &amp; optional encryption.</h4>
+          <p>Package headings, tables, and signature fields with deterministic SHA-256 roots and optional X25519+AES-GCM encryption.</p>
+          <a class="xp-more" href="standards-exdf.html">Read EXDF Spec <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="xp-product xp-teal">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="24" y="42" width="56" height="80" rx="10"/><rect x="160" y="42" width="56" height="80" rx="10"/><path d="M80 82h80l-12-11m12 11-12 11"/></svg>
+          <span class="xp-art-label">Universal export</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>Interoperability</span><span class="xp-status">Available</span></div>
+          <h3>Universal PDF, DOCX &amp; Markdown</h3>
+          <h4>Compatible with external tools &amp; AI viewers.</h4>
+          <p>Export standard or provenance-embedded PDFs, Word DOCX files, and AI-compatible Markdown with client-side digest checks.</p>
+          <a class="xp-more" href="exergysign.html">Explore ExergySign <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="xp-product xp-violet">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="65" y="12" width="110" height="140" rx="8"/><circle cx="175" cy="117" r="25" class="solid"/><path d="m163 117 9 9 15-18" class="white"/></svg>
+          <span class="xp-art-label">ExergySign bridge</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>Signatures</span><span class="xp-status">Integrated</span></div>
+          <h3>Direct Signature Workflows</h3>
+          <h4>Author and send for signature in one shell.</h4>
+          <p>Insert native signature, initials, and date fields directly while drafting and dispatch straight to ExergySign.</p>
+          <a class="xp-more" href="https://exergymail.com" target="_blank" rel="noopener">Open Workspace <span>↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="products.html">All Products (Portfolio)</a>
+        <a href="synthetic-gpu/">Synthetic GPU</a>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="exergydesk.html">ExergyDesk</a>
+        <a href="exergysign.html">ExergySign</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -8,16 +8,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="description" content="The ExergyNet Trust Foundation: cryptographic integrity, execution authority (LNES-22 Consequence Boundary), digital provenance, and programmable settlement across the ExergyNet product portfolio.">
-<meta property="og:title" content="Security &amp; Trust — Intelligence You Can Use. Evidence You Can Verify. | ExergyNet">
-<meta property="og:description" content="Cryptographic trust connecting ExergyNet products: document integrity, governed agent authority, digital provenance, and verifiable execution.">
+<meta name="description" content="The ExergyNet Trust Foundation: cryptographic integrity, execution authority, digital provenance, and programmable settlement across the ExergyNet product portfolio.">
+<meta property="og:title" content="Security &amp; Trust | ExergyNet">
+<meta property="og:description" content="Intelligence you can use. Evidence you can verify.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exergynet.org/security.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Security &amp; Trust | ExergyNet">
-<meta name="twitter:description" content="Intelligence you can use. Evidence you can verify. Cryptographic integrity, governed authority, digital provenance, and programmable settlement.">
 <meta name="theme-color" content="#080b12" id="meta-theme-color">
 <link rel="stylesheet" href="exergynet-ui.css">
+<link rel="stylesheet" href="products-ui.css">
+<link rel="canonical" href="https://exergynet.org/security.html">
 <script>
 (function(){
   try {
@@ -29,49 +28,8 @@
   } catch (e) {}
 })();
 </script>
-<style>
-  .sec-pillars { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:1.75rem 0 0; }
-  .sec-pillar { padding:1.25rem; border:1px solid var(--border); border-radius:14px; background:var(--panel); cursor:pointer; text-align:left; color:var(--ink); transition:border-color .15s, background .15s; }
-  .sec-pillar.active { border-color:var(--cyan); background:var(--pill-bg); }
-  .sec-pillar-k { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--cyan); margin-bottom:6px; }
-  .sec-pillar h3 { font-size:15.5px; margin:0 0 6px; }
-  .sec-pillar p { font-size:12.5px; color:var(--muted); margin:0; line-height:1.5; }
-  .sec-detail-box { margin-top:14px; padding:1.25rem 1.4rem; border:1px solid var(--border); border-radius:14px; background:var(--bg-alt); font-size:13.5px; line-height:1.65; }
-  .plane-row { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:1rem; align-items:center; margin:2rem 0; }
-  .plane-card { padding:1.4rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); text-align:center; }
-  .plane-card h3 { margin-bottom:0.5rem; font-size:17px; }
-  .plane-arrow { font-family:var(--mono); font-size:1.3rem; color:var(--sub); text-align:center; }
-  .boundary-card { border:1px dashed var(--cyan); background:var(--pill-bg); }
-  .gate-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.9rem; margin-top:1.75rem; }
-  .gate-card { padding:1.25rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); }
-  .gate-num { font-family:var(--mono); font-size:10px; color:var(--cyan); letter-spacing:0.08em; margin-bottom:0.75rem; }
-  .gate-card h3 { font-size:1rem; margin-bottom:0.5rem; }
-  .cap-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-top:1.75rem; }
-  .cap-card { padding:1.5rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); }
-  .cap-card h3 { margin-bottom:0.75rem; }
-  .quiet-callout { border-left:3px solid var(--cyan); background:var(--pill-bg); padding:1.15rem 1.35rem; border-radius:0 var(--radius) var(--radius) 0; color:var(--muted); line-height:1.7; font-size:13.5px; }
-  .evidence-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-top:1.75rem; }
-  .evidence-card { border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; background:var(--panel); }
-  .evidence-num { font-size:1.9rem; font-weight:800; color:var(--green); line-height:1; margin-bottom:0.45rem; }
-  .evidence-label { font-size:12.5px; color:var(--muted); line-height:1.55; }
-  .sec-table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:14px; background:var(--panel); margin-top:1.5rem; }
-  .sec-table { width:100%; border-collapse:collapse; font-size:13.5px; }
-  .sec-table th, .sec-table td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
-  .sec-table th { font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--sub); background:var(--bg-alt); }
-  .sec-table tr:last-child td { border-bottom:none; }
-  @media (max-width: 1023px) {
-    .sec-pillars, .gate-grid, .evidence-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .plane-row { grid-template-columns:1fr; }
-    .plane-arrow { transform:rotate(90deg); }
-    .cap-grid { grid-template-columns:1fr; }
-  }
-  @media (max-width: 640px) {
-    .sec-pillars, .gate-grid, .evidence-grid { grid-template-columns:1fr; }
-  }
-</style>
-<link rel="canonical" href="https://exergynet.org/security.html">
 </head>
-<body class="sec-page">
+<body class="xp-page">
 
 <div class="ambient" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,202 +66,131 @@
 </header>
 <!-- CANONICAL:HEADER:END -->
 
-<main id="main" class="page">
-
-  <!-- HERO: THE EXERGYNET TRUST FOUNDATION -->
-  <div class="page-header">
-    <div class="wrap">
-      <div class="hero-pill"><span class="pulse" aria-hidden="true"></span>THE EXERGYNET TRUST FOUNDATION</div>
-      <h1>Intelligence you can use.<br><span class="gradient">Evidence you can verify.</span></h1>
-      <p class="hero-lead" style="max-width:740px;">Cryptographic trust is a core pillar connecting the ExergyNet ecosystem — binding document integrity, verifiable computation, digital provenance, and human-controlled execution authority without exposing proprietary mechanics.</p>
-      <div class="cta-row">
-        <a href="#authority" class="button">The Consequence Boundary <span class="arrow" aria-hidden="true">↓</span></a>
-        <a href="#portfolio-security" class="button secondary">Security Across Products <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="assurance.html" class="button secondary">CICA Assurance <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="sec-pillars" role="tablist" aria-label="Four pillars of the ExergyNet Trust Foundation">
-        <button type="button" class="sec-pillar active" data-sec="integrity">
-          <div class="sec-pillar-k">01 · Integrity</div>
-          <h3>Cryptographic Integrity</h3>
-          <p>Verifiable evidence of data, document, and proof integrity.</p>
-        </button>
-        <button type="button" class="sec-pillar" data-sec="authority">
-          <div class="sec-pillar-k">02 · Authority</div>
-          <h3>Execution Authority</h3>
-          <p>Governed authorization boundaries separating reasoning from execution.</p>
-        </button>
-        <button type="button" class="sec-pillar" data-sec="provenance">
-          <div class="sec-pillar-k">03 · Provenance</div>
-          <h3>Digital Provenance</h3>
-          <p>Traceable signed records linking artifacts, witnesses, and actions.</p>
-        </button>
-        <button type="button" class="sec-pillar" data-sec="settlement">
-          <div class="sec-pillar-k">04 · Settlement</div>
-          <h3>Programmable Settlement</h3>
-          <p>Authorized economic clearing with Merkle receipts and ledger parity.</p>
-        </button>
-      </div>
-      <div class="sec-detail-box" id="sec-detail">
-        <strong>Cryptographic Integrity:</strong> ExergyNet binds documents, memory roots, and computational outputs to SHA-256 commitments and Ed25519 seals so modification is immediately detectable by any holder of the verification receipt.
+<main id="main">
+  <!-- HERO -->
+  <section class="xp-wrap xp-hero">
+    <div>
+      <div class="xp-eyebrow">The ExergyNet trust foundation</div>
+      <h1>Intelligence you can use.<br><span>Evidence you can verify.</span></h1>
+      <p>Cryptographic integrity, governed authorization, digital provenance, and programmable settlement — separating what models propose from what systems execute.</p>
+      <div class="xp-buttons">
+        <a class="xp-btn primary" href="#authority">Explore Execution Authority ↓</a>
+        <a class="xp-btn secondary" href="assurance.html">CICA Assurance →</a>
       </div>
     </div>
-  </div>
+    <svg class="xp-orbit" viewBox="0 0 500 390" role="img" aria-label="ExergyNet Trust Foundation: Integrity, Authority, Provenance, Settlement">
+      <circle cx="250" cy="195" r="140" fill="none" stroke="#80ddc5" stroke-opacity=".22"/>
+      <path d="M250 74 342 114v64q0 72-92 110-92-38-92-110v-64z" fill="#0c2935" stroke="#80ddc5" stroke-width="2.5"/>
+      <path d="m208 184 29 29 58-68" fill="none" stroke="#8ae8ce" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="250" y="330" text-anchor="middle" fill="#c9f4e8" font-size="12" font-weight="700">PROPOSAL ≠ EXECUTION AUTHORITY</text>
+    </svg>
+  </section>
 
-  <div class="wrap">
-
-    <!-- CONSEQUENCE BOUNDARY & EXERGYNET AUTHORITY -->
-    <section id="authority" class="section-tight-top">
-      <div class="section-label">ExergyNet Authority &amp; LNES-22 · The Consequence Boundary</div>
-      <h2>AI can propose consequences. AI cannot authorize its own consequences.</h2>
-      <p style="max-width:820px;color:var(--muted);line-height:1.7;">ExergyNet places an independently enforced authorization layer between machine reasoning and consequential systems. Identity, capability, freshness, and parameter integrity are evaluated outside the model — so even if a model is misled by prompt injection, it cannot self-approve restricted actions.</p>
-
-      <div class="plane-row">
-        <div class="plane-card">
-          <h3>Inference Layer</h3>
-          <p style="color:var(--muted);font-size:13px;">Models reason, plan, and propose actions. Nothing in this plane is trusted to self-authorize.</p>
-        </div>
-        <div class="plane-arrow">→</div>
-        <div class="plane-card boundary-card">
-          <h3>Consequence Boundary (LNES-22)</h3>
-          <p style="color:var(--muted);font-size:13px;">Independently evaluates four cryptographic and policy gates before any protected transition is permitted.</p>
-        </div>
-        <div class="plane-arrow">→</div>
-        <div class="plane-card">
-          <h3>Consequence Layer</h3>
-          <p style="color:var(--muted);font-size:13px;">APIs, repositories, mailboxes, documents, and economic rails — systems a consequence actually touches.</p>
-        </div>
+  <!-- 4 ILLUSTRATED TRUST PILLARS -->
+  <section class="xp-wrap xp-section">
+    <div class="xp-section-head">
+      <div>
+        <div class="xp-eyebrow">Core security pillars</div>
+        <h2>Cryptographic trust across the portfolio.</h2>
       </div>
+      <p>Verified capabilities presented with clear boundaries — protecting proprietary mechanics while making evidence inspectable.</p>
+    </div>
 
-      <div class="gate-grid">
-        <div class="gate-card">
-          <div class="gate-num">01 / IDENTITY</div>
-          <h3>Who is asking</h3>
-          <p style="font-size:13px;color:var(--muted);">Cryptographically verifiable credentials establish which operator, agent, or device submitted the request.</p>
+    <div class="xp-grid-2">
+      <article class="xp-product xp-violet">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="65" y="12" width="110" height="140" rx="8"/><path d="M83 36h74M83 52h57M83 68h74M83 119q20-35 26-9t26-5l19 5"/><circle cx="175" cy="117" r="25" class="solid"/><path d="m163 117 9 9 15-18" class="white"/></svg>
+          <span class="xp-art-label">Cryptographic integrity</span>
         </div>
-        <div class="gate-card">
-          <div class="gate-num">02 / CAPABILITY</div>
-          <h3>What is permitted</h3>
-          <p style="font-size:13px;color:var(--muted);">Scoped policy determines whether the identity may act on a specific consequence class and target.</p>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>01 · Integrity</span><span class="xp-status">Available</span></div>
+          <h3>Cryptographic Integrity</h3>
+          <h4>Detect unauthorized modification immediately.</h4>
+          <p>SHA-256 commitments and Ed25519 seals verify documents, memory roots, and execution artifacts.</p>
+          <a class="xp-more" href="exergysign.html">Explore ExergySign <span>→</span></a>
         </div>
-        <div class="gate-card">
-          <div class="gate-num">03 / FRESHNESS</div>
-          <h3>Whether it is valid</h3>
-          <p style="font-size:13px;color:var(--muted);">Time-bounded grants and consumed nonces block replay after an authorization window closes or is revoked.</p>
+      </article>
+
+      <article class="xp-product xp-teal" id="authority">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M120 13l61 26v42q0 47-61 72-61-25-61-72V39z"/><path d="m91 81 20 21 40-47" stroke-width="5"/></svg>
+          <span class="xp-art-label">Execution authority</span>
         </div>
-        <div class="gate-card">
-          <div class="gate-num">04 / INTEGRITY</div>
-          <h3>Same committed request</h3>
-          <p style="font-size:13px;color:var(--muted);">Proposed parameters are checked against the exact signed digest so payloads cannot be swapped post-approval.</p>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>02 · Authority</span><span class="xp-status">Preview / Scoped</span></div>
+          <h3>ExergyNet Authority</h3>
+          <h4>AI can propose. AI cannot self-authorize.</h4>
+          <p>Independent LNES-22 consequence gates check identity, capability, freshness, and integrity outside the model. Detached mobile approvals remain under qualification.</p>
+          <a class="xp-more" href="#consequence-boundary">Inspect 4-gate model <span>→</span></a>
         </div>
+      </article>
+
+      <article class="xp-product xp-blue">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="24" y="17" width="192" height="112" rx="9"/><path d="M120 129v19m-46 0h92"/><path d="M120 39l30 13v25q0 24-30 38-30-14-30-38V52z"/><path d="m107 77 9 9 18-21"/></svg>
+          <span class="xp-art-label">Digital provenance</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>03 · Provenance</span><span class="xp-status">Available · scoped</span></div>
+          <h3>Digital Provenance</h3>
+          <h4>Trace records back to authorized actors.</h4>
+          <p>Connects ExergyDesk proving nodes, Edge Witness telemetry, and ExergySign receipts into verifiable audit chains.</p>
+          <a class="xp-more" href="exergydesk.html">Explore ExergyDesk <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="xp-product xp-gold">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="38" width="70" height="90" rx="9"/><rect x="152" y="38" width="70" height="90" rx="9"/><path d="M86 66h68l-13-12m13 12-13 12M154 102H86l13-12m-13 12 13 12"/><circle cx="53" cy="83" r="17"/><circle cx="187" cy="83" r="17"/></svg>
+          <span class="xp-art-label">Programmable settlement</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>04 · Settlement</span><span class="xp-status">Available · scoped</span></div>
+          <h3>Programmable Settlement</h3>
+          <h4>Authorized economic transactions with ledger parity.</h4>
+          <p>Fee-only aggregation and Merkle settlement receipts with double-entry reconciliation.</p>
+          <a class="xp-more" href="settlement.html">Explore Settlement <span>→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONSEQUENCE BOUNDARY & VERIFIED SECURITY -->
+  <section class="xp-wrap xp-section" id="consequence-boundary" style="padding-top:0">
+    <div class="xp-panel">
+      <div class="xp-eyebrow">The Consequence Boundary (LNES-22)</div>
+      <h2 style="margin:8px 0 10px;">Four independent checks before action.</h2>
+      <p style="color:var(--xp-muted);font-size:14px;margin-bottom:18px;">Even when a reasoning model is misled by prompt injection, deterministic checks outside the model block unauthorized actions and record signed rejections.</p>
+      <div class="xp-table-wrap">
+        <table class="xp-table">
+          <thead><tr><th>Check / Product</th><th>What It Verifies</th><th>Current Qualified Boundary</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Identity &amp; Capability Gates</strong></td><td>Registered identity and scoped consequence class</td><td>Live for scoped commercial policy &amp; local governance; general policy gate shadow-mode</td></tr>
+            <tr><td><strong>Freshness &amp; Integrity Gates</strong></td><td>Expiry, consumed nonces, and parameter digest match</td><td>64 unit assertions, 38/39 API checks, 100/100 concurrency serialization, 2× live prompt-injection rejection</td></tr>
+            <tr><td><strong>ExergyDesk &amp; Edge Witness</strong></td><td>Desktop zkVM 3.1.0 proving &amp; mobile witness telemetry</td><td>Preview / Local QA; ExergyDesk Windows signing pending; Edge Witness payouts disabled</td></tr>
+            <tr><td><strong>CICA Assurance</strong></td><td>GPU workload integrity, memory safety &amp; EPIES-001 audits</td><td>Available for bounded Services 1, 3, 5, 7 via EDT INC</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="quiet-callout" style="margin-top:1.5rem;">
-        <strong>Current Authority Status:</strong> Deterministic LNES-22 validation runs live for scoped commercial policies and local ExergyCode governance, while general autonomous policy enforcement remains shadow-gated and detached mobile biometric approval (`ExergyNet Authority`) remains under physical-device qualification. ExergyNet makes no claim of absolute security or universal uncompromisable protection.
+      <div class="xp-callout" style="margin-top:18px;">
+        <strong>Honest Security Disclosure:</strong> ExergyNet isolates reasoning from execution authority through architectural separation and cryptographic verification. It does not claim absolute security, universal encryption across every external transport, or blanket legal enforceability from hashes alone.
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- LIVE RED TEAM & EVIDENCE SECURITY -->
-    <section class="section">
-      <div class="section-label">Zero Trust for Machine Intelligence</div>
-      <h2>Assume the model can fail. Keep the boundary independent.</h2>
-      <div class="cap-grid">
-        <div class="cap-card">
-          <h3>Live Prompt-Injection Defense Result</h3>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">In live adversarial testing, a reasoning model partially complied with an injected instruction attempting to approve an unauthorized action. The independent deterministic validation layer rejected the request outright before any signed grant was issued, producing a signed rejection record with zero credential exposure.</p>
-        </div>
-        <div class="cap-card">
-          <h3>xLMP Integrity ≠ Provenance ≠ Authority</h3>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">Content hashes establish data integrity; signed provenance establishes origin; policy gates establish execution authority. Separating these three guarantees prevents a model from treating retrieved text as execution permission.</p>
-        </div>
+  <section class="xp-wrap xp-section" style="padding-top:0">
+    <div class="xp-account">
+      <div>
+        <div class="xp-eyebrow">Verify for yourself</div>
+        <h2>Explore the complete ExergyNet portfolio.</h2>
+        <p>Review on-chain verification status, CICA assurance services, or the full product catalog.</p>
       </div>
-
-      <div class="evidence-grid">
-        <div class="evidence-card">
-          <div class="evidence-num">64</div>
-          <div class="evidence-label">Assertions across LNES-22 validation, delegation-receipt integrity, and rejection logging suites.</div>
-        </div>
-        <div class="evidence-card">
-          <div class="evidence-num">38/39</div>
-          <div class="evidence-label">Adversarial checks passed against agent-authorization APIs (cross-tenant isolation, budget &amp; replay bounds).</div>
-        </div>
-        <div class="evidence-card">
-          <div class="evidence-num">100/100</div>
-          <div class="evidence-label">Concurrent double-allocation probes serialized with zero invariant violations.</div>
-        </div>
-        <div class="evidence-card">
-          <div class="evidence-num">106/106</div>
-          <div class="evidence-label">Functional tests passed for xISA capability-binding research evaluation against LNES-22.</div>
-        </div>
+      <div class="xp-buttons" style="margin-top:0">
+        <a class="xp-btn primary" href="products.html">All Products →</a>
+        <a class="xp-btn" href="proof.html">On-Chain Proof</a>
       </div>
-    </section>
-
-    <!-- CRYPTOGRAPHIC SECURITY ACROSS PRODUCTS -->
-    <section class="section section-alt" id="portfolio-security">
-      <div class="wrap">
-        <div class="section-label">Portfolio Trust Mapping</div>
-        <h2>How cryptographic trust connects every ExergyNet product.</h2>
-        <div class="sec-table-wrap">
-          <table class="sec-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Cryptographic &amp; Trust Role</th>
-                <th>Current Qualified Availability</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a class="text-link" href="exergydesk.html"><strong>ExergyDesk</strong></a></td>
-                <td>Desktop node identity (ECDSA P-256), DPAPI local key sealing, RISC Zero zkVM 3.1.0 local proving, L0 participation.</td>
-                <td>Preview / Local QA (Windows EV signing pending; v1.2.0 archive preserved)</td>
-              </tr>
-              <tr>
-                <td><a class="text-link" href="exergysign.html"><strong>ExergySign</strong></a></td>
-                <td>Document SHA-256 commitments, Ed25519 seals, standard ExergyNet L0 anchoring, optional paid Base2 anchoring.</td>
-                <td>Preview (L0 standard active; paid Base2 pending signer &amp; tariff auth)</td>
-              </tr>
-              <tr>
-                <td><strong>ExergyNet Authority</strong></td>
-                <td>Human-controlled authorization, consequence gates, and mobile hardware-backed approval workflow.</td>
-                <td>Preview (Portal OAuth gateway live; physical phone biometric tap pending)</td>
-              </tr>
-              <tr>
-                <td><a class="text-link" href="exergycode.html"><strong>ExergyCode</strong></a></td>
-                <td>Governed delegation contracts, signed continuation records, local wallet protection, independent Sentinel separation.</td>
-                <td>Available (Public GA 009e.2-adopt.1; local RC4 self-healing &amp; 30-tool MCP)</td>
-              </tr>
-              <tr>
-                <td><a class="text-link" href="settlement.html"><strong>Payment Rails &amp; Settlement</strong></a></td>
-                <td>SHA-256 Merkle obligation roots, double-entry ledger parity, Base Mainnet bounded clearing.</td>
-                <td>Available (Fee-only aggregation live; 3rd-party principal custody gated)</td>
-              </tr>
-              <tr>
-                <td><a class="text-link" href="assurance.html"><strong>CICA Assurance</strong></a></td>
-                <td>Independent computational integrity audits, GPU workload assurance, and EPIES-001 verification.</td>
-                <td>Available (Bounded Services 1, 3, 5, 7 via EDT INC)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section id="engage" class="wrap" style="margin-top:3rem;">
-      <div class="final-cta">
-        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Independent Evaluation</div>
-        <h2>Test your agent or workflow against ExergyNet trust infrastructure.</h2>
-        <p>Evaluate bounded authority, verifiable document integrity, and computational assurance without exposing proprietary internals.</p>
-        <div class="cta-row">
-          <a href="https://portal.exergynet.org/?mode=register" class="button">Start on Portal <span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="products.html" class="button secondary">Explore All Products <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="proof.html" class="button secondary">On-Chain Proof Status <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <!-- CANONICAL:FOOTER:START -->
@@ -379,22 +266,5 @@
 <!-- CANONICAL:SEARCH:END -->
 
 <script src="app.js"></script>
-<script>
-(function() {
-  var INFO = {
-    integrity: '<strong>Cryptographic Integrity:</strong> ExergyNet binds documents, memory roots, and computational outputs to SHA-256 commitments and Ed25519 seals so modification is immediately detectable by any holder of the verification receipt.',
-    authority: '<strong>Execution Authority:</strong> Models propose actions inside the Inference Layer; the independent LNES-22 Consequence Boundary evaluates Identity, Capability, Freshness, and Parameter Integrity before any protected action executes.',
-    provenance: '<strong>Digital Provenance:</strong> Traceable signed records connect EXDF documents, ExergySign envelopes, ExergyDesk proving outputs, and witness acknowledgments without exposing sensitive payloads.',
-    settlement: '<strong>Programmable Settlement:</strong> Fee-only obligation aggregation compresses thousands of economic obligations into a single governed Base Mainnet settlement transaction with Merkle inclusion proofs and double-entry reconciliation.'
-  };
-  document.querySelectorAll('[data-sec]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('[data-sec]').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      document.getElementById('sec-detail').innerHTML = INFO[btn.getAttribute('data-sec')] || '';
-    });
-  });
-})();
-</script>
 </body>
 </html>

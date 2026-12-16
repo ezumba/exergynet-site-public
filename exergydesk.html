@@ -4,16 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ExergyDesk — Your Desktop. Your Cryptographic Presence. | ExergyNet</title>
-  <meta name="description" content="ExergyDesk is the commercial product identity of the LNES-03 Desktop Prover, connecting local desktop computational infrastructure to ExergyNet's cryptographic verification network.">
+  <meta name="description" content="ExergyDesk is the commercial identity of the LNES-03 Desktop Prover, connecting local desktop compute to ExergyNet's cryptographic verification network.">
   <meta name="theme-color" content="#080b12" id="meta-theme-color">
   <link rel="icon" href="assets/nav-logo-green.png" type="image/png">
   <link rel="stylesheet" href="exergynet-ui.css">
+  <link rel="stylesheet" href="products-ui.css">
   <link rel="canonical" href="https://exergynet.org/exergydesk.html">
-  <meta property="og:title" content="ExergyDesk — Your Desktop. Your Cryptographic Presence. | ExergyNet">
-  <meta property="og:description" content="Desktop infrastructure, local cryptographic verification, and L0 participation — unifying the LNES-03 Desktop Prover under the ExergyDesk identity.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://exergynet.org/exergydesk.html">
-  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
   <script>
     (function(){
       try {
@@ -25,41 +21,8 @@
       } catch (e) {}
     })();
   </script>
-  <style>
-    .desk-hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
-    .desk-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
-    .desk-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-    .desk-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-width: 0; }
-    .desk-card h3 { font-size: 18px; margin: 0 0 8px; }
-    .desk-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin: 0; }
-    .desk-badge {
-      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .desk-badge.prev { background: rgba(245, 158, 11, 0.14); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .desk-badge.arch { background: var(--tag-bg); color: var(--tag-ink); border: 1px solid var(--tag-border); }
-    .desk-badge.qual { background: rgba(103, 150, 255, 0.14); color: var(--blue); border: 1px solid rgba(103, 150, 255, 0.35); }
-    :root[data-theme="light"] .desk-badge.prev { color: #b45309; }
-    .desk-kv { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
-    .desk-kv li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
-    .desk-kv li:last-child { border-bottom: none; }
-    .desk-kv span:first-child { font-family: var(--mono); font-size: 11px; color: var(--sub); text-transform: uppercase; }
-    .desk-kv strong { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
-    .desk-callout {
-      border-left: 3px solid var(--amber, #f59e0b);
-      background: rgba(245, 158, 11, 0.08);
-      padding: 16px 18px;
-      border-radius: 0 12px 12px 0;
-      font-size: 13.5px;
-      line-height: 1.65;
-      margin-top: 20px;
-    }
-    @media (max-width: 900px) {
-      .desk-grid-2, .desk-grid-3 { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
-<body class="desk-page">
+<body class="xp-page">
 <div class="ambient" aria-hidden="true"></div>
 <a class="skip" href="#main-content">Skip to content</a>
 
@@ -96,92 +59,106 @@
 <!-- CANONICAL:HEADER:END -->
 
 <main id="main-content">
-  <section class="desk-hero wrap">
-    <div class="hero-pill"><span class="pulse" aria-hidden="true"></span>DESKTOP INFRASTRUCTURE · LNES-03 REBRAND</div>
-    <h1>ExergyDesk.<br><span class="gradient">Your desktop. Your cryptographic presence.</span></h1>
-    <p class="hero-lead" style="max-width:720px;">ExergyDesk is the commercial product identity of the ExergyNet Desktop Prover (<code>LNES-03</code>) — connecting local workstation compute, hardware-bound cryptographic identity, and verifiable zero-knowledge proving to ExergyNet's verification network.</p>
-    <div class="cta-row">
-      <a class="button" href="#status">Review Release &amp; Qualification Status <span class="arrow" aria-hidden="true">↓</span></a>
-      <a class="button secondary" href="lnes06.html#desktop-prover">Historical v1.2.0 Archive <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button secondary" href="security.html">Security &amp; Trust <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <p class="hero-tagline">DESKTOP INFRASTRUCTURE · CRYPTOGRAPHIC VERIFICATION · L0 PARTICIPATION</p>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-heading">
-        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / What ExergyDesk Does</div>
-        <h2>More than a chat client. A local cryptographic workstation.</h2>
-        <p>Unlike conventional desktop AI wrappers, ExergyDesk preserves existing LNES-03 Desktop Prover identities, cryptographic node registrations, and local proving workflows under one unified desktop surface.</p>
-      </div>
-
-      <div class="desk-grid-3">
-        <div class="desk-card">
-          <span class="desk-badge qual">Preserved Identity</span>
-          <h3 style="margin-top:12px;">Hardware-Sealed Node Identity</h3>
-          <p>Generates and preserves ECDSA P-256 device identities with Windows DPAPI sealing — migrating existing LNES-03 node registrations without duplicate enrollment.</p>
-        </div>
-        <div class="desk-card">
-          <span class="desk-badge qual">RISC Zero zkVM 3.1.0</span>
-          <h3 style="margin-top:12px;">Local Verifiable Proving</h3>
-          <p>Executes deterministic Groth16 proving workflows on local desktop hardware with bounded Win32 job-object process controls and proof receipt verification.</p>
-        </div>
-        <div class="desk-card">
-          <span class="desk-badge prev">Under Convergence</span>
-          <h3 style="margin-top:12px;">L0 &amp; ExergyCode Bridge</h3>
-          <p>Designed to unify local ExergyCode sessions, xLMP/VMN state, L0 participation, and Portal identity without creating a competing desktop product.</p>
-        </div>
+  <section class="xp-wrap xp-hero">
+    <div>
+      <div class="xp-eyebrow">Desktop infrastructure · LNES-03 Desktop Prover rebrand</div>
+      <h1>ExergyDesk.<br><span>Your desktop.</span><br>Your cryptographic presence.</h1>
+      <p>Connecting local computational infrastructure to ExergyNet's verification network while preserving existing Desktop Prover identities and L0 registrations.</p>
+      <div class="xp-buttons">
+        <a class="xp-btn primary" href="#status">Release &amp; Qualification Status ↓</a>
+        <a class="xp-btn secondary" href="lnes06.html#desktop-prover">Historical v1.2.0 Archive →</a>
       </div>
     </div>
+    <svg class="xp-orbit" viewBox="0 0 500 390" role="img" aria-label="ExergyDesk workstation connected to ExergyNet L0 verification">
+      <circle cx="250" cy="195" r="142" fill="none" stroke="#80ddc5" stroke-opacity=".22"/>
+      <rect x="115" y="78" width="270" height="175" rx="14" fill="#0c2935" stroke="#80ddc5" stroke-width="2.5"/>
+      <path d="M250 253v42m-68 0h136" stroke="#80ddc5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M250 112 296 132v38q0 36-46 56-46-20-46-56v-38z" fill="#103b3b" stroke="#8ae8ce" stroke-width="2.5"/>
+      <path d="m231 169 14 14 26-31" fill="none" stroke="#8ae8ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="250" y="330" text-anchor="middle" fill="#c9f4e8" font-size="12" font-weight="700">EXERGYDESK · LNES-03 PROVER</text>
+    </svg>
   </section>
 
-  <section class="section section-alt" id="status">
-    <div class="wrap">
-      <div class="section-heading">
-        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / Reconciled Release &amp; Qualification Status</div>
-        <h2>Branding reconciliation vs. commercial activation boundary.</h2>
-        <p>ExergyDesk represents a commercial product rebrand of the existing LNES-03 Desktop Prover architecture. Public commercial installers remain held until Windows signing and physical-host QA complete.</p>
+  <section class="xp-wrap xp-section">
+    <div class="xp-section-head">
+      <div>
+        <div class="xp-eyebrow">What ExergyDesk does</div>
+        <h2>A cryptographic workstation, not a generic chat wrapper.</h2>
       </div>
+      <p>Built on the LNES-03 Desktop Prover architecture with preserved device keys, local proving, and L0 participation.</p>
+    </div>
 
-      <div class="desk-grid-2">
-        <div class="desk-card">
-          <span class="desk-badge arch">Historical Public Archive</span>
-          <h3 style="margin-top:12px;">Desktop Prover v1.2.0 (2026-05-17)</h3>
-          <p>Preserved for archival verification only on the <a class="text-link" href="lnes06.html#desktop-prover">Release &amp; Archive Center</a>. Unsigned installers; payouts and live settlement are disabled.</p>
-          <ul class="desk-kv">
-            <li><span>Release Tag</span><strong>v1.2.0 (ezumba/exergynet-site)</strong></li>
-            <li><span>Signature Status</span><strong>Unsigned historical archive</strong></li>
-            <li><span>Settlement Status</span><strong>Disabled</strong></li>
-          </ul>
+    <div class="xp-grid">
+      <article class="xp-product xp-violet">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M120 15 180 41v41q0 46-60 70-60-24-60-70V41z"/><path d="m93 83 18 19 37-44" stroke-width="4.5"/></svg>
+          <span class="xp-art-label">Device identity</span>
         </div>
-        <div class="desk-card">
-          <span class="desk-badge prev">Internal Qualification &amp; Convergence</span>
-          <h3 style="margin-top:12px;">DT-036B (v1.3.5) → ExergyDesk</h3>
-          <p>Incorporates RISC Zero zkVM 3.1.0 proving, unified ECDSA P-256 identity, and local ExergyDesk convergence checks. Public distribution remains held pending Windows Authenticode EV/OV signing and independent verification.</p>
-          <ul class="desk-kv">
-            <li><span>Local Build Track</span><strong>DT-036B v1.3.5 / Convergence 001</strong></li>
-            <li><span>Prover Binary</span><strong>zkVM 3.1.0 (image 0x01568c10...)</strong></li>
-            <li><span>Public Release Gate</span><strong>Windows signing &amp; QA pending</strong></li>
-          </ul>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>Cryptographic Trust</span><span class="xp-status">Preserved</span></div>
+          <h3>Hardware-Sealed Identity</h3>
+          <h4>Preserve existing node keys.</h4>
+          <p>Maintains ECDSA P-256 device identities and Windows DPAPI sealing without duplicate node registration.</p>
+          <a class="xp-more" href="security.html">Security &amp; Trust <span>→</span></a>
         </div>
-      </div>
+      </article>
 
-      <div class="desk-callout">
-        <strong>Preservation Guarantee:</strong> Rebranding Desktop Prover to ExergyDesk preserves all existing cryptographic identities, local node registrations, DPAPI key envelopes, and historical L0/LNES-03 evidence without requiring duplicate registration.
-      </div>
+      <article class="xp-product xp-teal">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="24" y="17" width="192" height="112" rx="9"/><path d="M120 129v19m-46 0h92"/><path d="M120 39l30 13v25q0 24-30 38-30-14-30-38V52z"/><path d="m107 77 9 9 18-21"/></svg>
+          <span class="xp-art-label">Local proving</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>LNES-03 Prover</span><span class="xp-status">Local QA</span></div>
+          <h3>Zero-Knowledge Proving</h3>
+          <h4>Verifiable compute on local silicon.</h4>
+          <p>Drives local RISC Zero zkVM 3.1.0 proving workflows under bounded OS process controls.</p>
+          <a class="xp-more" href="#status">Check qualification status <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="xp-product xp-blue">
+        <div class="xp-art">
+          <svg viewBox="0 0 240 164" aria-hidden="true" class="xp-artsvg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="21" y="20" width="198" height="124" rx="10"/><path d="M21 46h198M43 63l17 14-17 14m30 1h41M43 112h74m11 0h44"/><circle cx="36" cy="33" r="3"/><circle cx="48" cy="33" r="3"/><circle cx="60" cy="33" r="3"/></svg>
+          <span class="xp-art-label">Unified workspace</span>
+        </div>
+        <div class="xp-copy">
+          <div class="xp-meta"><span>Convergence</span><span class="xp-status">Preview</span></div>
+          <h3>ExergyCode &amp; L0 Bridge</h3>
+          <h4>One desktop presence across ExergyNet.</h4>
+          <p>Converges local proving, ExergyCode runtime continuity, and Portal identity under a unified shell.</p>
+          <a class="xp-more" href="exergycode.html">Explore ExergyCode <span>→</span></a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="final-cta">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>ExergyNet Ecosystem</div>
-      <h2>Connect desktop verification with ExergyNet trust.</h2>
-      <p>Review the Security &amp; Trust foundation or explore ExergyCode and ExergySign across the complete ExergyNet portfolio.</p>
-      <div class="cta-row">
-        <a class="button" href="products.html">Back to All Products <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="button secondary" href="security.html">Security &amp; Trust <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="button secondary" href="exergycode.html">Explore ExergyCode <span class="arrow" aria-hidden="true">→</span></a>
+  <section class="xp-wrap xp-section" id="status" style="padding-top:0">
+    <div class="xp-panel">
+      <div class="xp-eyebrow">Release &amp; qualification reconciliation</div>
+      <h2 style="margin:8px 0 14px;">Desktop Prover (v1.2.0 Archive) vs. ExergyDesk (DT-036B)</h2>
+      <div class="xp-table-wrap">
+        <table class="xp-table">
+          <thead><tr><th>Release Track</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Desktop Prover v1.2.0</strong></td><td>Historical Archive</td><td>Unsigned archive preserved at <a style="color:var(--xp-accent);text-decoration:underline;" href="lnes06.html#desktop-prover">lnes06.html#desktop-prover</a>; payouts disabled.</td></tr>
+            <tr><td><strong>ExergyDesk / DT-036B (v1.3.5)</strong></td><td>Preview · Local Qualification</td><td>zkVM 3.1.0 proving and convergence verified locally; Windows Authenticode signing and physical-host QA pending before public release.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="xp-wrap xp-section" style="padding-top:0">
+    <div class="xp-account">
+      <div>
+        <div class="xp-eyebrow">ExergyNet ecosystem</div>
+        <h2>Explore the complete trust portfolio.</h2>
+        <p>See how ExergyDesk connects with ExergySign, ExergyNet Authority, and ExergyCode.</p>
+      </div>
+      <div class="xp-buttons" style="margin-top:0">
+        <a class="xp-btn primary" href="products.html">All Products →</a>
+        <a class="xp-btn" href="security.html">Security &amp; Trust</a>
       </div>
     </div>
   </section>

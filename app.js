@@ -27,6 +27,24 @@ const SEARCH_INDEX = [
     keywords: 'security trust foundation LNES-22 Consequence Boundary authority cryptographic integrity',
   },
   {
+    title: 'ExergyMail (Intelligent Personal & Business Mail)',
+    description: 'Email that works with your intelligence. Multi-domain business email, hybrid routing, and governed agents.',
+    url: 'exergymail.html',
+    keywords: 'ExergyMail email business domains hybrid routing connected agents',
+  },
+  {
+    title: 'Omega Meet (Intelligent WebRTC Meetings)',
+    description: 'Connect and collaborate with WebRTC video rooms, guest links, and consent-gated meeting intelligence.',
+    url: 'omega-meet.html',
+    keywords: 'Omega Meet WebRTC video meetings collaboration AI summaries',
+  },
+  {
+    title: 'ExergyDocs (Structured Documents & EXDF)',
+    description: 'Create documents with intelligence, portable .exdf packages, and direct ExergySign workflows.',
+    url: 'exergydocs.html',
+    keywords: 'ExergyDocs documents EXDF authoring PDF DOCX export',
+  },
+  {
     title: 'Synthetic GPU Capacity',
     description: 'More intelligence. Same silicon. 3.2691x measured mixed-workload throughput (+2.2691 SGE, -65.54% GPU energy/bundle on single Tesla T4) and interactive SGE fleet calculator.',
     url: 'synthetic-gpu/',

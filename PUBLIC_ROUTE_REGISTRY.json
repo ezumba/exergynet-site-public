@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 138,
+  "total_html_routes": 141,
   "routes": [
     {
       "path": "api-integration.html",
@@ -291,6 +291,20 @@
       "nav_section": "products.html"
     },
     {
+      "path": "exergydocs.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "exergymail.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
       "path": "exergysign.html",
       "disposition": "current_public_page",
       "indexable": true,
@@ -534,6 +548,13 @@
       "indexable": true,
       "design_generation": "GEN3",
       "nav_section": "docs.html"
+    },
+    {
+      "path": "omega-meet.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
     },
     {
       "path": "orderbook.html",

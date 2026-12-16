@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 164,
+  "total_surfaces": 167,
   "surfaces": [
     {
       "surface": ".well-known/ai-plugin.json",
@@ -428,6 +428,24 @@
       "url": "https://exergynet.org/exergydesk.html"
     },
     {
+      "surface": "exergydocs.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 ExergyDocs product discovery page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/exergydocs.html"
+    },
+    {
+      "surface": "exergymail.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 ExergyMail product discovery page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/exergymail.html"
+    },
+    {
       "surface": "exergysign.html",
       "type": "html_page",
       "classification": "Current public page",
@@ -825,6 +843,15 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/omega-carrier.html"
+    },
+    {
+      "surface": "omega-meet.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 Omega Meet product discovery page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/omega-meet.html"
     },
     {
       "surface": "openapi.yaml",
