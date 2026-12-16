@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ExergyDesk — Your Desktop. Your Cryptographic Presence. | ExergyNet</title>
+  <meta name="description" content="ExergyDesk is the commercial product identity of the LNES-03 Desktop Prover, connecting local desktop computational infrastructure to ExergyNet's cryptographic verification network.">
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
+  <link rel="icon" href="assets/nav-logo-green.png" type="image/png">
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <link rel="canonical" href="https://exergynet.org/exergydesk.html">
+  <meta property="og:title" content="ExergyDesk — Your Desktop. Your Cryptographic Presence. | ExergyNet">
+  <meta property="og:description" content="Desktop infrastructure, local cryptographic verification, and L0 participation — unifying the LNES-03 Desktop Prover under the ExergyDesk identity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exergynet.org/exergydesk.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .desk-hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+    .desk-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+    .desk-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .desk-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-width: 0; }
+    .desk-card h3 { font-size: 18px; margin: 0 0 8px; }
+    .desk-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin: 0; }
+    .desk-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .desk-badge.prev { background: rgba(245, 158, 11, 0.14); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .desk-badge.arch { background: var(--tag-bg); color: var(--tag-ink); border: 1px solid var(--tag-border); }
+    .desk-badge.qual { background: rgba(103, 150, 255, 0.14); color: var(--blue); border: 1px solid rgba(103, 150, 255, 0.35); }
+    :root[data-theme="light"] .desk-badge.prev { color: #b45309; }
+    .desk-kv { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+    .desk-kv li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .desk-kv li:last-child { border-bottom: none; }
+    .desk-kv span:first-child { font-family: var(--mono); font-size: 11px; color: var(--sub); text-transform: uppercase; }
+    .desk-kv strong { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+    .desk-callout {
+      border-left: 3px solid var(--amber, #f59e0b);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 16px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) {
+      .desk-grid-2, .desk-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="desk-page">
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="synthetic-gpu/">Synthetic GPU</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main-content">
+  <section class="desk-hero wrap">
+    <div class="hero-pill"><span class="pulse" aria-hidden="true"></span>DESKTOP INFRASTRUCTURE · LNES-03 REBRAND</div>
+    <h1>ExergyDesk.<br><span class="gradient">Your desktop. Your cryptographic presence.</span></h1>
+    <p class="hero-lead" style="max-width:720px;">ExergyDesk is the commercial product identity of the ExergyNet Desktop Prover (<code>LNES-03</code>) — connecting local workstation compute, hardware-bound cryptographic identity, and verifiable zero-knowledge proving to ExergyNet's verification network.</p>
+    <div class="cta-row">
+      <a class="button" href="#status">Review Release &amp; Qualification Status <span class="arrow" aria-hidden="true">↓</span></a>
+      <a class="button secondary" href="lnes06.html#desktop-prover">Historical v1.2.0 Archive <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button secondary" href="security.html">Security &amp; Trust <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="hero-tagline">DESKTOP INFRASTRUCTURE · CRYPTOGRAPHIC VERIFICATION · L0 PARTICIPATION</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / What ExergyDesk Does</div>
+        <h2>More than a chat client. A local cryptographic workstation.</h2>
+        <p>Unlike conventional desktop AI wrappers, ExergyDesk preserves existing LNES-03 Desktop Prover identities, cryptographic node registrations, and local proving workflows under one unified desktop surface.</p>
+      </div>
+
+      <div class="desk-grid-3">
+        <div class="desk-card">
+          <span class="desk-badge qual">Preserved Identity</span>
+          <h3 style="margin-top:12px;">Hardware-Sealed Node Identity</h3>
+          <p>Generates and preserves ECDSA P-256 device identities with Windows DPAPI sealing — migrating existing LNES-03 node registrations without duplicate enrollment.</p>
+        </div>
+        <div class="desk-card">
+          <span class="desk-badge qual">RISC Zero zkVM 3.1.0</span>
+          <h3 style="margin-top:12px;">Local Verifiable Proving</h3>
+          <p>Executes deterministic Groth16 proving workflows on local desktop hardware with bounded Win32 job-object process controls and proof receipt verification.</p>
+        </div>
+        <div class="desk-card">
+          <span class="desk-badge prev">Under Convergence</span>
+          <h3 style="margin-top:12px;">L0 &amp; ExergyCode Bridge</h3>
+          <p>Designed to unify local ExergyCode sessions, xLMP/VMN state, L0 participation, and Portal identity without creating a competing desktop product.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="status">
+    <div class="wrap">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / Reconciled Release &amp; Qualification Status</div>
+        <h2>Branding reconciliation vs. commercial activation boundary.</h2>
+        <p>ExergyDesk represents a commercial product rebrand of the existing LNES-03 Desktop Prover architecture. Public commercial installers remain held until Windows signing and physical-host QA complete.</p>
+      </div>
+
+      <div class="desk-grid-2">
+        <div class="desk-card">
+          <span class="desk-badge arch">Historical Public Archive</span>
+          <h3 style="margin-top:12px;">Desktop Prover v1.2.0 (2026-05-17)</h3>
+          <p>Preserved for archival verification only on the <a class="text-link" href="lnes06.html#desktop-prover">Release &amp; Archive Center</a>. Unsigned installers; payouts and live settlement are disabled.</p>
+          <ul class="desk-kv">
+            <li><span>Release Tag</span><strong>v1.2.0 (ezumba/exergynet-site)</strong></li>
+            <li><span>Signature Status</span><strong>Unsigned historical archive</strong></li>
+            <li><span>Settlement Status</span><strong>Disabled</strong></li>
+          </ul>
+        </div>
+        <div class="desk-card">
+          <span class="desk-badge prev">Internal Qualification &amp; Convergence</span>
+          <h3 style="margin-top:12px;">DT-036B (v1.3.5) → ExergyDesk</h3>
+          <p>Incorporates RISC Zero zkVM 3.1.0 proving, unified ECDSA P-256 identity, and local ExergyDesk convergence checks. Public distribution remains held pending Windows Authenticode EV/OV signing and independent verification.</p>
+          <ul class="desk-kv">
+            <li><span>Local Build Track</span><strong>DT-036B v1.3.5 / Convergence 001</strong></li>
+            <li><span>Prover Binary</span><strong>zkVM 3.1.0 (image 0x01568c10...)</strong></li>
+            <li><span>Public Release Gate</span><strong>Windows signing &amp; QA pending</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="desk-callout">
+        <strong>Preservation Guarantee:</strong> Rebranding Desktop Prover to ExergyDesk preserves all existing cryptographic identities, local node registrations, DPAPI key envelopes, and historical L0/LNES-03 evidence without requiring duplicate registration.
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="final-cta">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>ExergyNet Ecosystem</div>
+      <h2>Connect desktop verification with ExergyNet trust.</h2>
+      <p>Review the Security &amp; Trust foundation or explore ExergyCode and ExergySign across the complete ExergyNet portfolio.</p>
+      <div class="cta-row">
+        <a class="button" href="products.html">Back to All Products <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button secondary" href="security.html">Security &amp; Trust <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button secondary" href="exergycode.html">Explore ExergyCode <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="products.html">All Products (Portfolio)</a>
+        <a href="synthetic-gpu/">Synthetic GPU</a>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="exergydesk.html">ExergyDesk</a>
+        <a href="exergysign.html">ExergySign</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
+</body>
+</html>

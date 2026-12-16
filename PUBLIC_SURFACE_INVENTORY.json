@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 161,
+  "total_surfaces": 164,
   "surfaces": [
     {
       "surface": ".well-known/ai-plugin.json",
@@ -417,6 +417,24 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/exergycode.html"
+    },
+    {
+      "surface": "exergydesk.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 ExergyDesk (LNES-03 Desktop Prover commercial identity) product page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/exergydesk.html"
+    },
+    {
+      "surface": "exergysign.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 ExergySign digital document signing & L0/Base2 verification page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/exergysign.html"
     },
     {
       "surface": "explorer-solana.html",
@@ -843,6 +861,15 @@
       "classification": "Current public page",
       "disposition": "GEN3 canonical partial template",
       "url": "https://exergynet.org/partials/ui-search-dialog.html"
+    },
+    {
+      "surface": "products.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 canonical ExergyNet complete product portfolio discovery page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/products.html"
     },
     {
       "surface": "proof.html",

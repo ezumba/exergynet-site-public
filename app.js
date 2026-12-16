@@ -3,6 +3,30 @@
 /* ─── Search index ──────────────────────────────────────────────────────────── */
 const SEARCH_INDEX = [
   {
+    title: 'ExergyNet Products Portfolio',
+    description: 'Complete ExergyNet ecosystem across Intelligence, Communication, Computational Capacity, Digital Economy, and Cryptographic Trust.',
+    url: 'products.html',
+    keywords: 'products portfolio ExergyNet ExergyCode ExergyMail ExergyDocs ExergySign ExergyDesk Synthetic GPU Vanguard Settlement Authority',
+  },
+  {
+    title: 'ExergyDesk (Desktop Infrastructure & Prover)',
+    description: 'Your desktop. Your cryptographic presence. Desktop Prover LNES-03 commercial identity connecting local compute to ExergyNet L0.',
+    url: 'exergydesk.html',
+    keywords: 'ExergyDesk Desktop Prover LNES-03 zkVM cryptographic presence L0',
+  },
+  {
+    title: 'ExergySign (Document Signing & L0/Base2 Verification)',
+    description: 'Sign it. Seal it. Verify it. Digital document signing with standard ExergyNet L0 anchoring and optional paid Base2 anchoring.',
+    url: 'exergysign.html',
+    keywords: 'ExergySign signature document integrity L0 Base2 anchoring verification',
+  },
+  {
+    title: 'Security & Trust Foundation',
+    description: 'Intelligence you can use. Evidence you can verify. Cryptographic integrity, LNES-22 Consequence Boundary, provenance, and settlement.',
+    url: 'security.html',
+    keywords: 'security trust foundation LNES-22 Consequence Boundary authority cryptographic integrity',
+  },
+  {
     title: 'Synthetic GPU Capacity',
     description: 'More intelligence. Same silicon. 3.2691x measured mixed-workload throughput (+2.2691 SGE, -65.54% GPU energy/bundle on single Tesla T4) and interactive SGE fleet calculator.',
     url: 'synthetic-gpu/',

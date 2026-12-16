@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 135,
+  "total_html_routes": 138,
   "routes": [
     {
       "path": "api-integration.html",
@@ -15,7 +15,7 @@
       "disposition": "interactive_operational_interface",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "architecture.html",
@@ -225,7 +225,7 @@
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "design-partner.html",
@@ -281,7 +281,21 @@
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
+    },
+    {
+      "path": "exergydesk.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "exergysign.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
     },
     {
       "path": "explorer-solana.html",
@@ -309,7 +323,7 @@
       "disposition": "interactive_operational_interface",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "glossary.html",
@@ -421,7 +435,7 @@
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "legal.html",
@@ -435,14 +449,14 @@
       "disposition": "historical_archive",
       "indexable": false,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "lnes06.html",
       "disposition": "historical_archive",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "lnes82c.html",
@@ -548,6 +562,13 @@
       "indexable": false,
       "design_generation": "GEN3",
       "nav_section": null
+    },
+    {
+      "path": "products.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
     },
     {
       "path": "proof.html",
@@ -757,7 +778,7 @@
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "solutions/agent-platforms.html",
@@ -876,14 +897,14 @@
       "disposition": "interactive_operational_interface",
       "indexable": false,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "space.html",
       "disposition": "redirect",
       "indexable": false,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "standards-exdf.html",
@@ -897,7 +918,7 @@
       "disposition": "retired_product",
       "indexable": false,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "synthetic-gpu/index.html",
@@ -918,7 +939,7 @@
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "vmn.html",
@@ -932,7 +953,7 @@
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",
-      "nav_section": "exergycode.html"
+      "nav_section": "products.html"
     },
     {
       "path": "whitepaper.html",

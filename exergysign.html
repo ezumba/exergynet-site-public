@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ExergySign — Sign It. Seal It. Verify It. | ExergyNet</title>
+  <meta name="description" content="Digital document signing with standard ExergyNet L0 cryptographic evidence anchoring and optional paid Base2 anchoring. Detect document modification against committed cryptographic fingerprints.">
+  <meta name="theme-color" content="#080b12" id="meta-theme-color">
+  <link rel="icon" href="assets/nav-logo-green.png" type="image/png">
+  <link rel="stylesheet" href="exergynet-ui.css">
+  <link rel="canonical" href="https://exergynet.org/exergysign.html">
+  <meta property="og:title" content="ExergySign — Sign It. Seal It. Verify It. | ExergyNet">
+  <meta property="og:description" content="Document signing combined with standard ExergyNet L0 cryptographic integrity anchoring and optional paid Base2 anchoring.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exergynet.org/exergysign.html">
+  <meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('exg-theme');
+        if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .sign-hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+    .sign-flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .sign-step {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .sign-step.l0 { border-color: rgba(128, 219, 181, 0.45); background: rgba(128, 219, 181, 0.06); }
+    .sign-step.base2 { border-color: rgba(103, 150, 255, 0.40); background: rgba(103, 150, 255, 0.06); }
+    .sign-step-num { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .sign-step h3 { font-size: 14.5px; margin: 0; }
+    .sign-step p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .sign-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+    .sign-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .sign-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-width: 0; }
+    .sign-card h3 { font-size: 18px; margin: 0 0 8px; }
+    .sign-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin: 0; }
+    .sign-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .sign-badge.std { background: rgba(128, 219, 181, 0.14); color: var(--green); border: 1px solid rgba(128, 219, 181, 0.35); }
+    .sign-badge.opt { background: rgba(103, 150, 255, 0.14); color: var(--blue); border: 1px solid rgba(103, 150, 255, 0.35); }
+    .sign-badge.prev { background: rgba(245, 158, 11, 0.14); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); }
+    :root[data-theme="light"] .sign-badge.prev { color: #b45309; }
+    .sign-callout {
+      border-left: 3px solid var(--cyan);
+      background: var(--pill-bg);
+      padding: 16px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin-top: 20px;
+    }
+    .sign-verify-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .sign-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .sign-tab {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--muted); font-family: var(--mono); font-size: 12px; cursor: pointer;
+    }
+    .sign-tab.active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-border); font-weight: 700; }
+    .sign-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); margin-top: 20px; }
+    .sign-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .sign-table th, .sign-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .sign-table th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sub); background: var(--bg-alt); }
+    .sign-table tr:last-child td { border-bottom: none; }
+    @media (max-width: 1080px) {
+      .sign-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .sign-grid-2, .sign-grid-3 { grid-template-columns: 1fr; }
+      .sign-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .sign-flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="sign-page">
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ExergyNet home">
+      <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="index.html#platform">Platform</a>
+      <a href="synthetic-gpu/">Synthetic GPU</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="research.html">Research</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="epies.html">EPIES</a>
+      <a href="docs.html">Developers</a>
+      <a href="intellectual-property.html">IP</a>
+      <a href="enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main-content">
+  <!-- HERO + VISUAL FLOW -->
+  <section class="sign-hero wrap">
+    <div class="hero-pill"><span class="pulse" aria-hidden="true"></span>DIGITAL DOCUMENT SIGNING · INTEGRATED WITH EXERGYMAIL &amp; EXERGYDOCS</div>
+    <h1>ExergySign.<br><span class="gradient">Sign it. Seal it. Verify it.</span></h1>
+    <p class="hero-lead" style="max-width:740px;">Digital document signing paired with verifiable cryptographic evidence. Every completed envelope computes a cryptographic fingerprint, anchors integrity commitments on ExergyNet L0 as standard capability, and supports optional paid Base2 anchoring.</p>
+    <div class="cta-row">
+      <a class="button" href="https://exergymail.com" target="_blank" rel="noopener">Open in ExergyMail Workspace <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="#anchoring">L0 vs. Base2 Anchoring <span class="arrow" aria-hidden="true">↓</span></a>
+      <a class="button secondary" href="security.html">Security &amp; Trust <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="hero-tagline">DIGITAL SIGNATURES · DOCUMENT INTEGRITY · L0 STANDARD · OPTIONAL PAID BASE2 ANCHORING</p>
+
+    <div class="sign-flow" aria-label="ExergySign cryptographic document lifecycle">
+      <div class="sign-step">
+        <div class="sign-step-num">01 · Input</div>
+        <h3>Your Document</h3>
+        <p>Agreement, PDF contract, or EXDF document prepared in studio.</p>
+      </div>
+      <div class="sign-step">
+        <div class="sign-step-num">02 · Execute</div>
+        <h3>Digital Signature</h3>
+        <p>Recipient signs with ESIGN/UETA consent and role attribution.</p>
+      </div>
+      <div class="sign-step">
+        <div class="sign-step-num">03 · Seal</div>
+        <h3>Cryptographic Fingerprint</h3>
+        <p>SHA-256 original &amp; signed PDF digests + Ed25519 authority seal.</p>
+      </div>
+      <div class="sign-step l0">
+        <div class="sign-step-num">04 · Standard</div>
+        <h3>ExergyNet L0</h3>
+        <p>Standard cryptographic integrity commitment anchored on L0.</p>
+      </div>
+      <div class="sign-step base2">
+        <div class="sign-step-num">05 · Optional Paid</div>
+        <h3>Base2 Anchoring</h3>
+        <p>Optional additional on-chain anchoring · Additional fee &amp; consent.</p>
+      </div>
+      <div class="sign-step">
+        <div class="sign-step-num">06 · Audit</div>
+        <h3>Verification Receipt</h3>
+        <p>Publicly inspect integrity status and detect any document change.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L0 VS BASE2 -->
+  <section class="section" id="anchoring">
+    <div class="wrap">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / From a Signed Document to Verifiable Evidence</div>
+        <h2>Standard L0 anchoring vs. optional paid Base2 anchoring.</h2>
+        <p>ExergySign separates standard cryptographic integrity anchoring from external blockchain anchoring so customers are never silently billed or misled about anchor status.</p>
+      </div>
+
+      <div class="sign-grid-2">
+        <div class="sign-card">
+          <span class="sign-badge std">Standard Product Capability</span>
+          <h3 style="margin-top:12px;">ExergyNet L0 Anchoring</h3>
+          <p>Included as ExergySign's standard evidence layer. Upon completion, ExergySign binds the original document SHA-256, signed document SHA-256, audit trail tip, and Ed25519 seal into a commitment recorded on ExergyNet L0. Recipient signing and public verification are always <strong>$0.00</strong>.</p>
+        </div>
+        <div class="sign-card">
+          <span class="sign-badge opt">Optional Paid Service · Additional Fee</span>
+          <h3 style="margin-top:12px;">Base2 External Anchoring</h3>
+          <p>An optional additional service committing the non-confidential integrity digest to Base Mainnet (chain <code>8453</code>). Base2 anchoring requires clear pre-execution cost disclosure and explicit user authorization; no customer is charged silently. <em>Live paid Base2 anchoring and billing are currently held pending signer &amp; tariff activation.</em></p>
+        </div>
+      </div>
+
+      <div class="sign-verify-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>Interactive Verification Outcome Explorer</strong>
+            <div style="font-size:12.5px;color:var(--muted);">See how ExergySign distinguishes record, integrity, modification, and optional Base2 anchor states.</div>
+          </div>
+          <span class="sign-badge prev">CONCEPTUAL INTERACTIVE DEMONSTRATION</span>
+        </div>
+        <div class="sign-tabs" role="tablist" aria-label="Verification outcomes">
+          <button type="button" class="sign-tab active" data-ver="intact">Unmodified Document + L0</button>
+          <button type="button" class="sign-tab" data-ver="modified">1-Byte Modified PDF</button>
+          <button type="button" class="sign-tab" data-ver="pending">Base2 Pending Auth</button>
+        </div>
+        <div id="ver-output" style="padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-alt);font-size:13.5px;line-height:1.65;">
+          <strong style="color:var(--green);">DOCUMENT_INTEGRITY_VERIFIED:</strong> Submitted file SHA-256 matches the committed signed PDF digest and Ed25519 authority seal. ExergyNet L0 commitment recorded; optional Base2 anchor status displayed accurately.
+        </div>
+      </div>
+
+      <div class="sign-callout">
+        <strong>Important Evidence Boundary:</strong> Independently verifiable document integrity proves whether a document matches or differs from its cryptographically committed version. A document hash alone does <strong>not</strong> by itself establish signer identity, independently verified signing time, or legal enforceability — each depends on its respective authentication, timestamping, ESIGN/UETA consent, and legal execution mechanisms.
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM & PRICING DISCLOSURE -->
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / Ecosystem Integration &amp; Transparent Pricing Status</div>
+        <h2>Integrated across ExergyMail, ExergyDocs, and ExergyNet Portal.</h2>
+        <p>Recovered and rebuilt from the ChainDorse foundation into a unified PDF.js Studio, direct on-page signing workflow, and EXDF-compatible verification service.</p>
+      </div>
+
+      <div class="sign-grid-3">
+        <div class="sign-card">
+          <h3>ExergyMail Integration</h3>
+          <p>Dispatch signature requests, receive completion notices, and inspect signed PDFs directly inside ExergyMail with single-use signing tokens and distinct read-only access tokens.</p>
+        </div>
+        <div class="sign-card">
+          <h3>ExergyDocs Integration</h3>
+          <p>Author agreements in ExergyDocs with native signature fields or export universal PDFs with embedded cryptographic provenance for external compatibility.</p>
+        </div>
+        <div class="sign-card">
+          <h3>Billing &amp; Portal Status</h3>
+          <p>Billing operates in shadow mode with live monetary charges inactive. Recipients always sign for <strong>$0.00</strong> and public verification is <strong>$0.00</strong>. Optional paid Base2 fees require separate tariff ratification and user approval.</p>
+        </div>
+      </div>
+
+      <div class="sign-table-wrap">
+        <table class="sign-table">
+          <thead>
+            <tr>
+              <th>Plan / Action</th>
+              <th>Published / Proposed Status</th>
+              <th>Disclosed Rate</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Recipient Signing</strong></td>
+              <td><span class="sign-badge std">Free ($0.00)</span></td>
+              <td>$0.00</td>
+              <td>Recipients never pay to review, sign, or download completed PDFs.</td>
+            </tr>
+            <tr>
+              <td><strong>Public Integrity Verification</strong></td>
+              <td><span class="sign-badge std">Free ($0.00)</span></td>
+              <td>$0.00</td>
+              <td>Anyone holding a signed document or envelope ID can verify integrity.</td>
+            </tr>
+            <tr>
+              <td><strong>Sender Envelope Plans</strong></td>
+              <td><span class="sign-badge prev">Proposed · Shadow Only</span></td>
+              <td>$0.99/use · $9.99/mo (25) · $24.99/mo (100) · $0.50/API</td>
+              <td>Configured in shadow billing only; live monetary charges are disabled pending ratification.</td>
+            </tr>
+            <tr>
+              <td><strong>Optional Base2 Anchoring</strong></td>
+              <td><span class="sign-badge opt">Optional Paid · Held</span></td>
+              <td>Separate disclosed fee upon activation</td>
+              <td>Explicitly separate from standard L0 anchoring; requires user approval and signer activation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="final-cta">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Start Verifying</div>
+      <h2>Combine document signing with verifiable cryptographic evidence.</h2>
+      <p>Use ExergySign inside ExergyMail today under active preview, or review the ExergyNet Security &amp; Trust foundation.</p>
+      <div class="cta-row">
+        <a class="button" href="https://exergymail.com" target="_blank" rel="noopener">Open ExergyMail &amp; ExergySign <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="security.html">Security &amp; Trust <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button secondary" href="products.html">All Products <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ExergyNet home">
+          <img src="assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="products.html">All Products (Portfolio)</a>
+        <a href="synthetic-gpu/">Synthetic GPU</a>
+        <a href="exergycode.html">ExergyCode</a>
+        <a href="exergydesk.html">ExergyDesk</a>
+        <a href="exergysign.html">ExergySign</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="vanguard.html">Vanguard</a>
+        <a href="vmn.html">VMN (Local Memory)</a>
+        <a href="continuity.html">Agent Continuity</a>
+        <a href="apps.html">Apps &amp; Catalog</a>
+        <a href="settlement.html">Settlement-as-a-Service</a>
+        <a href="neocloud/">Neocloud Simulator</a>
+        <a href="infrastructure/">Infrastructure Partners</a>
+        <a href="solutions/">Enterprise Solutions</a>
+        <a href="assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="docs.html">Documentation</a>
+        <a href="sdk.html">SDK &amp; CLI</a>
+        <a href="api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="research.html">Research Center</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="epies.html">EPIES-001 Standard</a>
+        <a href="whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="intellectual-property.html">Intellectual Property</a>
+        <a href="legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="app.js"></script>
+<script>
+(function() {
+  var VER = {
+    intact: '<strong style="color:var(--green);">DOCUMENT_INTEGRITY_VERIFIED:</strong> Submitted file SHA-256 matches the committed signed PDF digest and Ed25519 authority seal. ExergyNet L0 commitment recorded; optional Base2 anchor status displayed accurately.',
+    modified: '<strong style="color:#f87171;">MODIFIED_DOCUMENT_DETECTED:</strong> Submitted file SHA-256 differs from the committed signed document digest. Even a 1-byte change is immediately flagged against the sealed commitment.',
+    pending: '<strong style="color:var(--blue);">L0_RECORDED · BASE2_PENDING_AUTHORIZATION:</strong> Standard ExergyNet L0 integrity verification is active. No external Base2 transaction is claimed until an on-chain Base2 receipt is verified.'
+  };
+  document.querySelectorAll('[data-ver]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('[data-ver]').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('ver-output').innerHTML = VER[btn.getAttribute('data-ver')] || '';
+    });
+  });
+})();
+</script>
+</body>
+</html>
