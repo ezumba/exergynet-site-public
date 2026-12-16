@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synthetic GPU | ExergyNet</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta name="description" content="More intelligence. Same silicon. Explore ExergyNet Synthetic GPU Capacity and measured mixed-workload accelerator productivity (3.2691x throughput, +2.2691 SGE, -65.54% GPU energy/bundle on single Tesla T4).">
+<link rel="canonical" href="https://exergynet.org/synthetic-gpu/">
+<meta property="og:title" content="ExergyNet Synthetic GPU — More intelligence. Same silicon.">
+<meta property="og:description" content="Get more useful AI computation from the GPUs you already have. Measured single-Tesla-T4 mixed-workload productivity: 3.2691x throughput, +2.2691 Synthetic GPU Equivalents, -65.54% GPU energy per correct bundle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exergynet.org/synthetic-gpu/">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ExergyNet Synthetic GPU — More intelligence. Same silicon.">
+<meta name="twitter:description" content="3.2691x measured mixed-workload throughput, +2.2691 Synthetic GPU Equivalents, -65.54% GPU-board energy per correct bundle on a single NVIDIA Tesla T4 (EDT-BENCH-008 / SGE-002).">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../exergynet-ui.css">
+<link rel="stylesheet" href="synthetic-gpu.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ExergyNet Synthetic GPU Capacity",
+  "description": "More intelligence. Same silicon. ExergyNet Synthetic GPU Capacity converts avoided redundant inference into measured additional productive workload capacity on existing accelerator hardware.",
+  "url": "https://exergynet.org/synthetic-gpu/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "isBasedOn": "https://exergynet.org/benchmarks/edt-bench-008/"
+}
+</script>
+</head>
+<body class="sge-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="sge-gpu-icon" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="10" y="10" width="44" height="44" rx="5"/>
+        <rect x="20" y="20" width="24" height="24" rx="3"/>
+        <path d="M18 3v7m14-7v7m14-7v7M18 54v7m14-7v7m14-7v7M3 18h7m-7 14h7m-7 14h7m44-28h7m-7 14h7m-7 14h7"/>
+        <path d="M27 32h10m-5-5v10"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="ExergyNet home">
+      <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../index.html#platform">Platform</a>
+      <a href="../synthetic-gpu/" aria-current="page">Synthetic GPU</a>
+      <a href="../exergycode.html">Products</a>
+      <a href="../research.html">Research</a>
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../epies.html">EPIES</a>
+      <a href="../docs.html">Developers</a>
+      <a href="../intellectual-property.html">IP</a>
+      <a href="../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+
+<main id="main" class="page">
+
+  <div class="sge-wrap">
+    <div class="sge-hero">
+      <div>
+        <div class="sge-eyebrow">ExergyNet · Synthetic GPU Capacity</div>
+        <h1>More intelligence.<br><span>Same silicon.</span></h1>
+        <p class="sge-lead">Get more useful AI computation from the GPUs you already have. ExergyNet recovers accelerator capacity so independent workloads can do more work on the same physical hardware.</p>
+        <div class="sge-actions">
+          <a class="sge-btn" href="#calculator">Explore your capacity</a>
+          <a class="sge-btn alt" href="#evidence">See the evidence</a>
+          <a class="sge-btn alt" href="mailto:ai@exergynet.org?subject=Synthetic%20GPU%20enterprise%20evaluation">Request evaluation</a>
+        </div>
+        <p class="sge-fine">Measured on one NVIDIA Tesla T4 in a controlled mixed-workload experiment (<code>EDT-BENCH-008</code> · <code>SGE-002</code>). Does not imply additional physical silicon, VRAM, or qualified fleet-wide performance.</p>
+      </div>
+
+      <div class="sge-panel sge-hero-art" aria-label="Single physical GPU to 3.2691x workload capacity illustration">
+        <div class="sge-eyebrow">Physical experiment · EDT-BENCH-008 · SGE-002</div>
+        <div class="sge-chips" style="max-width:136px;">
+          <div class="sge-chip">
+            <svg aria-hidden="true"><use href="#sge-gpu-icon"/></svg>
+            <strong>1 GPU</strong>
+            <small>Physical</small>
+          </div>
+        </div>
+        <div class="sge-down" aria-hidden="true">↓</div>
+        <div class="sge-big">3.2691×</div>
+        <p>Measured correct-work throughput</p>
+        <div class="sge-chips">
+          <div class="sge-chip">
+            <svg aria-hidden="true"><use href="#sge-gpu-icon"/></svg>
+            <strong>1.00</strong>
+            <small>Physical</small>
+          </div>
+          <div class="sge-chip synthetic">
+            <svg aria-hidden="true"><use href="#sge-gpu-icon"/></svg>
+            <strong>1.00</strong>
+            <small>Synthetic</small>
+          </div>
+          <div class="sge-chip synthetic">
+            <svg aria-hidden="true"><use href="#sge-gpu-icon"/></svg>
+            <strong>1.00</strong>
+            <small>Synthetic</small>
+          </div>
+          <div class="sge-chip synthetic frac">
+            <svg aria-hidden="true"><use href="#sge-gpu-icon"/></svg>
+            <strong>0.2691</strong>
+            <small>Fraction</small>
+          </div>
+        </div>
+        <p class="sge-fine">Workload-specific throughput-equivalent illustration (+2.2691 Synthetic GPU Equivalents). No additional physical chips or VRAM.</p>
+      </div>
+    </div>
+
+    <div class="sge-metricstrip" aria-label="Canonical SGE-002 measured results">
+      <div class="sge-metric">
+        <strong>3.2691×</strong>
+        <span>Correct mixed-workload throughput</span>
+        <small>32.217 vs 9.855 bundles/min</small>
+      </div>
+      <div class="sge-metric">
+        <strong>+2.2691</strong>
+        <span>Synthetic GPU Equivalents</span>
+        <small>95% CI [1.8654, 2.6737] · R=2</small>
+      </div>
+      <div class="sge-metric">
+        <strong>−65.54%</strong>
+        <span>GPU energy per correct bundle</span>
+        <small>140.62 J vs 408.02 J (ACQ-L1)</small>
+      </div>
+      <div class="sge-metric">
+        <strong>+143.72%</strong>
+        <span>Secondary embedding throughput</span>
+        <small>2,253.78 vs 924.73 docs/s</small>
+      </div>
+      <div class="sge-metric">
+        <strong>96.67%</strong>
+        <span>Primary accuracy, preserved</span>
+        <small>0.00 pp delta · 13/13 criteria</small>
+      </div>
+    </div>
+  </div>
+
+  <section class="sge-section" id="concept">
+    <div class="sge-wrap">
+      <div class="sge-eyebrow">The concept</div>
+      <h2>What if your GPU could do more?</h2>
+      <p class="sge-intro">When an AI system avoids unnecessary inference, the accelerator can spend more time on independent useful work. Synthetic GPU Capacity measures that recovered productivity on existing silicon—not new hardware.</p>
+      <div class="sge-two">
+        <div class="sge-panel">
+          <h3>Conventional execution</h3>
+          <p>Repeated inference competes with other jobs for the same accelerator.</p>
+          <div class="sge-lane" role="img" aria-label="Conceptual conventional execution comparison">
+            <span class="sge-a" style="width:76%">Primary workload</span>
+            <span class="sge-b" style="width:24%">Other work</span>
+          </div>
+          <div class="sge-large" style="color:var(--sge-ink)">1.00×</div>
+          <p>Baseline equivalent workload throughput</p>
+        </div>
+        <div class="sge-panel">
+          <h3>ExergyNet execution</h3>
+          <p>Reduce redundant inference and recover room for independent computation.</p>
+          <div class="sge-lane" role="img" aria-label="Conceptual ExergyNet execution comparison">
+            <span class="sge-a" style="width:35%">Primary</span>
+            <span class="sge-b" style="width:65%">Other productive work</span>
+          </div>
+          <div class="sge-large">3.2691×</div>
+          <p>Observed equivalent correct-work throughput</p>
+        </div>
+      </div>
+      <p class="sge-fine" style="margin-top:14px;">Scheduling bars are conceptual, not measured GPU-time allocations. The throughput multiplier is measured in the controlled SGE-002 experiment on one NVIDIA Tesla T4.</p>
+
+      <div class="sge-steps">
+        <div class="sge-step">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="36" height="36" rx="5"/><path d="M15 18h20M15 25h14M15 32h20"/></svg><br>
+          <em>01 / Remember</em>
+          <h3>Reduce repeated work</h3>
+          <p>Use verified persistent context and prior validated results instead of unnecessarily repeating full-context model inference.</p>
+        </div>
+        <div class="sge-step">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M28 4 9 29h15l-2 17 19-25H26z"/></svg><br>
+          <em>02 / Recover</em>
+          <h3>Free useful capacity</h3>
+          <p>Resolve eligible operations deterministically without a model call, leaving more accelerator headroom for jobs that need GPU compute.</p>
+        </div>
+        <div class="sge-step">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42V28h8v14M21 42V19h8v23M34 42V7h8v35"/></svg><br>
+          <em>03 / Deliver</em>
+          <h3>Do more correct work</h3>
+          <p>Measure completed, verified computation and service quality under strict correctness parity on unchanged physical hardware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sge-section" id="evidence">
+    <div class="sge-wrap">
+      <div class="sge-eyebrow">Physical evidence · EDT-BENCH-008 · SGE-002</div>
+      <h2>Not idle time. Actual useful work.</h2>
+      <p class="sge-intro">A separate FP16 document-embedding workload ran alongside primary 14B AI inference on the same NVIDIA Tesla T4. The primary workload preserved its measured accuracy while the secondary workload processed substantially more documents.</p>
+      <div class="sge-two">
+        <div class="sge-panel">
+          <h3>Independent workload throughput</h3>
+          <p class="sge-fine">Documents per second (BAAI/bge-small-en-v1.5 FP16)</p>
+          <div class="sge-row" style="margin-top:14px;"><span>Running alone</span><strong>2,951.77</strong></div>
+          <div class="sge-bar"><i style="width:100%"></i></div>
+          <div class="sge-row"><span>Conventional co-location</span><strong>924.73</strong></div>
+          <div class="sge-bar"><i style="width:31.33%"></i></div>
+          <div class="sge-row"><span>ExergyNet co-location</span><strong>2,253.78</strong></div>
+          <div class="sge-bar green"><i style="width:76.35%"></i></div>
+          <div class="sge-large">+143.72%</div>
+          <p>More secondary throughput than conventional co-location (76.35% of solo baseline).</p>
+        </div>
+        <div class="sge-panel">
+          <h3>Fully correct mixed-workload throughput</h3>
+          <p class="sge-fine">Constituent-verified bundles per minute (2,128 records verified)</p>
+          <div class="sge-row" style="margin-top:14px;"><span>Conventional</span><strong>9.855</strong></div>
+          <div class="sge-bar"><i style="width:30.59%"></i></div>
+          <div class="sge-row"><span>ExergyNet</span><strong>32.217</strong></div>
+          <div class="sge-bar green"><i style="width:100%"></i></div>
+
+          <h3 style="margin-top:24px;">GPU-board energy per correct bundle</h3>
+          <p class="sge-fine">NVIDIA NVML GPU-board metrology (ACQ-L1)</p>
+          <div class="sge-row" style="margin-top:12px;"><span>Conventional</span><strong>408.02 J</strong></div>
+          <div class="sge-bar"><i style="width:100%"></i></div>
+          <div class="sge-row"><span>ExergyNet</span><strong>140.62 J</strong></div>
+          <div class="sge-bar green"><i style="width:34.46%"></i></div>
+        </div>
+      </div>
+
+      <div class="sge-metricstrip sge-metricstrip-4">
+        <div class="sge-metric">
+          <strong>13/13</strong>
+          <span>Pre-registered thresholds passed</span>
+          <small>Bounded single-T4 protocol</small>
+        </div>
+        <div class="sge-metric">
+          <strong>0</strong>
+          <span>Observed out-of-memory failures</span>
+          <small>Across all Phase 1 &amp; 2 runs</small>
+        </div>
+        <div class="sge-metric">
+          <strong>29.9 ms</strong>
+          <span>Primary median latency</span>
+          <small>P95 2,950.3 ms vs 7,732.8 ms</small>
+        </div>
+        <div class="sge-metric">
+          <strong>24/24</strong>
+          <span>Correct on unseen cohort</span>
+          <small>vs 22/24 (91.67%) conventional</small>
+        </div>
+      </div>
+
+      <details class="sge-details">
+        <summary>Scientific test conditions, methodology, and material limitations</summary>
+        <p><strong>Experiment &amp; Envelope (EDT-BENCH-008 · SGE-002):</strong> Conducted on a single physical NVIDIA Tesla T4 (15,360 MiB VRAM) executing 4-bit NF4 14B primary inference co-located with a separate-process FP16 embedding workload (BAAI/bge-small-en-v1.5). Every Phase 2 mixed bundle required strict constituent completeness (3/3 primary operations plus 4/4 secondary embedding batches, 2,128 records verified with 0 discrepancies against the frozen grading oracle). Counterbalanced R=2 replications with nominal 45.0 s fixed-concurrency=2 windows measured 32.217 vs 9.855 fully correct bundles/min (3.2691×; +2.2691 workload-specific SGE, 95% CI [1.8654, 2.6737], df=1).</p>
+        <p><strong>Energy &amp; Generalization Boundaries:</strong> Energy measurements reflect ACQ-L1 NVIDIA NVML GPU-board Joules including warming (140.62 J vs 408.02 J per fully correct bundle, −65.54%); host CPU RAPL and wall-outlet BMC/PDU telemetry were unavailable on the cloud VM. Short 45–50 s fixed-concurrency runs are distinct from long-horizon steady-state production arrival throughput. SGE quantifies workload-specific effective throughput equivalence and never creates physical silicon, VRAM, or peak FLOPS. Performance on L4, A100, H100, H200, B200, and multi-GPU customer fleets is not established prior to on-target qualification.</p>
+        <div class="sge-details-links">
+          <a href="../benchmarks/edt-bench-008/">EDT-BENCH-008 Benchmark Record →</a>
+          <a href="https://doi.org/10.5281/zenodo.24901532" target="_blank" rel="noopener">EDT-BENCH-008-ACQ-L1 Dataset DOI (10.5281/zenodo.24901532) ↗</a>
+          <a href="../research.html">ExergyNet Research Center →</a>
+          <span class="sge-fine">SGE-003 Scientific Manuscript &amp; Enterprise Briefing staged under EDT-BENCH-008 pending publication DOI issuance.</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sge-section" id="calculator">
+    <div class="sge-wrap">
+      <div class="sge-eyebrow">Interactive capacity model · Illustrative economic scenario</div>
+      <h2>What could more capacity mean for your fleet?</h2>
+      <p class="sge-intro">Explore scenarios using your own infrastructure assumptions. The measured single-T4 result (3.2691×) is a bounded reference point, not qualified fleet performance.</p>
+
+      <div class="sge-panel sge-calc">
+        <div>
+          <div class="sge-presets" role="group" aria-label="Calculator scenario presets">
+            <button type="button" class="is-active" data-sge-n="1" data-sge-m="3.2691" data-sge-v="0.752" data-sge-u="75" data-sge-c="2500">Measured T4 reference</button>
+            <button type="button" data-sge-n="100" data-sge-m="1.5" data-sge-v="1.50" data-sge-u="75" data-sge-c="15000">100 GPUs · 1.5× scenario</button>
+            <button type="button" data-sge-n="1000" data-sge-m="2" data-sge-v="2.00" data-sge-u="80" data-sge-c="25000">1,000 GPUs · 2× scenario</button>
+            <button type="button" data-sge-n="10000" data-sge-m="3.2691" data-sge-v="3.17" data-sge-u="80" data-sge-c="30000">10,000 GPUs · Illustrative</button>
+          </div>
+          <div class="sge-field">
+            <label for="sge-n">Physical GPU count</label>
+            <input id="sge-n" type="number" min="1" max="10000000" value="1">
+          </div>
+          <div class="sge-field">
+            <label for="sge-m"><span>Assumed throughput multiplier</span><span id="sge-ml">3.2691×</span></label>
+            <input id="sge-m" type="range" min="1" max="5" step="0.0001" value="3.2691">
+          </div>
+          <div class="sge-field">
+            <label for="sge-v">GPU-hour value (USD)</label>
+            <input id="sge-v" type="number" min="0" step="0.01" value="0.752">
+          </div>
+          <div class="sge-field">
+            <label for="sge-u"><span>Productive utilization</span><span id="sge-ul">75%</span></label>
+            <input id="sge-u" type="range" min="0" max="100" value="75">
+          </div>
+          <div class="sge-field">
+            <label for="sge-c">Equivalent hardware cost per GPU (USD)</label>
+            <input id="sge-c" type="number" min="0" step="100" value="2500">
+          </div>
+        </div>
+
+        <div aria-live="polite">
+          <div class="sge-eyebrow">Modeled effective capacity</div>
+          <div class="sge-large" id="sge-eff">3.27</div>
+          <p style="margin:0;color:var(--sge-muted);">Effective GPU equivalents</p>
+          <div class="sge-lane" role="img" aria-label="Modeled physical versus synthetic capacity split">
+            <span class="sge-a" id="sge-phys" style="width:30.59%">Physical</span>
+            <span class="sge-b" id="sge-syn" style="width:69.41%">Synthetic</span>
+          </div>
+          <div class="sge-result">
+            <div><strong id="sge-extra">2.27</strong><small>Additional synthetic GPU equivalents</small></div>
+            <div><strong id="sge-reduction">69.41%</strong><small>Modeled physical reduction for fixed work</small></div>
+            <div><strong id="sge-hours">14,908</strong><small>Annual recovered GPU-equivalent hours</small></div>
+            <div><strong id="sge-annual">$11,211</strong><small>Modeled annual capacity value</small></div>
+            <div><strong id="sge-capital">$5,673</strong><small>Modeled hardware-equivalent value</small></div>
+          </div>
+          <p class="sge-fine" style="margin-top:22px;">These projections are illustrative economic scenarios and assume the selected multiplier transfers to your specified fleet. Actual fleet performance, revenue, and avoided capital expenditure require customer-specific qualification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sge-section">
+    <div class="sge-wrap">
+      <div class="sge-eyebrow">Enterprise applications</div>
+      <h2>Turn existing infrastructure into more productive infrastructure.</h2>
+      <div class="sge-steps">
+        <div class="sge-step">
+          <h3>GPU clouds</h3>
+          <p>Evaluate additional sellable workload capacity from existing energized accelerator clusters without waiting for new power or shell delivery.</p>
+          <a class="sge-step-link" href="../neocloud/">Explore Neocloud Simulator →</a>
+        </div>
+        <div class="sge-step">
+          <h3>Enterprise AI</h3>
+          <p>Measure correct work completed per GPU-hour and reduce unnecessary inference demand across internal AI deployments.</p>
+          <a class="sge-step-link" href="../enterprise.html">Explore Enterprise Solutions →</a>
+        </div>
+        <div class="sge-step">
+          <h3>AI platforms</h3>
+          <p>Co-locate independent concurrent workloads under explicit accuracy, latency, and authority verification constraints.</p>
+          <a class="sge-step-link" href="../vanguard.html">Explore Vanguard &amp; ExergyNet Portal →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sge-cta" id="evaluation">
+    <div class="sge-wrap">
+      <div class="sge-eyebrow">ExergyNet Synthetic GPU · Enterprise Evaluation</div>
+      <h2>Measure it on your hardware.</h2>
+      <p>We propose a controlled enterprise evaluation using your accelerator configuration, workloads, and service-quality requirements to establish what your fleet can achieve.</p>
+      <div class="sge-actions">
+        <a class="sge-btn" href="mailto:ai@exergynet.org?subject=Synthetic%20GPU%20enterprise%20evaluation">Request an enterprise evaluation</a>
+        <a class="sge-btn alt" href="../neocloud/">Neocloud capacity simulator →</a>
+        <a class="sge-btn alt" href="../benchmarks/edt-bench-008/">EDT-BENCH-008 evidence →</a>
+        <a class="sge-btn alt" href="https://portal.exergynet.org/" target="_blank" rel="noopener">ExergyNet Portal ↗</a>
+      </div>
+      <p class="sge-fine" style="margin-top:20px;">EDT-BENCH-008 · SGE-002 · ExergyNet Research / EDT INC · Staged SGE-003 scientific manuscript &amp; commercial brief pending authenticated publication release.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ExergyNet home">
+          <img src="../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../synthetic-gpu/">Synthetic GPU</a>
+        <a href="../exergycode.html">ExergyCode</a>
+        <a href="../vanguard.html">Vanguard</a>
+        <a href="../vmn.html">VMN (Local Memory)</a>
+        <a href="../continuity.html">Agent Continuity</a>
+        <a href="../apps.html">Apps &amp; Catalog</a>
+        <a href="../settlement.html">Settlement-as-a-Service</a>
+        <a href="../neocloud/">Neocloud Simulator</a>
+        <a href="../infrastructure/">Infrastructure Partners</a>
+        <a href="../solutions/">Enterprise Solutions</a>
+        <a href="../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../docs.html">Documentation</a>
+        <a href="../sdk.html">SDK &amp; CLI</a>
+        <a href="../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../research.html">Research Center</a>
+        <a href="../benchmarks.html">Benchmarks</a>
+        <a href="../epies.html">EPIES-001 Standard</a>
+        <a href="../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../intellectual-property.html">Intellectual Property</a>
+        <a href="../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+
+<script src="../app.js"></script>
+<script src="synthetic-gpu.js"></script>
+</body>
+</html>

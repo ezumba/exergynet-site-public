@@ -3,6 +3,12 @@
 /* ─── Search index ──────────────────────────────────────────────────────────── */
 const SEARCH_INDEX = [
   {
+    title: 'Synthetic GPU Capacity',
+    description: 'More intelligence. Same silicon. 3.2691x measured mixed-workload throughput (+2.2691 SGE, -65.54% GPU energy/bundle on single Tesla T4) and interactive SGE fleet calculator.',
+    url: 'synthetic-gpu/',
+    keywords: 'synthetic GPU SGE capacity multiplier 3.2691x +2.2691 Tesla T4 calculator GPU efficiency EDT-BENCH-008',
+  },
+  {
     title: 'Platform overview',
     description: 'Persistent state, bounded context, independent authority — ExergyNet platform.',
     url: 'index.html#platform',

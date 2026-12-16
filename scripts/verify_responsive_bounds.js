@@ -15,6 +15,7 @@ try {
 const ROOT = path.resolve(__dirname, '..');
 const PAGES = [
   'index.html',
+  'synthetic-gpu/index.html',
   'lnes06.html',
   'lnes06-release-notes.html',
   'explorer.html',

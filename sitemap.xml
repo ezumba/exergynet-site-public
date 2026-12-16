@@ -168,4 +168,5 @@
   <url><loc>https://exergynet.org/benchmarks/edt-bench-014/</loc><lastmod>2026-12-14</lastmod><priority>0.85</priority></url>
   <url><loc>https://exergynet.org/standards-exdf.html</loc><lastmod>2026-12-14</lastmod><priority>0.90</priority></url>
   <url><loc>https://exergynet.org/benchmarks/exdf-v1-0-rc1/</loc><lastmod>2026-12-14</lastmod><priority>0.85</priority></url>
+  <url><loc>https://exergynet.org/synthetic-gpu/</loc><lastmod>2026-12-16</lastmod><priority>0.95</priority></url>
 </urlset>

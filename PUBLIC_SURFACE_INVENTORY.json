@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 160,
+  "total_surfaces": 161,
   "surfaces": [
     {
       "surface": ".well-known/ai-plugin.json",
@@ -1299,6 +1299,15 @@
       "type": "legacy_asset",
       "classification": "Retired product",
       "disposition": "Removed from repo; legacy stylesheet retired"
+    },
+    {
+      "surface": "synthetic-gpu/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 canonical public informational / research / product page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/synthetic-gpu/"
     },
     {
       "surface": "token.html",

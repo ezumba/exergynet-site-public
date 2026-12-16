@@ -15,6 +15,7 @@ PARTIALS = ROOT / "partials"
 PAGES: dict[str, str] = {
     # Core 23 canonical pages
     "index.html": "index.html#platform",
+    "synthetic-gpu/index.html": "synthetic-gpu/",
     "exergycode.html": "exergycode.html",
     "launch-exergycode.html": "exergycode.html",
     "studio.html": "exergycode.html",

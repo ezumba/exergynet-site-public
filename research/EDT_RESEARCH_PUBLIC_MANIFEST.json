@@ -1389,6 +1389,11 @@
           "label": "Legacy Full HTML Report",
           "url": "https://exergynet.org/research-edt-bench-008-acq.html",
           "kind": "html"
+        },
+        {
+          "label": "Synthetic GPU Capacity Showcase",
+          "url": "https://exergynet.org/synthetic-gpu/",
+          "kind": "product"
         }
       ],
       "canonical_url": "https://exergynet.org/benchmarks/edt-bench-008",
