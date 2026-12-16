@@ -240,7 +240,7 @@
       "retrieval_date": "2026-12-16",
       "epistemic_class": "controlled_competition_result",
       "key_assertions": [
-        "Across 54 million lines of open-source code, AIxCC final-round autonomous cyber reasoning systems discovered 86% of synthetic vulnerabilities and patched 68% (43/54), plus found 18 real previously unknown vulnerabilities.",
+        "Across 54 million lines of open-source code in the Final Competition's 63 synthetic challenges, autonomous cyber reasoning systems discovered 86% (54/63) of competition vulnerabilities and patched 68% of total competition challenges (43/63, or 79.63% / 43 of the 54 discovered vulnerabilities), plus found 18 real previously unknown vulnerabilities.",
         "Companion academic SoK (arXiv:2602.07666) notes automated patch accuracy remains uneven across systems (23.3% to 100% depending on filtering)."
       ]
     },

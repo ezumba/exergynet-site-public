@@ -585,6 +585,76 @@
   display: block;
 }
 
+/* Insurer Verifier Lab */
+.ae-verifier-box {
+  margin-top: 1.25rem;
+}
+
+.ae-verifier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.ae-verifier-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ae-verifier-results {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.ae-vrow {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.ae-vrow-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.ae-vbadge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.ae-vbadge-allow {
+  color: var(--ae-accent);
+  border-color: var(--ae-accent);
+  background: var(--ae-soft);
+}
+
+.ae-vbadge-deny {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.ae-vmeta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  word-break: break-word;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .ae-layout {
