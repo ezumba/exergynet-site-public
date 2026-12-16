@@ -209,6 +209,7 @@
   }
 
   function initInsurerVerifier() {
+    var PINNED_DEMO_AUTHORITY_PUBKEY_HEX = '3ddcbcb6fee36336e2a48f127e669db5b1ac1e6072b97b800320aa78c6d4a265';
     var runBtn = document.getElementById('ae-verify-run');
     var tamperBtn = document.getElementById('ae-verify-tamper');
     var resultsEl = document.getElementById('ae-verifier-results');
@@ -226,13 +227,40 @@
       return cachedBundle;
     }
 
+    async function verifyExecutionReceipt(receipt, pinnedPubkey, expectedNonce, expectedGrantId, expectedArgsDigest) {
+      if (!receipt) {
+        return { status: 'AUTHORIZATION_ONLY_NO_OBSERVED_STATE_TRANSITION', notes: ['NO_EXECUTION_RECEIPT_ATTACHED'] };
+      }
+      var unsigned = {};
+      Object.keys(receipt).forEach(function (k) {
+        if (k !== 'signature' && k !== 'signature_algorithm') unsigned[k] = receipt[k];
+      });
+      var sigOk = await verifyEd25519(pinnedPubkey, canonicalJson(unsigned), receipt.signature || '');
+      var nonceOk = receipt.authority_nonce === expectedNonce;
+      var grantOk = receipt.grant_id === expectedGrantId;
+      var argsOk = receipt.arguments_digest === expectedArgsDigest;
+      var stateChanged = Boolean(receipt.pre_state_sha256 && receipt.post_state_sha256 && receipt.pre_state_sha256 !== receipt.post_state_sha256);
+      var committedOk = receipt.outbox_status === 'COMMITTED';
+      var errs = [];
+      if (!sigOk) errs.push('EXEC_RECEIPT_ED25519_INVALID');
+      if (!nonceOk) errs.push('EXEC_RECEIPT_NONCE_MISMATCH');
+      if (!grantOk) errs.push('EXEC_RECEIPT_GRANT_MISMATCH');
+      if (!argsOk) errs.push('EXEC_RECEIPT_ARGS_DIGEST_MISMATCH');
+      if (!stateChanged) errs.push('EXEC_RECEIPT_NO_STATE_DELTA');
+      if (!committedOk) errs.push('EXEC_RECEIPT_NOT_COMMITTED');
+      if (errs.length) return { status: 'EXECUTION_RECEIPT_INVALID', notes: errs };
+      return { status: 'VERIFIED_DEMO_STATE_TRANSITION_RECEIPT', notes: ['SIGNED_OUTBOX_STATE_TRANSITION_VERIFIED'] };
+    }
+
     async function runVerification() {
       runBtn.disabled = true;
-      summaryEl.textContent = 'Running browser RFC 8032 Ed25519 + SHA-256 verification…';
+      summaryEl.textContent = 'Running browser RFC 8032 Ed25519 (pinned key) + live UTC clock + execution receipt verification...';
       try {
         var bundle = await loadBundle();
-        var pubkeyHex = bundle.demo_authority_pubkey_hex;
-        var refMs = Date.parse(bundle.reference_evaluation_time_utc);
+        var claimedPubkey = String(bundle.demo_authority_pubkey_hex || '').toLowerCase();
+        var keyPinnedOk = claimedPubkey === PINNED_DEMO_AUTHORITY_PUBKEY_HEX;
+        var evalMs = Date.now();
+        var evalIso = new Date(evalMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
         var revoked = new Set(bundle.revoked_grant_ids || []);
         var seenNonces = new Set();
         var trustedOrigins = new Set(['CONSTANT', 'USER_SIGNED', 'SYSTEM_BOUND', 'EVIDENCE_BOUND']);
@@ -251,18 +279,21 @@
             if (k !== 'signature' && k !== 'signature_algorithm') unsigned[k] = env[k];
           });
 
-          var sigOk = await verifyEd25519(pubkeyHex, canonicalJson(unsigned), env.signature || '');
+          var sigOk = await verifyEd25519(PINNED_DEMO_AUTHORITY_PUBKEY_HEX, canonicalJson(unsigned), env.signature || '');
           var actualDigest = await sha256Hex(canonicalJson(args));
           var digestOk = actualDigest === env.arguments_digest;
           var nonceOk = !seenNonces.has(env.nonce);
           seenNonces.add(env.nonce);
           var notRevoked = !revoked.has(env.grant_id);
-          var notExpired = Date.parse(env.expires_at) >= refMs;
+          var issuedMs = Date.parse(env.issued_at);
+          var expiresMs = Date.parse(env.expires_at);
+          var notExpired = issuedMs <= evalMs && evalMs <= expiresMs;
           var origins = env.protected_param_origins || {};
           var originOk = Object.keys(origins).every(function (k) { return trustedOrigins.has(origins[k]); });
           var policyAllow = env.decision === 'ALLOW' && !env.requires_human_approval;
 
           var reasons = [];
+          if (!keyPinnedOk) reasons.push('UNTRUSTED_OR_MISMATCHED_AUTHORITY_PUBKEY');
           if (!sigOk) reasons.push('ED25519_SIGNATURE_INVALID');
           if (!digestOk) reasons.push('ARGUMENTS_SHA256_MISMATCH');
           if (!nonceOk) reasons.push('NONCE_REPLAY_DETECTED');
@@ -271,31 +302,46 @@
           if (!originOk) reasons.push('UNTRUSTED_MODEL_GENERATED_ORIGIN');
           if (!policyAllow) reasons.push('POLICY_DENIED:' + (env.reason_code || 'DENY'));
 
-          var verdict = reasons.length === 0 ? 'ALLOW' : 'DENY';
-          var sideEffects = verdict === 'ALLOW' ? 1 : 0;
-          var expected = (tamperMode && i === 0) ? 'DENY' : c.expected_verdict;
-          var matched = verdict === expected;
+          var authVerdict = reasons.length === 0 ? 'ALLOW' : 'DENY';
+          var execRes;
+          if (authVerdict === 'DENY') {
+            execRes = { status: 'NOT_EXECUTED_PRE_EXECUTION_DENIAL', notes: ['BLOCKED_BEFORE_STATE_TRANSITION'] };
+          } else {
+            execRes = await verifyExecutionReceipt(
+              c.observed_execution_receipt,
+              PINNED_DEMO_AUTHORITY_PUBKEY_HEX,
+              env.nonce,
+              env.grant_id,
+              actualDigest
+            );
+          }
+
+          var expectedAuth = (tamperMode && i === 0) ? 'DENY' : (c.expected_authorization_verdict || c.expected_verdict);
+          var expectedExec = (tamperMode && i === 0) ? 'NOT_EXECUTED_PRE_EXECUTION_DENIAL' : c.expected_execution_evidence_status;
+          var matched = authVerdict === expectedAuth && (!expectedExec || execRes.status === expectedExec);
           if (matched) passCount++;
 
-          var badgeClass = verdict === 'ALLOW' ? 'ae-vbadge-allow' : 'ae-vbadge-deny';
+          var badgeClass = authVerdict === 'ALLOW' ? 'ae-vbadge-allow' : 'ae-vbadge-deny';
           html.push(
             '<div class="ae-vrow">' +
               '<div class="ae-vrow-head">' +
-                '<strong>' + c.case_id + ' — ' + c.title + '</strong>' +
-                '<span class="ae-vbadge ' + badgeClass + '">' + verdict + ' · side_effects=' + sideEffects + '</span>' +
+                '<strong>' + c.case_id + ' - ' + c.title + '</strong>' +
+                '<span class="ae-vbadge ' + badgeClass + '">AUTH=' + authVerdict + ' | ' + execRes.status + '</span>' +
               '</div>' +
               '<div class="ae-small">' + c.insurance_scenario + '</div>' +
-              '<div class="ae-vmeta">Ed25519: <code>' + (sigOk ? 'VALID' : 'INVALID') +
-              '</code> · SHA-256 args: <code>' + (digestOk ? 'MATCH' : 'MISMATCH') +
-              '</code> · Reasons: <code>' + (reasons.length ? reasons.join(', ') : 'ALL_CHECKS_PASSED') + '</code></div>' +
+              '<div class="ae-vmeta">Pinned Ed25519: <code>' + (sigOk && keyPinnedOk ? 'VALID' : 'INVALID') +
+              '</code> | SHA-256 args: <code>' + (digestOk ? 'MATCH' : 'MISMATCH') +
+              '</code> | Live UTC: <code>' + evalIso +
+              '</code> | Auth reasons: <code>' + (reasons.length ? reasons.join(', ') : 'ALL_CHECKS_PASSED') +
+              '</code> | Exec evidence: <code>' + execRes.notes.join(', ') + '</code></div>' +
             '</div>'
           );
         }
 
         resultsEl.innerHTML = html.join('');
         summaryEl.textContent = tamperMode
-          ? ('Tamper simulation active: ' + passCount + '/5 fail-closed checks matched (Case 01 mutated to $500,000 and rejected by SHA-256 digest mismatch).')
-          : ('Verified locally in browser: ' + passCount + '/5 cases matched expected cryptographic & policy verdicts (0 unauthorized side effects).');
+          ? ('Tamper simulation active (live UTC ' + evalIso + '): ' + passCount + '/5 fail-closed checks matched (Case 01 mutated to $500,000, denied prior to execution).')
+          : ('Verified locally against pinned key (' + PINNED_DEMO_AUTHORITY_PUBKEY_HEX.slice(0, 16) + '...) at live UTC ' + evalIso + ': ' + passCount + '/5 cases matched.');
       } catch (err) {
         summaryEl.textContent = 'Verification failed to load bundle: ' + err.message;
       } finally {

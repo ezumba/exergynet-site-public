@@ -924,14 +924,14 @@
       <p>Cyber insurers, reinsurers, and auditors do not need access to proprietary model weights, internal hosts, or production signing keys to verify how an out-of-band authority membrane behaves. Below is a <strong>public-safe cryptographic demonstration bundle</strong> signed with a dedicated public demo Ed25519 keypair. Verification runs locally inside your browser (SHA-256 + RFC 8032 Ed25519) or offline via our zero-dependency Python 3 verifier.</p>
 
       <div class="ae-notice">
-        <strong>Demonstration Scope Notice:</strong> This lab uses a dedicated public demonstration Ed25519 keypair (<code>1716518c...508c</code>) with synthetic enterprise scenarios modeled on <code>LNES22_AUTHORITY_V1</code>. Live production keys, internal infrastructure topology, and proprietary gate internals remain private under Order M.
+        <strong>Demonstration Scope &amp; Trust-Anchor Notice:</strong> Both the browser verifier and the standalone Python 3 verifier independently pin the demonstration Ed25519 public key out-of-band (<code>3ddcbcb6...a265</code>, rejecting mismatched bundle keys), evaluate freshness against the live UTC wall-clock, and verify signed outbox state-transition receipts separately from authorization decisions. Live production keys and proprietary gate internals remain private under Order M.
       </div>
 
       <div class="ae-panel ae-verifier-box">
         <div class="ae-verifier-bar">
           <div>
             <strong>Demo Bundle:</strong> <code>authority_demo_bundle.json</code>
-            <span class="ae-small" id="ae-verifier-summary" style="display:block;margin-top:0.2rem;">Click “Verify All 5 Cases” to run local RFC 8032 Ed25519, SHA-256 argument digest, nonce replay, origin, and TTL/revocation checks.</span>
+            <span class="ae-small" id="ae-verifier-summary" style="display:block;margin-top:0.2rem;">Click “Verify All 5 Cases” to run pinned-key RFC 8032 Ed25519, live UTC clock, SHA-256 argument digest, nonce replay, origin, and state-transition receipt checks.</span>
           </div>
           <div class="ae-verifier-btns">
             <button type="button" class="ae-btn ae-btn-primary" id="ae-verify-run">Verify All 5 Cases</button>

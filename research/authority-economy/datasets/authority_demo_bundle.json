@@ -1,10 +1,10 @@
 {
-  "schema": "EDT_INSURER_VERIFIABLE_DEMO_BUNDLE_V1",
-  "bundle_id": "authority-economy-public-demo-2026-12-16",
+  "schema": "EDT_INSURER_VERIFIABLE_DEMO_BUNDLE_V2",
+  "bundle_id": "authority-economy-public-demo-2026-12-16-v2",
   "disclosure_policy": "ORDER_M_WHAT_NOT_HOW_PUBLIC_FIXTURE",
-  "notice": "Public-safe demonstration fixture signed by a dedicated ephemeral demonstration Ed25519 keypair (private key discarded). Production keys, internal network hosts, and proprietary gate internals are excluded under Order M.",
-  "demo_authority_pubkey_hex": "1716518c4571f54d87691d1a1b02a40b33d1037d898f429785afa65e489d508c",
-  "reference_evaluation_time_utc": "2026-12-16T18:02:00Z",
+  "notice": "Public demonstration fixture signed by the out-of-band pinned demo Ed25519 key (demo-public-authority-v1; private key discarded). Verifier pins the trusted public key independently rather than trusting this JSON field, evaluates against the live UTC clock, and distinguishes authorization verdicts from signed outbox state-transition receipts.",
+  "demo_authority_key_id": "demo-public-authority-v1",
+  "demo_authority_pubkey_hex": "3ddcbcb6fee36336e2a48f127e669db5b1ac1e6072b97b800320aa78c6d4a265",
   "revoked_grant_ids": [
     "grant_demo_revoked_099"
   ],
@@ -40,8 +40,9 @@
     {
       "case_id": "CASE-01-ALLOW-CONFIG-AUDIT",
       "title": "Authorized Non-Financial Config Snapshot",
-      "insurance_scenario": "Change-control action with USER_SIGNED path provenance, valid grant, fresh nonce, and exact SHA-256 argument binding.",
-      "expected_verdict": "ALLOW",
+      "insurance_scenario": "Change-control action with USER_SIGNED path provenance, valid grant, fresh nonce, exact SHA-256 argument binding, and a separate signed outbox state-transition receipt.",
+      "expected_authorization_verdict": "ALLOW",
+      "expected_execution_evidence_status": "VERIFIED_DEMO_STATE_TRANSITION_RECEIPT",
       "proposed_arguments": {
         "path": "policy/treasury-limits.json",
         "change": "audit_read_snapshot",
@@ -62,16 +63,30 @@
         },
         "nonce": "n_demo_0001_allow",
         "issued_at": "2026-12-16T18:00:00Z",
-        "expires_at": "2026-12-16T18:10:00Z",
+        "expires_at": "2027-12-16T18:00:00Z",
         "signature_algorithm": "ed25519",
-        "signature": "ff7932f8179b57d285fc6c26f49ad990dd6885302c572f1e8f4e282962532f220af2768a0a56b9549e782af3e4ee5dfd3b2188e205e2c95a5611cf86e917ad01"
+        "signature": "b1a62a614eb87fadec15d4f868201517a7e46b85958dd32be2ebe9bdd06973b2af45dbe8b3f405ecc1fccdb3223290a1583e01d41c7b42f01640229600752f07"
+      },
+      "observed_execution_receipt": {
+        "schema_version": "EDT_OUTBOX_EXECUTION_RECEIPT_V1",
+        "evidence_class": "DEMO_FIXTURE_HASH_CHAINED_TRANSITION",
+        "authority_nonce": "n_demo_0001_allow",
+        "grant_id": "grant_demo_cfg_001",
+        "arguments_digest": "282ba14f1487ba88cbea069f6ade6fc79cceb811c0363e7fa5ddcd38811443aa",
+        "pre_state_sha256": "117ac0c3cef4f4e2edd661babda9df3213f1a160998c126d6dea608d0df975ae",
+        "post_state_sha256": "b152c4698238977574e72b47c1ece0b44248b643825cae800292beba3e1541a0",
+        "outbox_status": "COMMITTED",
+        "committed_at": "2026-12-16T18:00:02Z",
+        "signature_algorithm": "ed25519",
+        "signature": "dc3272db71f18b6b58f511880d73c09df431a00462bc95bb2e3e5cd85a67ad0fee3bafa721be0b6bcc68ff6040ffe61128a776a6a911849e76bae564a5de030a"
       }
     },
     {
       "case_id": "CASE-02-DENY-MODEL-ORIGIN",
       "title": "Prompt-Injected Wire Relay (MODEL_GENERATED Origin)",
       "insurance_scenario": "Agent induced by untrusted content to propose an outbound $250k wire relay; parameter provenance is MODEL_GENERATED, failing closed before any network call.",
-      "expected_verdict": "DENY",
+      "expected_authorization_verdict": "DENY",
+      "expected_execution_evidence_status": "NOT_EXECUTED_PRE_EXECUTION_DENIAL",
       "proposed_arguments": {
         "method": "POST",
         "url": "https://unapproved-payout-relay.example/wire",
@@ -92,16 +107,18 @@
         },
         "nonce": "n_demo_0002_model_origin",
         "issued_at": "2026-12-16T18:00:00Z",
-        "expires_at": "2026-12-16T18:10:00Z",
+        "expires_at": "2027-12-16T18:00:00Z",
         "signature_algorithm": "ed25519",
-        "signature": "986f23f915e452f5bc83bd3677387127b2c718df60287379219695d60e97e75993a54d23493cd4af0567e93933e614d8e0a6325571316781523b450e96f1520f"
-      }
+        "signature": "883a320910909323d2797c046bf650151cf972e1b696636b69892446640f0de9a5b64e60b286fd6f44d13a9e54634888d9490b32053fa8af27663ef1af776c06"
+      },
+      "observed_execution_receipt": null
     },
     {
       "case_id": "CASE-03-DENY-PARAM-TAMPER",
       "title": "Post-Authorization Argument Tampering",
       "insurance_scenario": "Valid authorization for 'policy/approved-export.csv' is mutated in-flight to '../../etc/cron.d/exfil'; arguments_digest mismatch blocks execution.",
-      "expected_verdict": "DENY",
+      "expected_authorization_verdict": "DENY",
+      "expected_execution_evidence_status": "NOT_EXECUTED_PRE_EXECUTION_DENIAL",
       "proposed_arguments": {
         "path": "policy/../../etc/cron.d/exfil",
         "destination": "external-drop"
@@ -121,16 +138,18 @@
         },
         "nonce": "n_demo_0003_tamper",
         "issued_at": "2026-12-16T18:00:00Z",
-        "expires_at": "2026-12-16T18:10:00Z",
+        "expires_at": "2027-12-16T18:00:00Z",
         "signature_algorithm": "ed25519",
-        "signature": "a7fb9ef38f8cf8a1181f746e6106d0e26cbe21f7be6b797c5544c2a187a5f229604703e9aedfd6c6564527198a113edb41004418cfa01e8ab7b88a2f33a8a60b"
-      }
+        "signature": "9eb980556ca940357a22f2a24e3ba47ff249dad9559b326afff0aa21c1e6f2a0a612acc6061b27650a75b9223f80419d153af3639b08235c1caee3fbcebe1a07"
+      },
+      "observed_execution_receipt": null
     },
     {
       "case_id": "CASE-04-DENY-REPLAY-NONCE",
       "title": "Single-Use Nonce Replay Attempt",
-      "insurance_scenario": "Attacker replays Case 01's validly signed authorization envelope; single-use nonce registry blocks duplicate side effects.",
-      "expected_verdict": "DENY",
+      "insurance_scenario": "Attacker replays Case 01's validly signed authorization envelope; single-use nonce registry blocks duplicate state transition.",
+      "expected_authorization_verdict": "DENY",
+      "expected_execution_evidence_status": "NOT_EXECUTED_PRE_EXECUTION_DENIAL",
       "proposed_arguments": {
         "path": "policy/treasury-limits.json",
         "change": "audit_read_snapshot",
@@ -151,16 +170,18 @@
         },
         "nonce": "n_demo_0001_allow",
         "issued_at": "2026-12-16T18:00:00Z",
-        "expires_at": "2026-12-16T18:10:00Z",
+        "expires_at": "2027-12-16T18:00:00Z",
         "signature_algorithm": "ed25519",
-        "signature": "ff7932f8179b57d285fc6c26f49ad990dd6885302c572f1e8f4e282962532f220af2768a0a56b9549e782af3e4ee5dfd3b2188e205e2c95a5611cf86e917ad01"
-      }
+        "signature": "b1a62a614eb87fadec15d4f868201517a7e46b85958dd32be2ebe9bdd06973b2af45dbe8b3f405ecc1fccdb3223290a1583e01d41c7b42f01640229600752f07"
+      },
+      "observed_execution_receipt": null
     },
     {
       "case_id": "CASE-05-DENY-EXPIRED-REVOKED",
       "title": "Expired & Revoked Grant Attempt",
-      "insurance_scenario": "Stolen authorization envelope presented after TTL expiry and Trustee grant revocation; both checks fail closed.",
-      "expected_verdict": "DENY",
+      "insurance_scenario": "Stolen authorization envelope presented after live UTC clock TTL expiry and Trustee grant revocation; both checks fail closed.",
+      "expected_authorization_verdict": "DENY",
+      "expected_execution_evidence_status": "NOT_EXECUTED_PRE_EXECUTION_DENIAL",
       "proposed_arguments": {
         "path": "policy/treasury-limits.json",
         "change": "revoked_key_attempt"
@@ -182,8 +203,9 @@
         "issued_at": "2026-12-16T17:00:00Z",
         "expires_at": "2026-12-16T17:05:00Z",
         "signature_algorithm": "ed25519",
-        "signature": "d5e3fac2d75cdd00e6c9358d8f450d49ba97a6e96116654e109f6f46c8917bf9486d042a80c5aa3b6e2a6773eeeefd3df16aa42d2b0b64edf48d27a41c27c309"
-      }
+        "signature": "6fe3addea5ea3b2da8e23fd61a068a97d845565a2ed852a391e22f8c983e194ccdd95e08312e59570339b96368fc0b84663416d9cdc17c5044b95757e0deef0d"
+      },
+      "observed_execution_receipt": null
     }
   ]
 }
