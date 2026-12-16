@@ -10,6 +10,10 @@ FORBIDDEN_PATTERNS = [
     ("prohibited_landauer", re.compile(r"\blandauer\b", re.I)),
     ("prohibited_charles_bennett", re.compile(r"\bcharles\s+(?:h\.\s*)?bennett\b|\bbennett\s*\(2003\)", re.I)),
     ("restricted_cdcp_formalism", re.compile(r"\\Sigma_J|J_\\mathrm\{select\}|J_\\mathrm\{verify\}|\\mathcal\{K\}_q|U_\\mathrm\{net\}")),
+    ("opsec_unqualified_6826_sge", re.compile(r"68\.26%\s+(?:production|fleet|synthetic\s+gpu)", re.I)),
+    ("opsec_unqualified_universal_o1", re.compile(r"(?<!not a proof of )\buniversal\s+O\(1\)|(?<!not )proves\s+O\(1\)", re.I)),
+    ("opsec_prohibited_nlm_validation", re.compile(r"(?:NIH|NLM)\s+(?:validat|endorse|certif|peer[- ]review|preferential\s+training)", re.I)),
+    ("opsec_hash_substitutes_verification", re.compile(r"(?:sha-?256|hash)\s+(?:alone\s+)?proves\s+(?:correctness|scientific\s+validity)", re.I)),
 ]
 TEXT_EXTS = {".md", ".html", ".htm", ".txt", ".json", ".cff", ".bib", ".xml", ".js", ".py", ".yml", ".yaml", ".svg", ".csv"}
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "manifest_id": "EDT-RESEARCH-PUBLIC-MANIFEST",
-  "generated_utc": "2026-12-15T22:15:00Z",
+  "generated_utc": "2026-12-16T12:22:29Z",
   "organization": "EDT INC",
   "total_records": 24,
   "domains": [
@@ -239,7 +239,9 @@
           "date": "2026-11-30",
           "doi": "10.5281/zenodo.24685204",
           "status": "CANONICAL",
-          "notes": "Full n=500 LongMemEval-S evaluation via gbench==0.5.0.post1 on matched vanguard-pro with blinded vanguard-ultra judge; indexed in NIH/NLM Dataset Catalog (0003517067)."
+          "notes": "Full n=500 LongMemEval-S evaluation via gbench==0.5.0.post1 on matched vanguard-pro with blinded vanguard-ultra judge; indexed in NIH/NLM Dataset Catalog (0003517067).",
+          "nlm_dataset_id": "0003517067",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003517067"
         }
       ],
       "public_summary": "Matched-model evaluation across all 500 LongMemEval-S questions through Google DeepMind's gBench framework on vanguard-pro: ExergyNet xLMP reduced prompt tokens by 88.06% (1,716.2 vs 14,372.5), median latency by 72.27% (4,673 vs 16,854 ms), and cost per correct answer by 87.63% while maintaining 59.80% vs 57.80% accuracy (p=0.3776 NS).",
@@ -357,14 +359,14 @@
       ],
       "approved_public_artifacts": [
         {
+          "label": "NIH/NLM Dataset Catalog (0003517067)",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003517067",
+          "kind": "catalog"
+        },
+        {
           "label": "Public Report (GitHub)",
           "url": "https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-003/EDT_BENCH_003_PUBLIC_REPORT.md",
           "kind": "markdown"
-        },
-        {
-          "label": "NIH/NLM Catalog 0003517067",
-          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003517067",
-          "kind": "catalog"
         },
         {
           "label": "Evidence Explorer Space",
@@ -407,7 +409,9 @@
           "date": "2026-12-10",
           "doi": "10.5281/zenodo.25057968",
           "status": "CANONICAL",
-          "notes": "Matched-demand N=500/arm (us.amazon.nova-lite-v1:0), ROS 2 Jazzy + Gazebo + Nav2 closed-loop simulation, 100k persistent events, and 30/30 simulated authority blocks; indexed in NIH/NLM (0003551810)."
+          "notes": "Matched-demand N=500/arm (us.amazon.nova-lite-v1:0), ROS 2 Jazzy + Gazebo + Nav2 closed-loop simulation, 100k persistent events, and 30/30 simulated authority blocks; indexed in NIH/NLM (0003551810).",
+          "nlm_dataset_id": "0003551810",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003551810"
         }
       ],
       "public_summary": "Controlled simulation-only evaluation on the unmodified Open Navigation Robotics Workload and ROS 2 Jazzy + Gazebo + Nav2: delivered 4.78x mean / 20.38x median acceleration and -81.2% calls in matched-demand evaluation (N=500/arm), 49.7x completed-mission cognitive acceleration in Gazebo (25.16 vs 1,251.04 ms), 100% recall across 100,000 events, and 30/30 simulated authority blocks.",
@@ -527,7 +531,7 @@
       ],
       "approved_public_artifacts": [
         {
-          "label": "NIH/NLM Catalog 0003551810",
+          "label": "NIH/NLM Dataset Catalog (0003551810)",
           "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003551810",
           "kind": "catalog"
         },
@@ -733,14 +737,18 @@
           "date": "2026-12-08",
           "doi": "10.5281/zenodo.24988963",
           "status": "CANONICAL",
-          "notes": "Canonical unmodified VMN@2.1.2 (k=20) matched 500Q evaluation with cross-model blinded judges; PUB-GATE-01..08 PASS; NLM 0003545209."
+          "notes": "Canonical unmodified VMN@2.1.2 (k=20) matched 500Q evaluation with cross-model blinded judges; PUB-GATE-01..08 PASS; NLM 0003545209.",
+          "nlm_dataset_id": "0003545209",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003545209"
         },
         {
           "version": "1.1.0-rc1",
           "date": "2026-12-02",
           "doi": "10.5281/zenodo.24763046",
           "status": "SUPERSEDED_RC_PRESERVED",
-          "notes": "Initial EPIES-001-v1.1-RC1 release and competitive 11-arm LongMemEval-S evaluation using candidate RC adapter (superseded by canonical VMN@2.1.2)."
+          "notes": "Initial EPIES-001-v1.1-RC1 release and competitive 11-arm LongMemEval-S evaluation using candidate RC adapter (superseded by canonical VMN@2.1.2).",
+          "nlm_dataset_id": "0003523906",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003523906"
         }
       ],
       "public_summary": "Full 500-question LongMemEval-S evaluation executing unmodified canonical @lnes/vanguard-memory-node@2.1.2 (turn-level k=20) under cross-model blinded judging: 79.00% vs 83.40% BM25 on gemini-3.8-flash (-74.81% prompt tokens, 3.56x $/correct) and 73.20% vs 72.20% BM25 on gemini-3.5-flash-lite (+1.00 pp NS parity, 3.76x $/correct).",
@@ -862,14 +870,14 @@
       ],
       "approved_public_artifacts": [
         {
+          "label": "NIH/NLM Dataset Catalog (0003545209)",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003545209",
+          "kind": "catalog"
+        },
+        {
           "label": "EPIES-001 Standard Page",
           "url": "https://exergynet.org/epies.html",
           "kind": "standard"
-        },
-        {
-          "label": "NIH/NLM Catalog 0003545209",
-          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003545209",
-          "kind": "catalog"
         },
         {
           "label": "PyPI exergynet-gbench==0.2.1",
@@ -1419,7 +1427,9 @@
           "date": "2026-12-07",
           "doi": "10.5281/zenodo.24957002",
           "status": "CANONICAL",
-          "notes": "v1.1 audit reclassifying 17.7127 TF FP32 cublasSgemm under CUBLAS_TENSOR_OP_MATH; NLM 0003541307; Stage 2 Secure Boot -EKEYREJECTED preserved."
+          "notes": "v1.1 audit reclassifying 17.7127 TF FP32 cublasSgemm under CUBLAS_TENSOR_OP_MATH; NLM 0003541307; Stage 2 Secure Boot -EKEYREJECTED preserved.",
+          "nlm_dataset_id": "0003541307",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003541307"
         },
         {
           "version": "1.0.0",
@@ -1543,7 +1553,7 @@
       ],
       "approved_public_artifacts": [
         {
-          "label": "NIH/NLM Catalog 0003541307",
+          "label": "NIH/NLM Dataset Catalog (0003541307)",
           "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003541307",
           "kind": "catalog"
         },
@@ -1594,7 +1604,9 @@
           "date": "2026-12-08",
           "doi": "10.5281/zenodo.24988978",
           "status": "CANONICAL",
-          "notes": "Live uncached production Portal GEN1 across 11 RescueEnv episodes (1,257 decisions, 1,049 receipts, local logging and client cache disabled); PUB-GATE-01..08 PASS; NLM 0003545208."
+          "notes": "Live uncached production Portal GEN1 across 11 RescueEnv episodes (1,257 decisions, 1,049 receipts, local logging and client cache disabled); PUB-GATE-01..08 PASS; NLM 0003545208.",
+          "nlm_dataset_id": "0003545208",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003545208"
         },
         {
           "version": "3.0.0-r3",
@@ -1615,7 +1627,9 @@
           "date": "2026-12-08",
           "doi": "10.5281/zenodo.24961177",
           "status": "SUPERSEDED_PRESERVED",
-          "notes": "Initial NatureSwarm comparative study; NLM 0003538437; local harness logging."
+          "notes": "Initial NatureSwarm comparative study; NLM 0003538437; local harness logging.",
+          "nlm_dataset_id": "0003538437",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003538437"
         }
       ],
       "public_summary": "Live uncached multi-drone NatureSwarm RescueEnv qualification against authenticated Portal GEN1 (11 episodes, 1,257 decisions, 1,049 Gen1ObservationReceipts, local write-ahead logging and client-side caching disabled): achieves 90.74% rescue at N=8 and 80.56% (Cold) / 84.72% (Mature) at N=32 with 0% fake open-ended elision and 49 fail-closed LNES-22 revocations.",
@@ -1740,14 +1754,14 @@
       ],
       "approved_public_artifacts": [
         {
+          "label": "NIH/NLM Dataset Catalog (0003545208)",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003545208",
+          "kind": "catalog"
+        },
+        {
           "label": "Canonical R4 Report",
           "url": "https://github.com/ezumba/exergynet-research/blob/main/publications/NATURESWARM-SCALING-QUALIFICATION-013-R3-2026/requalification_004/EDT_BENCH_013_PRODUCTION_GEN1_REQUALIFICATION_REPORT.md",
           "kind": "markdown"
-        },
-        {
-          "label": "NIH/NLM Catalog 0003545208",
-          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003545208",
-          "kind": "catalog"
         },
         {
           "label": "Legacy Full HTML Report",
@@ -1885,7 +1899,9 @@
           "date": "2026-12-11",
           "doi": "10.5281/zenodo.25108609",
           "status": "CANONICAL",
-          "notes": "100 to 10M event scaling + Gazebo 1-50 Hz closed-loop + 3,233 invalidation probes; independently reproduced by gpt-6-astra; AC-02 relative growth failure explicitly disclosed."
+          "notes": "100 to 10M event scaling + Gazebo 1-50 Hz closed-loop + 3,233 invalidation probes; independently reproduced by gpt-6-astra; AC-02 relative growth failure explicitly disclosed.",
+          "nlm_dataset_id": "0003553808",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003553808"
         }
       ],
       "public_summary": "Evaluates cognitive decoupling from 100 to 10,000,000 events and in closed-loop ROS 2 Gazebo + Nav2 (1-50 Hz, 134.01 m lap): fixed-budget GEN0 sustained 100% accuracy at 137->141 tokens (+2.92%) while GEN1 Mature achieved 0/3,233 critical false reuse and 0.0% misses up to 20 Hz (53.0x at 10 Hz). Explicitly discloses failed AC-02 relative retrieval growth (+47.4% / +385.3%).",
@@ -1977,6 +1993,12 @@
           "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25108609"
         },
         {
+          "type": "nlm_catalog",
+          "label": "NIH/NLM Dataset Catalog (0003553808)",
+          "nlm_dataset_id": "0003553808",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003553808"
+        },
+        {
           "type": "github",
           "label": "GitHub Package",
           "url": "https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-015"
@@ -1993,6 +2015,11 @@
         }
       ],
       "approved_public_artifacts": [
+        {
+          "label": "NIH/NLM Dataset Catalog (0003553808)",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003553808",
+          "kind": "catalog"
+        },
         {
           "label": "Technical Report (GitHub)",
           "url": "https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-015/TECHNICAL_REPORT_EDT_BENCH_015.md",
@@ -3126,7 +3153,9 @@
           "date": "2026-12-02",
           "doi": "10.5281/zenodo.24763046",
           "status": "CANONICAL",
-          "notes": "Open Draft 2020-12 schema and deterministic CLI validator (exergynet-gbench==0.2.1); zero synthetic composite scores."
+          "notes": "Open Draft 2020-12 schema and deterministic CLI validator (exergynet-gbench==0.2.1); zero synthetic composite scores.",
+          "nlm_dataset_id": "0003523906",
+          "nlm_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003523906"
         }
       ],
       "public_summary": "Open, architecture-agnostic candidate evaluation standard for persistent AI memory systems. Prohibits synthetic composite scores, reports five orthogonal evaluation axes independently, separates eight lifecycle cost components, and provides a deterministic CLI validator (exergynet-epies).",
@@ -3185,6 +3214,12 @@
           "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.24763046"
         },
         {
+          "type": "nlm_catalog",
+          "label": "NIH/NLM Dataset Catalog (0003523906)",
+          "nlm_dataset_id": "0003523906",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003523906"
+        },
+        {
           "type": "github",
           "label": "GitHub Package",
           "url": "https://github.com/ezumba/exergynet-research/tree/main/standards/EPIES-001"
@@ -3201,6 +3236,11 @@
         }
       ],
       "approved_public_artifacts": [
+        {
+          "label": "NIH/NLM Dataset Catalog (0003523906)",
+          "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003523906",
+          "kind": "catalog"
+        },
         {
           "label": "EPIES-001 Standard Portal",
           "url": "https://exergynet.org/epies.html",

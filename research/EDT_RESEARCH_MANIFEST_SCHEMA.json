@@ -170,6 +170,8 @@
               "version": { "type": "string" },
               "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
               "doi": { "type": ["string", "null"] },
+              "nlm_dataset_id": { "type": ["string", "null"] },
+              "nlm_url": { "type": ["string", "null"] },
               "status": { "type": "string" },
               "notes": { "type": "string" }
             }

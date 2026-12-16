@@ -170,7 +170,7 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
         f"""<tr>
           <td><code>{esc(v['version'])}</code></td>
           <td>{esc(v['date'])}</td>
-          <td>{f'<a class="rc-link" href="https://doi.org/{esc(v["doi"])}" target="_blank" rel="noopener">{esc(v["doi"])} ↗</a>' if v.get("doi") else '—'}</td>
+          <td>{f'<a class="rc-link" href="https://doi.org/{esc(v["doi"])}" target="_blank" rel="noopener">{esc(v["doi"])} ↗</a>' if v.get("doi") else '—'}{f'<br><a class="rc-nlm-link" href="{esc(v["nlm_url"])}" target="_blank" rel="noopener">NIH/NLM {esc(v["nlm_dataset_id"])} ↗</a>' if v.get("nlm_url") and v.get("nlm_dataset_id") else ''}</td>
           <td><span class="rc-badge">{esc(v['status'])}</span></td>
           <td>{esc(v['notes'])}</td>
         </tr>"""
@@ -178,14 +178,27 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
     )
 
     pub_btns = []
+    nlm_pub = next((p for p in rec.get("publications", []) if p.get("type") == "nlm_catalog"), None)
     for p in rec.get("publications", []):
-        cls = "rc-btn rc-btn-primary" if p["type"] == "zenodo" else "rc-btn"
-        pub_btns.append(f'<a class="{cls}" href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p.get("label") or p["type"])} ↗</a>')
+        if p["type"] == "zenodo":
+            cls = "rc-btn rc-btn-primary"
+            lbl = p.get("label") or "Zenodo Record"
+        elif p["type"] == "nlm_catalog":
+            cls = "rc-btn rc-btn-nlm"
+            lbl = "NIH/NLM Dataset Catalog"
+        else:
+            cls = "rc-btn"
+            lbl = p.get("label") or p["type"]
+        pub_btns.append(f'<a class="{cls}" href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(lbl)} ↗</a>')
     if rec.get("legacy_url"):
         pub_btns.append(f'<a class="rc-btn" href="{esc(prefix + rec["legacy_url"])}">Full Legacy Report →</a>')
 
+    nlm_indicator_html = ""
+    if nlm_pub:
+        nlm_indicator_html = f'<div class="rc-nlm-indicator"><span class="rc-nlm-badge">Indexed in the NIH/NLM Dataset Catalog ({esc(nlm_pub.get("nlm_dataset_id", ""))})</span><span class="rc-card-meta">External metadata discoverability only &middot; without federal agency endorsement, certification, or validation</span></div>'
+
     artifacts_html = "".join(
-        f'<li><a class="rc-link" href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a["label"])} ↗</a> <span class="rc-card-meta">({esc(a["kind"])})</span></li>'
+        f'<li><a class="{"rc-nlm-link" if a.get("kind") == "catalog" else "rc-link"}" href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a["label"])} ↗</a> <span class="rc-card-meta">({esc(a["kind"])})</span></li>'
         for a in rec.get("approved_public_artifacts", [])
     )
 
@@ -240,6 +253,7 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
     <div class="rc-actions">
       {"".join(pub_btns)}
     </div>
+    {nlm_indicator_html}
 
     <div class="rc-kpi-strip" style="grid-template-columns:repeat({min(4, max(1, len(rec.get('metrics', []))))},minmax(0,1fr));" aria-label="Measured outcomes">
       {metrics_html}
@@ -308,68 +322,251 @@ def render_detail_page(rec: dict, prefix: str = "../../") -> str:
 """
 
 
-def render_publications_hub(manifest: dict, prefix: str = "../../") -> str:
-    rows = []
-    for r in manifest["records"]:
-        z = next((p for p in r.get("publications", []) if p.get("type") == "zenodo"), None)
-        nlm = next((p for p in r.get("publications", []) if p.get("type") == "nlm_catalog"), None)
-        sup = [v["doi"] for v in r.get("version_history", []) if v.get("status") != "CANONICAL" and v.get("doi")]
-        rows.append(
-            f"""<tr>
-              <td><a class="rc-link" href="{prefix}{esc(r['relative_url'])}"><strong>{esc(r['benchmark_id'])}</strong></a><br><span class="rc-card-meta">{esc(r['domain'])}</span></td>
-              <td>{esc(r['publication_date'])}</td>
-              <td>{f'<a class="rc-link" href="{esc(z["url"])}" target="_blank" rel="noopener">{esc(z["doi"])} ↗</a>' if z else 'Overview only'}</td>
-              <td><code>{esc(z.get('concept_doi') if z and z.get('concept_doi') else '—')}</code></td>
-              <td>{f'<a class="rc-link" href="{esc(nlm["url"])}" target="_blank" rel="noopener">{esc(nlm["nlm_dataset_id"])} ↗</a>' if nlm else '—'}</td>
-              <td><span class="rc-badge">{esc(r['qualification_badge'])}</span>{f'<div class="rc-card-meta" style="margin-top:.3rem;">Consolidates: {esc(", ".join(sup))}</div>' if sup else ''}</td>
-            </tr>"""
-        )
+def sync_publications_catalog_with_nlm(pub_catalog: dict, nlm_reg: dict) -> dict:
+    nlm_by_doi = {r["publication_doi"].lower(): r for r in nlm_reg.get("records", [])}
+    for rec in pub_catalog.get("records", []):
+        doi = (rec.get("doi") or "").lower()
+        nlm = nlm_by_doi.get(doi)
+        if nlm:
+            rec["nlm_id"] = nlm["nlm_catalog_id"]
+            rec["nlm_url"] = nlm["nlm_catalog_url"]
+            rec["nlm_sync_status"] = nlm["metadata_sync_status"]
+        else:
+            rec["nlm_id"] = None
+            rec["nlm_url"] = None
+            rec["nlm_sync_status"] = None
+    stats = pub_catalog.setdefault("stats", {})
+    stats["unique_nlm_records"] = nlm_reg.get("unique_indexed_catalog_records", 0)
+    stats["unique_nlm_families"] = nlm_reg.get("unique_indexed_benchmark_families", 0)
+    stats["indexed_historical_versions"] = nlm_reg.get("indexed_historical_publication_versions", 0)
+    return pub_catalog
+
+
+def render_modern_research_page(
+    manifest: dict,
+    pub_catalog: dict,
+    *,
+    prefix: str,
+    canonical_url: str,
+    page_title: str,
+    meta_desc: str,
+) -> str:
+    stats = pub_catalog.get("stats", {})
+    z_cnt = stats.get("zenodo_records", 31)
+    series_cnt = stats.get("concept_series", 20)
+    routes_cnt = stats.get("benchmark_routes", len(manifest.get("records", [])))
+    nlm_cnt = stats.get("unique_nlm_records", 8)
+    nlm_fam_cnt = stats.get("unique_nlm_families", 6)
+    nlm_hist_cnt = stats.get("indexed_historical_versions", 2)
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "ExergyNet Research & Evidence Center",
+        "description": meta_desc,
+        "url": canonical_url,
+        "publisher": {"@type": "Organization", "name": "EDT INC", "url": "https://exergynet.org"},
+    }
+
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research Publications &amp; DOI Registry | ExergyNet</title>
+<title>{esc(page_title)}</title>
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{prefix}assets/favicon-16x16.png">
 <link rel="shortcut icon" href="{prefix}assets/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="{prefix}assets/apple-touch-icon.png">
-<meta name="description" content="Complete registry of ExergyNet Order-M-cleared research publications, consolidated Zenodo DOIs, DataCite metadata, and NIH/NLM Dataset Catalog entries.">
-<link rel="canonical" href="https://exergynet.org/research/publications/">
+<meta name="description" content="{esc(meta_desc)}">
+<link rel="canonical" href="{esc(canonical_url)}">
+<meta property="og:title" content="{esc(page_title)}">
+<meta property="og:description" content="{esc(meta_desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{esc(canonical_url)}">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(page_title)}">
+<meta name="twitter:description" content="{esc(meta_desc)}">
+<meta name="twitter:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
 <meta name="theme-color" content="#080b12" id="meta-theme-color">
 <link rel="stylesheet" href="{prefix}exergynet-ui.css">
 <link rel="stylesheet" href="{prefix}research/research-center.css">
 {THEME_SCRIPT}
+<script type="application/ld+json">
+{json.dumps(ld, indent=2)}
+</script>
 </head>
 <body class="rc-page" data-rc-base="{prefix}">
 <a class="skip" href="#main">Skip to content</a>
 <!-- CANONICAL:HEADER:START -->
 <!-- CANONICAL:HEADER:END -->
 <main id="main" class="page">
-<section class="rc-hero">
+
+<section class="rc-ux-hero">
   <div class="rc-wrap">
-    <div class="rc-breadcrumb"><a href="{prefix}research.html">Research</a><span>/</span><span>Publications</span></div>
-    <div class="rc-eyebrow">Archival Publications · Consolidated Version Registry</div>
-    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);">Permanent Research Publications</h1>
-    <p class="rc-lead">Every publicly authorized ExergyNet paper, empirical benchmark, and candidate standard with reconciled Zenodo DOIs, consolidated version histories, and NIH/NLM Dataset Catalog links where indexed.</p>
-    <div class="rc-actions">
-      <a class="rc-btn rc-btn-primary" href="{prefix}benchmarks.html">Explore Benchmark Registry ↗</a>
-      <a class="rc-btn" href="{prefix}research/standards/">Standards &amp; EPIES-001</a>
-      <a class="rc-btn" href="{prefix}research/benchmark-index.json" target="_blank" rel="noopener">JSON Manifest</a>
+    <div class="rc-ux-hero-grid">
+      <div>
+        <div class="rc-eyebrow">ExergyNet Research / EDT INC · Controlled Disclosure</div>
+        <h1>Measured intelligence.<br>Verifiable evidence.</h1>
+        <p class="rc-lead">Research papers, controlled empirical benchmarks, and open technical standards for persistent cognitive infrastructure. Every published finding is strictly bounded to its evaluated envelope and explicit limitations.</p>
+        <div class="rc-actions">
+          <a class="rc-btn rc-btn-primary" href="#library">Explore publications ↓</a>
+          <a class="rc-btn" href="#registry">DOI &amp; NLM registry ↗</a>
+          <a class="rc-btn" href="{prefix}benchmarks.html">Benchmark Center ↗</a>
+          <a class="rc-btn" href="{prefix}research/standards/">Research standards ↗</a>
+          <a class="rc-btn" href="{prefix}whitepaper.html">V5 Whitepaper</a>
+        </div>
+      </div>
+      <div class="rc-ux-panel" aria-label="Research portfolio statistics">
+        <h2>Research Portfolio</h2>
+        <div class="rc-ux-panel-row"><span>Published Zenodo records</span><strong>{z_cnt}</strong></div>
+        <div class="rc-ux-panel-row"><span>Concept DOI series</span><strong>{series_cnt}</strong></div>
+        <div class="rc-ux-panel-row"><span>Canonical benchmark routes</span><strong>{routes_cnt}</strong></div>
+        <div class="rc-ux-panel-row"><span>NIH/NLM catalog records ({nlm_fam_cnt} families)</span><strong style="color:var(--rc-nlm);">{nlm_cnt}</strong></div>
+        <div class="rc-card-meta" style="margin-top:0.75rem;">Includes {nlm_hist_cnt} indexed historical versions preserved for lineage · Updated from canonical registry</div>
+      </div>
+    </div>
+
+    <div class="rc-ux-stats" aria-label="Portfolio discovery breakdown">
+      <div class="rc-ux-stat"><strong id="rc-ux-stat-pub">{z_cnt}</strong><span>Published Zenodo records</span></div>
+      <div class="rc-ux-stat"><strong id="rc-ux-stat-series">{series_cnt}</strong><span>Research concept series</span></div>
+      <div class="rc-ux-stat"><strong id="rc-ux-stat-routes">{routes_cnt}</strong><span>Benchmark detail routes</span></div>
+      <div class="rc-ux-stat"><strong id="rc-ux-stat-nlm" style="color:var(--rc-nlm);">{nlm_cnt}</strong><span>Verified NIH/NLM records (<span id="rc-ux-stat-nlm-families">{nlm_fam_cnt}</span> families)</span></div>
     </div>
   </div>
 </section>
+
+<section class="rc-section" style="padding-bottom:1.25rem;">
+  <div class="rc-wrap">
+    <div class="rc-section-head">
+      <div>
+        <div class="rc-eyebrow">Research Program</div>
+        <h2 class="rc-h2">Explore by research area</h2>
+      </div>
+      <span class="rc-card-meta">Select a research track to filter the publication library.</span>
+    </div>
+    <div class="rc-ux-tracks">
+      <button type="button" class="rc-ux-track" data-ux-track="Memory">
+        <span class="rc-eyebrow">01 / MEMORY</span>
+        <strong>Persistent cognition</strong>
+        <small>Externalized evidence, bounded context, and cognitive reuse</small>
+      </button>
+      <button type="button" class="rc-ux-track" data-ux-track="Compute">
+        <span class="rc-eyebrow">02 / COMPUTE</span>
+        <strong>Computational efficiency</strong>
+        <small>GPU drivers, NVML energy metrology, and demand control</small>
+      </button>
+      <button type="button" class="rc-ux-track" data-ux-track="Physical AI">
+        <span class="rc-eyebrow">03 / PHYSICAL AI</span>
+        <strong>Autonomous systems</strong>
+        <small>Robotics simulation, scaling sweeps, and multi-agent rescue</small>
+      </button>
+      <button type="button" class="rc-ux-track" data-ux-track="Governance">
+        <span class="rc-eyebrow">04 / GOVERNANCE</span>
+        <strong>Evidence &amp; standards</strong>
+        <small>EPIES-001, EXDF-001, execution authority, and schemas</small>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section" id="library">
+  <div class="rc-wrap">
+    <div class="rc-section-head">
+      <div>
+        <div class="rc-eyebrow">Permanent Research Library</div>
+        <h2 class="rc-h2">Publications, benchmarks &amp; standards</h2>
+        <p class="rc-lead">Search across all {z_cnt} Zenodo publication versions and {routes_cnt} benchmark pages, filter by NIH/NLM catalog indexing, and export canonical citations.</p>
+      </div>
+      <button id="rc-ux-export" class="rc-btn" type="button">Export citations (.txt) ↓</button>
+    </div>
+
+    <div class="rc-ux-library">
+      <aside class="rc-ux-sidebar" aria-label="Library filters">
+        <h3>Research Area</h3>
+        <label><input type="radio" name="rc-ux-track" value="All" checked>All research</label>
+        <label><input type="radio" name="rc-ux-track" value="Memory">Persistent cognition</label>
+        <label><input type="radio" name="rc-ux-track" value="Compute">Computational efficiency</label>
+        <label><input type="radio" name="rc-ux-track" value="Physical AI">Physical AI</label>
+        <label><input type="radio" name="rc-ux-track" value="Governance">Evidence &amp; standards</label>
+        <hr>
+        <h3>Discovery</h3>
+        <label><input type="checkbox" id="rc-ux-nlm-only">Indexed in NIH/NLM ({nlm_cnt})</label>
+        <label><input type="checkbox" id="rc-ux-canonical-only">Canonical records only</label>
+        <hr>
+        <button id="rc-ux-reset" class="rc-btn" type="button" style="width:100%;">Clear filters</button>
+      </aside>
+
+      <div>
+        <div class="rc-ux-toolbar">
+          <label class="sr-only" for="rc-ux-search">Search publications</label>
+          <input id="rc-ux-search" class="rc-input" type="search" placeholder="Search title, benchmark ID, author, DOI, or NLM ID…">
+          <label class="sr-only" for="rc-ux-sort">Sort publications</label>
+          <select id="rc-ux-sort" class="rc-select">
+            <option value="new">Newest record first</option>
+            <option value="title">Title A–Z</option>
+            <option value="id">Benchmark ID</option>
+          </select>
+          <button id="rc-ux-grid" class="rc-btn rc-ux-view-btn" type="button" aria-pressed="true" aria-label="Grid view">▦ Grid</button>
+          <button id="rc-ux-list" class="rc-btn rc-ux-view-btn" type="button" aria-pressed="false" aria-label="List view">☰ List</button>
+        </div>
+
+        <div id="rc-ux-count" class="rc-card-meta" aria-live="polite" style="margin-bottom:0.85rem;">Loading canonical publication library…</div>
+        <div id="rc-ux-results" class="rc-ux-cards"></div>
+        <div class="rc-ux-pagination">
+          <span id="rc-ux-range" class="rc-card-meta"></span>
+          <div style="display:flex;gap:0.5rem;">
+            <button id="rc-ux-prev" class="rc-btn" type="button">Previous</button>
+            <button id="rc-ux-next" class="rc-btn" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section" id="registry">
+  <div class="rc-wrap">
+    <div class="rc-section-head">
+      <div>
+        <div class="rc-eyebrow">Citation Infrastructure</div>
+        <h2 class="rc-h2">Permanent DOI &amp; Version Lineage Registry</h2>
+        <p class="rc-lead">Complete multi-version Zenodo DOI lineage with verified NIH/NLM Dataset Catalog mappings and canonical citation export.</p>
+      </div>
+      <a class="rc-btn" href="{prefix}research/nlm-indexing-registry.json" target="_blank" rel="noopener">NLM Registry JSON ↗</a>
+    </div>
+    <details class="rc-table-wrap" open>
+      <summary style="padding:1rem 1.25rem;cursor:pointer;font-weight:650;">Publication &amp; Version Registry <span id="rc-ux-registry-count" class="rc-card-meta"></span></summary>
+      <table class="rc-table">
+        <thead><tr><th>Benchmark / Publication</th><th>DOI</th><th>Version</th><th>NIH/NLM Discovery</th><th>Citation</th></tr></thead>
+        <tbody id="rc-ux-table"></tbody>
+      </table>
+    </details>
+    <div class="rc-ux-notice">
+      <strong>External Indexing Boundary:</strong> “Indexed in the NIH/NLM Dataset Catalog” indicates metadata discoverability through the National Library of Medicine Dataset Catalog only, and does not constitute federal agency endorsement, certification, or independent validation of benchmark results.
+    </div>
+  </div>
+</section>
+
 <section class="rc-section">
   <div class="rc-wrap">
-    <div class="rc-table-wrap">
-      <table class="rc-table">
-        <thead><tr><th>Record</th><th>Date</th><th>Canonical DOI</th><th>Concept DOI</th><th>NIH/NLM ID</th><th>Disposition &amp; History</th></tr></thead>
-        <tbody id="rc-doi-table-body">{"".join(rows)}</tbody>
-      </table>
+    <div class="rc-ux-cta">
+      <div>
+        <div class="rc-eyebrow">Independent Evaluation</div>
+        <h2 class="rc-h2" style="margin:0.35rem 0;">Reproduce. Evaluate. Compare.</h2>
+        <p class="rc-lead" style="margin:0;">Access open verification bundles, Draft 2020-12 schemas, and CLI validators.</p>
+      </div>
+      <div class="rc-actions" style="margin-top:0;">
+        <a class="rc-btn rc-btn-primary" href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">Research repository ↗</a>
+        <a class="rc-btn" href="{prefix}research/standards/">Standards ↗</a>
+        <a class="rc-btn" href="{prefix}benchmarks.html">Benchmark tables →</a>
+      </div>
     </div>
   </div>
 </section>
+
 </main>
 <!-- CANONICAL:FOOTER:START -->
 <!-- CANONICAL:FOOTER:END -->
@@ -378,11 +575,25 @@ def render_publications_hub(manifest: dict, prefix: str = "../../") -> str:
 <!-- MANIFEST:FALLBACK:START -->
 <script id="research-manifest-fallback" type="application/json">{json.dumps(manifest, separators=(",", ":"))}</script>
 <!-- MANIFEST:FALLBACK:END -->
+<script id="rc-publications-catalog" type="application/json">{json.dumps(pub_catalog, separators=(",", ":"))}</script>
 <script src="{prefix}app.js"></script>
 <script src="{prefix}research/research-center.js"></script>
 </body>
 </html>
 """
+
+
+def render_publications_hub(manifest: dict, pub_catalog: dict | None = None, prefix: str = "../../") -> str:
+    if pub_catalog is None:
+        pub_catalog = {"stats": {}, "records": []}
+    return render_modern_research_page(
+        manifest,
+        pub_catalog,
+        prefix=prefix,
+        canonical_url="https://exergynet.org/research/publications/",
+        page_title="Research Publications & DOI Registry | ExergyNet",
+        meta_desc="Complete registry of ExergyNet Order-M-cleared research publications, consolidated Zenodo DOIs, DataCite metadata, and verified NIH/NLM Dataset Catalog records.",
+    )
 
 
 def render_standards_hub(manifest: dict, prefix: str = "../../") -> str:
@@ -605,10 +816,18 @@ def main() -> int:
                 out_file.write_text(render_detail_page(rec, prefix="../../"), encoding="utf-8")
                 generated_paths.append(out_file.relative_to(ROOT).as_posix())
 
+            pub_catalog_path = RESEARCH_DIR / "publications-catalog.json"
+            nlm_reg_path = RESEARCH_DIR / "nlm-indexing-registry.json"
+            pub_catalog = json.loads(pub_catalog_path.read_text(encoding="utf-8")) if pub_catalog_path.is_file() else {"stats": {}, "records": []}
+            if nlm_reg_path.is_file():
+                nlm_reg = json.loads(nlm_reg_path.read_text(encoding="utf-8"))
+                pub_catalog = sync_publications_catalog_with_nlm(pub_catalog, nlm_reg)
+                pub_catalog_path.write_text(json.dumps(pub_catalog, indent=2) + "\n", encoding="utf-8")
+
             pub_dir = ROOT / "research" / "publications"
             pub_dir.mkdir(parents=True, exist_ok=True)
             pub_file = pub_dir / "index.html"
-            pub_file.write_text(render_publications_hub(manifest, prefix="../../"), encoding="utf-8")
+            pub_file.write_text(render_publications_hub(manifest, pub_catalog, prefix="../../"), encoding="utf-8")
             generated_paths.append(pub_file.relative_to(ROOT).as_posix())
 
             std_dir = ROOT / "research" / "standards"
@@ -617,8 +836,19 @@ def main() -> int:
             std_file.write_text(render_standards_hub(manifest, prefix="../../"), encoding="utf-8")
             generated_paths.append(std_file.relative_to(ROOT).as_posix())
 
+            (ROOT / "research.html").write_text(
+                render_modern_research_page(
+                    manifest,
+                    pub_catalog,
+                    prefix="",
+                    canonical_url="https://exergynet.org/research.html",
+                    page_title="Research & Evidence Center | ExergyNet",
+                    meta_desc="Unified ExergyNet Research and Evidence Center: searchable publication library, matched-model empirical benchmarks, EPIES-001 and EXDF standards, permanent Zenodo DOIs, and verified NIH/NLM Dataset Catalog links.",
+                ),
+                encoding="utf-8",
+            )
+
             inject_manifest_fallback(ROOT / "benchmarks.html", manifest)
-            inject_manifest_fallback(ROOT / "research.html", manifest)
 
             register_routes_and_sitemap(generated_paths)
 
