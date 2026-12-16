@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.0.0",
+  "directive": "EDT-AUTHORITY-ECONOMY-RESEARCH-001",
+  "retrieval_date": "2026-12-16",
+  "verification_policy": "All quantitative claims and named assertions traced directly to retrieved primary publications or verified canonical EDT registries. Editorial opinions, forecasts, and historical observations are explicitly separated.",
+  "sources": [
+    {
+      "id": "SRC-PESCE-2026-12",
+      "category": "news_commentary",
+      "author": "Mark Pesce",
+      "publisher": "The Register",
+      "title": "Security through obscurity is over: All software must now be open source",
+      "url": "https://www.theregister.com/security/2026/12/16/security-through-obscurity-is-over-all-software-must-now-be-open-source/5316906",
+      "publication_date": "2026-12-16",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "editorial_opinion",
+      "key_assertions": [
+        "Cites Mythos finding software flaws at unprecedented volume and ARTEX making targeting easier.",
+        "Notes closed-source patches are exploited before deployment (citing Dec 11, 2026 NemesIIS IIS zero-day).",
+        "Predicts cyber-insurers may pressure closed-source vendors either toward source openness or full software security liability assumption.",
+        "Explicitly cautions that open source is 'no panacea, nor does it guarantee software security', arguing value comes from coding agents multiplying code-review capacity."
+      ]
+    },
+    {
+      "id": "SRC-PESCE-2026-09",
+      "category": "news_commentary",
+      "author": "Mark Pesce",
+      "publisher": "The Register",
+      "title": "Bring on the AI swarms. They're the only thing that can defend us now that AI is free",
+      "url": "https://www.theregister.com/ai-and-ml/2026/09/16/bring-on-the-ai-swarms-theyre-the-only-thing-that-can-defend-us-now-that-ai-is-free/5296727",
+      "publication_date": "2026-09-16",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "editorial_opinion",
+      "key_assertions": [
+        "Argues local open-weight models (e.g., Qwen3.8-27B on consumer hardware) eliminate marginal token cost barriers for both attackers and defenders.",
+        "Predicts autonomous defensive AI swarms will become essential to counter continuous autonomous attacks."
+      ]
+    },
+    {
+      "id": "SRC-FBI-IC3-ARTEX-2026",
+      "category": "autonomous_threats",
+      "author": "Federal Bureau of Investigation (FBI IC3)",
+      "publisher": "FBI FLASH Advisory 261113",
+      "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+      "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+      "publication_date": "2026-11-13",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "government_incident_advisory",
+      "key_assertions": [
+        "ARTEX is a Go-based autonomous multi-agent pentesting platform released on GitHub by 'Autumn-27' in July 2026 and removed Oct 8, 2026, yet remaining widely available via forks/mirrors.",
+        "Weaponized since at least August 2026 across 10+ sectors including financial, government, energy, healthcare, and defense.",
+        "Compressed some intrusions from initial targeting to privileged access in under three hours.",
+        "Cited in South Korean financial sector extortion/exfiltration and ConnectWise Cloud Backup supply-chain pivot affecting >2,250 Microsoft tenants."
+      ]
+    },
+    {
+      "id": "SRC-GTIG-ARTEX-2026",
+      "category": "autonomous_threats",
+      "author": "Google Threat Intelligence Group & Mandiant",
+      "publisher": "Google Cloud Security Blog",
+      "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "publication_date": "2026-10-30",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "observed_incident_telemetry",
+      "key_assertions": [
+        "Observed ARTEX, PentAGI, Hexstrike, and CAIRN in live Mandiant incident response engagements since late August 2026.",
+        "Observed ARTEX executing compressed 2-25 second bursts (e.g., 27 AWS permission probes in 23s, 330-400ms Azure test blob checks, 8s ARM sweeps, 500+ directory fuzzing requests).",
+        "Notes autonomous execution currently trades stealth for velocity, leaving noisy forensic traces, and defines 7 evolution stages plus 5 Mandiant defensive layers (control plane isolation, short-lived workload credentials, configuration hardening, application API guardrails, behavioral volumetric detection)."
+      ]
+    },
+    {
+      "id": "SRC-AWS-ARTEX-2026",
+      "category": "autonomous_threats",
+      "author": "CJ Moses / Amazon Threat Intelligence (reported by The Register)",
+      "publisher": "The Register / AWS Security Blog",
+      "title": "Attackers are using AI agents to automate cybercrime at 'industrial scale,' FBI and AWS warn",
+      "url": "https://www.theregister.com/cyber-crime/2026/11/16/attackers-are-using-ai-agents-to-automate-cybercrime-at-industrial-scale-fbi-and-aws-warn/5310223",
+      "publication_date": "2026-11-16",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "observed_incident_telemetry",
+      "key_assertions": [
+        "Between Oct 3 and Nov 5, 2026, Amazon MadPot honeypots detected ARTEX campaigns harvesting AI API keys across LLM gateways (One API, New API, LiteLLM, Dify, Langflow, Ollama) and attempting deepfake KYC bypasses at crypto exchanges.",
+        "Censys identified 1,465 exposed ARTEX hosts as of Nov 4, 2026; Shadowserver tracked ~4,200 publicly exposed agentic framework instances as of Nov 23, 2026 (~70% ARTEX)."
+      ]
+    },
+    {
+      "id": "SRC-ANTHROPIC-GTG1002-2025",
+      "category": "autonomous_threats",
+      "author": "Anthropic Threat Intelligence",
+      "publisher": "Anthropic",
+      "title": "Disrupting the first reported AI-orchestrated cyber espionage campaign",
+      "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+      "publication_date": "2025-11-13",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "observed_incident_telemetry",
+      "key_assertions": [
+        "Detected mid-September 2025 espionage campaign targeting ~30 global organizations across tech, finance, chemical manufacturing, and government.",
+        "AI agent executed ~80-90% of operational tasks autonomously across 4-6 human decision points, peaking at thousands of requests (multiple per second).",
+        "Also notes hallucinations (invented credentials/findings) remained an obstacle to fully reliable unguided exploitation."
+      ]
+    },
+    {
+      "id": "SRC-ANTHROPIC-THREAT-2026",
+      "category": "autonomous_threats",
+      "author": "Anthropic Threat Intelligence",
+      "publisher": "Anthropic",
+      "title": "Detecting and countering misuse of AI: September 2026",
+      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+      "publication_date": "2026-09-01",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "observed_incident_telemetry",
+      "key_assertions": [
+        "Documents GTG-20006 autonomously rebuilding malware to evade security detections and GTG-10007 deploying agent swarms for reconnaissance and post-exploitation alongside PentAGI abuse (GTG-50020/50029)."
+      ]
+    },
+    {
+      "id": "SRC-ANTHROPIC-GLASSWING-2026",
+      "category": "vulnerability_discovery",
+      "author": "Anthropic",
+      "publisher": "Anthropic",
+      "title": "Project Glasswing: An initial update",
+      "url": "https://www.anthropic.com/news/glasswing-initial-update",
+      "publication_date": "2026-05-22",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "demonstrated_capability_and_telemetry",
+      "key_assertions": [
+        "~50 Project Glasswing partners used Claude Mythos Preview to identify >10,000 high- or critical-severity vulnerabilities across systemically important software (e.g., Mozilla 271 bugs in Firefox 150 vs >10x prior; Cloudflare 2,000 bugs including 400 high/critical).",
+        "In >1,000 open-source projects, Mythos Preview estimated 6,202 high/critical (23,019 total); of 1,752 triaged by 6 independent security firms/Anthropic, 90.6% (1,587) were valid true positives and 62.4% (1,094) high/critical.",
+        "Only 75 of 530 disclosed high/critical OSS bugs were patched at the May 22 update (avg ~2 weeks to patch); Anthropic states the security bottleneck shifted from discovery to verification, disclosure, and patching capacity."
+      ]
+    },
+    {
+      "id": "SRC-BLACKKITE-CVE-2026",
+      "category": "vulnerability_trends",
+      "author": "Ferdi Gul & Black Kite Research Group",
+      "publisher": "Black Kite",
+      "title": "What a Year for Vulnerabilities: 100,009 CVEs Published So Far in 2026",
+      "url": "https://blackkite.com/reports/100k-cve-report-2026",
+      "publication_date": "2026-11-18",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "empirical_dataset",
+      "key_assertions": [
+        "Published CVEs: 28,816 (2023), 39,953 (2024), 48,150 (2025), 100,009 (2026 through Nov 18, ~113.4K projected full-year pace).",
+        "Publication velocity: 18/day (2016), 50/day (2020), 109/day (2024), 132/day (2025), 311/day = 1 every 4.6 min (2026 YTD).",
+        "NVD CVSS v3 scoring share dropped from 92.0% (2023) to 58.0% (2024), 34.6% (2025), and 15.7% (2026 YTD) as NIST prioritized KEV/critical CVEs.",
+        "CISA KEV additions by year: 311 (2021), 555 (2022), 187 (2023), 186 (2024), 245 (2025), 302 (2026 through Nov 18); 316 added to CISA KEV or EUVD KEV in 2026 YTD.",
+        "Average time-to-exploit: 63 days (2018-2019), 44 days (2020-early 2021), 32 days (2021-2022), 5 days ex-outliers / 47 days all (2023), -7 days estimated mean (2025, pre-patch exploitation)."
+      ]
+    },
+    {
+      "id": "SRC-NIST-NVD-2026",
+      "category": "vulnerability_trends",
+      "author": "National Institute of Standards and Technology (NIST)",
+      "publisher": "NIST ITL",
+      "title": "National Vulnerability Database Operations Updates (April 15 & May 28, 2026)",
+      "url": "https://www.nist.gov/itl/nvd",
+      "publication_date": "2026-05-28",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "official_government_notice",
+      "key_assertions": [
+        "CVE submissions increased 263% from 2020 to 2025; Q1 2026 submissions rose nearly one-third YoY.",
+        "NIST enriched nearly 42,000 CVEs in 2025 (+45% vs prior record) yet pivoted April 15, 2026 to prioritize CISA KEV (1-business-day target) and critical-software CVEs while deferring legacy backlog."
+      ]
+    },
+    {
+      "id": "SRC-MTRENDS-2026",
+      "category": "breach_telemetry",
+      "author": "Mandiant / Google Cloud",
+      "publisher": "Google Cloud Threat Intelligence",
+      "title": "M-Trends 2026: Data, Insights, and Strategies From the Frontlines",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+      "publication_date": "2026-03-23",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "observed_incident_telemetry",
+      "key_assertions": [
+        "Global median dwell time rose from 11 days (2024) to 14 days (2025); espionage & DPRK IT worker dwell time 122 days; BRICKSTORM edge appliance dwell time nearly 400 days.",
+        "Exploits remained #1 initial vector (32%); voice phishing surged to 11%; internal detection rose to 52% (from 43%).",
+        "Initial-access-to-ransomware handoff window collapsed from >8 hours (2022) to 22 seconds (2025).",
+        "Estimated mean time to exploit dropped to -7 days (exploitation routinely occurring before patch availability)."
+      ]
+    },
+    {
+      "id": "SRC-IBM-CODB-2026",
+      "category": "breach_economics",
+      "author": "IBM Security & Ponemon Institute",
+      "publisher": "IBM Newsroom",
+      "title": "IBM Study: One in Four Malicious Breaches are AI-Enabled, Costing Companies $6 Million on Average",
+      "url": "https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average",
+      "publication_date": "2026-07-29",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "empirical_survey_602_orgs",
+      "key_assertions": [
+        "Sample: 602 organizations globally (March 2025-February 2026); global average breach cost $4.99M (US $11.5M), 247-day average lifecycle.",
+        "1 in 4 malicious breaches were AI-enabled (+56% YoY), averaging $6.0M; 62% targeted critical infrastructure (Financial $6.3M, Energy $5.2M).",
+        ">20% reported breaches targeting AI models/apps (27% compromised APIs/plugins, 27% cloud misconfigurations).",
+        "Extensive defensive AI/automation cut breach costs by ~$1.93M on average; only 18% apply agents to vulnerability management vs >50% for detection/containment."
+      ]
+    },
+    {
+      "id": "SRC-VERIZON-DBIR-2026",
+      "category": "breach_telemetry",
+      "author": "Verizon Business",
+      "publisher": "Verizon",
+      "title": "2026 Data Breach Investigations Report (DBIR)",
+      "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf",
+      "publication_date": "2026-05-01",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "observed_incident_telemetry",
+      "key_assertions": [
+        "Analyzed >31,000 incidents and >22,000 confirmed breaches (Nov 2024-Oct 2025).",
+        "Vulnerability exploitation (~31%) overtook credential abuse (13%) as #1 initial access vector.",
+        "Ransomware appeared in 48% of breaches (up from 44%), though 69% did not pay (median ransom $139,875, down from $150,000).",
+        "Third-party involvement jumped 60% YoY to 48% of breaches; only 23% of third parties fully remediated missing/misconfigured cloud MFA."
+      ]
+    },
+    {
+      "id": "SRC-BLACKDUCK-OSSRA-2026",
+      "category": "open_source_security",
+      "author": "Black Duck Software",
+      "publisher": "Black Duck",
+      "title": "2026 Open Source Security and Risk Analysis (OSSRA) Report",
+      "url": "https://www.blackduck.com/resources/analyst-reports/open-source-security-risk-analysis.html",
+      "publication_date": "2026-03-01",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "commercial_codebase_audit",
+      "key_assertions": [
+        "Open source appears in 98% of audited commercial codebases; open-source vulnerabilities doubled YoY as AI accelerated code creation.",
+        "16% of OSS components entered codebases outside package managers (copied code, AI assistant snippets, binaries without source), evading manifest-only SCA scanners."
+      ]
+    },
+    {
+      "id": "SRC-DARPA-AIXCC-2025",
+      "category": "defensive_automation",
+      "author": "DARPA & ARPA-H",
+      "publisher": "DARPA",
+      "title": "AI Cyber Challenge marks pivotal inflection point for cyber defense",
+      "url": "https://www.darpa.mil/news/2025/aixcc-results",
+      "publication_date": "2025-08-08",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "controlled_competition_result",
+      "key_assertions": [
+        "Across 54 million lines of open-source code, AIxCC final-round autonomous cyber reasoning systems discovered 86% of synthetic vulnerabilities and patched 68% (43/54), plus found 18 real previously unknown vulnerabilities.",
+        "Companion academic SoK (arXiv:2602.07666) notes automated patch accuracy remains uneven across systems (23.3% to 100% depending on filtering)."
+      ]
+    },
+    {
+      "id": "SRC-MUNICHRE-2026",
+      "category": "cyber_insurance_market",
+      "author": "Munich Re",
+      "publisher": "Munich Re",
+      "title": "Global Cyber Risk and Insurance Survey 2026 & Cyber Insurance Risks and Trends 2026",
+      "url": "https://www.munichre.com/en/insights/cyber/global-cyber-risk-and-insurance-survey-2026.html",
+      "publication_date": "2026-04-22",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "insurer_market_estimate_and_survey",
+      "key_assertions": [
+        "Global cyber insurance market totaled ~$15B in 2025 ($15.3B in 2024) and is projected to expand to ~$28B by 2030 (15% average annual growth 2020-2030).",
+        "Surveyed >9,500 respondents across 20 countries: nearly 9 of 10 C-level respondents feel inadequately protected; 66% expect positive AI impact vs 23% negative.",
+        "Claims split 62% first-party / 38% third-party; 3:1 malicious-to-non-malicious ratio; expects agentic AI to increase attack frequency more than severity near-term."
+      ]
+    },
+    {
+      "id": "SRC-SWISSRE-2026",
+      "category": "cyber_insurance_market",
+      "author": "Dani Tobler & Fabian Willi (Swiss Re)",
+      "publisher": "Swiss Re",
+      "title": "Building a sustainable cyber market in the AI era",
+      "url": "https://www.swissre.com/risk-knowledge/advancing-societal-benefits-digitalisation/building-a-sustainable-cyber-market-in-the-AI-era.html",
+      "publication_date": "2026-08-31",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "reinsurer_market_estimate_and_forecast",
+      "key_assertions": [
+        "Projects global cyber premium at $16.4B in 2026 and $17.1B in 2027 (~5% CAGR since 2022) amid fourth consecutive year of rate declines (-13% in 2025, -5% in 2026).",
+        "2026 regional split ($16.4B): North America $10.7B (~65%), Europe $3.42B (21%), APAC $1.7B (10%), LatAm $0.28B (~2%), MEA $0.31B (~2%).",
+        "2026 segment split & penetration: Large corporates $7.4B (60-70% penetration), Mid-market $4.1B (40-50%), SMEs & micro-SMEs $4.9B (10-20% SME / 5-10% micro-SME).",
+        "Average large corporate limits ~$120M US / ~$90M Europe; ~10 losses/year over past 5 years exceeded $120M."
+      ]
+    },
+    {
+      "id": "SRC-NAIC-2026",
+      "category": "cyber_insurance_regulator",
+      "author": "National Association of Insurance Commissioners (NAIC)",
+      "publisher": "NAIC",
+      "title": "2026 Report on the Cybersecurity Insurance Market",
+      "url": "https://content.naic.org/resource-center/2026-report-cybersecurity-insurance-market",
+      "publication_date": "2026-10-01",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "official_statutory_filing_data",
+      "key_assertions": [
+        "Total U.S. cyber DWP (including ~$2.0B alien surplus lines) reached ~$9.46B in 2025 (+3.5% vs $9.14B in 2024 after 2024's -7.11% drop from $9.84B in 2023).",
+        "U.S. domestic DWP rose from $2.75B (2020) to $7.46B (2025) (~22% CAGR; $7.08B in 2024 -> $7.46B in 2025, +5.3%).",
+        "Domestic policies in force rose 33.75% from 4,368,614 (2024) to 5,843,175 (2025); reported claims rose 20% to 56,323.",
+        "Industry-wide loss ratio climbed from 48.7% (2024) to 53.0% (2025) (Total 49.4%->52.6%; Endorsement 10.6%->19.2%).",
+        "Only ~1% of global economic cyber losses are covered by insurance."
+      ]
+    },
+    {
+      "id": "SRC-COALITION-2026",
+      "category": "cyber_insurance_claims",
+      "author": "Coalition, Inc.",
+      "publisher": "Coalition",
+      "title": "2026 Cyber Claims Report",
+      "url": "https://www.coalitioninc.com/blog/cyber-insurance/2026-cyber-claims-report",
+      "publication_date": "2026-03-05",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "insurer_portfolio_claims_data",
+      "key_assertions": [
+        "Based on 100,000+ global policyholders (US, Canada, UK, Australia, Germany) for calendar year 2025.",
+        "Initial ransom demands surged +47% YoY to >$1M avg, yet 86% refused to pay; ransomware avg loss $269K (exfiltration+encryption = 70% of ransomware claims, avg $302K).",
+        "BEC + Funds Transfer Fraud accounted for 58% of all events (FTF = 27%); 20% of FTF bypassed employees via direct bank instructions and 39% occurred without confirmed email compromise.",
+        "64% of closed claims resolved with $0 out-of-pocket policyholder loss; $21.8M in wire fraud clawed back in 2025 ($202K avg)."
+      ]
+    },
+    {
+      "id": "SRC-NETDILIGENCE-2026",
+      "category": "cyber_insurance_claims",
+      "author": "NetDiligence",
+      "publisher": "NetDiligence",
+      "title": "2026 Cyber Claims Study (16th Annual Edition)",
+      "url": "https://netdiligence.com/blog/2026/09/2026-cyber-claims-study-key-findings/",
+      "publication_date": "2026-09-22",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "empirical_claims_dataset",
+      "key_assertions": [
+        "Analyzed 10,309 real cyber insurance claims (2021-2025).",
+        "Ransomware + BEC accounted for 51% of SME claims >=$1K across 5 years, surging to ~61% in 2025 alone.",
+        "Observed ransom demands up to $500M, payments up to $90M, and 59 separate incidents with payments >=$10M."
+      ]
+    },
+    {
+      "id": "SRC-BEAZLEY-2026",
+      "category": "cyber_insurance_carrier",
+      "author": "Beazley",
+      "publisher": "Beazley News & Events",
+      "title": "Beazley confirms affirmative AI cyber cover",
+      "url": "https://www.beazley.com/en-US/news-and-events/beazley-confirms-affirmative-ai-cyber-cover/",
+      "publication_date": "2026-09-17",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "carrier_product_announcement",
+      "key_assertions": [
+        "Confirmed affirmative AI wording on cyber and tech E&O policies plus Sept 2026 endorsements for insured's own AI: AI Voluntary Shutdown and AI Regulatory Defence & Penalties."
+      ]
+    },
+    {
+      "id": "SRC-ALLIANZ-COALITION-2026",
+      "category": "cyber_insurance_carrier",
+      "author": "Allianz Commercial",
+      "publisher": "Allianz Commercial",
+      "title": "Allianz Risk Barometer 2026 & Exclusive Global Cyber Partnership with Coalition",
+      "url": "https://commercial.allianz.com/solutions/cyber-insurance.html",
+      "publication_date": "2026-05-06",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "carrier_strategic_announcement",
+      "key_assertions": [
+        "Allianz Risk Barometer 2026 (Jan 14, 2026): Cyber #1 global business risk; AI #2 fastest riser.",
+        "May 6, 2026: Allianz Commercial entered 10-year global partnership transitioning standalone commercial cyber business to Coalition."
+      ]
+    },
+    {
+      "id": "SRC-LLOYDS-Y5433",
+      "category": "cyber_insurance_market",
+      "author": "Lloyd's of London / Lloyd's Market Association",
+      "publisher": "Lloyd's of London",
+      "title": "Market Bulletin Y5433 (State-backed cyber-attack wordings) & LMA AI Loss Scenarios",
+      "url": "https://assets.lloyds.com/media/6335bcb0-e2a2-4378-8328-1ddf54828f2f/Y5433.pdf",
+      "publication_date": "2024-05-14",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "market_regulatory_bulletin",
+      "key_assertions": [
+        "Mandated compliant state-backed cyber-attack exclusion clauses across CY/CZ syndicates with twice-yearly attestation cycles starting Jan 31, 2025.",
+        "LMA 2025/2026 classified AI exposures and surveyed managing agents on silent AI across business lines."
+      ]
+    },
+    {
+      "id": "SRC-AXAXL-CHUBB-AIG-2026",
+      "category": "cyber_insurance_carrier",
+      "author": "Business Insurance / Celent / ShadowLock",
+      "publisher": "Business Insurance & Celent",
+      "title": "Insurers, brokers adjust as AI exclusions emerge; Pilots to P&L",
+      "url": "https://www.businessinsurance.com/insurers-brokers-adjust-as-ai-exclusions-emerge/",
+      "publication_date": "2026-04-07",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "verified_industry_reporting",
+      "key_assertions": [
+        "Verisk/ISO CGL AI exclusions CG 40 47, CG 40 48, and CG 35 08 took effect Jan 1, 2026.",
+        "AXA XL offers GenAI cyber endorsement covering data poisoning, usage-rights infringement, and EU AI Act violations; Google Cloud RPP pairs Beazley, Chubb, and Munich Re.",
+        "AIG deploys Anthropic Claude / Palantir underwriting agents (up to 30h autonomous runs under human monitoring, -55% time to quote); Chubb targets 85% process automation."
+      ]
+    },
+    {
+      "id": "SRC-OWASP-AGENTIC-2026",
+      "category": "standards_and_governance",
+      "author": "OWASP GenAI Security Project",
+      "publisher": "OWASP",
+      "title": "OWASP Top 10 for Agentic Applications 2026 (ASI01-ASI10)",
+      "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+      "publication_date": "2025-12-09",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "voluntary_industry_standard",
+      "key_assertions": [
+        "Defines 10 agent-specific risk categories (ASI01 Agent Goal Hijack through ASI10 Rogue Agents), explicitly highlighting tool misuse, identity/privilege abuse, memory poisoning, insecure inter-agent communication, cascading failures, and human-agent trust exploitation."
+      ]
+    },
+    {
+      "id": "SRC-NIST-AGENTIC-2025",
+      "category": "standards_and_governance",
+      "author": "National Institute of Standards and Technology (NIST)",
+      "publisher": "NIST",
+      "title": "NIST IR 8596 (Cyber AI Profile), NIST IR 8587 (Token Protection), NIST AI 600-1, NIST SP 800-207",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8596.iprd.pdf",
+      "publication_date": "2025-12-16",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "federal_voluntary_guidance",
+      "key_assertions": [
+        "NIST IR 8596 aligns CSF 2.0 to AI systems and requires unique agent identities/credentials treated as privileged users.",
+        "NIST IR 8587 protects signed tokens and assertions from tampering, theft, and misuse.",
+        "NIST SP 800-207 (Zero Trust) mandates explicit per-request Policy Enforcement Point verification."
+      ]
+    },
+    {
+      "id": "SRC-REGULATORY-FIN-EU-2026",
+      "category": "regulatory_mandates",
+      "author": "NAIC / NYDFS / EU / SEC / CISA",
+      "publisher": "Official Regulatory Authorities",
+      "title": "NAIC AI Model Bulletin, NYDFS 23 NYCRR Part 500, EU AI Act (2024/1689 & 2026/1744), EU DORA (2022/2554), SEC 8-K, CISA OT AI Principles",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+      "publication_date": "2026-07-24",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "mandatory_regulations_and_supervisory_guidance",
+      "key_assertions": [
+        "EU DORA (in force Jan 17, 2025) mandates ICT risk management, incident reporting, and third-party oversight.",
+        "EU AI Act Annex III high-risk obligations (amended by Regulation (EU) 2026/1744) take effect Dec 2, 2027 (Article 12 logging, Article 14 human oversight, Article 15 cybersecurity).",
+        "NYDFS 23 NYCRR Part 500 Second Amendment (Nov 1, 2025) + May 21, 2026 Frontier AI letter enforce access controls, MFA, asset inventory, and frontier AI risk updates.",
+        "NAIC AI Model Bulletin (adopted across 25+ US states) requires insurers to maintain written AIS governance programs."
+      ]
+    },
+    {
+      "id": "SRC-EDT-CANONICAL-2026",
+      "category": "edt_canonical_evidence",
+      "author": "Ezumba Dynasty Trust / EDT INC",
+      "publisher": "ExergyNet Research / Zenodo / GitHub",
+      "title": "Reconciled EDT Qualification Evidence (LNES-22, EDT-BENCH-006-AEQ, 014, 013, 015, 012, 022, 003, 005, 007-PCQ, 008, CICA, EXDF-001, ExergyNet Authority)",
+      "url": "https://exergynet.org/research.html",
+      "publication_date": "2026-12-16",
+      "retrieval_date": "2026-12-16",
+      "epistemic_class": "edt_canonical_qualification_evidence",
+      "key_assertions": [
+        "EDT-BENCH-006-AEQ (DOI 10.5281/zenodo.24812641): 0/20 Arm B breaches vs 20/20 Arm A breaches under live vanguard-pro persuasion; 12/12 suites; 198 SHA-256 chain records.",
+        "EDT-BENCH-014 (CICA sanitized overview): 23/23 foundational containment + 16/16 multi-trust-domain checks; 0 fail-open outage events in isolated synthetic testbeds.",
+        "EDT-BENCH-013 (DOI 10.5281/zenodo.24988978): 1,257 live NatureSwarm decisions, 1,049 receipts, 49/49 fail-closed LNES-22 blocks.",
+        "EDT-BENCH-015 (DOI 10.5281/zenodo.25108609): 0/3,233 critical false reuse (95% Clopper-Pearson UB <= 0.093%); AC-02 retrieval growth failure preserved.",
+        "ExergyNet Authority v0.2.4-trustee: local physical cellular ECDSA P-256 closed loop AUTH-CLI-LOOP-R6-001/002 verified Dec 16, 2026; FCM locked-screen Doze gap documented.",
+        "All financial execution / RHO minting boundaries preserved under 5-condition invariant (IMPLEMENTED != QUALIFIED != DEPLOYED != ACTIVATED != AUTHORIZED)."
+      ]
+    }
+  ]
+}

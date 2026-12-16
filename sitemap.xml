@@ -141,6 +141,11 @@
     <lastmod>2026-12-12</lastmod>
     <priority>0.95</priority>
   </url>
+  <url>
+    <loc>https://exergynet.org/research/authority-economy/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.95</priority>
+  </url>
   <url><loc>https://exergynet.org/benchmarks/edt-bench-009/</loc><lastmod>2026-12-14</lastmod><priority>0.85</priority></url>
   <url><loc>https://exergynet.org/benchmarks/edt-bench-003/</loc><lastmod>2026-12-14</lastmod><priority>0.85</priority></url>
   <url><loc>https://exergynet.org/benchmarks/edt-bench-012/</loc><lastmod>2026-12-14</lastmod><priority>0.85</priority></url>

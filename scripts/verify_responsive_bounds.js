@@ -40,6 +40,7 @@ const PAGES = [
   'research/standards/index.html',
   'standards-exdf.html',
   'research/state-of-ai/2027/index.html',
+  'research/authority-economy/index.html',
   'neocloud/index.html',
   'infrastructure/index.html',
   'solutions/index.html',

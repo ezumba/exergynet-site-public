@@ -69,6 +69,12 @@ const SEARCH_INDEX = [
     keywords: 'VMN vanguard memory node local open source MCP capabilities',
   },
   {
+    title: 'The Authority Economy',
+    description: 'Autonomous intelligence, consequential execution and the future of cyber insurance — formal execution authority thesis and underwriting research.',
+    url: 'research/authority-economy/',
+    keywords: 'authority economy cyber insurance LNES-22 autonomous risk ARTEX Munich Re Swiss Re Coalition Beazley underwriting',
+  },
+  {
     title: 'V5 research paper',
     description: 'Memory Grows. Context Does Not Have To. — ExergyNet at the 100M-token development operating point.',
     url: 'whitepaper.html',

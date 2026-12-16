@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 167,
+  "total_surfaces": 169,
   "surfaces": [
     {
       "surface": ".well-known/ai-plugin.json",
@@ -1416,6 +1416,21 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/x402-security-brief.html"
+    },
+    {
+      "surface": "research/authority-economy/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 canonical public research publication (The Authority Economy)",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/research/authority-economy"
+    },
+    {
+      "surface": "downloads/ExergyNet_Authority_Economy_2026.pdf",
+      "type": "pdf_report",
+      "classification": "Current public deliverable",
+      "disposition": "Order-M cleared public research report PDF"
     }
   ]
 }
