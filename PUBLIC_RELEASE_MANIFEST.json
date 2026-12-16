@@ -13,7 +13,7 @@
       "qualification_status": "PUBLIC_GA_QUALIFIED",
       "public_distribution_authorized": true,
       "settlement_status": "VANGUARD_PORTAL_BILLING_ACTIVE; LOCAL_ADMIN_WALLET_HARD_DISABLED",
-      "internal_development_note": "Newer internal build 1.0.0-exergycode.4-009e.22 exists internally for operator/development validation and is not yet promoted to public latest.json.",
+      "internal_development_note": "Newer internal candidate 1.0.0-exergycode.4-009e.24-del-rc4 (009e.24-del-rc4-mcpdiag.3, ce019bfd...) is locally qualified on operator hosts with native self-healing, cross-agent continuity, durable continuation, 30-tool MCP recovery, DEL, adaptive evidence retrieval, and GEN1 integration; held from public GA promotion pending standalone VMN 2.3.0-del.rc3+ packaging, CTRL-18 source-map stripping, and Windows win32-x64 archive qualification.",
       "artifacts": [
         {
           "platform": "linux-x64",
@@ -26,7 +26,7 @@
           "signature_status": "SHA256_VERIFIED_INSTALLER",
           "qualification_status": "QUALIFIED",
           "public_distribution_authorized": true,
-          "download_url": "https://portal.exergynet.org/downloads/exergycode/releases/1.0.0-exergycode.4-009e.2-adopt.1/exergycode-1.0.0-exergycode.4-009e.2-adopt.1-linux-x64.tar.gz",
+          "download_url": "https://portal.exergynet.org/downloads/exergycode/exergycode-1.0.0-exergycode.4-009e.2-adopt.1-linux-x64.tar.gz",
           "installer_url": "https://portal.exergynet.org/downloads/exergycode/install.sh"
         },
         {
@@ -40,7 +40,7 @@
           "signature_status": "SHA256_VERIFIED_INSTALLER",
           "qualification_status": "QUALIFIED",
           "public_distribution_authorized": true,
-          "download_url": "https://portal.exergynet.org/downloads/exergycode/releases/1.0.0-exergycode.4-009e.2-adopt.1/exergycode-1.0.0-exergycode.4-009e.2-adopt.1-win32-x64.zip",
+          "download_url": "https://portal.exergynet.org/downloads/exergycode/exergycode-1.0.0-exergycode.4-009e.2-adopt.1-win32-x64.tar.gz",
           "installer_url": "https://portal.exergynet.org/downloads/exergycode/install.ps1"
         },
         {
