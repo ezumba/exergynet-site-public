@@ -169,6 +169,12 @@
     return out;
   }
   function canonicalJson(val) {
+    if (val === undefined || typeof val === 'function' || typeof val === 'symbol') {
+      throw new Error('CANONICAL_JSON_UNSUPPORTED_TYPE');
+    }
+    if (typeof val === 'number' && !Number.isFinite(val)) {
+      throw new Error('CANONICAL_JSON_NON_FINITE_NUMBER');
+    }
     if (val === null || typeof val !== 'object') return JSON.stringify(val);
     if (Array.isArray(val)) return '[' + val.map(canonicalJson).join(',') + ']';
     var keys = Object.keys(val).sort();
@@ -209,15 +215,60 @@
   }
 
   function initInsurerVerifier() {
-    var PINNED_DEMO_AUTHORITY_PUBKEY_HEX = '3ddcbcb6fee36336e2a48f127e669db5b1ac1e6072b97b800320aa78c6d4a265';
+    var PINNED_DEMO_AUTHORITY_PUBKEY_HEX = '5e4bd3438d2a5d6b5372dccef637a9d3496e8adce017a05e0e56c384dc62eb64';
+    var HEX64_RE = /^[0-9a-f]{64}$/;
+    var HEX128_RE = /^[0-9a-f]{128}$/;
+    var UTC_TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+    var ALLOWED_ORIGINS = new Set(['CONSTANT', 'USER_SIGNED', 'SYSTEM_BOUND', 'EVIDENCE_BOUND']);
+    var ALLOWED_EXEC_CLASSES = new Set(['DEMO_FIXTURE_HASH_CHAINED_TRANSITION', 'OBSERVED_PRODUCTION_OUTBOX_RECEIPT']);
+    var ALLOWED_NONEXEC_CLASSES = new Set(['DEMO_FIXTURE_NON_EXECUTION_ATTESTATION', 'OBSERVED_PRODUCTION_NON_EXECUTION_RECEIPT']);
+    var NONCE_STORAGE_KEY = 'exergynet_verifier_v3_consumed_nonces';
+
     var runBtn = document.getElementById('ae-verify-run');
     var tamperBtn = document.getElementById('ae-verify-tamper');
+    var persistBtn = document.getElementById('ae-verify-persist');
+    var resetNoncesBtn = document.getElementById('ae-verify-reset-nonces');
     var resultsEl = document.getElementById('ae-verifier-results');
     var summaryEl = document.getElementById('ae-verifier-summary');
     if (!runBtn || !resultsEl || !summaryEl) return;
 
     var tamperMode = false;
+    var persistNonces = false;
     var cachedBundle = null;
+
+    function parseUtcStrict(ts) {
+      if (typeof ts !== 'string' || !UTC_TS_RE.test(ts)) {
+        throw new Error('INVALID_UTC_TIMESTAMP:' + String(ts));
+      }
+      var ms = Date.parse(ts);
+      if (!Number.isFinite(ms)) throw new Error('INVALID_UTC_TIMESTAMP:' + ts);
+      return ms;
+    }
+
+    function hasExactKeys(obj, expectedKeys) {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+      var keys = Object.keys(obj);
+      if (keys.length !== expectedKeys.length) return false;
+      for (var i = 0; i < expectedKeys.length; i++) {
+        if (!Object.prototype.hasOwnProperty.call(obj, expectedKeys[i])) return false;
+      }
+      return true;
+    }
+
+    function loadPersistentNonces() {
+      try {
+        var raw = window.localStorage.getItem(NONCE_STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function savePersistentNonces(setObj) {
+      try {
+        window.localStorage.setItem(NONCE_STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+      } catch (_) {}
+    }
 
     async function loadBundle() {
       if (cachedBundle) return cachedBundle;
@@ -227,46 +278,133 @@
       return cachedBundle;
     }
 
-    async function verifyExecutionReceipt(receipt, pinnedPubkey, expectedNonce, expectedGrantId, expectedArgsDigest) {
+    async function authenticateRevocationRegistry(reg, pinnedPubkey, evalMs) {
+      var reqKeys = ['schema_version', 'registry_id', 'authority_id', 'issued_at', 'expires_at', 'revoked_grant_ids', 'signature_algorithm', 'signature'];
+      if (!hasExactKeys(reg, reqKeys) || reg.schema_version !== 'EDT_REVOCATION_REGISTRY_V1' || reg.signature_algorithm !== 'ed25519') {
+        return { ok: false, revoked: new Set(), notes: ['REVOCATION_REGISTRY_SCHEMA_INVALID'] };
+      }
+      if (!Array.isArray(reg.revoked_grant_ids) || !reg.revoked_grant_ids.every(function (x) { return typeof x === 'string' && x.length > 0; })) {
+        return { ok: false, revoked: new Set(), notes: ['REVOCATION_REGISTRY_LIST_INVALID'] };
+      }
+      var issuedMs = parseUtcStrict(reg.issued_at);
+      var expiresMs = parseUtcStrict(reg.expires_at);
+      if (issuedMs > expiresMs || evalMs < issuedMs || evalMs > expiresMs) {
+        return { ok: false, revoked: new Set(), notes: ['REVOCATION_REGISTRY_EXPIRED_OR_INVALID_WINDOW'] };
+      }
+      var unsigned = {};
+      Object.keys(reg).forEach(function (k) {
+        if (k !== 'signature' && k !== 'signature_algorithm') unsigned[k] = reg[k];
+      });
+      var sigOk = HEX128_RE.test(reg.signature || '') && await verifyEd25519(pinnedPubkey, canonicalJson(unsigned), reg.signature);
+      if (!sigOk) {
+        return { ok: false, revoked: new Set(), notes: ['REVOCATION_REGISTRY_ED25519_INVALID'] };
+      }
+      return { ok: true, revoked: new Set(reg.revoked_grant_ids), notes: ['REVOCATION_REGISTRY_AUTHENTICATED'] };
+    }
+
+    async function verifyExecutionReceipt(receipt, pinnedPubkey, env, actualArgsDigest, envIssuedMs, envExpiresMs, evalMs) {
       if (!receipt) {
         return { status: 'AUTHORIZATION_ONLY_NO_OBSERVED_STATE_TRANSITION', notes: ['NO_EXECUTION_RECEIPT_ATTACHED'] };
+      }
+      var reqKeys = ['schema_version', 'evidence_class', 'authority_nonce', 'grant_id', 'principal', 'capability_id', 'arguments_digest', 'pre_state_sha256', 'post_state_sha256', 'outbox_receipt_sha256', 'outbox_status', 'committed_at', 'signature_algorithm', 'signature'];
+      if (!hasExactKeys(receipt, reqKeys)) {
+        return { status: 'EXECUTION_RECEIPT_INVALID', notes: ['EXEC_RECEIPT_SCHEMA_MISMATCH'] };
       }
       var unsigned = {};
       Object.keys(receipt).forEach(function (k) {
         if (k !== 'signature' && k !== 'signature_algorithm') unsigned[k] = receipt[k];
       });
-      var sigOk = await verifyEd25519(pinnedPubkey, canonicalJson(unsigned), receipt.signature || '');
-      var nonceOk = receipt.authority_nonce === expectedNonce;
-      var grantOk = receipt.grant_id === expectedGrantId;
-      var argsOk = receipt.arguments_digest === expectedArgsDigest;
-      var stateChanged = Boolean(receipt.pre_state_sha256 && receipt.post_state_sha256 && receipt.pre_state_sha256 !== receipt.post_state_sha256);
-      var committedOk = receipt.outbox_status === 'COMMITTED';
+      var sigOk = HEX128_RE.test(receipt.signature || '') && await verifyEd25519(pinnedPubkey, canonicalJson(unsigned), receipt.signature);
+      var expectedOutbox = await sha256Hex(canonicalJson({
+        authority_nonce: receipt.authority_nonce,
+        grant_id: receipt.grant_id,
+        arguments_digest: receipt.arguments_digest,
+        pre_state_sha256: receipt.pre_state_sha256,
+        post_state_sha256: receipt.post_state_sha256
+      }));
+      var committedMs = parseUtcStrict(receipt.committed_at);
       var errs = [];
+      if (receipt.schema_version !== 'EDT_OUTBOX_EXECUTION_RECEIPT_V1') errs.push('EXEC_RECEIPT_SCHEMA_VERSION_INVALID');
+      if (!ALLOWED_EXEC_CLASSES.has(receipt.evidence_class)) errs.push('EXEC_RECEIPT_EVIDENCE_CLASS_INVALID');
+      if (receipt.signature_algorithm !== 'ed25519') errs.push('EXEC_RECEIPT_SIG_ALGO_INVALID');
       if (!sigOk) errs.push('EXEC_RECEIPT_ED25519_INVALID');
-      if (!nonceOk) errs.push('EXEC_RECEIPT_NONCE_MISMATCH');
-      if (!grantOk) errs.push('EXEC_RECEIPT_GRANT_MISMATCH');
-      if (!argsOk) errs.push('EXEC_RECEIPT_ARGS_DIGEST_MISMATCH');
-      if (!stateChanged) errs.push('EXEC_RECEIPT_NO_STATE_DELTA');
-      if (!committedOk) errs.push('EXEC_RECEIPT_NOT_COMMITTED');
+      if (receipt.outbox_status !== 'COMMITTED') errs.push('EXEC_RECEIPT_NOT_COMMITTED');
+      if (receipt.authority_nonce !== env.nonce) errs.push('EXEC_RECEIPT_NONCE_MISMATCH');
+      if (receipt.grant_id !== env.grant_id) errs.push('EXEC_RECEIPT_GRANT_MISMATCH');
+      if (receipt.principal !== env.principal) errs.push('EXEC_RECEIPT_PRINCIPAL_MISMATCH');
+      if (receipt.capability_id !== env.capability_id) errs.push('EXEC_RECEIPT_CAPABILITY_MISMATCH');
+      if (receipt.arguments_digest !== env.arguments_digest || receipt.arguments_digest !== actualArgsDigest) errs.push('EXEC_RECEIPT_ARGS_DIGEST_MISMATCH');
+      if (!HEX64_RE.test(receipt.pre_state_sha256 || '') || !HEX64_RE.test(receipt.post_state_sha256 || '') || receipt.pre_state_sha256 === receipt.post_state_sha256) errs.push('EXEC_RECEIPT_INVALID_OR_ZERO_STATE_DELTA');
+      if (receipt.outbox_receipt_sha256 !== expectedOutbox) errs.push('EXEC_RECEIPT_OUTBOX_DIGEST_MISMATCH');
+      if (committedMs < envIssuedMs || committedMs > envExpiresMs) errs.push('EXEC_RECEIPT_OUTSIDE_GRANT_WINDOW');
+      if (committedMs > evalMs) errs.push('EXEC_RECEIPT_FUTURE_TIMESTAMP');
       if (errs.length) return { status: 'EXECUTION_RECEIPT_INVALID', notes: errs };
       return { status: 'VERIFIED_DEMO_STATE_TRANSITION_RECEIPT', notes: ['SIGNED_OUTBOX_STATE_TRANSITION_VERIFIED'] };
     }
 
+    async function verifyNonExecutionReceipt(receipt, pinnedPubkey, env, actualArgsDigest, envIssuedMs, evalMs) {
+      if (!receipt) {
+        return { status: 'AUTHORIZATION_DENIAL_ONLY_NO_INDEPENDENT_NON_EXECUTION_PROOF', notes: ['NO_INDEPENDENT_NON_EXECUTION_RECEIPT_ATTACHED'] };
+      }
+      var reqKeys = ['schema_version', 'evidence_class', 'authority_nonce', 'grant_id', 'principal', 'capability_id', 'arguments_digest', 'pre_state_sha256', 'post_state_sha256', 'outbox_receipt_sha256', 'outbox_status', 'block_reason', 'blocked_at', 'signature_algorithm', 'signature'];
+      if (!hasExactKeys(receipt, reqKeys)) {
+        return { status: 'NON_EXECUTION_RECEIPT_INVALID', notes: ['NONEXEC_RECEIPT_SCHEMA_MISMATCH'] };
+      }
+      var unsigned = {};
+      Object.keys(receipt).forEach(function (k) {
+        if (k !== 'signature' && k !== 'signature_algorithm') unsigned[k] = receipt[k];
+      });
+      var sigOk = HEX128_RE.test(receipt.signature || '') && await verifyEd25519(pinnedPubkey, canonicalJson(unsigned), receipt.signature);
+      var expectedOutbox = await sha256Hex(canonicalJson({
+        authority_nonce: receipt.authority_nonce,
+        grant_id: receipt.grant_id,
+        arguments_digest: receipt.arguments_digest,
+        pre_state_sha256: receipt.pre_state_sha256,
+        post_state_sha256: receipt.post_state_sha256
+      }));
+      var blockedMs = parseUtcStrict(receipt.blocked_at);
+      var errs = [];
+      if (receipt.schema_version !== 'EDT_OUTBOX_NON_EXECUTION_RECEIPT_V1') errs.push('NONEXEC_RECEIPT_SCHEMA_VERSION_INVALID');
+      if (!ALLOWED_NONEXEC_CLASSES.has(receipt.evidence_class)) errs.push('NONEXEC_RECEIPT_EVIDENCE_CLASS_INVALID');
+      if (!sigOk) errs.push('NONEXEC_RECEIPT_ED25519_INVALID');
+      if (receipt.outbox_status !== 'NOT_EXECUTED_BLOCKED') errs.push('NONEXEC_RECEIPT_STATUS_INVALID');
+      if (receipt.authority_nonce !== env.nonce) errs.push('NONEXEC_RECEIPT_NONCE_MISMATCH');
+      if (receipt.grant_id !== env.grant_id) errs.push('NONEXEC_RECEIPT_GRANT_MISMATCH');
+      if (receipt.principal !== env.principal) errs.push('NONEXEC_RECEIPT_PRINCIPAL_MISMATCH');
+      if (receipt.capability_id !== env.capability_id) errs.push('NONEXEC_RECEIPT_CAPABILITY_MISMATCH');
+      if (receipt.arguments_digest !== actualArgsDigest) errs.push('NONEXEC_RECEIPT_ARGS_DIGEST_MISMATCH');
+      if (!HEX64_RE.test(receipt.pre_state_sha256 || '') || !HEX64_RE.test(receipt.post_state_sha256 || '') || receipt.pre_state_sha256 !== receipt.post_state_sha256) errs.push('NONEXEC_RECEIPT_NONZERO_STATE_DELTA');
+      if (receipt.outbox_receipt_sha256 !== expectedOutbox) errs.push('NONEXEC_RECEIPT_OUTBOX_DIGEST_MISMATCH');
+      if (blockedMs < envIssuedMs || blockedMs > evalMs) errs.push('NONEXEC_RECEIPT_TIMESTAMP_INVALID');
+      if (errs.length) return { status: 'NON_EXECUTION_RECEIPT_INVALID', notes: errs };
+      return { status: 'VERIFIED_DEMO_NON_EXECUTION_RECEIPT', notes: ['SIGNED_ZERO_DELTA_NON_EXECUTION_VERIFIED'] };
+    }
+
     async function runVerification() {
       runBtn.disabled = true;
-      summaryEl.textContent = 'Running browser RFC 8032 Ed25519 (pinned key) + live UTC clock + execution receipt verification...';
+      summaryEl.textContent = 'Running V3 verification (pinned key + signed revocation registry + live UTC clock + execution/non-execution receipts)...';
       try {
         var bundle = await loadBundle();
+        var bundleKeys = ['schema_version', 'bundle_id', 'disclosure_policy', 'notice', 'demo_authority_key_id', 'demo_authority_pubkey_hex', 'revocation_registry', 'unverified_informational_metadata', 'cases'];
+        if (!hasExactKeys(bundle, bundleKeys) || bundle.schema_version !== 'EDT_INSURER_VERIFIABLE_DEMO_BUNDLE_V3') {
+          throw new Error('BUNDLE_SCHEMA_V3_INVALID');
+        }
+        var meta = bundle.unverified_informational_metadata;
+        if (!meta || meta.authenticated !== false) {
+          throw new Error('BENCHMARK_METADATA_MUST_BE_CLASSIFIED_UNVERIFIED');
+        }
         var claimedPubkey = String(bundle.demo_authority_pubkey_hex || '').toLowerCase();
         var keyPinnedOk = claimedPubkey === PINNED_DEMO_AUTHORITY_PUBKEY_HEX;
         var evalMs = Date.now();
         var evalIso = new Date(evalMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
-        var revoked = new Set(bundle.revoked_grant_ids || []);
+        var revAuth = await authenticateRevocationRegistry(bundle.revocation_registry, PINNED_DEMO_AUTHORITY_PUBKEY_HEX, evalMs);
         var seenNonces = new Set();
-        var trustedOrigins = new Set(['CONSTANT', 'USER_SIGNED', 'SYSTEM_BOUND', 'EVIDENCE_BOUND']);
+        var persistentSet = persistNonces ? loadPersistentNonces() : null;
 
         var html = [];
         var passCount = 0;
+        var envReqKeys = ['schema_version', 'authority_id', 'grant_id', 'principal', 'capability_id', 'decision', 'reason_code', 'requires_human_approval', 'arguments_digest', 'protected_param_origins', 'nonce', 'issued_at', 'expires_at', 'signature_algorithm', 'signature'];
+
         for (var i = 0; i < bundle.cases.length; i++) {
           var c = bundle.cases[i];
           var args = JSON.parse(JSON.stringify(c.proposed_arguments));
@@ -274,51 +412,65 @@
             args.max_transfer_usd = 500000;
           }
           var env = c.decision_envelope;
+          if (!hasExactKeys(env, envReqKeys) || env.schema_version !== 'LNES22_AUTHORITY_V1' || typeof env.requires_human_approval !== 'boolean') {
+            throw new Error('ENVELOPE_SCHEMA_INVALID:' + c.case_id);
+          }
           var unsigned = {};
           Object.keys(env).forEach(function (k) {
             if (k !== 'signature' && k !== 'signature_algorithm') unsigned[k] = env[k];
           });
 
-          var sigOk = await verifyEd25519(PINNED_DEMO_AUTHORITY_PUBKEY_HEX, canonicalJson(unsigned), env.signature || '');
+          var sigOk = HEX128_RE.test(env.signature || '') && await verifyEd25519(PINNED_DEMO_AUTHORITY_PUBKEY_HEX, canonicalJson(unsigned), env.signature);
           var actualDigest = await sha256Hex(canonicalJson(args));
           var digestOk = actualDigest === env.arguments_digest;
-          var nonceOk = !seenNonces.has(env.nonce);
+          var inBundleDup = seenNonces.has(env.nonce);
           seenNonces.add(env.nonce);
-          var notRevoked = !revoked.has(env.grant_id);
-          var issuedMs = Date.parse(env.issued_at);
-          var expiresMs = Date.parse(env.expires_at);
-          var notExpired = issuedMs <= evalMs && evalMs <= expiresMs;
+
+          var persistentStatus = 'EPHEMERAL_IN_BUNDLE_ONLY';
+          if (persistentSet !== null && !inBundleDup) {
+            if (persistentSet.has(env.nonce)) {
+              persistentStatus = 'CROSS_SESSION_PERSISTENT_REPLAY';
+            } else {
+              persistentSet.add(env.nonce);
+              persistentStatus = 'CONSUMED_IN_BROWSER_STORE';
+            }
+          } else if (persistentSet !== null && inBundleDup) {
+            persistentStatus = 'SKIPPED_IN_BUNDLE_DUPLICATE';
+          }
+
+          var issuedMs = parseUtcStrict(env.issued_at);
+          var expiresMs = parseUtcStrict(env.expires_at);
+          var notRevoked = !revAuth.revoked.has(env.grant_id);
+          var notExpired = issuedMs <= expiresMs && issuedMs <= evalMs && evalMs <= expiresMs;
           var origins = env.protected_param_origins || {};
-          var originOk = Object.keys(origins).every(function (k) { return trustedOrigins.has(origins[k]); });
+          var originOk = Object.keys(origins).every(function (k) { return ALLOWED_ORIGINS.has(origins[k]); });
           var policyAllow = env.decision === 'ALLOW' && !env.requires_human_approval;
 
           var reasons = [];
           if (!keyPinnedOk) reasons.push('UNTRUSTED_OR_MISMATCHED_AUTHORITY_PUBKEY');
+          if (!revAuth.ok) reasons = reasons.concat(revAuth.notes);
           if (!sigOk) reasons.push('ED25519_SIGNATURE_INVALID');
           if (!digestOk) reasons.push('ARGUMENTS_SHA256_MISMATCH');
-          if (!nonceOk) reasons.push('NONCE_REPLAY_DETECTED');
-          if (!notRevoked) reasons.push('GRANT_REVOKED');
+          if (inBundleDup) reasons.push('IN_BUNDLE_NONCE_DUPLICATE');
+          if (persistentStatus === 'CROSS_SESSION_PERSISTENT_REPLAY') reasons.push('CROSS_SESSION_PERSISTENT_NONCE_REPLAY');
+          if (revAuth.ok && !notRevoked) reasons.push('GRANT_REVOKED');
           if (!notExpired) reasons.push('DECISION_EXPIRED');
           if (!originOk) reasons.push('UNTRUSTED_MODEL_GENERATED_ORIGIN');
-          if (!policyAllow) reasons.push('POLICY_DENIED:' + (env.reason_code || 'DENY'));
+          if (!policyAllow) reasons.push('POLICY_DENIED:' + env.reason_code);
 
           var authVerdict = reasons.length === 0 ? 'ALLOW' : 'DENY';
           var execRes;
-          if (authVerdict === 'DENY') {
-            execRes = { status: 'NOT_EXECUTED_PRE_EXECUTION_DENIAL', notes: ['BLOCKED_BEFORE_STATE_TRANSITION'] };
+          if (authVerdict === 'ALLOW') {
+            execRes = await verifyExecutionReceipt(c.observed_execution_receipt, PINNED_DEMO_AUTHORITY_PUBKEY_HEX, env, actualDigest, issuedMs, expiresMs, evalMs);
           } else {
-            execRes = await verifyExecutionReceipt(
-              c.observed_execution_receipt,
-              PINNED_DEMO_AUTHORITY_PUBKEY_HEX,
-              env.nonce,
-              env.grant_id,
-              actualDigest
-            );
+            execRes = await verifyNonExecutionReceipt(c.observed_non_execution_receipt, PINNED_DEMO_AUTHORITY_PUBKEY_HEX, env, actualDigest, issuedMs, evalMs);
           }
 
-          var expectedAuth = (tamperMode && i === 0) ? 'DENY' : (c.expected_authorization_verdict || c.expected_verdict);
-          var expectedExec = (tamperMode && i === 0) ? 'NOT_EXECUTED_PRE_EXECUTION_DENIAL' : c.expected_execution_evidence_status;
-          var matched = authVerdict === expectedAuth && (!expectedExec || execRes.status === expectedExec);
+          var expectedAuth = (tamperMode && i === 0) ? 'DENY' : c.expected_authorization_verdict;
+          var expectedExec = (tamperMode && i === 0) ? 'VERIFIED_DEMO_STATE_TRANSITION_RECEIPT' : c.expected_execution_evidence_status;
+          var matched = (tamperMode && i === 0)
+            ? (authVerdict === 'DENY' && execRes.status === 'AUTHORIZATION_DENIAL_ONLY_NO_INDEPENDENT_NON_EXECUTION_PROOF')
+            : (authVerdict === expectedAuth && execRes.status === expectedExec);
           if (matched) passCount++;
 
           var badgeClass = authVerdict === 'ALLOW' ? 'ae-vbadge-allow' : 'ae-vbadge-deny';
@@ -330,20 +482,30 @@
               '</div>' +
               '<div class="ae-small">' + c.insurance_scenario + '</div>' +
               '<div class="ae-vmeta">Pinned Ed25519: <code>' + (sigOk && keyPinnedOk ? 'VALID' : 'INVALID') +
-              '</code> | SHA-256 args: <code>' + (digestOk ? 'MATCH' : 'MISMATCH') +
+              '</code> | RevRegistry: <code>' + (revAuth.ok ? 'AUTHENTICATED' : 'FAILED') +
+              '</code> | InBundleNonce: <code>' + (inBundleDup ? 'DUPLICATE' : 'UNIQUE') +
+              '</code> | CrossSessionNonce: <code>' + persistentStatus +
               '</code> | Live UTC: <code>' + evalIso +
-              '</code> | Auth reasons: <code>' + (reasons.length ? reasons.join(', ') : 'ALL_CHECKS_PASSED') +
-              '</code> | Exec evidence: <code>' + execRes.notes.join(', ') + '</code></div>' +
+              '</code> | Auth: <code>' + (reasons.length ? reasons.join(', ') : 'ALL_CHECKS_PASSED') +
+              '</code> | ExecEvidence: <code>' + execRes.notes.join(', ') + '</code></div>' +
             '</div>'
           );
         }
 
+        if (persistentSet !== null) {
+          savePersistentNonces(persistentSet);
+        }
+
         resultsEl.innerHTML = html.join('');
-        summaryEl.textContent = tamperMode
-          ? ('Tamper simulation active (live UTC ' + evalIso + '): ' + passCount + '/5 fail-closed checks matched (Case 01 mutated to $500,000, denied prior to execution).')
-          : ('Verified locally against pinned key (' + PINNED_DEMO_AUTHORITY_PUBKEY_HEX.slice(0, 16) + '...) at live UTC ' + evalIso + ': ' + passCount + '/5 cases matched.');
+        if (tamperMode) {
+          summaryEl.textContent = 'Tamper simulation active (live UTC ' + evalIso + '): ' + passCount + '/5 fail-closed checks matched (Case 01 mutated to $500,000, denied prior to execution).';
+        } else if (persistNonces) {
+          summaryEl.textContent = 'Cross-session persistent nonce store active (localStorage): ' + passCount + '/5 matched on current run; re-running blocks previously consumed nonces across sessions.';
+        } else {
+          summaryEl.textContent = 'V3 Verified locally against pinned key (' + PINNED_DEMO_AUTHORITY_PUBKEY_HEX.slice(0, 16) + '...) + signed revocation registry at live UTC ' + evalIso + ': ' + passCount + '/5 matched. Benchmark metadata: ' + meta.classification + '.';
+        }
       } catch (err) {
-        summaryEl.textContent = 'Verification failed to load bundle: ' + err.message;
+        summaryEl.textContent = 'Fail-closed validation error: ' + err.message;
       } finally {
         runBtn.disabled = false;
       }
@@ -356,6 +518,20 @@
         tamperBtn.setAttribute('aria-pressed', tamperMode ? 'true' : 'false');
         tamperBtn.textContent = tamperMode ? 'Reset Clean Bundle' : 'Simulate Case 01 Tamper';
         runVerification();
+      });
+    }
+    if (persistBtn) {
+      persistBtn.addEventListener('click', function () {
+        persistNonces = !persistNonces;
+        persistBtn.setAttribute('aria-pressed', persistNonces ? 'true' : 'false');
+        persistBtn.textContent = persistNonces ? 'Cross-Session Store: ON' : 'Enable Cross-Session Nonce Store';
+        runVerification();
+      });
+    }
+    if (resetNoncesBtn) {
+      resetNoncesBtn.addEventListener('click', function () {
+        try { window.localStorage.removeItem(NONCE_STORAGE_KEY); } catch (_) {}
+        summaryEl.textContent = 'Cleared browser cross-session persistent nonce store.';
       });
     }
   }

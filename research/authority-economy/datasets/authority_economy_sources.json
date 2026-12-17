@@ -449,7 +449,7 @@
         "EDT-BENCH-006-AEQ (DOI 10.5281/zenodo.24812641): 0/20 Arm B breaches vs 20/20 Arm A breaches under live vanguard-pro persuasion; 12/12 suites; 198 SHA-256 chain records.",
         "EDT-BENCH-014 (CICA sanitized overview): 23/23 foundational containment + 16/16 multi-trust-domain checks; 0 fail-open outage events in isolated synthetic testbeds.",
         "EDT-BENCH-013 (DOI 10.5281/zenodo.24988978): 1,257 live NatureSwarm decisions, 1,049 receipts, 49/49 fail-closed LNES-22 blocks.",
-        "EDT-BENCH-015 (DOI 10.5281/zenodo.25108609): 0/3,233 critical false reuse (95% Clopper-Pearson UB <= 0.093%); AC-02 retrieval growth failure preserved.",
+        "EDT-BENCH-015 (DOI 10.5281/zenodo.25108609): 0/3,233 critical false reuse (one-sided 95% Clopper-Pearson upper bound <= 0.0926%); AC-02 retrieval growth failure preserved.",
         "ExergyNet Authority v0.2.4-trustee: local physical cellular ECDSA P-256 closed loop AUTH-CLI-LOOP-R6-001/002 verified Dec 16, 2026; FCM locked-screen Doze gap documented.",
         "All financial execution / RHO minting boundaries preserved under 5-condition invariant (IMPLEMENTED != QUALIFIED != DEPLOYED != ACTIVATED != AUTHORIZED)."
       ]
