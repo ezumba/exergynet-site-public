@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "manifest_id": "EDT-RESEARCH-PUBLIC-MANIFEST",
-  "generated_utc": "2026-12-16T12:22:29Z",
+  "generated_utc": "2026-12-18T08:14:13Z",
   "organization": "EDT INC",
-  "total_records": 24,
+  "total_records": 25,
   "domains": [
     {
       "id": "persistent-intelligence",
@@ -39,7 +39,7 @@
       "id": "infrastructure",
       "name": "Infrastructure",
       "description": "GPU hardware baselines, driver qualification, and accelerator capacity metrology",
-      "record_count": 3
+      "record_count": 4
     },
     {
       "id": "security-and-authority",
@@ -1394,6 +1394,11 @@
           "label": "Synthetic GPU Capacity Showcase",
           "url": "https://exergynet.org/synthetic-gpu/",
           "kind": "product"
+        },
+        {
+          "label": "Synthetic GPU Supplement (EDT-BENCH-008-SGE)",
+          "url": "https://exergynet.org/benchmarks/edt-bench-008-sge/",
+          "kind": "report"
         }
       ],
       "canonical_url": "https://exergynet.org/benchmarks/edt-bench-008",
@@ -3658,6 +3663,163 @@
           "name": "EDT INC",
           "name_type": "Organizational",
           "affiliation": "ExergyNet Research, Indianapolis, IN, USA"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "EDT-BENCH-008-SGE",
+      "parent_benchmark_id": "EDT-BENCH-008",
+      "slug": "edt-bench-008-sge",
+      "title": "Synthetic GPU Capacity: Empirical Qualification of Effective Accelerator Capacity Through Verified Computational Productivity",
+      "domain": "Infrastructure",
+      "category": "infrastructure",
+      "publication_status": "published",
+      "qualification_status": "verified_with_limitations",
+      "qualification_badge": "Bounded SGE-002 \u00b7 T4",
+      "publication_date": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "version": "2.0.0-sge-002",
+      "version_history": [
+        {
+          "version": "2.0.0-sge-002",
+          "date": "2026-12-17",
+          "doi": "10.5281/zenodo.25339289",
+          "status": "CANONICAL",
+          "notes": "Supplement to 10.5281/zenodo.24901532; 2,128 records, 3.2691x, +2.2691 SGE, CI [1.8654, 2.6737], -65.54% GPU-J/bundle."
+        }
+      ],
+      "public_summary": "In counterbalanced 45.0 s fixed-mix sweeps enforcing constituent-complete bundle verification across 2,128 records (3/3 primary plus 4/4 secondary batches), ExergyNet delivered 32.217 versus 9.855 fully correct bundles/min (3.2691x; +2.2691 workload-specific SGE, 95% CI [1.8654, 2.6737]) at 65.54% lower GPU-board energy per bundle (140.62 vs. 408.02 J). These results are bounded to one Tesla T4, ACQ-L1 GPU-board metrology, and the tested workload mix, without claiming physical silicon creation or fleet generalization.",
+      "objective": "Test whether inference elision on 1 Tesla T4 yields measured concurrent productive capacity for a separate FP16 embedding workload.",
+      "methodology": "R=2 Phase 1 (W_FROZEN_30 50s, W_UNSEEN_24 40s) & Phase 2 bundles (45s, c=2, 3/3+4/4+0 OOM), 20 Hz NVML ACQ-L1 & 432/432 witnesses.",
+      "evaluated_systems": [
+        "Conventional 14B NF4 + bge-small",
+        "ExergyNet Hybrid + bge-small",
+        "bge-small FP16 Solo"
+      ],
+      "featured": true,
+      "featured_order": 2,
+      "headline_metric": {
+        "value": "3.2691\u00d7",
+        "unit_label": "Throughput (+2.2691 SGE)",
+        "context": "EDT-BENCH-008-SGE \u00b7 32.217 vs 9.855/min, CI [1.8654, 2.6737] (1 T4)"
+      },
+      "metrics": [
+        {
+          "label": "Workload SGE",
+          "value": "+2.2691",
+          "detail": "95% CI [1.8654, 2.6737] (R=2, df=1, 2,128 records)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "GPU Energy/Bundle",
+          "value": "-65.54%",
+          "detail": "140.62 J vs 408.02 J incl. warming (ACQ-L1)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Secondary Gain",
+          "value": "+143.72%",
+          "detail": "2,253.78 vs 924.73 docs/s (+45.03 pp)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Primary & Unseen",
+          "value": "96.67% \u00b7 24/24",
+          "detail": "0.00 pp delta, 100% unseen, 13/13 criteria",
+          "provenance": "MEASURED"
+        }
+      ],
+      "chart": {
+        "chart_type": "comparison_bar",
+        "title": "Phase 2 Throughput (R=2, 45.0 s, 1 Tesla T4)",
+        "subtitle": "Higher is better \u00b7 3/3 primary + 4/4 secondary per bundle",
+        "envelope": "1 T4 (15,360 MiB), 2,128 records, 0 discrepancies, 432/432 witnesses",
+        "units": "Bundles / min",
+        "sample_size": "2,128 records (R=2)",
+        "source_doi": "10.5281/zenodo.25339289",
+        "series": [
+          {
+            "label": "Conventional 14B + bge-small",
+            "value": 9.855,
+            "display_value": "9.855/min",
+            "highlight": false
+          },
+          {
+            "label": "ExergyNet Hybrid + bge-small",
+            "value": 32.217,
+            "display_value": "32.217/min (3.2691\u00d7)",
+            "highlight": true
+          }
+        ]
+      },
+      "experimental_envelope": "1 Tesla T4 (15,360 MiB) NVML ACQ-L1; R=2 runs.",
+      "environment": "Azure Tesla T4 (NVML)",
+      "limitations": [
+        "Measured exclusively on a single NVIDIA Tesla T4 (15,360 MiB) under ACQ-L1 GPU-board NVML metrology; host RAPL/BMC wall power unavailable on cloud VM.",
+        "Counterbalanced Phase 1 and Phase 2 used R=2 replications (df=1) and 45-50 s windows; generalized L4/A100/H100/H200/B200 and multi-GPU fleet capacity remain unestablished.",
+        "SGE quantifies workload-specific effective throughput equivalence and never creates physical silicon, VRAM, or peak FLOPS; SGE-001 (3.3321x completed) is preserved as provisional only."
+      ],
+      "publications": [
+        {
+          "type": "zenodo",
+          "label": "Zenodo (10.5281/zenodo.25339289)",
+          "doi": "10.5281/zenodo.25339289",
+          "concept_doi": "10.5281/zenodo.25339288",
+          "url": "https://doi.org/10.5281/zenodo.25339289"
+        },
+        {
+          "type": "datacite",
+          "label": "DataCite",
+          "doi": "10.5281/zenodo.25339289",
+          "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25339289"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/publications/SGE-CAPACITY-008-2026"
+        },
+        {
+          "type": "huggingface",
+          "label": "HF Dataset",
+          "url": "https://huggingface.co/datasets/exergynet/ExergyNet-EDT-BENCH-008-SGE"
+        }
+      ],
+      "approved_public_artifacts": [
+        {
+          "label": "Manuscript (PDF)",
+          "url": "https://exergynet.org/downloads/EDT_SGE_FINAL_PUBLICATION_MANUSCRIPT.pdf",
+          "kind": "pdf"
+        },
+        {
+          "label": "Brief (PDF)",
+          "url": "https://exergynet.org/downloads/EDT_SGE_ENTERPRISE_BRIEF_PUBLIC.pdf",
+          "kind": "pdf"
+        },
+        {
+          "label": "Synthetic GPU",
+          "url": "https://exergynet.org/synthetic-gpu/",
+          "kind": "product"
+        },
+        {
+          "label": "Parent ACQ-L1",
+          "url": "https://doi.org/10.5281/zenodo.24901532",
+          "kind": "doi"
+        }
+      ],
+      "canonical_url": "https://exergynet.org/benchmarks/edt-bench-008-sge/",
+      "relative_url": "benchmarks/edt-bench-008-sge/",
+      "legacy_url": null,
+      "schema_org_type": "ScholarlyArticle",
+      "disclosure_gate": {
+        "order_m_cleared": true,
+        "publication_authorized": true
+      },
+      "creators": [
+        {
+          "name": "Ezumba, Seven",
+          "name_type": "Personal",
+          "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
+          "orcid": "0009-0008-4212-1739"
         }
       ]
     }

@@ -141,6 +141,7 @@ PAGES: dict[str, str] = {
     "benchmarks/edt-bench-006/index.html": "benchmarks.html",
     "benchmarks/edt-bench-007-competitive/index.html": "benchmarks.html",
     "benchmarks/edt-bench-007-pcq/index.html": "benchmarks.html",
+    "benchmarks/edt-bench-008-sge/index.html": "benchmarks.html",
     "benchmarks/edt-bench-008/index.html": "benchmarks.html",
     "benchmarks/edt-bench-009/index.html": "benchmarks.html",
     "benchmarks/edt-bench-010/index.html": "benchmarks.html",

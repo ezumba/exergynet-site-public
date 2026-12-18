@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "directive": "EDT-RESEARCH-CENTER-UX-MODERNIZATION-001",
   "stats": {
-    "zenodo_records": 31,
-    "concept_series": 20,
-    "benchmark_routes": 24,
-    "total_catalog_entries": 34,
+    "zenodo_records": 32,
+    "concept_series": 21,
+    "benchmark_routes": 25,
+    "total_catalog_entries": 35,
     "unique_nlm_records": 8,
     "unique_nlm_families": 6,
     "indexed_historical_versions": 2
@@ -862,6 +862,31 @@
       "nlm_sync_status": null,
       "summary": "Defines non-double-counting thermodynamic and electrical resource accounting rules separating simulation from physical measurement, alongside prepared accelerator evaluation protocols. Physical hardware energetics runs remain unexecuted \u2026",
       "preferred_citation": "EDT INC (2026). Computational Energetics Accounting Framework & Accelerator Evaluation Readiness. ExergyNet Research. https://exergynet.org/benchmarks/edt-bench-004"
+    },
+    {
+      "benchmark_id": "EDT-BENCH-008-SGE",
+      "benchmark_route": "benchmarks/edt-bench-008-sge/",
+      "zenodo_id": "25339289",
+      "doi": "10.5281/zenodo.25339289",
+      "concept_doi": "10.5281/zenodo.25339288",
+      "zenodo_url": "https://doi.org/10.5281/zenodo.25339289",
+      "title": "Synthetic GPU Capacity: Empirical Qualification of Effective Accelerator Capacity Through Verified Computational Productivity",
+      "track": "Compute",
+      "domain": "Infrastructure",
+      "version": "2.0.0-sge-002",
+      "version_status": "Canonical",
+      "is_canonical": true,
+      "publication_date": "2026-12-17",
+      "creators": [
+        "Ezumba, Seven (0009-0008-4212-1739)"
+      ],
+      "license": "CC-BY-4.0",
+      "resource_type": "Report",
+      "nlm_id": null,
+      "nlm_url": null,
+      "nlm_sync_status": null,
+      "summary": "In counterbalanced 45.0 s fixed-mix sweeps enforcing constituent-complete bundle verification across 2,128 records (3/3 primary plus 4/4 secondary batches), ExergyNet delivered 32.217 versus 9.855 fully correct bundles/min (3.2691x; +2.2691 workload-specific SGE, 95% CI [1.8654, 2.6737]) at 65.54% lower GPU-board energy per bundle (140.62 vs. 408.02 J). These results are bounded to one Tesla T4, ACQ-L1 GPU-board metrology, and the tested workload mix, without claiming physical silicon creation or fleet generalization.",
+      "preferred_citation": "Ezumba, S. (2026). Synthetic GPU Capacity: Empirical Qualification of Effective Accelerator Capacity Through Verified Computational Productivity. ExergyNet Research / EDT INC. DOI: 10.5281/zenodo.25339289."
     }
   ]
 }
