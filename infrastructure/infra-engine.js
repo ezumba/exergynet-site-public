@@ -233,7 +233,7 @@
       cxlPoolTb: 0,
       hwEnergyMultiplier: 1.00,
       hwThroughputMultiplier: 1.00,
-      hwMultiplierNote: 'Neutral 1.00x hardware baseline. Only single-H200 throughput (~11.3x EVD-001) is measured; Blackwell/Rubin unmeasured.',
+      hwMultiplierNote: 'Neutral 1.00x hardware baseline. Single-H200 throughput (~11.3x EVD-001) is REFERENCE_ONLY (56% vs 82% completion, zero GPU power telemetry); Blackwell/Rubin unmeasured.',
       eligibleWorkloadSharePct: 40,
       penetrationPct: 50,
       exergynetDemandReductionPct: 40,

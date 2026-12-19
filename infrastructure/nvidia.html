@@ -148,7 +148,7 @@
       </div>
       <div class="stat-item">
         <div class="stat-label">4. Evidence Status</div>
-        <p style="font-size:13.5px;margin:6px 0 0;color:var(--ink);">Single-H200 throughput (~11.3x EVD-001) and L4 BENCH-003 (-88.06% tokens) MEASURED; Blackwell, Vera Rubin, and BENCH-004 energy PENDING.</p>
+        <p style="font-size:13.5px;margin:6px 0 0;color:var(--ink);">Single-H200 throughput (~11.3x EVD-001) REFERENCE_ONLY (56% vs 82% completion, zero GPU power telemetry) and L4 BENCH-003 (-88.06% tokens) MEASURED; Blackwell, Vera Rubin, and BENCH-004 energy PENDING.</p>
       </div>
     </div>
   </div>
@@ -270,7 +270,7 @@
   <div class="container-wide">
     <div class="section-label">Order 5 &middot; Measured ExergyNet Evidence &amp; Scope Boundaries</div>
     <h2>Experimental Baseline Applicable to NVIDIA</h2>
-    <p style="max-width:860px;">Authorized H200 EVD-001 measured ~11.3x correct-task throughput (56% vs 82% completion rate disclosed transparently; not an HBM-byte or energy reduction claim). Blackwell &amp; Vera Rubin remain untested.</p>
+    <p style="max-width:860px;">Authorized H200 EVD-001 (REFERENCE_ONLY internal report) observed ~11.3x correct-task throughput (56% vs 82% completion rate disclosed transparently; zero time-series GPU power telemetry; not an HBM-byte or energy reduction claim). Blackwell &amp; Vera Rubin remain untested.</p>
     <div class="nc-evidence-grid">
       <div class="nc-pillar-card">
         <div class="nc-pillar-kicker">EDT-BENCH-003-GBENCH <span class="prov-badge prov-measured">MEASURED</span></div>
@@ -303,7 +303,7 @@
         <h3>Primary-Source Technical Reconnaissance</h3>
         <ul class="spec-list">
           <li><span class="spec-key">Data Center Revenue Scale</span><span class="spec-val">$107.6B Q3 FY27 Data Center revenue (+110% YoY); Vera Rubin NVL72 platform shipped (Form 8-K, 2026-11-17) <span class="prov-badge prov-reported">MANUFACTURER_REPORTED</span></span></li>
-<li><span class="spec-key">Measured H200 Throughput</span><span class="spec-val">H200 EVD-001: ~11.3x correct-task throughput (~1,081 vs ~96 tasks/min) vs full-context replay on 1x H200 (8K-285K corpus, K=659-822) <span class="prov-badge prov-measured">MEASURED</span></span></li>
+<li><span class="spec-key">Reference H200 Throughput</span><span class="spec-val">H200 EVD-001: ~11.3x correct-task throughput (~1,081 vs ~96 tasks/min; 56% vs 82% completion, zero GPU power telemetry) vs full-context replay on 1x H200 (8K-285K corpus, K=659-822) <span class="prov-badge prov-reported">REFERENCE_ONLY</span></span></li>
 <li><span class="spec-key">Published L4 / Cloud Benchmarks</span><span class="spec-val">EDT-BENCH-003 (Qwen2.5-14B on GCP L4): -88.06% prompt tokens, -72.27% latency, -87.63% cost/correct; 59.80% vs 57.80% accuracy NS <span class="prov-badge prov-measured">MEASURED</span></span></li>
 <li><span class="spec-key">Serving Ecosystem</span><span class="spec-val">NVIDIA NIM containers, TensorRT-LLM, vLLM, SGLang, Dynamo, NVML / DCGM telemetry <span class="prov-badge prov-reported">MANUFACTURER_REPORTED</span></span></li>
 <li><span class="spec-key">Blackwell / Rubin / BENCH-004 Energy</span><span class="spec-val">No ExergyNet empirical measurements on Blackwell B200/GB200/GB300 or Vera Rubin; BENCH-004 bare-metal energy runs remain PENDING <span class="prov-badge prov-unknown">UNKNOWN</span></span></li>

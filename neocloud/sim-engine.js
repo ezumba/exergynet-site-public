@@ -78,7 +78,7 @@
       baselineTasksPerMin: 96,
       energyMeasured: false,
       hbmBytesReducedClaimed: false,
-      classification: 'MEASURED'
+      classification: 'REFERENCE_ONLY'
     },
     'LNES-82C-10M': {
       id: 'LNES-82C.10M',
