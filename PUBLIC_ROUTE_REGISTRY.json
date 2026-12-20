@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 143,
+  "total_html_routes": 147,
   "routes": [
     {
       "path": "api-integration.html",
@@ -172,7 +172,35 @@
       "nav_section": "benchmarks.html"
     },
     {
+      "path": "benchmarks/edt-bench-017/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-018/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-020/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
       "path": "benchmarks/edt-bench-022/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "benchmarks.html"
+    },
+    {
+      "path": "benchmarks/edt-bench-023/index.html",
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",

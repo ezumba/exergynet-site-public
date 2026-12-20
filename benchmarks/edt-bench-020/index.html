@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-020: ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="On a high-information-content 10,000-page corpus (22.38 MB canonical payload), portable .exdf packaging achieves a 2.86x size ratio (7,826,152 bytes, avoiding 21.80x boilerplate inflation) with 32.875 ms median section retrieval (p95 41.969 ms). Across a 30-query lifecycle on a 1">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-020/">
+<meta property="og:title" content="EDT-BENCH-020 — ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification">
+<meta property="og:description" content="On a high-information-content 10,000-page corpus (22.38 MB canonical payload), portable .exdf packaging achieves a 2.86x size ratio (7,826,152 bytes, avoiding 21.80x boilerplate inflation) with 32.875 ms median section retrieval (p95 41.969">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-020/">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-020 — ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification">
+<meta name="twitter:description" content="On a high-information-content 10,000-page corpus (22.38 MB canonical payload), portable .exdf packaging achieves a 2.86x size ratio (7,826,152 bytes, avoiding 21.80x boilerplate inflation) with 32.875">
+<meta name="citation_title" content="ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026-12-20">
+<meta name="citation_doi" content="10.5281/zenodo.25440979">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-020: ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification",
+  "headline": "ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification",
+  "description": "On a high-information-content 10,000-page corpus (22.38 MB canonical payload), portable .exdf packaging achieves a 2.86x size ratio (7,826,152 bytes, avoiding 21.80x boilerplate inflation) with 32.875 ms median section retrieval (p95 41.969 ms). Across a 30-query lifecycle on a 100-section manual (85,669 chars), XDF reduces model input tokens by 97.73% (GEN0) and 98.45% (GEN1 sequential) versus full-context ingestion (642,972 to 9,944 tokens; -68.20% vs pre-indexed BM25 Top-5) with 0 model calls on verified repeats. Universal PDF, DOCX, Markdown, and JSON wrappers pass external AI extraction (HTTP 200) while blocking confidential plaintext leakage.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "version": "1.0.0",
+  "url": "https://exergynet.org/benchmarks/edt-bench-020/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Ezumba, Seven",
+      "sameAs": "https://orcid.org/0009-0008-4212-1739",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "EDT INC",
+      "url": "https://exergynet.org"
+    }
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25440979",
+  "sameAs": "https://doi.org/10.5281/zenodo.25440979"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../synthetic-gpu/">Synthetic GPU</a>
+      <a href="../../products.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Knowledge Architecture</span>
+      <span>/</span>
+      <span>EDT-BENCH-020</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-020 · Knowledge Architecture · 1-10,000p Scaling · XDF · 2026-12-20</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification</h1>
+    <p class="rc-lead">On a high-information-content 10,000-page corpus (22.38 MB canonical payload), portable .exdf packaging achieves a 2.86x size ratio (7,826,152 bytes, avoiding 21.80x boilerplate inflation) with 32.875 ms median section retrieval (p95 41.969 ms). Across a 30-query lifecycle on a 100-section manual (85,669 chars), XDF reduces model input tokens by 97.73% (GEN0) and 98.45% (GEN1 sequential) versus full-context ingestion (642,972 to 9,944 tokens; -68.20% vs pre-indexed BM25 Top-5) with 0 model calls on verified repeats. Universal PDF, DOCX, Markdown, and JSON wrappers pass external AI extraction (HTTP 200) while blocking confidential plaintext leakage.</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.25440979" target="_blank" rel="noopener">Zenodo (10.5281/zenodo.25440979) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.25440979" target="_blank" rel="noopener">DataCite ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-020" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">32.88 ms</div>
+          <div class="rc-kpi-lbl">10,000p Retrieval Latency <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">32.875 ms p50 (p95 41.969 ms) over 7.83 MB high-info .exdf (2.86x)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-98.45%</div>
+          <div class="rc-kpi-lbl">30Q GEN1 Token Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">9,944 vs 642,972 full-context tokens (-68.20% vs pre-indexed BM25)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">96.67%</div>
+          <div class="rc-kpi-lbl">30Q Accuracy (w/ q26_multi) <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">29/30 vs 30/30 BM25/TF-IDF (hyphenated-token defect disclosed); 10/10 warm</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">15 / 10</div>
+          <div class="rc-kpi-lbl">Comparative Representations <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">15 representations across 10 classes; Universal wrappers HTTP 200 interop</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;30-Query Lifecycle Input Tokens (100-Section Manual)&quot;,&quot;subtitle&quot;:&quot;Lower is better \u00b7 Pre-indexed BM25/TF-IDF baselines (29/30 XDF vs 30/30 BM25)&quot;,&quot;envelope&quot;:&quot;100-section manual (85,669 chars, 21,418 est. tokens); 30 matched queries&quot;,&quot;units&quot;:&quot;Input Tokens&quot;,&quot;sample_size&quot;:&quot;n = 30 queries&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Full Context&quot;,&quot;value&quot;:642972,&quot;display_value&quot;:&quot;642,972 tok&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;Pre-Indexed BM25 Top-5&quot;,&quot;value&quot;:31274,&quot;display_value&quot;:&quot;31,274 tok&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;XDF GEN0 Top-3&quot;,&quot;value&quot;:14620,&quot;display_value&quot;:&quot;14,620 tok (-97.73%)&quot;,&quot;highlight&quot;:true},{&quot;label&quot;:&quot;XDF GEN1 Mature Seq.&quot;,&quot;value&quot;:9944,&quot;display_value&quot;:&quot;9,944 tok (-98.45%)&quot;,&quot;highlight&quot;:true}],&quot;source_doi&quot;:&quot;10.5281/zenodo.25440979&quot;}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Measure XDF representation trade-offs across 15 formats, scaling up to 10,000 pages, 30-query persistent cognition, and external AI interoperability.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>n=25/n=10 scaling sweeps across 1..10,000 PDF pages, pre-indexed 5-arm 30Q lifecycle evaluation, tamper/recovery tests, and live Gemini upload checks.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> 1 to 10,000 actual PDF pages (high-info vs repetitive), 100-section 30Q lifecycle, 20-section 15-representation corpus.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Local Linux + Live AI Upload Probes</code> · <strong>Version:</strong> <code>1.0.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.0.0</code></td>
+          <td>2026-12-20</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.25440979" target="_blank" rel="noopener">10.5281/zenodo.25440979 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>2.86x high-info size ratio and 32.875 ms p50 retrieval at 10,000 pages; -97.73% GEN0 / -98.45% GEN1 seq input tokens vs full context (-68.20% vs pre-indexed BM25); Universal PDF/DOCX/MD/JSON interop 200 OK</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>ExergyNet XDF (GEN0 / GEN1)</li><li>Pre-Indexed BM25 Top-5</li><li>Pre-Indexed TF-IDF Top-5</li><li>Full-Context Ingestion</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>Multi-section query q26_multi scored 29/30 (96.67%) in XDF vs 30/30 in pre-indexed BM25/TF-IDF due to hyphenated-token query splitting.</li><li>Exact-query canonical cognitive keys produce 0/5 paraphrase reuse (safe cold fallback, 0% false reuse).</li><li>Empirical upper bounds MAX_TOTAL_BLOCKS=10,000 and MAX_CANONICAL_JSON_BYTES=32 MiB reject denser payloads fail-closed.</li><li>At N=100 sections, SQLite WAL retrieval (0.424 ms) is slower than in-memory Python BM25 (0.086 ms); physical energy is ENERGY_NOT_OBSERVABLE.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-020/EDT_BENCH_020_PUBLIC_MANUSCRIPT.md" target="_blank" rel="noopener">Public Manuscript ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://zenodo.org/records/25440979" target="_blank" rel="noopener">Zenodo Dataset ↗</a> <span class="rc-card-meta">(dataset)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../products.html">All Products (Portfolio)</a>
+        <a href="../../synthetic-gpu/">Synthetic GPU</a>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../exergydesk.html">ExergyDesk</a>
+        <a href="../../exergysign.html">ExergySign</a>
+        <a href="../../security.html">Security &amp; Trust</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

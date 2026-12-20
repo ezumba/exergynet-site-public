@@ -35,7 +35,7 @@ FEATURED_PATH = RESEARCH_DIR / "featured-config.json"
 from disclosure_gate_check import FORBIDDEN_PATTERNS as DISCLOSURE_FORBIDDEN
 
 FORBIDDEN_PATTERNS = list(DISCLOSURE_FORBIDDEN) + [
-    ("unpublished_internal_bench_id", re.compile(r"\bEDT-BENCH-0(16|17|18|19|20|21)\b")),
+    ("unpublished_internal_bench_id", re.compile(r"\bEDT-BENCH-0(16|19|21)\b")),
 ]
 
 THEME_SCRIPT = """<script>

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 170,
+  "total_surfaces": 174,
   "surfaces": [
     {
       "surface": ".well-known/ai-plugin.json",
@@ -269,6 +269,33 @@
       "url": "https://exergynet.org/benchmarks/edt-bench-015/"
     },
     {
+      "surface": "benchmarks/edt-bench-017/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-017/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-018/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-018/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-020/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-020/"
+    },
+    {
       "surface": "benchmarks/edt-bench-022/index.html",
       "type": "html_page",
       "classification": "Current public page",
@@ -276,6 +303,15 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/benchmarks/edt-bench-022/"
+    },
+    {
+      "surface": "benchmarks/edt-bench-023/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bench-023/"
     },
     {
       "surface": "benchmarks/edt-state-of-ai-2027/index.html",

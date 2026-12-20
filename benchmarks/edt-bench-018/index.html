@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-018: ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions) | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Across n=5 repeated exports, portable .exdf packaging completed in 40.315 ms median (83,641 bytes) and .exdfref in 19.844 ms median (1,453 bytes). In the 24-query 500-page harness, XDF GEN0 Top-3 reduced prompt tokens by 39.05% versus BM25 Top-5 (68,816 vs 112,904 tokens) and XDF">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-018/">
+<meta property="og:title" content="EDT-BENCH-018 — ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)">
+<meta property="og:description" content="Across n=5 repeated exports, portable .exdf packaging completed in 40.315 ms median (83,641 bytes) and .exdfref in 19.844 ms median (1,453 bytes). In the 24-query 500-page harness, XDF GEN0 Top-3 reduced prompt tokens by 39.05% versus BM25 ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-018/">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-018 — ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)">
+<meta name="twitter:description" content="Across n=5 repeated exports, portable .exdf packaging completed in 40.315 ms median (83,641 bytes) and .exdfref in 19.844 ms median (1,453 bytes). In the 24-query 500-page harness, XDF GEN0 Top-3 redu">
+<meta name="citation_title" content="ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026-12-20">
+<meta name="citation_doi" content="10.5281/zenodo.25440977">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-018: ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)",
+  "headline": "ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)",
+  "description": "Across n=5 repeated exports, portable .exdf packaging completed in 40.315 ms median (83,641 bytes) and .exdfref in 19.844 ms median (1,453 bytes). In the 24-query 500-page harness, XDF GEN0 Top-3 reduced prompt tokens by 39.05% versus BM25 Top-5 (68,816 vs 112,904 tokens) and XDF GEN1 reduced prompt tokens by 69.52% (34,408 tokens, 50.0% fewer calls) with 24/24 accuracy and verified cross-tenant and revision invalidation. In live Vanguard Pro 500-page probes, XDF reduced input tokens by 29.16% (4,556 vs 6,431) and exact nanoUSD cost by 28.6741% (USD 0.018656 vs USD 0.026156).",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "version": "1.0.0",
+  "url": "https://exergynet.org/benchmarks/edt-bench-018/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Ezumba, Seven",
+      "sameAs": "https://orcid.org/0009-0008-4212-1739",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "EDT INC",
+      "url": "https://exergynet.org"
+    }
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25440977",
+  "sameAs": "https://doi.org/10.5281/zenodo.25440977"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../synthetic-gpu/">Synthetic GPU</a>
+      <a href="../../products.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Knowledge Architecture</span>
+      <span>/</span>
+      <span>EDT-BENCH-018</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-018 · Knowledge Architecture · XDF Extended · 500p · 2026-12-20</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)</h1>
+    <p class="rc-lead">Across n=5 repeated exports, portable .exdf packaging completed in 40.315 ms median (83,641 bytes) and .exdfref in 19.844 ms median (1,453 bytes). In the 24-query 500-page harness, XDF GEN0 Top-3 reduced prompt tokens by 39.05% versus BM25 Top-5 (68,816 vs 112,904 tokens) and XDF GEN1 reduced prompt tokens by 69.52% (34,408 tokens, 50.0% fewer calls) with 24/24 accuracy and verified cross-tenant and revision invalidation. In live Vanguard Pro 500-page probes, XDF reduced input tokens by 29.16% (4,556 vs 6,431) and exact nanoUSD cost by 28.6741% (USD 0.018656 vs USD 0.026156).</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.25440977" target="_blank" rel="noopener">Zenodo (10.5281/zenodo.25440977) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.25440977" target="_blank" rel="noopener">DataCite ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-018" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-69.52%</div>
+          <div class="rc-kpi-lbl">500p GEN1 Token Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">34,408 vs 112,904 BM25 Top-5 tokens (-50% calls, 24/24 accuracy)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-39.05%</div>
+          <div class="rc-kpi-lbl">500p GEN0 Token Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">68,816 vs 112,904 BM25 Top-5 tokens (2.359 ms p50 pre-indexed FTS5)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">-28.67%</div>
+          <div class="rc-kpi-lbl">Live Vanguard Pro Probe <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">USD 0.018656 vs USD 0.026156 (-28.6741% exact cost, -29.16% input tokens)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">40.32 ms</div>
+          <div class="rc-kpi-lbl">500p EXDF Serialization <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">83,641 B portable .exdf p50 over n=5 runs (1,913,937 raw chars)</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;24-Query Token Consumption on 500-Page Manual&quot;,&quot;subtitle&quot;:&quot;Lower is better \u00b7 Matched 24/24 correctness across BM25, TF-IDF, GEN0, and GEN1&quot;,&quot;envelope&quot;:&quot;500 sections (1,913,937 chars, 478,485 est. tokens); pre-indexed FTS5 vs BM25/TF-IDF Top-5&quot;,&quot;units&quot;:&quot;Prompt Tokens&quot;,&quot;sample_size&quot;:&quot;n = 24 queries&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;BM25 Top-5&quot;,&quot;value&quot;:112904,&quot;display_value&quot;:&quot;112,904 tok&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;TF-IDF Top-5&quot;,&quot;value&quot;:112180,&quot;display_value&quot;:&quot;112,180 tok&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;XDF GEN0 Top-3&quot;,&quot;value&quot;:68816,&quot;display_value&quot;:&quot;68,816 tok (-39.05%)&quot;,&quot;highlight&quot;:true},{&quot;label&quot;:&quot;XDF GEN1&quot;,&quot;value&quot;:34408,&quot;display_value&quot;:&quot;34,408 tok (-69.52%)&quot;,&quot;highlight&quot;:true}],&quot;source_doi&quot;:&quot;10.5281/zenodo.25440977&quot;}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Evaluate XDF export latency distributions, heterogeneous media/multilingual handling, and bounded retrieval efficiency on a 500-page manual.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>5-run export latency sweeps, scanned/PNG/multilingual/OMML tests, 24-query matched harness, 17-test security suite, and live Vanguard Pro 500p probes.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> 500-page manual (478,485 est. tokens); unindexed BM25/TF-IDF scan vs pre-indexed FTS5 noted in audited amendments.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Local Linux + Portal Vanguard Pro</code> · <strong>Version:</strong> <code>1.0.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.0.0</code></td>
+          <td>2026-12-20</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.25440977" target="_blank" rel="noopener">10.5281/zenodo.25440977 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>83,641 B .exdf on 500p manual (p50 40.315 ms), -39.05% GEN0 / -69.52% GEN1 tokens (-50% calls) on 24Q, -29.16% tokens and -28.6741% exact cost on live Vanguard Pro, 17/17 security suite</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>ExergyNet XDF (GEN0 Top-3 / GEN1)</li><li>BM25 Top-5</li><li>TF-IDF Cosine Top-5</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>Audited Amendment #1: Arm A 128K full-context (24/24) was analytical; truncating a 478,485-token manual at 128K omits 9/12 late-manual targets.</li><li>Audited Amendment #2: BM25/TF-IDF latency (41.426 ms / 48.945 ms) included per-query re-tokenization vs pre-built FTS5 (2.359 ms); remediated in EDT-BENCH-020.</li><li>Audited Amendment #3: Arm C cold query #1 (34.273 ms) yields p95 (3.275 ms) &lt; mean (3.699 ms); PNGs expand +1.56% in .exdf.</li><li>Physical energy telemetry is ENERGY_NOT_OBSERVABLE; metrics remain strictly separated from EDT-BENCH-017 and EDT-BENCH-020.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-018/EDT_BENCH_018_PUBLIC_MANUSCRIPT.md" target="_blank" rel="noopener">Public Manuscript ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://zenodo.org/records/25440977" target="_blank" rel="noopener">Zenodo Dataset ↗</a> <span class="rc-card-meta">(dataset)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../products.html">All Products (Portfolio)</a>
+        <a href="../../synthetic-gpu/">Synthetic GPU</a>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../exergydesk.html">ExergyDesk</a>
+        <a href="../../exergysign.html">ExergySign</a>
+        <a href="../../security.html">Security &amp; Trust</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT-BENCH-023: Matched SGF vs. ExergyNet (xLMP GEN0 &amp; DEL) Competitive Qualification on RULER (4K-4M) | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="In fresh end-to-end confirmatory execution across 715 samples, Native DEL plus xLMP achieved 93.71% macro accuracy (95% CI [92.31, 95.10]) versus 80.14% historical GEN0 and 85.34% vendor-reported SGF, resolving 165/165 deterministic tasks (cwe, fwe, vt) with zero model calls and ">
+<link rel="canonical" href="https://exergynet.org/benchmarks/edt-bench-023/">
+<meta property="og:title" content="EDT-BENCH-023 — Matched SGF vs. ExergyNet (xLMP GEN0 &amp; DEL) Competitive Qualification on RULER (4K-4M)">
+<meta property="og:description" content="In fresh end-to-end confirmatory execution across 715 samples, Native DEL plus xLMP achieved 93.71% macro accuracy (95% CI [92.31, 95.10]) versus 80.14% historical GEN0 and 85.34% vendor-reported SGF, resolving 165/165 deterministic tasks (">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/benchmarks/edt-bench-023/">
+<meta property="og:image" content="https://exergynet.org/assets/bench003/og-edt-bench-003.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDT-BENCH-023 — Matched SGF vs. ExergyNet (xLMP GEN0 &amp; DEL) Competitive Qualification on RULER (4K-4M)">
+<meta name="twitter:description" content="In fresh end-to-end confirmatory execution across 715 samples, Native DEL plus xLMP achieved 93.71% macro accuracy (95% CI [92.31, 95.10]) versus 80.14% historical GEN0 and 85.34% vendor-reported SGF,">
+<meta name="citation_title" content="Matched SGF vs. ExergyNet (xLMP GEN0 &amp; DEL) Competitive Qualification on RULER (4K-4M)">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_author" content="EDT INC">
+<meta name="citation_publication_date" content="2026-12-20">
+<meta name="citation_doi" content="10.5281/zenodo.25440973">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exg-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#080b12');
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EDT-BENCH-023: Matched SGF vs. ExergyNet (xLMP GEN0 & DEL) Competitive Qualification on RULER (4K-4M)",
+  "headline": "Matched SGF vs. ExergyNet (xLMP GEN0 & DEL) Competitive Qualification on RULER (4K-4M)",
+  "description": "In fresh end-to-end confirmatory execution across 715 samples, Native DEL plus xLMP achieved 93.71% macro accuracy (95% CI [92.31, 95.10]) versus 80.14% historical GEN0 and 85.34% vendor-reported SGF, resolving 165/165 deterministic tasks (cwe, fwe, vt) with zero model calls and 440/440 8-NIAH samples at 100.00% accuracy while reducing total prompt tokens by 243.3x versus SGF. On 337 completed within-hardware Tesla T4 samples (4K-128K), DEL plus xLMP scored 94.96% versus 85.23% Full-KV with 20.01x lower GPU energy.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "version": "1.0.0",
+  "url": "https://exergynet.org/benchmarks/edt-bench-023/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "EDT INC",
+    "url": "https://exergynet.org"
+  },
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Ezumba, Seven",
+      "sameAs": "https://orcid.org/0009-0008-4212-1739",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "EDT INC",
+      "url": "https://exergynet.org"
+    }
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25440973",
+  "sameAs": "https://doi.org/10.5281/zenodo.25440973"
+}
+</script>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../synthetic-gpu/">Synthetic GPU</a>
+      <a href="../../products.html">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <span>/</span>
+      <span>Persistent Intelligence</span>
+      <span>/</span>
+      <span>EDT-BENCH-023</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BENCH-023 · Persistent Intelligence · Confirmatory 4K-4M · RULER · 2026-12-20</div>
+    <h1 class="rc-h1" style="font-size:clamp(2rem,4.2vw,3.3rem);max-width:22ch;">Matched SGF vs. ExergyNet (xLMP GEN0 &amp; DEL) Competitive Qualification on RULER (4K-4M)</h1>
+    <p class="rc-lead">In fresh end-to-end confirmatory execution across 715 samples, Native DEL plus xLMP achieved 93.71% macro accuracy (95% CI [92.31, 95.10]) versus 80.14% historical GEN0 and 85.34% vendor-reported SGF, resolving 165/165 deterministic tasks (cwe, fwe, vt) with zero model calls and 440/440 8-NIAH samples at 100.00% accuracy while reducing total prompt tokens by 243.3x versus SGF. On 337 completed within-hardware Tesla T4 samples (4K-128K), DEL plus xLMP scored 94.96% versus 85.23% Full-KV with 20.01x lower GPU energy.</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="https://doi.org/10.5281/zenodo.25440973" target="_blank" rel="noopener">Zenodo (10.5281/zenodo.25440973) ↗</a><a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.25440973" target="_blank" rel="noopener">DataCite ↗</a><a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-023" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Measured outcomes">
+      <div class="rc-kpi-cell">
+          <div class="rc-kpi-num">93.71%</div>
+          <div class="rc-kpi-lbl">Confirmatory Macro (715) <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">95% CI [92.31, 95.10] across 4K-4M vs 80.14% GEN0 and 85.34% SGF</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">243.3x</div>
+          <div class="rc-kpi-lbl">Prompt Token Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">2,231,464 vs 542,967,570 prompt tokens across 715 RULER samples</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">165/165</div>
+          <div class="rc-kpi-lbl">Deterministic Tasks <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">100.00% on cwe, fwe, and vt with 0 model invocations (CPU DEL)</div>
+        </div><div class="rc-kpi-cell">
+          <div class="rc-kpi-num">20.01x</div>
+          <div class="rc-kpi-lbl">T4 Energy Reduction <span class="rc-badge" style="margin-left:.35rem;">MEASURED</span></div>
+          <div class="rc-kpi-ctx">18,692.39 J vs 374,009.2 J Full-KV across 337 matched 4K-128K runs</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+        <section class="rc-section" style="padding-top:2rem;">
+          <div class="rc-wrap">
+            <div class="rc-eyebrow">Empirical Visualization</div>
+            <h2 class="rc-h2">Comparative Measurements</h2>
+            <div data-rc-chart="{&quot;chart_type&quot;:&quot;comparison_bar&quot;,&quot;title&quot;:&quot;RULER Macro Accuracy Across 4K-4M (n = 715)&quot;,&quot;subtitle&quot;:&quot;Higher is better \u00b7 Gemma 4 E2B Q8_0 (ExergyNet on T4; SGF vendor RTX 5070 Ti)&quot;,&quot;envelope&quot;:&quot;n=715 NVIDIA/RULER (13 tasks x 11 lengths); Full KV halted at 348/390 (4K-128K)&quot;,&quot;units&quot;:&quot;Macro Accuracy (%)&quot;,&quot;sample_size&quot;:&quot;n = 715 samples&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;Full KV (T4 4K-128K)&quot;,&quot;value&quot;:78.57,&quot;display_value&quot;:&quot;78.57%&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;xLMP GEN0 (T4 4K-4M)&quot;,&quot;value&quot;:80.14,&quot;display_value&quot;:&quot;80.14%&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;SGF Ref (RTX 5070 Ti)&quot;,&quot;value&quot;:85.34,&quot;display_value&quot;:&quot;85.34%&quot;,&quot;highlight&quot;:false},{&quot;label&quot;:&quot;DEL + xLMP (T4 4K-4M)&quot;,&quot;value&quot;:93.71,&quot;display_value&quot;:&quot;93.71%&quot;,&quot;highlight&quot;:true}],&quot;source_doi&quot;:&quot;10.5281/zenodo.25440973&quot;}"></div>
+          </div>
+        </section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Benchmark Objective</div>
+        <h2>What was tested</h2>
+        <p>Evaluate bounded external memory retrieval and native deterministic routing against Full-KV and Fixed-Memory Streaming (SGF) across 4K to 4M RULER corpora.</p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Experimental Methodology</div>
+        <h2>Protocol &amp; Controls</h2>
+        <p>Fresh end-to-end execution of 715 RULER samples (seed=42) via unified native routing without task-ID hints, Gemma 4 E2B Q8_0 llama.cpp b12751, and 50 ms NVML energy telemetry.</p>
+        <p style="margin-top:0.75rem;"><strong>Experimental Envelope:</strong> NVIDIA/RULER 4K-4M (715 samples, 13 tasks), Azure Tesla T4 16 GB, plus separate 35-snapshot GEN1 recurring track.</p>
+        <p style="margin-top:0.4rem;"><strong>Environment:</strong> <code>Azure Tesla T4 (NVML) + Local CPU</code> · <strong>Version:</strong> <code>1.0.0</code> · <strong>Status:</strong> <code>published</code></p>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Version History</div>
+        <h2>Consolidated Publication Lineage</h2>
+        <div class="rc-table-wrap">
+          <table class="rc-table">
+            <thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody><tr>
+          <td><code>1.0.0</code></td>
+          <td>2026-12-20</td>
+          <td><a class="rc-link" href="https://doi.org/10.5281/zenodo.25440973" target="_blank" rel="noopener">10.5281/zenodo.25440973 ↗</a></td>
+          <td><span class="rc-badge">CANONICAL</span></td>
+          <td>93.71% macro accuracy (715/715 fresh RULER 4K-4M, 95% CI [92.31, 95.10]), 165/165 deterministic tasks at 0 model calls, 243.3x fewer prompt tokens vs SGF (85.34%), 20.01x lower GPU energy vs matched T4 Full-KV (337 samples 4K-128K)</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Evaluated Systems</div>
+        <h3>Systems &amp; Baselines</h3>
+        <ul><li>ExergyNet Native DEL + xLMP (VMN 2.3.0-del.rc4)</li><li>ExergyNet xLMP GEN0</li><li>Matched Full KV (Tesla T4)</li><li>Vendor SGF Reference (arXiv:2612.17084)</li></ul>
+      </article>
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h3>Known Limitations &amp; Scope</h3>
+        <ul><li>RULER byte-for-byte input_sha256 parity is 259/715 (397/715 reference parity) due to essay-corpus drift and 1-token rounding.</li><li>Open-ended semantic QA trailed SGF (qa_1 70.91% vs 81.82%; qa_2 47.27% vs 52.73% and -1.82 pp vs GEN0 49.09%); GEN0 without DEL scored 5.27% on cwe.</li><li>Cross-hardware boundary: SGF ran on desktop RTX 5070 Ti vs cloud Tesla T4; matched T4 Full-KV halted at 348/390 (11/23 128K timeouts, OOM &gt;=256K).</li><li>Separate 35-snapshot GEN1 track (93.71%, 14.56 ms, 0 calls) is never blended into 715 macro; production GEN1 sidecar uses MODEL_ONLY_BYPASS on open RULER queries.</li><li>Zero model calls on 165 CPU samples accounts separately for CPU execution and 5.984 GiB peak temp disk; no universal claim asserted.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Verified Artifacts</div>
+        <h3>Approved Public Links</h3>
+        <ul><li><a class="rc-link" href="https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-023/EDT_BENCH_023_PUBLIC_MANUSCRIPT.md" target="_blank" rel="noopener">Public Manuscript ↗</a> <span class="rc-card-meta">(markdown)</span></li><li><a class="rc-link" href="https://zenodo.org/records/25440973" target="_blank" rel="noopener">Zenodo Dataset ↗</a> <span class="rc-card-meta">(dataset)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../products.html">All Products (Portfolio)</a>
+        <a href="../../synthetic-gpu/">Synthetic GPU</a>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../exergydesk.html">ExergyDesk</a>
+        <a href="../../exergysign.html">ExergySign</a>
+        <a href="../../security.html">Security &amp; Trust</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

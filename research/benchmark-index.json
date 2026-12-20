@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
   "manifest_id": "EDT-RESEARCH-PUBLIC-MANIFEST",
-  "generated_utc": "2026-12-18T08:14:13Z",
+  "generated_utc": "2026-12-20T06:31:14Z",
   "organization": "EDT INC",
-  "total_records": 25,
+  "total_records": 29,
   "domains": [
     {
       "id": "persistent-intelligence",
       "name": "Persistent Intelligence",
       "description": "xLMP, GEN0, GEN1, and bounded persistent-memory architectures",
-      "record_count": 6
+      "record_count": 7
     },
     {
       "id": "computational-efficiency",
@@ -33,7 +33,7 @@
       "id": "knowledge-architecture",
       "name": "Knowledge Architecture",
       "description": "Deterministic indexing, non-destructive evidence fusion, and document intelligence",
-      "record_count": 1
+      "record_count": 4
     },
     {
       "id": "infrastructure",
@@ -51,7 +51,7 @@
       "id": "standards-and-interoperability",
       "name": "Standards and Interoperability",
       "description": "EPIES-001 evaluation standards, Track F extensions, and open validators",
-      "record_count": 3
+      "record_count": 2
     }
   ],
   "records": [
@@ -3820,6 +3820,644 @@
           "name_type": "Personal",
           "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
           "orcid": "0009-0008-4212-1739"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "EDT-BENCH-023",
+      "parent_benchmark_id": null,
+      "slug": "edt-bench-023",
+      "title": "Matched SGF vs. ExergyNet (xLMP GEN0 & DEL) Competitive Qualification on RULER (4K-4M)",
+      "domain": "Persistent Intelligence",
+      "category": "persistent-intelligence",
+      "publication_status": "published",
+      "qualification_status": "verified_with_limitations",
+      "qualification_badge": "Confirmatory 4K-4M \u00b7 RULER",
+      "publication_date": "2026-12-20",
+      "updated_at": "2026-12-20",
+      "version": "1.0.0",
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "doi": "10.5281/zenodo.25440973",
+          "status": "CANONICAL",
+          "notes": "93.71% macro accuracy (715/715 fresh RULER 4K-4M, 95% CI [92.31, 95.10]), 165/165 deterministic tasks at 0 model calls, 243.3x fewer prompt tokens vs SGF (85.34%), 20.01x lower GPU energy vs matched T4 Full-KV (337 samples 4K-128K)"
+        }
+      ],
+      "public_summary": "In fresh end-to-end confirmatory execution across 715 samples, Native DEL plus xLMP achieved 93.71% macro accuracy (95% CI [92.31, 95.10]) versus 80.14% historical GEN0 and 85.34% vendor-reported SGF, resolving 165/165 deterministic tasks (cwe, fwe, vt) with zero model calls and 440/440 8-NIAH samples at 100.00% accuracy while reducing total prompt tokens by 243.3x versus SGF. On 337 completed within-hardware Tesla T4 samples (4K-128K), DEL plus xLMP scored 94.96% versus 85.23% Full-KV with 20.01x lower GPU energy.",
+      "objective": "Evaluate bounded external memory retrieval and native deterministic routing against Full-KV and Fixed-Memory Streaming (SGF) across 4K to 4M RULER corpora.",
+      "methodology": "Fresh end-to-end execution of 715 RULER samples (seed=42) via unified native routing without task-ID hints, Gemma 4 E2B Q8_0 llama.cpp b12751, and 50 ms NVML energy telemetry.",
+      "evaluated_systems": [
+        "ExergyNet Native DEL + xLMP (VMN 2.3.0-del.rc4)",
+        "ExergyNet xLMP GEN0",
+        "Matched Full KV (Tesla T4)",
+        "Vendor SGF Reference (arXiv:2612.17084)"
+      ],
+      "featured": false,
+      "featured_order": null,
+      "headline_metric": {
+        "value": "93.71%",
+        "unit_label": "715-sample macro accuracy (4K-4M)",
+        "context": "EDT-BENCH-023 \u00b7 165/165 0-call DEL + 243.3x fewer tokens vs SGF"
+      },
+      "metrics": [
+        {
+          "label": "Confirmatory Macro (715)",
+          "value": "93.71%",
+          "detail": "95% CI [92.31, 95.10] across 4K-4M vs 80.14% GEN0 and 85.34% SGF",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Prompt Token Reduction",
+          "value": "243.3x",
+          "detail": "2,231,464 vs 542,967,570 prompt tokens across 715 RULER samples",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Deterministic Tasks",
+          "value": "165/165",
+          "detail": "100.00% on cwe, fwe, and vt with 0 model invocations (CPU DEL)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "T4 Energy Reduction",
+          "value": "20.01x",
+          "detail": "18,692.39 J vs 374,009.2 J Full-KV across 337 matched 4K-128K runs",
+          "provenance": "MEASURED"
+        }
+      ],
+      "chart": {
+        "chart_type": "comparison_bar",
+        "title": "RULER Macro Accuracy Across 4K-4M (n = 715)",
+        "subtitle": "Higher is better \u00b7 Gemma 4 E2B Q8_0 (ExergyNet on T4; SGF vendor RTX 5070 Ti)",
+        "envelope": "n=715 NVIDIA/RULER (13 tasks x 11 lengths); Full KV halted at 348/390 (4K-128K)",
+        "units": "Macro Accuracy (%)",
+        "sample_size": "n = 715 samples",
+        "series": [
+          {
+            "label": "Full KV (T4 4K-128K)",
+            "value": 78.57,
+            "display_value": "78.57%",
+            "highlight": false
+          },
+          {
+            "label": "xLMP GEN0 (T4 4K-4M)",
+            "value": 80.14,
+            "display_value": "80.14%",
+            "highlight": false
+          },
+          {
+            "label": "SGF Ref (RTX 5070 Ti)",
+            "value": 85.34,
+            "display_value": "85.34%",
+            "highlight": false
+          },
+          {
+            "label": "DEL + xLMP (T4 4K-4M)",
+            "value": 93.71,
+            "display_value": "93.71%",
+            "highlight": true
+          }
+        ],
+        "source_doi": "10.5281/zenodo.25440973"
+      },
+      "experimental_envelope": "NVIDIA/RULER 4K-4M (715 samples, 13 tasks), Azure Tesla T4 16 GB, plus separate 35-snapshot GEN1 recurring track.",
+      "environment": "Azure Tesla T4 (NVML) + Local CPU",
+      "limitations": [
+        "RULER byte-for-byte input_sha256 parity is 259/715 (397/715 reference parity) due to essay-corpus drift and 1-token rounding.",
+        "Open-ended semantic QA trailed SGF (qa_1 70.91% vs 81.82%; qa_2 47.27% vs 52.73% and -1.82 pp vs GEN0 49.09%); GEN0 without DEL scored 5.27% on cwe.",
+        "Cross-hardware boundary: SGF ran on desktop RTX 5070 Ti vs cloud Tesla T4; matched T4 Full-KV halted at 348/390 (11/23 128K timeouts, OOM >=256K).",
+        "Separate 35-snapshot GEN1 track (93.71%, 14.56 ms, 0 calls) is never blended into 715 macro; production GEN1 sidecar uses MODEL_ONLY_BYPASS on open RULER queries.",
+        "Zero model calls on 165 CPU samples accounts separately for CPU execution and 5.984 GiB peak temp disk; no universal claim asserted."
+      ],
+      "publications": [
+        {
+          "type": "zenodo",
+          "label": "Zenodo (10.5281/zenodo.25440973)",
+          "doi": "10.5281/zenodo.25440973",
+          "concept_doi": "10.5281/zenodo.25440972",
+          "url": "https://doi.org/10.5281/zenodo.25440973"
+        },
+        {
+          "type": "datacite",
+          "label": "DataCite",
+          "doi": "10.5281/zenodo.25440973",
+          "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25440973"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-023"
+        }
+      ],
+      "approved_public_artifacts": [
+        {
+          "label": "Public Manuscript",
+          "url": "https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-023/EDT_BENCH_023_PUBLIC_MANUSCRIPT.md",
+          "kind": "markdown"
+        },
+        {
+          "label": "Zenodo Dataset",
+          "url": "https://zenodo.org/records/25440973",
+          "kind": "dataset"
+        }
+      ],
+      "canonical_url": "https://exergynet.org/benchmarks/edt-bench-023/",
+      "relative_url": "benchmarks/edt-bench-023/",
+      "legacy_url": null,
+      "schema_org_type": "Dataset",
+      "disclosure_gate": {
+        "order_m_cleared": true,
+        "publication_authorized": true
+      },
+      "creators": [
+        {
+          "name": "Ezumba, Seven",
+          "name_type": "Personal",
+          "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
+          "orcid": "0009-0008-4212-1739"
+        },
+        {
+          "name": "EDT INC",
+          "name_type": "Organizational",
+          "affiliation": "ExergyNet Research, Indianapolis, IN, USA"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "EDT-BENCH-017",
+      "parent_benchmark_id": null,
+      "slug": "edt-bench-017",
+      "title": "ExergyNet XDF Core Qualification: Portable Cryptographic Containers and Bounded Context Delivery (33-Page Agreement)",
+      "domain": "Knowledge Architecture",
+      "category": "knowledge-architecture",
+      "publication_status": "published",
+      "qualification_status": "verified_with_limitations",
+      "qualification_badge": "XDF Core \u00b7 33p Agreement",
+      "publication_date": "2026-12-20",
+      "updated_at": "2026-12-20",
+      "version": "1.0.0",
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "doi": "10.5281/zenodo.25440975",
+          "status": "CANONICAL",
+          "notes": "7.17x container reduction (9,738 B .exdf), -97.04% GEN0 / -98.19% GEN1 local tokens, -76.91% input tokens and -75.9103% exact cost on live Vanguard Pro (15-sec subset), 9/9 security suite"
+        }
+      ],
+      "public_summary": "Portable .exdf packaging reduced container size by 7.17x versus plain text (9,738 bytes in 2.65 ms) while binding canonical version roots across exports and passing 9/9 unit and security checks (11/11 tamper vectors). In a matched 10-query harness, XDF reduced prompt tokens by 97.04% (GEN0) and 98.19% (GEN1, 40.0% fewer model calls) with zero stale reuse upon section modification. In live Vanguard Pro probes, unchunked 50-section ingestion exceeded the 8,192-token firewall (21,255 tokens), whereas on a matched 15-section subset XDF reduced input tokens by 76.91% (1,402 vs 6,072) and exact nanoUSD cost by 75.9103% (USD 0.005928 vs USD 0.024608).",
+      "objective": "Qualify XDF container efficiency, format interoperability, cryptographic tamper resistance, and bounded token reduction on a 33-page legal agreement.",
+      "methodology": "Deterministic round-trip across 6 formats, 11 security vectors, 10-query matched harness with mutation invalidation, and live Vanguard Pro probes.",
+      "evaluated_systems": [
+        "ExergyNet XDF (.exdf / xLMP GEN0 / GEN1)",
+        "Conventional Full-Document Ingestion",
+        "Standard Markdown / HTML / DOCX / PDF"
+      ],
+      "featured": false,
+      "featured_order": null,
+      "headline_metric": {
+        "value": "-76.91%",
+        "unit_label": "Live prompt token reduction",
+        "context": "EDT-BENCH-017 \u00b7 1,402 vs 6,072 tokens (-75.9103% cost, Vanguard Pro)"
+      },
+      "metrics": [
+        {
+          "label": "Live Token Reduction",
+          "value": "-76.91%",
+          "detail": "1,402 vs 6,072 input tokens on matched 15-section live Vanguard Pro probe",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Live Cost Reduction",
+          "value": "-75.91%",
+          "detail": "USD 0.005928 vs USD 0.024608 exact nanoUSD (-75.9103%) with identical answer",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Local Harness Reduction",
+          "value": "-98.19%",
+          "detail": "3,171 GEN1 (-40% calls) / 5,175 GEN0 (-97.04%) vs 174,773 full-doc tokens (10/10)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Portable EXDF Ratio",
+          "value": "7.17x",
+          "detail": "9,738 B .exdf vs 69,855 B plaintext (2.65 ms export; 9/9 security PASS)",
+          "provenance": "MEASURED"
+        }
+      ],
+      "chart": {
+        "chart_type": "comparison_bar",
+        "title": "Matched 10-Query Token Consumption (33-Page Agreement)",
+        "subtitle": "Lower is better \u00b7 10/10 correctness across all arms (local deterministic harness)",
+        "envelope": "50-section MSA (69,855 chars, 17,464 est. tokens); 6 distinct + 4 recurring queries",
+        "units": "Prompt Tokens",
+        "sample_size": "n = 10 queries",
+        "series": [
+          {
+            "label": "Full Document",
+            "value": 174773,
+            "display_value": "174,773 tok",
+            "highlight": false
+          },
+          {
+            "label": "XDF xLMP GEN0",
+            "value": 5175,
+            "display_value": "5,175 tok (-97.04%)",
+            "highlight": true
+          },
+          {
+            "label": "XDF xLMP GEN1",
+            "value": 3171,
+            "display_value": "3,171 tok (-98.19%)",
+            "highlight": true
+          }
+        ],
+        "source_doi": "10.5281/zenodo.25440975"
+      },
+      "experimental_envelope": "33-page 50-section agreement (69,855 chars); live Vanguard Pro restricted to 15-section subset under 8,192-token firewall.",
+      "environment": "Local Linux + Portal Vanguard Pro",
+      "limitations": [
+        "Audited Amendment #1: Markdown re-import yields 52 sections (50 + YAML frontmatter + H1); HTML and PDF imports are structurally lossy.",
+        "Audited Amendment #2: DOCX export vs re-import SHA-256 differs due to core.xml UTC render timestamps.",
+        "Audited Amendment #3: Exact nanoUSD live cost reduction is 75.9103% (USD 0.005928 vs USD 0.024608) rather than 76.02% from 4-decimal rounding.",
+        "Local 10-query harness evaluated deterministic grounded extraction; full 50-section raw prompt (21,255 tokens) blocked pre-HTTP by 8,192-token firewall.",
+        "Physical energy telemetry is ENERGY_NOT_OBSERVABLE; summarized in EXDF-v1.0-RC1 (10.5281/zenodo.25173745) without blending metrics."
+      ],
+      "publications": [
+        {
+          "type": "zenodo",
+          "label": "Zenodo (10.5281/zenodo.25440975)",
+          "doi": "10.5281/zenodo.25440975",
+          "concept_doi": "10.5281/zenodo.25440974",
+          "url": "https://doi.org/10.5281/zenodo.25440975"
+        },
+        {
+          "type": "datacite",
+          "label": "DataCite",
+          "doi": "10.5281/zenodo.25440975",
+          "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25440975"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-017"
+        }
+      ],
+      "approved_public_artifacts": [
+        {
+          "label": "Public Manuscript",
+          "url": "https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-017/EDT_BENCH_017_PUBLIC_MANUSCRIPT.md",
+          "kind": "markdown"
+        },
+        {
+          "label": "Zenodo Dataset",
+          "url": "https://zenodo.org/records/25440975",
+          "kind": "dataset"
+        }
+      ],
+      "canonical_url": "https://exergynet.org/benchmarks/edt-bench-017/",
+      "relative_url": "benchmarks/edt-bench-017/",
+      "legacy_url": null,
+      "schema_org_type": "Dataset",
+      "disclosure_gate": {
+        "order_m_cleared": true,
+        "publication_authorized": true
+      },
+      "creators": [
+        {
+          "name": "Ezumba, Seven",
+          "name_type": "Personal",
+          "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
+          "orcid": "0009-0008-4212-1739"
+        },
+        {
+          "name": "EDT INC",
+          "name_type": "Organizational",
+          "affiliation": "ExergyNet Research, Indianapolis, IN, USA"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "EDT-BENCH-018",
+      "parent_benchmark_id": null,
+      "slug": "edt-bench-018",
+      "title": "ExergyNet XDF Extended Multi-Document Qualification (500-Page Corpus, Heterogeneous Classes, and Latency Distributions)",
+      "domain": "Knowledge Architecture",
+      "category": "knowledge-architecture",
+      "publication_status": "published",
+      "qualification_status": "verified_with_limitations",
+      "qualification_badge": "XDF Extended \u00b7 500p",
+      "publication_date": "2026-12-20",
+      "updated_at": "2026-12-20",
+      "version": "1.0.0",
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "doi": "10.5281/zenodo.25440977",
+          "status": "CANONICAL",
+          "notes": "83,641 B .exdf on 500p manual (p50 40.315 ms), -39.05% GEN0 / -69.52% GEN1 tokens (-50% calls) on 24Q, -29.16% tokens and -28.6741% exact cost on live Vanguard Pro, 17/17 security suite"
+        }
+      ],
+      "public_summary": "Across n=5 repeated exports, portable .exdf packaging completed in 40.315 ms median (83,641 bytes) and .exdfref in 19.844 ms median (1,453 bytes). In the 24-query 500-page harness, XDF GEN0 Top-3 reduced prompt tokens by 39.05% versus BM25 Top-5 (68,816 vs 112,904 tokens) and XDF GEN1 reduced prompt tokens by 69.52% (34,408 tokens, 50.0% fewer calls) with 24/24 accuracy and verified cross-tenant and revision invalidation. In live Vanguard Pro 500-page probes, XDF reduced input tokens by 29.16% (4,556 vs 6,431) and exact nanoUSD cost by 28.6741% (USD 0.018656 vs USD 0.026156).",
+      "objective": "Evaluate XDF export latency distributions, heterogeneous media/multilingual handling, and bounded retrieval efficiency on a 500-page manual.",
+      "methodology": "5-run export latency sweeps, scanned/PNG/multilingual/OMML tests, 24-query matched harness, 17-test security suite, and live Vanguard Pro 500p probes.",
+      "evaluated_systems": [
+        "ExergyNet XDF (GEN0 Top-3 / GEN1)",
+        "BM25 Top-5",
+        "TF-IDF Cosine Top-5"
+      ],
+      "featured": false,
+      "featured_order": null,
+      "headline_metric": {
+        "value": "-69.52%",
+        "unit_label": "Prompt token reduction (GEN1 vs BM25)",
+        "context": "EDT-BENCH-018 \u00b7 34,408 vs 112,904 tokens (500p, 24/24 accuracy)"
+      },
+      "metrics": [
+        {
+          "label": "500p GEN1 Token Reduction",
+          "value": "-69.52%",
+          "detail": "34,408 vs 112,904 BM25 Top-5 tokens (-50% calls, 24/24 accuracy)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "500p GEN0 Token Reduction",
+          "value": "-39.05%",
+          "detail": "68,816 vs 112,904 BM25 Top-5 tokens (2.359 ms p50 pre-indexed FTS5)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Live Vanguard Pro Probe",
+          "value": "-28.67%",
+          "detail": "USD 0.018656 vs USD 0.026156 (-28.6741% exact cost, -29.16% input tokens)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "500p EXDF Serialization",
+          "value": "40.32 ms",
+          "detail": "83,641 B portable .exdf p50 over n=5 runs (1,913,937 raw chars)",
+          "provenance": "MEASURED"
+        }
+      ],
+      "chart": {
+        "chart_type": "comparison_bar",
+        "title": "24-Query Token Consumption on 500-Page Manual",
+        "subtitle": "Lower is better \u00b7 Matched 24/24 correctness across BM25, TF-IDF, GEN0, and GEN1",
+        "envelope": "500 sections (1,913,937 chars, 478,485 est. tokens); pre-indexed FTS5 vs BM25/TF-IDF Top-5",
+        "units": "Prompt Tokens",
+        "sample_size": "n = 24 queries",
+        "series": [
+          {
+            "label": "BM25 Top-5",
+            "value": 112904,
+            "display_value": "112,904 tok",
+            "highlight": false
+          },
+          {
+            "label": "TF-IDF Top-5",
+            "value": 112180,
+            "display_value": "112,180 tok",
+            "highlight": false
+          },
+          {
+            "label": "XDF GEN0 Top-3",
+            "value": 68816,
+            "display_value": "68,816 tok (-39.05%)",
+            "highlight": true
+          },
+          {
+            "label": "XDF GEN1",
+            "value": 34408,
+            "display_value": "34,408 tok (-69.52%)",
+            "highlight": true
+          }
+        ],
+        "source_doi": "10.5281/zenodo.25440977"
+      },
+      "experimental_envelope": "500-page manual (478,485 est. tokens); unindexed BM25/TF-IDF scan vs pre-indexed FTS5 noted in audited amendments.",
+      "environment": "Local Linux + Portal Vanguard Pro",
+      "limitations": [
+        "Audited Amendment #1: Arm A 128K full-context (24/24) was analytical; truncating a 478,485-token manual at 128K omits 9/12 late-manual targets.",
+        "Audited Amendment #2: BM25/TF-IDF latency (41.426 ms / 48.945 ms) included per-query re-tokenization vs pre-built FTS5 (2.359 ms); remediated in EDT-BENCH-020.",
+        "Audited Amendment #3: Arm C cold query #1 (34.273 ms) yields p95 (3.275 ms) < mean (3.699 ms); PNGs expand +1.56% in .exdf.",
+        "Physical energy telemetry is ENERGY_NOT_OBSERVABLE; metrics remain strictly separated from EDT-BENCH-017 and EDT-BENCH-020."
+      ],
+      "publications": [
+        {
+          "type": "zenodo",
+          "label": "Zenodo (10.5281/zenodo.25440977)",
+          "doi": "10.5281/zenodo.25440977",
+          "concept_doi": "10.5281/zenodo.25440976",
+          "url": "https://doi.org/10.5281/zenodo.25440977"
+        },
+        {
+          "type": "datacite",
+          "label": "DataCite",
+          "doi": "10.5281/zenodo.25440977",
+          "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25440977"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-018"
+        }
+      ],
+      "approved_public_artifacts": [
+        {
+          "label": "Public Manuscript",
+          "url": "https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-018/EDT_BENCH_018_PUBLIC_MANUSCRIPT.md",
+          "kind": "markdown"
+        },
+        {
+          "label": "Zenodo Dataset",
+          "url": "https://zenodo.org/records/25440977",
+          "kind": "dataset"
+        }
+      ],
+      "canonical_url": "https://exergynet.org/benchmarks/edt-bench-018/",
+      "relative_url": "benchmarks/edt-bench-018/",
+      "legacy_url": null,
+      "schema_org_type": "Dataset",
+      "disclosure_gate": {
+        "order_m_cleared": true,
+        "publication_authorized": true
+      },
+      "creators": [
+        {
+          "name": "Ezumba, Seven",
+          "name_type": "Personal",
+          "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
+          "orcid": "0009-0008-4212-1739"
+        },
+        {
+          "name": "EDT INC",
+          "name_type": "Organizational",
+          "affiliation": "ExergyNet Research, Indianapolis, IN, USA"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "EDT-BENCH-020",
+      "parent_benchmark_id": null,
+      "slug": "edt-bench-020",
+      "title": "ExergyNet XDF Consolidated Scaling (1-10,000 Pages), Cognitive Lifecycle, and Interoperability Qualification",
+      "domain": "Knowledge Architecture",
+      "category": "knowledge-architecture",
+      "publication_status": "published",
+      "qualification_status": "verified_with_limitations",
+      "qualification_badge": "1-10,000p Scaling \u00b7 XDF",
+      "publication_date": "2026-12-20",
+      "updated_at": "2026-12-20",
+      "version": "1.0.0",
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "doi": "10.5281/zenodo.25440979",
+          "status": "CANONICAL",
+          "notes": "2.86x high-info size ratio and 32.875 ms p50 retrieval at 10,000 pages; -97.73% GEN0 / -98.45% GEN1 seq input tokens vs full context (-68.20% vs pre-indexed BM25); Universal PDF/DOCX/MD/JSON interop 200 OK"
+        }
+      ],
+      "public_summary": "On a high-information-content 10,000-page corpus (22.38 MB canonical payload), portable .exdf packaging achieves a 2.86x size ratio (7,826,152 bytes, avoiding 21.80x boilerplate inflation) with 32.875 ms median section retrieval (p95 41.969 ms). Across a 30-query lifecycle on a 100-section manual (85,669 chars), XDF reduces model input tokens by 97.73% (GEN0) and 98.45% (GEN1 sequential) versus full-context ingestion (642,972 to 9,944 tokens; -68.20% vs pre-indexed BM25 Top-5) with 0 model calls on verified repeats. Universal PDF, DOCX, Markdown, and JSON wrappers pass external AI extraction (HTTP 200) while blocking confidential plaintext leakage.",
+      "objective": "Measure XDF representation trade-offs across 15 formats, scaling up to 10,000 pages, 30-query persistent cognition, and external AI interoperability.",
+      "methodology": "n=25/n=10 scaling sweeps across 1..10,000 PDF pages, pre-indexed 5-arm 30Q lifecycle evaluation, tamper/recovery tests, and live Gemini upload checks.",
+      "evaluated_systems": [
+        "ExergyNet XDF (GEN0 / GEN1)",
+        "Pre-Indexed BM25 Top-5",
+        "Pre-Indexed TF-IDF Top-5",
+        "Full-Context Ingestion"
+      ],
+      "featured": false,
+      "featured_order": null,
+      "headline_metric": {
+        "value": "32.88 ms",
+        "unit_label": "Median retrieval at 10,000 pages",
+        "context": "EDT-BENCH-020 \u00b7 2.86x high-info .exdf ratio, -98.45% lifecycle tokens"
+      },
+      "metrics": [
+        {
+          "label": "10,000p Retrieval Latency",
+          "value": "32.88 ms",
+          "detail": "32.875 ms p50 (p95 41.969 ms) over 7.83 MB high-info .exdf (2.86x)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "30Q GEN1 Token Reduction",
+          "value": "-98.45%",
+          "detail": "9,944 vs 642,972 full-context tokens (-68.20% vs pre-indexed BM25)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "30Q Accuracy (w/ q26_multi)",
+          "value": "96.67%",
+          "detail": "29/30 vs 30/30 BM25/TF-IDF (hyphenated-token defect disclosed); 10/10 warm",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "Comparative Representations",
+          "value": "15 / 10",
+          "detail": "15 representations across 10 classes; Universal wrappers HTTP 200 interop",
+          "provenance": "MEASURED"
+        }
+      ],
+      "chart": {
+        "chart_type": "comparison_bar",
+        "title": "30-Query Lifecycle Input Tokens (100-Section Manual)",
+        "subtitle": "Lower is better \u00b7 Pre-indexed BM25/TF-IDF baselines (29/30 XDF vs 30/30 BM25)",
+        "envelope": "100-section manual (85,669 chars, 21,418 est. tokens); 30 matched queries",
+        "units": "Input Tokens",
+        "sample_size": "n = 30 queries",
+        "series": [
+          {
+            "label": "Full Context",
+            "value": 642972,
+            "display_value": "642,972 tok",
+            "highlight": false
+          },
+          {
+            "label": "Pre-Indexed BM25 Top-5",
+            "value": 31274,
+            "display_value": "31,274 tok",
+            "highlight": false
+          },
+          {
+            "label": "XDF GEN0 Top-3",
+            "value": 14620,
+            "display_value": "14,620 tok (-97.73%)",
+            "highlight": true
+          },
+          {
+            "label": "XDF GEN1 Mature Seq.",
+            "value": 9944,
+            "display_value": "9,944 tok (-98.45%)",
+            "highlight": true
+          }
+        ],
+        "source_doi": "10.5281/zenodo.25440979"
+      },
+      "experimental_envelope": "1 to 10,000 actual PDF pages (high-info vs repetitive), 100-section 30Q lifecycle, 20-section 15-representation corpus.",
+      "environment": "Local Linux + Live AI Upload Probes",
+      "limitations": [
+        "Multi-section query q26_multi scored 29/30 (96.67%) in XDF vs 30/30 in pre-indexed BM25/TF-IDF due to hyphenated-token query splitting.",
+        "Exact-query canonical cognitive keys produce 0/5 paraphrase reuse (safe cold fallback, 0% false reuse).",
+        "Empirical upper bounds MAX_TOTAL_BLOCKS=10,000 and MAX_CANONICAL_JSON_BYTES=32 MiB reject denser payloads fail-closed.",
+        "At N=100 sections, SQLite WAL retrieval (0.424 ms) is slower than in-memory Python BM25 (0.086 ms); physical energy is ENERGY_NOT_OBSERVABLE."
+      ],
+      "publications": [
+        {
+          "type": "zenodo",
+          "label": "Zenodo (10.5281/zenodo.25440979)",
+          "doi": "10.5281/zenodo.25440979",
+          "concept_doi": "10.5281/zenodo.25440978",
+          "url": "https://doi.org/10.5281/zenodo.25440979"
+        },
+        {
+          "type": "datacite",
+          "label": "DataCite",
+          "doi": "10.5281/zenodo.25440979",
+          "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25440979"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-020"
+        }
+      ],
+      "approved_public_artifacts": [
+        {
+          "label": "Public Manuscript",
+          "url": "https://github.com/ezumba/exergynet-research/blob/main/benchmarks/EDT-BENCH-020/EDT_BENCH_020_PUBLIC_MANUSCRIPT.md",
+          "kind": "markdown"
+        },
+        {
+          "label": "Zenodo Dataset",
+          "url": "https://zenodo.org/records/25440979",
+          "kind": "dataset"
+        }
+      ],
+      "canonical_url": "https://exergynet.org/benchmarks/edt-bench-020/",
+      "relative_url": "benchmarks/edt-bench-020/",
+      "legacy_url": null,
+      "schema_org_type": "Dataset",
+      "disclosure_gate": {
+        "order_m_cleared": true,
+        "publication_authorized": true
+      },
+      "creators": [
+        {
+          "name": "Ezumba, Seven",
+          "name_type": "Personal",
+          "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
+          "orcid": "0009-0008-4212-1739"
+        },
+        {
+          "name": "EDT INC",
+          "name_type": "Organizational",
+          "affiliation": "ExergyNet Research, Indianapolis, IN, USA"
         }
       ]
     }
