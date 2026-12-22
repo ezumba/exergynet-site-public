@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>EXDF to PDF converter | ExergyNet</title>
+<meta name="description" content="Turn a supported EXDF file into a printable PDF. Inspect the result before sharing it. Your document stays in this browser.">
+<link rel="canonical" href="https://exergynet.org/convert/exdf-to-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EXDF to PDF converter | ExergyNet">
+<meta property="og:description" content="Turn a supported EXDF file into a printable PDF. Inspect the result before sharing it. Your document stays in this browser.">
+<meta property="og:url" content="https://exergynet.org/convert/exdf-to-pdf/">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="icon" href="/assets/favicon-32x32.png">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="/assets/exdf/tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "EXDF to PDF converter", "url": "https://exergynet.org/convert/exdf-to-pdf/", "description": "Turn a supported EXDF file into a printable PDF. Inspect the result before sharing it. Your document stays in this browser.", "isPartOf": {"@type": "WebSite", "name": "ExergyNet", "url": "https://exergynet.org/"}, "mainEntity": {"@type": "WebApplication", "name": "EXDF to PDF", "operatingSystem": "Web browser", "applicationCategory": "BusinessApplication", "isAccessibleForFree": true}}</script>
+<script src="/assets/exdf/exg-theme.js"></script>
+<script defer src="../../app.js"></script>
+<script type="module" src="/assets/exdf/client.js"></script>
+</head>
+<body class="x-page" data-exdf-page="exdf-to-pdf">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../synthetic-gpu/">Synthetic GPU</a>
+      <a href="../../products.html" aria-current="page">Products</a>
+      <a href="../../research.html">Research</a>
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<nav class="x-nav" aria-label="EXDF tools"><div class="x-shell"><a class="x-logo" href="/convert/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 2h9l5 5v15H7z M16 2v6h5 M3 7v13 M10 12h7 M10 16h5"/></svg>EXDF Universal</a><div class="x-links"><a href="/convert/" aria-current="page">Convert</a><a href="/exdf/viewer/">Viewer</a><a href="/exdf/validator/">Validator</a><a href="/exdf/developers/">Developers</a><a href="/exdf/standard/">Standard</a><a href="/exdf/enterprise/">Enterprise</a></div></div></nav>
+<main id="main" class="x-shell">
+<div class="x-hero"><div><p class="x-eyebrow">EXDF Universal</p><h1>EXDF to PDF</h1><p class="x-lead">Turn a supported EXDF file into a printable PDF. Inspect the result before sharing it. Your document stays in this browser.</p>
+ <div class="x-proof"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 3 6v5c0 6 6 10 9 11 3-1 9-5 9-11V6z M8 12l3 3 5-6"/></svg>On this device</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Free · No account</span></div>
+ <div class="x-flow"><a id="sample" href="/assets/exdf/field-notes.exdf" download>Download a sample .exdf</a><a href="/exdf/standard/">What is EXDF?</a></div></div>
+ <section id="workspace" class="x-box" aria-label="Document tool" data-source="EXDF" data-target="PDF">
+ <h2>Convert a document</h2>
+ <div class="x-drop" id="drop" aria-busy="false">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V3 M6.5 8.5 12 3l5.5 5.5 M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><input type="file" id="doc-input" aria-label="Select one local document" hidden>
+ <button type="button" class="x-btn" id="choose" aria-describedby="needed scope" disabled>Choose your document</button>
+ <span class="x-small">or drop one file here</span><span class="x-small" id="needed"></span>
+ </div>
+ <p id="boot" role="status">Local tools require JavaScript and a current browser. If the controls stay disabled, reload this page.</p>
+ <div class="x-chosen" id="chosen" hidden><span id="file-state"></span> <button id="remove" class="x-plain" type="button" hidden>Clear file</button></div>
+ <p id="scope"></p>
+ <label class="x-check" id="consent-row" hidden><input type="checkbox" id="consent"><span>I have permission to use this public document.</span></label>
+ <label class="x-check" id="keep-row" hidden><input type="checkbox" id="keep"><span>Include a complete original copy in the EXDF, including any hidden content and metadata.</span></label>
+ <div class="x-actions"><button type="button" id="run" class="x-btn" disabled>Continue</button><button class="x-btn secondary" type="button" id="cancel" hidden>Cancel</button></div>
+ <progress id="work-progress" aria-label="Processing on your device" hidden></progress>
+ <div id="job-status" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div id="job-error" role="alert" tabindex="-1"></div>
+ </section></div>
+ <section id="results" class="x-results" aria-labelledby="result-title" hidden>
+ <h2 id="result-title" tabindex="-1"></h2><div class="x-actions"><a id="result-download" class="x-btn" hidden>Download document</a>
+ <a class="x-btn secondary" id="report-download" hidden>Save checks as JSON</a></div>
+ <ul id="warnings"></ul>
+ <article id="preview" aria-label="Readable document text" tabindex="0"></article>
+ <h3>EXDF checks</h3><dl class="x-checks" id="checks"></dl>
+ <p class="x-small">Checks apply to the EXDF package. A matching digest cannot identify an author. A signature check uses the key supplied with the document. Identity and revocation require separate trusted evidence.</p>
+ <div id="after-open" class="x-flow" hidden><a href="/exdf/viewer/">Read an EXDF file</a><a href="/convert/">Convert another file</a><a href="/exergydocs.html">Explore ExergyDocs</a></div>
+ </section>
+ <aside class="x-note"><strong>What changes. </strong><span id="direction-note">Text reflows onto US Letter pages. Headings and lists retain their order. Tables use text separators. Images use descriptions and equations use source text. Fonts and page breaks may differ. This copy has no embedded original, signatures or PDF/A certification.</span></aside>
+ <p class="x-page-note">Files stay in browser memory. Clear the file or leave this page to release it. Saved downloads remain on your device. Use only documents you trust. The tool does not scan for malware.</p><section class="x-section"><h2>How to convert EXDF to PDF</h2><ol><li>Choose a supported .exdf file and confirm permission.</li><li>Run the conversion. Check the compatibility notes and integrity report.</li><li>Save the new file and review it in the destination application.</li></ol><div class="x-flow"><a href="/convert/pdf-to-exdf/">Reverse direction · PDF to EXDF</a><a href="/exdf/viewer/">EXDF file viewer</a><a href="/exdf/validator/">EXDF validator</a></div></section><section class="x-section"><h2>Working with EXDF</h2>
+ <details><summary>How do I open an EXDF file?</summary><p>Use the <a href="/exdf/viewer/">EXDF file viewer</a> to read a public portable RC1 file. For a protected, earlier workspace or referenced file, use its authorized application. The <a href="/exdf/validator/">EXDF validator</a> can check a clear package without displaying its contents.</p></details>
+ <details><summary>What are the processing limits?</summary><p>One file per tool at a time, up to 5 MiB including the result. Markdown must be under 480 KB. Text is capped at 120,000 characters, 1,600 blocks and 40 PDF pages. The archive limits are 256 entries, 16 MiB expanded and 100 to 1 per entry. A job stops after 30 seconds. Some complex documents are unsupported.</p></details>
+ <details><summary>Can I keep the original?</summary><p>Conversion creates a separate file. When importing, you can include the exact original inside the EXDF. This can carry hidden data, comments or other metadata. Leave the option off to share only extracted content and the source digest.</p></details>
+ <details><summary>Is EXDF a formal standard?</summary><p>EXDF is a candidate standard stewarded by EDT INC. Read the <a href="/exdf/standard/">format guide</a> or try the <a href="/exdf/developers/">developer tools</a>.</p></details>
+ </section>
+<section class="x-section"><h2>Keep working with EXDF</h2>
+<p>EXDF is a candidate standard. Try the tools first. A workspace is optional for ongoing work, collaboration and signing.</p>
+<div class="x-flow"><a href="/convert/">Convert</a><a href="/exdf/viewer/">View</a><a href="/exdf/validator/">Verify</a><a href="/exdf/developers/">Developer kit</a><a href="/exergydocs.html">ExergyDocs</a><a href="/exergysign.html">ExergySign</a><a href="/exdf/enterprise/">Evaluate an integration</a></div>
+<p class="x-fine"><a href="/assets/exdf/interoperability.md">Interoperability report</a> · <a href="/assets/exdf/THIRD-PARTY.txt">Software notices</a> · <a href="/standards-exdf.html">EXDF technical registry</a></p>
+</section>
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../products.html">All Products (Portfolio)</a>
+        <a href="../../synthetic-gpu/">Synthetic GPU</a>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../exergydesk.html">ExergyDesk</a>
+        <a href="../../exergysign.html">ExergySign</a>
+        <a href="../../security.html">Security &amp; Trust</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+</body></html>

@@ -2,6 +2,18 @@
 
 /* ─── Search index ──────────────────────────────────────────────────────────── */
 const SEARCH_INDEX = [
+  {"title": "EXDF converter, viewer and validator", "intent": "EXDF Universal", "description": "Convert PDF, DOCX and Markdown to and from portable EXDF. Open and check supported documents in your browser, without an account.", "keywords": "EXDF Convert", "url": "/convert/"},
+  {"title": "PDF to EXDF converter", "intent": "PDF to EXDF", "description": "Make a portable EXDF document from the readable text on up to 40 PDF pages. Keep an exact source copy inside the package if you choose.", "keywords": "EXDF PDF to EXDF", "url": "/convert/pdf-to-exdf/"},
+  {"title": "EXDF to PDF converter", "intent": "EXDF to PDF", "description": "Turn a supported EXDF file into a printable PDF. Inspect the result before sharing it. Your document stays in this browser.", "keywords": "EXDF EXDF to PDF", "url": "/convert/exdf-to-pdf/"},
+  {"title": "Word to EXDF converter for DOCX files", "intent": "DOCX to EXDF", "description": "Convert a Word document into structured EXDF. Keep headings, simple lists and rectangular tables, with an optional exact source copy.", "keywords": "EXDF DOCX to EXDF", "url": "/convert/docx-to-exdf/"},
+  {"title": "EXDF to Word converter", "intent": "EXDF to DOCX", "description": "Create an editable Word file from public EXDF content. The DOCX is a separate copy that you can review and share.", "keywords": "EXDF EXDF to DOCX", "url": "/convert/exdf-to-docx/"},
+  {"title": "Markdown to EXDF converter", "intent": "Markdown to EXDF", "description": "Convert UTF-8 Markdown notes into portable EXDF. Keep headings, quotations, simple lists, tables and fenced code blocks.", "keywords": "EXDF Markdown to EXDF", "url": "/convert/markdown-to-exdf/"},
+  {"title": "EXDF to Markdown converter", "intent": "EXDF to Markdown", "description": "Download the readable content of a supported EXDF document as UTF-8 Markdown for a repository, notebook or text editor.", "keywords": "EXDF EXDF to Markdown", "url": "/convert/exdf-to-markdown/"},
+  {"title": "How to open an EXDF file", "intent": "EXDF file viewer", "description": "Read a portable EXDF file locally. Explore its headings, tables, lists and text without opening a workspace or uploading a file.", "keywords": "EXDF Viewer", "url": "/exdf/viewer/"},
+  {"title": "EXDF validator and integrity checker", "intent": "EXDF validator", "description": "Check a portable RC1 file against the document and manifest schemas, recompute integrity digests and inspect signature status.", "keywords": "EXDF Validator", "url": "/exdf/validator/"},
+  {"title": "EXDF developer tools, SDK and CLI", "intent": "Build with EXDF", "description": "Read, create and check portable documents without ExergyDocs. Start with a sample and the candidate specification.", "keywords": "EXDF Developers", "url": "/exdf/developers/"},
+  {"title": "What is an EXDF file? Format and candidate standard", "intent": "What is an EXDF file?", "description": "EXDF stands for Exergy Document Format. A portable .exdf file combines structured content with a manifest, integrity records and optional signatures.", "keywords": "EXDF Standard", "url": "/exdf/standard/"},
+  {"title": "EXDF workflow evaluation for enterprise teams", "intent": "Evaluate EXDF", "description": "Test document exchange with a controlled set of sample files before considering a production integration.", "keywords": "EXDF Enterprise", "url": "/exdf/enterprise/"},
   {
     title: 'ExergyNet Products Portfolio',
     description: 'Complete ExergyNet ecosystem across Intelligence, Communication, Computational Capacity, Digital Economy, and Cryptographic Trust.',
@@ -467,6 +479,7 @@ const SEARCH_INDEX = [
 ];
 
 function resolveRootHref(url) {
+  if (document.body.hasAttribute('data-exdf-page') && !/^(https?:|mailto:|\/|#)/.test(url)) return '/' + url;
   if (/^(https?:|mailto:|\/|#)/.test(url)) return url;
   if (window.location.pathname.indexOf('/research/state-of-ai/2027') === 0) {
     return '../../../' + url;
@@ -492,6 +505,8 @@ function resolveRootHref(url) {
 function score(item, query) {
   const q = query.toLowerCase().trim();
   if (!q) return 0;
+  if (item.intent && item.intent.toLowerCase() === q) return 40;
+  if (item.intent && item.title.toLowerCase().startsWith(q)) return 25;
   const haystack = (item.title + ' ' + item.description + ' ' + item.keywords).toLowerCase();
   const words = q.split(/\s+/);
   let s = 0;
@@ -756,6 +771,7 @@ function initSidebarObserver() {
 
 /* ─── Init ──────────────────────────────────────────────────────────────── */
 function initInquiryLayer() {
+  if (document.body.hasAttribute('data-exdf-page')) return;
   if (window.ExergyNetInquiry || document.querySelector('script[src$="inquiry.js"]')) return;
   var appScript = document.querySelector('script[src$="app.js"]');
   var prefix = "";

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exergynet.org/schemas/exdf/v1.0-rc1/exdf-encrypted-envelope-v1.schema.json",
+  "title": "EXDF Encrypted Portable Envelope v1.0-RC1",
+  "description": "Schema for encrypted .exdf payload following 8-byte magic prefix EXDFENC1\\x00 (or legacy XDFPKG1\\x00).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["suite", "aad", "nonce_b64", "ciphertext_b64", "recipients"],
+  "properties": {
+    "suite": { "type": "string", "const": "x25519-hkdf-sha256-aes256gcm-v1" },
+    "aad": {
+      "type": "object",
+      "required": [
+        "package_profile",
+        "media_type",
+        "doc_id",
+        "version_number",
+        "version_digest",
+        "content_digest",
+        "classification",
+        "offline_recoverable",
+        "offline_revocation_disclosure"
+      ],
+      "properties": {
+        "package_profile": { "type": "string", "const": "EXDF_PORTABLE_ENCRYPTED_V1" },
+        "media_type": { "type": "string", "const": "application/vnd.exdf+enc" },
+        "doc_id": { "type": "string", "minLength": 1 },
+        "version_number": { "type": "integer", "minimum": 1 },
+        "version_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "content_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "classification": { "type": "string", "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"] },
+        "offline_recoverable": { "type": "boolean", "const": true },
+        "offline_revocation_disclosure": { "type": "string", "minLength": 16 }
+      }
+    },
+    "nonce_b64": { "type": "string", "minLength": 12 },
+    "ciphertext_b64": { "type": "string", "minLength": 16 },
+    "recipients": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["principal", "key_id", "ephemeral_pub_hex", "wrap_nonce_b64", "wrapped_cek_b64"],
+        "properties": {
+          "principal": { "type": "string" },
+          "key_id": { "type": "string" },
+          "ephemeral_pub_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "wrap_nonce_b64": { "type": "string", "minLength": 12 },
+          "wrapped_cek_b64": { "type": "string", "minLength": 16 }
+        }
+      }
+    },
+    "outer_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suite", "public_hex", "signature_hex"],
+      "properties": {
+        "suite": { "type": "string", "enum": ["ed25519-jcs-sha256-v1"] },
+        "key_id": { "type": "string" },
+        "public_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signature_hex": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+      }
+    }
+  }
+}

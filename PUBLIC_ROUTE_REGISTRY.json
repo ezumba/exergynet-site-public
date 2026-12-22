@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
-  "total_html_routes": 147,
+  "total_html_routes": 159,
   "routes": [
     {
       "path": "api-integration.html",
@@ -1027,6 +1027,90 @@
     },
     {
       "path": "x402-security-brief.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "convert/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "convert/pdf-to-exdf/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "convert/exdf-to-pdf/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "convert/docx-to-exdf/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "convert/exdf-to-docx/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "convert/markdown-to-exdf/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "convert/exdf-to-markdown/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "exdf/viewer/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "exdf/validator/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "products.html"
+    },
+    {
+      "path": "exdf/developers/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "exdf/standard/index.html",
+      "disposition": "current_public_page",
+      "indexable": true,
+      "design_generation": "GEN3",
+      "nav_section": "docs.html"
+    },
+    {
+      "path": "exdf/enterprise/index.html",
       "disposition": "current_public_page",
       "indexable": true,
       "design_generation": "GEN3",

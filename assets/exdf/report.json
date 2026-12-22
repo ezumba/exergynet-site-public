@@ -1,0 +1,22 @@
+{
+  "profile": "EXDF portable clear 1.0.0-rc1",
+  "engine": "independent-js-1.0.0-rc1",
+  "ruleset": "EXDF-001/002 · local text profile 1",
+  "signatureTrust": "NO_TRUST_REGISTRY",
+  "provenance": "SOURCE_DECLARED_NOT_AUTHENTICATED",
+  "revocation": "NOT_CHECKED",
+  "authority": "NO_AUTHENTICITY_CLAIM",
+  "outcome": "CHECKS_PASSED",
+  "structure": "PASS",
+  "integrity": "PASS",
+  "encryption": "CLEAR",
+  "version": 1,
+  "blocks": 8,
+  "signatures": {
+    "package": "ABSENT",
+    "current": 0,
+    "priorOrDifferent": 0,
+    "total": 0
+  },
+  "errors": []
+}

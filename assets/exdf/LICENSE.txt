@@ -1,0 +1,48 @@
+Dual Licensing and Intellectual Property Notice for EXDF Candidate Standard v1.0-RC1:
+
+1. Normative Specifications, Developer Guides, and Documentation:
+   Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   https://creativecommons.org/licenses/by/4.0/
+
+2. JSON Schemas, Standalone Reference Validator (`exdf-validator`), Sample Documents,
+   and Conformance Security Test Vectors:
+   BSD 3-Clause License (SPDX: BSD-3-Clause)
+   https://opensource.org/licenses/BSD-3-Clause
+
+   Copyright (c) 2026, EDT INC.
+   Redistribution and use in source and binary forms, with or without modification,
+   are permitted provided that the following conditions are met:
+   1. Redistributions of source code must retain the above copyright notice, this
+      list of conditions and the following disclaimer.
+   2. Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+   3. Neither the name of the copyright holder nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+   DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+   FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+   DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+   SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+   CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+   OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+3. Explicit Patent Non-Grant & Proprietary Mechanism Reservation:
+   Neither CC-BY-4.0 nor BSD-3-Clause grants any patent license, express or
+   implied, by estoppel or otherwise. All patent rights held by EDT INC remain
+   expressly reserved unless and until a separate written patent licensing
+   commitment (such as a narrow Essential-Claims-only standard commitment) is
+   executed by EDT INC. No rights are granted to proprietary ExergyNet
+   cognitive execution, memory indexing, tree organization, or authority
+   enforcement mechanisms. See PATENT_NOTICE.md.
+
+4. Trademarks:
+   "EXDF", "ExergyDocs", "ExergySign", "ExergyNet", and "EDT INC" remain
+   trademarks of EDT INC. Truthful conformance statements (e.g., "EXDF
+   v1.0-RC1 C3 Conformant") are permitted when independently verified against
+   EXDF-005 requirements.

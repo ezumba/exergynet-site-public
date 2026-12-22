@@ -166,6 +166,22 @@ PAGES: dict[str, str] = {
     # AUTO-GENERATED RESEARCH CENTER ROUTES:END
 }
 
+# EXDF public routes, generated from the EXDF route registry
+PAGES.update({
+    "convert/index.html": "products.html",
+    "convert/pdf-to-exdf/index.html": "products.html",
+    "convert/exdf-to-pdf/index.html": "products.html",
+    "convert/docx-to-exdf/index.html": "products.html",
+    "convert/exdf-to-docx/index.html": "products.html",
+    "convert/markdown-to-exdf/index.html": "products.html",
+    "convert/exdf-to-markdown/index.html": "products.html",
+    "exdf/viewer/index.html": "products.html",
+    "exdf/validator/index.html": "products.html",
+    "exdf/developers/index.html": "docs.html",
+    "exdf/standard/index.html": "docs.html",
+    "exdf/enterprise/index.html": "docs.html"
+})
+
 # Zero blanket page exemptions permitted under EDT-EXERGYNET-WEB-UNIFICATION-003
 STANDALONE_EXCEPTIONS: set[str] = set()
 

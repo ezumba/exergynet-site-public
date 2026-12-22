@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exergynet.org/schemas/exdf/v1.0-rc1/exdf-manifest-v1.schema.json",
+  "title": "EXDF Portable Package Manifest v1.0-RC1",
+  "description": "Schema for META-INF/exdf-manifest.json inside portable .exdf ZIP containers (EXDF-001 / EXDF-002).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_profile",
+    "standard_version",
+    "media_type",
+    "doc_id",
+    "version_number",
+    "version_digest",
+    "content_digest",
+    "dependency_closure",
+    "missing_blobs",
+    "offline_recoverable",
+    "offline_revocation_disclosure",
+    "entries"
+  ],
+  "properties": {
+    "package_profile": { "type": "string", "const": "EXDF_PORTABLE_V1" },
+    "standard_version": { "type": "string", "pattern": "^1\\.0\\.0(-rc\\d+)?$" },
+    "media_type": { "type": "string", "const": "application/vnd.exdf+zip" },
+    "doc_id": { "type": "string", "minLength": 1 },
+    "version_number": { "type": "integer", "minimum": 1 },
+    "version_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "content_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "dependency_closure": { "type": "string", "enum": ["COMPLETE", "PARTIAL_MISSING_BLOBS"] },
+    "missing_blobs": { "type": "array", "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" } },
+    "offline_recoverable": { "type": "boolean" },
+    "offline_revocation_disclosure": { "type": "string", "minLength": 16 },
+    "entries": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "size_bytes"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "package_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suite", "public_hex", "signature_hex"],
+      "properties": {
+        "suite": { "type": "string", "enum": ["ed25519-jcs-sha256-v1"] },
+        "key_id": { "type": "string" },
+        "public_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signature_hex": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+      }
+    },
+    "external_commitments": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

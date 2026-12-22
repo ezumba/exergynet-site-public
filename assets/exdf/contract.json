@@ -1,0 +1,79 @@
+{
+  "name": "Exergy Document Format",
+  "identifier": "EXDF",
+  "status": "candidate standard",
+  "interchange_version": "1.0.0-rc1",
+  "document_schema": "exdf.document.v1",
+  "clear_package": {
+    "extension": ".exdf",
+    "manifest": "META-INF/exdf-manifest.json",
+    "document": "canonical/document.json",
+    "requires_matching_version": true,
+    "render_profile": "public, personal, clear, no allowlist or revocations",
+    "protected_and_referenced": "use the authorized originating reader"
+  },
+  "registration": "No claim of registered media type or formal approval",
+  "specification": "https://doi.org/10.5281/zenodo.25173745",
+  "schemas": [
+    {
+      "name": "exdf-verification-report-v1.schema.json",
+      "url": "https://exergynet.org/assets/exdf/exdf-verification-report-v1.schema.json",
+      "sha256": "17c6698473e7126c723c684a46387e49030b8d9aa2371014202e0e1f2b198a82"
+    },
+    {
+      "name": "exdfref-manifest-v1.schema.json",
+      "url": "https://exergynet.org/assets/exdf/exdfref-manifest-v1.schema.json",
+      "sha256": "940a18b0f887c491198f5743c5d45f9982171e884c79914f116c461834b3d4b1"
+    },
+    {
+      "name": "exdf-document-v1.schema.json",
+      "url": "https://exergynet.org/assets/exdf/exdf-document-v1.schema.json",
+      "sha256": "0f23c0e7ca5c53f6e9baaf1a1d869fb9665151ee0fcdeddd3fd2944faa8ea305"
+    },
+    {
+      "name": "exdf-manifest-v1.schema.json",
+      "url": "https://exergynet.org/assets/exdf/exdf-manifest-v1.schema.json",
+      "sha256": "bd81cd877047838e75184852e2018cc456426b18b26343a39162eca55bde155c"
+    },
+    {
+      "name": "exdf-encrypted-envelope-v1.schema.json",
+      "url": "https://exergynet.org/assets/exdf/exdf-encrypted-envelope-v1.schema.json",
+      "sha256": "cb8bbcad18fe95ea557d9c62472932a4015414e67a9dcfe286ff20c3e9b4c203"
+    },
+    {
+      "name": "exdf-universal-json-v1.schema.json",
+      "url": "https://exergynet.org/assets/exdf/exdf-universal-json-v1.schema.json",
+      "sha256": "c3a0f2d8ff03b1cc71c46bc23086fdba91d1273e5be6380f0a6dc56299644c78"
+    }
+  ],
+  "reference_distribution": {
+    "name": "exdf-validator",
+    "version": "1.0.0rc1.post1",
+    "artifacts": {
+      "exdf_validator-1.0.0rc1.post1-py3-none-any.whl": {
+        "sha256": "6db78c181400dc0e5ccf7f4fde4061feaae723417bdb5e4d7c991cd02e2f7c31",
+        "bytes": 38237
+      },
+      "exdf_validator-1.0.0rc1.post1.tar.gz": {
+        "sha256": "4c45126656edd46f40dd36db91e22cacebb84846dd0fc8d09884c508d82bab24",
+        "bytes": 34703
+      }
+    }
+  },
+  "software_license": "BSD-3-Clause for the published reference validator and schemas. See LICENSE.txt and PATENT_NOTICE.md.",
+  "reference_routes": {
+    "index": "https://exergynet.org/convert/",
+    "pdf-to-exdf": "https://exergynet.org/convert/pdf-to-exdf/",
+    "exdf-to-pdf": "https://exergynet.org/convert/exdf-to-pdf/",
+    "docx-to-exdf": "https://exergynet.org/convert/docx-to-exdf/",
+    "exdf-to-docx": "https://exergynet.org/convert/exdf-to-docx/",
+    "markdown-to-exdf": "https://exergynet.org/convert/markdown-to-exdf/",
+    "exdf-to-markdown": "https://exergynet.org/convert/exdf-to-markdown/",
+    "viewer": "https://exergynet.org/exdf/viewer/",
+    "validator": "https://exergynet.org/exdf/validator/",
+    "developers": "https://exergynet.org/exdf/developers/",
+    "standard": "https://exergynet.org/exdf/standard/",
+    "enterprise": "https://exergynet.org/exdf/enterprise/"
+  },
+  "report": "https://exergynet.org/assets/exdf/interoperability.md"
+}

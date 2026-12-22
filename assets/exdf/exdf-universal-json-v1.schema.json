@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exergynet.org/schemas/exdf/v1.0-rc1/exdf-universal-json-v1.schema.json",
+  "title": "EXDF Universal JSON Interoperability Representation v1.0-RC1",
+  "description": "Schema for EXDF-003 Universal JSON AI-readable interchange wrapper.",
+  "type": "object",
+  "required": ["compat_schema", "standard_version", "doc_id", "version_number", "version_digest", "content_digest", "ai_readable_text", "provenance"],
+  "properties": {
+    "compat_schema": { "type": "string", "const": "EXDF_UNIVERSAL_JSON_V1" },
+    "standard_version": { "type": "string", "pattern": "^1\\.0\\.0(-rc\\d+)?$" },
+    "doc_id": { "type": "string", "minLength": 1 },
+    "version_number": { "type": "integer", "minimum": 1 },
+    "version_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "content_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "authority_state": { "type": "string", "enum": ["SIGNED_AUTHORITATIVE", "UNSIGNED_INFORMATIONAL"] },
+    "ai_readable_text": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "title", "text"],
+        "properties": {
+          "section_id": { "type": "string" },
+          "section_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "title": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "canonical_document": { "type": ["object", "null"] },
+    "native_exdf_base64": { "type": ["string", "null"] },
+    "provenance": {
+      "type": "object",
+      "required": ["compat_profile", "doc_id", "version_number", "version_digest", "content_digest", "canonical_text_sha256"],
+      "properties": {
+        "compat_profile": { "type": "string" },
+        "doc_id": { "type": "string" },
+        "version_number": { "type": "integer", "minimum": 1 },
+        "version_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "content_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "canonical_text_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "native_exdf_sha256": { "type": ["string", "null"] },
+        "provenance_signature": { "type": "object" }
+      }
+    }
+  }
+}

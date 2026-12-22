@@ -1,0 +1,1 @@
+import{a as t}from"./part-BEHLJZXH.js";import"./part-3OE5BNKL.js";var o=!1;self.onmessage=async({data:e})=>{if(o||e?.job!=="process")return;o=!0;let s=await t(e.payload,l=>self.postMessage({stage:l}));self.postMessage({result:s},s.bytes?[s.bytes.buffer]:[]),self.close()};

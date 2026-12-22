@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exergynet.org/schemas/exdf/v1.0-rc1/exdf-verification-report-v1.schema.json",
+  "title": "EXDF Conformance & Verification Report v1.0-RC1",
+  "description": "Output schema for EXDF-005 independent conformance validators.",
+  "type": "object",
+  "required": ["report_schema", "validator_version", "artifact_sha256", "format", "valid", "verdict", "conformance_level", "checks"],
+  "properties": {
+    "report_schema": { "type": "string", "const": "EXDF_VERIFICATION_REPORT_V1" },
+    "validator_version": { "type": "string" },
+    "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "format": { "type": "string", "enum": ["exdf", "exdf_encrypted", "exdfref", "pdf", "docx", "markdown", "json", "foreign_xdf", "unknown"] },
+    "valid": { "type": "boolean" },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "ORIGINAL_VERIFIED_NATIVE_EXDF",
+        "ORIGINAL_VERIFIED_ENCRYPTED_EXDF",
+        "REFERENCED_MANIFEST_VERIFIED",
+        "UNIVERSAL_PDF_VERIFIED",
+        "UNIVERSAL_DOCX_VERIFIED",
+        "AI_COMPATIBLE_MARKDOWN_VERIFIED",
+        "UNIVERSAL_JSON_VERIFIED",
+        "MODIFIED_EXTERNAL_DERIVATIVE",
+        "UNTRUSTED_OR_SUBSTITUTED_SIGNING_KEY",
+        "PROVENANCE_UNAVAILABLE_EXTERNAL_FILE",
+        "FOREIGN_XDF_CONFLICT",
+        "DECRYPTION_UNAUTHORIZED",
+        "TAMPERED_ARTIFACT"
+      ]
+    },
+    "conformance_level": { "type": "string", "enum": ["C0", "C1", "C2", "C3"] },
+    "doc_id": { "type": ["string", "null"] },
+    "version_number": { "type": ["integer", "null"] },
+    "version_digest": { "type": ["string", "null"] },
+    "content_digest": { "type": ["string", "null"] },
+    "issuer_authenticity": { "type": "string" },
+    "native_exdf_recovered": { "type": "boolean" },
+    "checks": { "type": "object" },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -185,4 +185,16 @@
   <url><loc>https://exergynet.org/benchmarks/edt-bench-017/</loc><lastmod>2026-12-20</lastmod><priority>0.85</priority></url>
   <url><loc>https://exergynet.org/benchmarks/edt-bench-018/</loc><lastmod>2026-12-20</lastmod><priority>0.85</priority></url>
   <url><loc>https://exergynet.org/benchmarks/edt-bench-020/</loc><lastmod>2026-12-20</lastmod><priority>0.85</priority></url>
+  <url><loc>https://exergynet.org/convert/</loc></url>
+  <url><loc>https://exergynet.org/convert/pdf-to-exdf/</loc></url>
+  <url><loc>https://exergynet.org/convert/exdf-to-pdf/</loc></url>
+  <url><loc>https://exergynet.org/convert/docx-to-exdf/</loc></url>
+  <url><loc>https://exergynet.org/convert/exdf-to-docx/</loc></url>
+  <url><loc>https://exergynet.org/convert/markdown-to-exdf/</loc></url>
+  <url><loc>https://exergynet.org/convert/exdf-to-markdown/</loc></url>
+  <url><loc>https://exergynet.org/exdf/viewer/</loc></url>
+  <url><loc>https://exergynet.org/exdf/validator/</loc></url>
+  <url><loc>https://exergynet.org/exdf/developers/</loc></url>
+  <url><loc>https://exergynet.org/exdf/standard/</loc></url>
+  <url><loc>https://exergynet.org/exdf/enterprise/</loc></url>
 </urlset>
