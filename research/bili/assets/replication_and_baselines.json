@@ -1,0 +1,75 @@
+{
+  "schema": "EDT_BILI_PUBLIC_REPLICATION_V2",
+  "records": [
+    {
+      "study": "100M_seed_42",
+      "scale_bpe": 84672979,
+      "system": "ExergyNet_xLMP_v2",
+      "hits": 187,
+      "n": 190,
+      "recall": 0.9842,
+      "p95_ms": 28.9057,
+      "scope": "INTERNAL_SEEDED"
+    },
+    {
+      "study": "100M_seed_777",
+      "scale_bpe": 84616036,
+      "system": "ExergyNet_xLMP_v2",
+      "hits": 187,
+      "n": 190,
+      "recall": 0.9842,
+      "p95_ms": 27.2481,
+      "scope": "INTERNAL_SEEDED"
+    },
+    {
+      "study": "100M_seed_2026",
+      "scale_bpe": 84618146,
+      "system": "ExergyNet_xLMP_v2",
+      "hits": 188,
+      "n": 190,
+      "recall": 0.9895,
+      "p95_ms": 28.628,
+      "scope": "INTERNAL_SEEDED"
+    },
+    {
+      "study": "100M_seed_42_base",
+      "scale_bpe": 84672979,
+      "system": "Hybrid_RRF_BM25_Cosine",
+      "hits": 155,
+      "n": 190,
+      "recall": 0.8158,
+      "p95_ms": 12.787,
+      "scope": "INTERNAL_BASELINE"
+    },
+    {
+      "study": "100M_seed_42_base",
+      "scale_bpe": 84672979,
+      "system": "TFIDF_Vector_Cosine",
+      "hits": 123,
+      "n": 190,
+      "recall": 0.6474,
+      "p95_ms": 9.078,
+      "scope": "INTERNAL_BASELINE"
+    },
+    {
+      "study": "1.073B_seed_42",
+      "scale_bpe": 1072766383,
+      "system": "ExergyNet_xLMP_v2",
+      "hits": 186,
+      "n": 190,
+      "recall": 0.9789,
+      "p95_ms": 15.8376,
+      "scope": "INTERNAL_SEEDED"
+    },
+    {
+      "study": "1.072B_seed_777",
+      "scale_bpe": 1072056356,
+      "system": "ExergyNet_xLMP_v2",
+      "hits": 188,
+      "n": 190,
+      "recall": 0.9895,
+      "p95_ms": 32.503,
+      "scope": "INTERNAL_SEEDED"
+    }
+  ]
+}

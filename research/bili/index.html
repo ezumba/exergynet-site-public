@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BILI: The Law of Cognitive Exergy (1.073B Tokens, Five Accelerators) | ExergyNet Research</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Bounded Information-Load Intelligence (BILI): empirical scaling across 1.073B tokens (1.024x context growth), 996/1,000 A10G holdout at 925.21 PT, and 60/60 parity across NVIDIA T4/A10G/L40S and Google Cloud TPU v5e/v6e.">
+<link rel="canonical" href="https://exergynet.org/research/bili/">
+<meta property="og:title" content="The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations">
+<meta property="og:description" content="Contemporary language-model deployments commonly assume that expanding the external information domain N accessible to an inference system requires proportionally expanding active model context K and accelerator memory. ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://exergynet.org/research/bili/">
+<meta property="og:image" content="https://exergynet.org/research/bili/assets/graphical_abstract.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BILI: The Law of Cognitive Exergy | ExergyNet Research">
+<meta name="twitter:description" content="1.073B-token domain resolved at 925.21 mean prompt tokens across five NVIDIA GPU and Google Cloud TPU configurations.">
+<meta name="twitter:image" content="https://exergynet.org/research/bili/assets/graphical_abstract.png">
+<meta name="citation_title" content="The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations">
+<meta name="citation_author" content="Ezumba, Seven">
+<meta name="citation_author_orcid" content="0009-0008-4212-1739">
+<meta name="citation_technical_report_institution" content="ExergyNet Research / EDT INC">
+<meta name="citation_technical_report_number" content="EDT-BILI-EXTERNAL-002">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_doi" content="10.5281/zenodo.25440872">
+<meta name="citation_pdf_url" content="https://exergynet.org/research/bili/assets/EDT_BILI_EXTERNAL_POSITION_PAPER_V2.pdf">
+<meta name="theme-color" content="#080b12" id="meta-theme-color">
+<link rel="stylesheet" href="../../exergynet-ui.css">
+<link rel="stylesheet" href="../../research/research-center.css">
+<script>(function(){try{var t=localStorage.getItem('exg-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content',t==='light'?'#f8fafc':'#080b12');}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations",
+  "description": "Contemporary language-model deployments commonly assume that expanding the external information domain N accessible to an inference system requires proportionally expanding active model context K and accelerator memory. We formalize Bounded Information-Load Intelligence (BILI) and evaluate its empirical scaling over an adversarial domain expanded 129.36x from 8,293,006 to 1,072,766,383 verified tiktoken cl100k_base BPE tokens.\n\nAcross the five-point scaling ladder, pre-inference staged context K_staged expanded by only 1.024x (+2.4%, 749.78 to 767.77 tokens; OLS alpha_K = 0.0048, 95% CI [-0.0078, 0.0175]), while warm retrieval stayed within 7.23 to 12.03 ms (p50) and 11.40 to 28.91 ms (p95). In complete single-accelerator evaluation on NVIDIA A10G (Gemma-4-E2B-it-Q8_0, 1,490 prompts), positive 1B holdout correctness reached 996/1,000 (0.9960, 95% CI [0.9898, 0.9984]) at 925.21 mean actual prompt tokens alongside 100/100 raw absent-information abstention and 200/200 governed abstention. Across a matched 150-prompt cohort spanning NVIDIA T4, A10G, and L40S (Q8_0) and Google Cloud TPU v5e and TPU v6e Trillium (BF16_XLA via vllm_tpu), all five configurations achieved 60/60 (1.0000) 1B holdout correctness at 924.25 mean prompt tokens, with holdout mean inference latency accelerating 6.50x from 256.75 ms (T4) to 39.51 ms (TPU v6e).\n\nDisclosed boundaries are preserved verbatim: frozen v2 scored 0/100 empty-context retrieval gates on Q5_ABSENT (0 target-entity leaks, remediated in isolated v3); GPU Q8_0 and TPU BF16_XLA differ in precision; NVML covers 50 ms query-window GPU board energy only while TPU guest-VM telemetry is UNAVAILABLE_ON_TPU_GUEST_VM; TPU v7 Ironwood is NOT_LISTED_BLOCKED; asymptotic N to infinity remains unproved; external replication is pending; and 10B break-point testing remains unexecuted.",
+  "datePublished": "2026-12-23",
+  "version": "2.0.0",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Ezumba, Seven",
+      "sameAs": "https://orcid.org/0009-0008-4212-1739",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ExergyNet Research, EDT INC, Indianapolis, IN, USA"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "EDT INC",
+      "url": "https://exergynet.org"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "ExergyNet Research",
+    "url": "https://exergynet.org"
+  },
+  "keywords": [
+    "Bounded Information-Load Intelligence",
+    "BILI",
+    "ExergyNet",
+    "xLMP",
+    "EPIES-001",
+    "Billion-Token Scaling",
+    "GPU",
+    "Cloud TPU"
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25440872",
+  "sameAs": "https://doi.org/10.5281/zenodo.25440872",
+  "url": "https://exergynet.org/research/bili/",
+  "license": "CC-BY-4.0"
+}
+</script>
+<style>
+.bili-fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.1rem;margin-top:1.1rem;}
+.bili-fig-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;}
+.bili-fig-card img{width:100%;height:auto;border-radius:6px;background:#fff;display:block;}
+.bili-fig-cap{font-size:12.5px;color:var(--text-soft);margin-top:.6rem;line-height:1.5;}
+.bili-cite-box{background:var(--bg-card);border:1px solid var(--border-mid);border-radius:var(--radius);padding:1rem;font-family:var(--mono);font-size:12px;overflow-x:auto;white-space:pre-wrap;}
+</style>
+</head>
+<body class="rc-page" data-rc-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<!-- CANONICAL:HEADER:START -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+      <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+      <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="../../index.html#platform">Platform</a>
+      <a href="../../synthetic-gpu/">Synthetic GPU</a>
+      <a href="../../products.html">Products</a>
+      <a href="../../research.html" aria-current="page">Research</a>
+      <a href="../../benchmarks.html">Benchmarks</a>
+      <a href="../../epies.html">EPIES</a>
+      <a href="../../docs.html">Developers</a>
+      <a href="../../intellectual-property.html">IP</a>
+      <a href="../../enterprise.html">Enterprise</a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-trigger" aria-label="Search" id="search-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="s-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">☀</button>
+      <a class="button" href="https://portal.exergynet.org/">Portal Sign In <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<!-- CANONICAL:HEADER:END -->
+<main id="main" class="page">
+
+<section class="rc-hero">
+  <div class="rc-wrap">
+    <div class="rc-breadcrumb">
+      <a href="../../research.html">Research</a><span>/</span><span>BILI</span>
+    </div>
+    <div class="rc-eyebrow">EDT-BILI-EXTERNAL-002 &middot; CC-BY-4.0 &middot; DOI 10.5281/zenodo.25440872</div>
+    <h1 class="rc-h1" style="font-size:clamp(1.9rem,4vw,3.1rem);max-width:26ch;">The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations</h1>
+    <p class="rc-lead"><strong>Seven Ezumba</strong> (<a class="rc-link" href="https://orcid.org/0009-0008-4212-1739" target="_blank" rel="noopener">ORCID 0009-0008-4212-1739</a>) &middot; ExergyNet Research / EDT INC &middot; Published 2026-12-23</p>
+    <p class="rc-lead">Contemporary language-model deployments commonly assume that expanding the external information domain N accessible to an inference system requires proportionally expanding active model context K and accelerator memory. We formalize Bounded Information-Load Intelligence (BILI) and evaluate its empirical scaling over an adversarial domain expanded 129.36x from 8,293,006 to 1,072,766,383 verified tiktoken cl100k_base BPE tokens.</p>
+    <div class="rc-actions">
+      <a class="rc-btn rc-btn-primary" href="assets/EDT_BILI_EXTERNAL_POSITION_PAPER_V2.pdf" target="_blank" rel="noopener">Read Manuscript PDF (9 pp) &#x2197;</a>
+      <a class="rc-btn" href="assets/EDT_BILI_RESEARCH_BRIEF_V2.pdf" target="_blank" rel="noopener">2-Page Brief PDF &#x2197;</a>
+      <a class="rc-btn" href="https://doi.org/10.5281/zenodo.25440872" target="_blank" rel="noopener">Zenodo DOI &#x2197;</a>
+      <a class="rc-btn" href="https://commons.datacite.org/doi.org/10.5281/zenodo.25440872" target="_blank" rel="noopener">DataCite &#x2197;</a>
+      <a class="rc-btn" href="https://github.com/ezumba/exergynet-research/tree/main/publications/BILI-1B-2026" target="_blank" rel="noopener">GitHub Package &#x2197;</a>
+      <a class="rc-btn" href="https://huggingface.co/datasets/exergynet/ExergyNet-BILI-1B-Cross-Architecture" target="_blank" rel="noopener">Hugging Face Dataset &#x2197;</a>
+      <a class="rc-btn" href="../../benchmarks/edt-bili-external-002/">Benchmark Record &#x2192;</a>
+    </div>
+
+    <div class="rc-kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" aria-label="Principal verified measurements">
+      <div class="rc-kpi-cell"><div class="rc-kpi-num">1.073B</div><div class="rc-kpi-lbl">Information Domain <span class="rc-badge">MEASURED</span></div><div class="rc-kpi-ctx">1,072,766,383 cl100k_base BPE tokens (129.36x growth; 1.024x K_staged)</div></div>
+      <div class="rc-kpi-cell"><div class="rc-kpi-num">925.21</div><div class="rc-kpi-lbl">Mean Actual Prompt Tokens <span class="rc-badge">MEASURED</span></div><div class="rc-kpi-ctx">1,159,484x context reduction vs. full 1.073B domain (max 1,016)</div></div>
+      <div class="rc-kpi-cell"><div class="rc-kpi-num">99.60%</div><div class="rc-kpi-lbl">A10G 1B Positive Holdout <span class="rc-badge">MEASURED</span></div><div class="rc-kpi-ctx">996/1,000 [0.9898, 0.9984]; 100/100 raw Q5 &amp; 200/200 v3 absent</div></div>
+      <div class="rc-kpi-cell"><div class="rc-kpi-num">60/60 (5&times;)</div><div class="rc-kpi-lbl">5-Accelerator Parity <span class="rc-badge">MEASURED</span></div><div class="rc-kpi-ctx">T4 (256.75 ms) to TPU v6e (39.51 ms, 6.50x speedup)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section" style="padding-top:1.75rem;">
+  <div class="rc-wrap">
+    <div class="rc-eyebrow">Graphical Abstract &amp; Interactive Comparisons</div>
+    <h2 class="rc-h2">Empirical Synthesis &amp; Five-Accelerator Latency</h2>
+    <div class="bili-fig-grid">
+      <div class="bili-fig-card"><img src="assets/graphical_abstract.png" alt="BILI Graphical Abstract"><div class="bili-fig-cap"><strong>Graphical Abstract:</strong> Bounded staged context (alpha_K=0.0048), holdout correctness (99.6% / 100.0%), and cross-silicon inference latency across NVIDIA GPUs (Q8_0) and Google Cloud TPUs (BF16_XLA).</div></div>
+      <div class="bili-fig-card" id="bili-interactive-chart"><div data-rc-chart='{&quot;chart_type&quot;: &quot;comparison_bar&quot;, &quot;title&quot;: &quot;Matched 60-Query 1B Holdout Mean Inference Latency&quot;, &quot;subtitle&quot;: &quot;Lower is better -- Fixed 924.25 mean actual prompt tokens (GPU Q8_0 vs TPU BF16_XLA)&quot;, &quot;envelope&quot;: &quot;Matched 60-query 1B holdout (50 Q1-Q4 + 10 Q5_ABSENT); Gemma-4-E2B-it&quot;, &quot;units&quot;: &quot;Milliseconds (ms)&quot;, &quot;sample_size&quot;: &quot;n = 60 holdout (150 aggregate)&quot;, &quot;source_doi&quot;: &quot;10.5281/zenodo.25440872&quot;, &quot;series&quot;: [{&quot;label&quot;: &quot;NVIDIA T4 (Turing 16GB, Q8_0)&quot;, &quot;value&quot;: 256.75, &quot;display_value&quot;: &quot;256.75 ms (60/60)&quot;, &quot;highlight&quot;: false}, {&quot;label&quot;: &quot;NVIDIA A10G (Ampere 24GB, Q8_0)&quot;, &quot;value&quot;: 119.44, &quot;display_value&quot;: &quot;119.44 ms (60/60)&quot;, &quot;highlight&quot;: false}, {&quot;label&quot;: &quot;NVIDIA L40S (Ada 48GB, Q8_0)&quot;, &quot;value&quot;: 83.54, &quot;display_value&quot;: &quot;83.54 ms (60/60)&quot;, &quot;highlight&quot;: false}, {&quot;label&quot;: &quot;Google TPU v5e (BF16_XLA)&quot;, &quot;value&quot;: 73.32, &quot;display_value&quot;: &quot;73.32 ms (60/60)&quot;, &quot;highlight&quot;: false}, {&quot;label&quot;: &quot;Google TPU v6e Trillium (BF16_XLA)&quot;, &quot;value&quot;: 39.51, &quot;display_value&quot;: &quot;39.51 ms (60/60 -- 6.50x vs T4)&quot;, &quot;highlight&quot;: true}]}'></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section">
+  <div class="rc-wrap">
+    <div class="rc-eyebrow">Visual Figures &amp; Operating Envelope</div>
+    <h2 class="rc-h2">Scaling, Token Accounting, Energy &amp; Replication</h2>
+    <div class="bili-fig-grid">
+      <div class="bili-fig-card"><img src="assets/fig1_domain_vs_context.png" alt="Domain vs Context"><div class="bili-fig-cap"><strong>Figure 1:</strong> Log-log OLS scaling of K_staged across 129.36x domain expansion and comparison against conventional 16K/128K windows.</div></div>
+      <div class="bili-fig-card"><img src="assets/fig3_retrieval_latency_scaling.png" alt="Retrieval Latency"><div class="bili-fig-cap"><strong>Figure 3:</strong> Warm retrieval latency envelope (7.23-12.03 ms p50; 11.40-28.91 ms p95) and sealed 1B holdout points.</div></div>
+      <div class="bili-fig-card"><img src="assets/fig6_gpu_energy_accounting.png" alt="NVML GPU Energy"><div class="bili-fig-cap"><strong>Figure 6:</strong> Measured 50 ms NVML query-window GPU board energy vs. UNAVAILABLE_ON_TPU_GUEST_VM.</div></div>
+      <div class="bili-fig-card"><img src="assets/fig8_conceptual_operating_envelope.png" alt="Conceptual Operating Envelope"><div class="bili-fig-cap"><strong>Figure 8:</strong> Conceptual separation of external domain N from bounded active context K across GPU and TPU targets (WHAT-not-HOW).</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-section">
+  <div class="rc-wrap rc-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Methodology &amp; Downloads</div>
+        <h2>Protocols &amp; Verified Datasets</h2>
+        <p>Across the five-point scaling ladder, pre-inference staged context K_staged expanded by only 1.024x (+2.4%, 749.78 to 767.77 tokens; OLS alpha_K = 0.0048, 95% CI [-0.0078, 0.0175]), while warm retrieval stayed within 7.23 to 12.03 ms (p50) and 11.40 to 28.91 ms (p95). In complete single-accelerator evaluation on NVIDIA A10G (Gemma-4-E2B-it-Q8_0, 1,490 prompts), positive 1B holdout correctness reached 996/1,000 (0.9960, 95% CI [0.9898, 0.9984]) at 925.21 mean actual prompt tokens alongside 100/100 raw absent-information abstention and 200/200 governed abstention. Across a matched 150-prompt cohort spanning NVIDIA T4, A10G, and L40S (Q8_0) and Google Cloud TPU v5e and TPU v6e Trillium (BF16_XLA via vllm_tpu), all five configurations achieved 60/60 (1.0000) 1B holdout correctness at 924.25 mean prompt tokens, with holdout mean inference latency accelerating 6.50x from 256.75 ms (T4) to 39.51 ms (TPU v6e).</p>
+        <ul>
+          <li><a class="rc-link" href="assets/scaling_ladder_5pt.json" target="_blank" rel="noopener">5-Point Scaling Ladder JSON</a> / <a class="rc-link" href="assets/scaling_ladder_5pt.csv" target="_blank" rel="noopener">CSV</a></li>
+          <li><a class="rc-link" href="assets/a10g_1490_cohort_summary.json" target="_blank" rel="noopener">A10G 1,490-Prompt Summary JSON</a> / <a class="rc-link" href="assets/a10g_1490_cohort_summary.csv" target="_blank" rel="noopener">CSV</a></li>
+          <li><a class="rc-link" href="assets/cross_architecture_150_matrix.json" target="_blank" rel="noopener">5-Accelerator 150-Prompt Matrix JSON</a> / <a class="rc-link" href="assets/cross_architecture_150_matrix.csv" target="_blank" rel="noopener">CSV</a></li>
+          <li><a class="rc-link" href="assets/replication_and_baselines.json" target="_blank" rel="noopener">Seeded Replication &amp; 100M Baselines JSON</a> / <a class="rc-link" href="assets/replication_and_baselines.csv" target="_blank" rel="noopener">CSV</a></li>
+        </ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Scientific Citation</div>
+        <h2>Cite This Work</h2>
+        <p style="font-size:13px;color:var(--text-soft);">Ezumba, S., &amp; EDT INC (2026). The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations. ExergyNet Research / EDT INC. https://doi.org/10.5281/zenodo.25440872</p>
+        <div class="bili-cite-box" id="bili-bib">@article{ezumba2026bili,
+  author = {Ezumba, Seven},
+  title = {The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations},
+  journal = {ExergyNet Research / EDT INC},
+  year = {2026},
+  month = {dec},
+  version = {2.0.0},
+  doi = {10.5281/zenodo.25440872},
+  url = {https://doi.org/10.5281/zenodo.25440872}
+}</div>
+        <button type="button" class="rc-btn" style="margin-top:.75rem;" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('bili-bib').textContent)">Copy BibTeX</button>
+      </article>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <article class="rc-panel rc-boundary-box">
+        <div class="rc-eyebrow" style="color:var(--rc-amber);">Experimental Boundaries</div>
+        <h2>Disclosed Limitations &amp; Negative Controls</h2>
+        <ul><li>Asymptotic scaling as N approaches infinity is not proved; finite observations up to 1.073B BPE tokens support near-constant context over the tested regime only.</li><li>Frozen v2 failed the strict empty-context retrieval gate on Q5_ABSENT (0/100; 0 target-entity leaks; 999/1,100 = 0.9082 overall retrieval), remediated separately in isolated v3 (200/200 governed abstention on A10G; 19/20 raw on T4/L40S).</li><li>NVIDIA GPUs executed Gemma-4-E2B-it-Q8_0 GGUF while Google Cloud TPUs executed BF16_XLA via vllm_tpu 0.35.0; precision differences are preserved.</li><li>NVML 50 ms trapezoidal energy covers GPU board power over per-query HTTP windows only (excludes CPU/RAM/NVMe/PSU/idle); TPU energy is UNAVAILABLE_ON_TPU_GUEST_VM.</li><li>TPU v7 Ironwood is NOT_LISTED_BLOCKED across 87 GCP locations; L4/A100/H100/B200/Rubin remain unexecuted; multi-seed replications are internal only; external replication is pending; 10B break-point testing remains unexecuted.</li></ul>
+      </article>
+      <article class="rc-panel">
+        <div class="rc-eyebrow">Related Ecosystem</div>
+        <h2>Connected Infrastructure</h2>
+        <ul>
+          <li><a class="rc-link" href="../../vmn.html">Vanguard Memory Node (VMN / xLMP) &rarr;</a></li>
+          <li><a class="rc-link" href="../../epies.html">EPIES-001 Evaluation Standard &rarr;</a></li>
+          <li><a class="rc-link" href="../../architecture.html">ExergyNet Four-Layer Architecture &rarr;</a></li>
+          <li><a class="rc-link" href="../../whitepaper.html">ExergyNet V5 100M Whitepaper &rarr;</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- CANONICAL:FOOTER:START -->
+<footer class="site-footer" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html" aria-label="ExergyNet home">
+          <img src="../../assets/nav-logo-green.png" alt="ExergyNet" class="logo-dark">
+          <img src="../../assets/nav-logo-navy.png" alt="ExergyNet" class="logo-light">
+        </a>
+        <p>Persistent state. Bounded context.<br>Independent authority for machine intelligence.</p>
+      </div>
+      <div class="foot-col">
+        <strong>Products</strong>
+        <a href="../../products.html">All Products (Portfolio)</a>
+        <a href="../../synthetic-gpu/">Synthetic GPU</a>
+        <a href="../../exergycode.html">ExergyCode</a>
+        <a href="../../exergydesk.html">ExergyDesk</a>
+        <a href="../../exergysign.html">ExergySign</a>
+        <a href="../../security.html">Security &amp; Trust</a>
+        <a href="../../vanguard.html">Vanguard</a>
+        <a href="../../vmn.html">VMN (Local Memory)</a>
+        <a href="../../continuity.html">Agent Continuity</a>
+        <a href="../../apps.html">Apps &amp; Catalog</a>
+        <a href="../../settlement.html">Settlement-as-a-Service</a>
+        <a href="../../neocloud/">Neocloud Simulator</a>
+        <a href="../../infrastructure/">Infrastructure Partners</a>
+        <a href="../../solutions/">Enterprise Solutions</a>
+        <a href="../../assurance.html">Cryptographic Assurance (CICA)</a>
+      </div>
+      <div class="foot-col">
+        <strong>Build</strong>
+        <a href="../../docs.html">Documentation</a>
+        <a href="../../sdk.html">SDK &amp; CLI</a>
+        <a href="../../api-integration.html">API Reference</a>
+        <a href="https://eval.exergynet.org/evaluator" target="_blank" rel="noopener">Evaluator Console ↗</a>
+        <a href="https://github.com/ezumba/exergynet-research" target="_blank" rel="noopener">GitHub Research ↗</a>
+      </div>
+      <div class="foot-col">
+        <strong>Research</strong>
+        <a href="../../research.html">Research Center</a>
+        <a href="../../benchmarks.html">Benchmarks</a>
+        <a href="../../epies.html">EPIES-001 Standard</a>
+        <a href="../../whitepaper.html">White Paper V5</a>
+        <a href="https://x.com/ExergyNet" target="_blank" rel="noopener">Follow ExergyNet ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EDT INC. · Infrastructure for machine intelligence.</span>
+      <div class="footer-links">
+        <a href="../../intellectual-property.html">Intellectual Property</a>
+        <a href="../../legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CANONICAL:FOOTER:END -->
+<!-- CANONICAL:SEARCH:START -->
+<dialog class="search-dialog" id="search-dialog" aria-label="Search">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <label class="sr-only" for="site-search">Search pages and guides</label>
+    <input id="site-search" type="search" placeholder="Search pages and guides…" autocomplete="off">
+    <button class="search-esc" aria-label="Close search" type="button">Esc</button>
+  </div>
+  <div class="search-results" role="listbox"></div>
+  <div class="search-footer-bar">Tab to navigate · Enter to open · Esc to close</div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- CANONICAL:SEARCH:END -->
+<script src="../../app.js"></script>
+<script src="../../research/research-center.js"></script>
+</body>
+</html>

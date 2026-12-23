@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "directive": "EDT-EXERGYNET-WEB-UNIFICATION-003",
   "generated_at": "2026-12-11T14:40:00Z",
-  "total_surfaces": 174,
+  "total_surfaces": 176,
   "surfaces": [
     {
       "surface": ".well-known/ai-plugin.json",
@@ -312,6 +312,15 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/benchmarks/edt-bench-023/"
+    },
+    {
+      "surface": "benchmarks/edt-bili-external-002/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 automated benchmark research record",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/benchmarks/edt-bili-external-002/"
     },
     {
       "surface": "benchmarks/edt-state-of-ai-2027/index.html",
@@ -1161,6 +1170,15 @@
       "design_generation": "GEN3",
       "indexable": true,
       "url": "https://exergynet.org/research/authority-economy"
+    },
+    {
+      "surface": "research/bili/index.html",
+      "type": "html_page",
+      "classification": "Current public page",
+      "disposition": "GEN3 BILI permanent scientific publication page",
+      "design_generation": "GEN3",
+      "indexable": true,
+      "url": "https://exergynet.org/research/bili/"
     },
     {
       "surface": "research/publications/index.html",

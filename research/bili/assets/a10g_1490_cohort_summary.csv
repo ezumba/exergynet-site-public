@@ -1,0 +1,5 @@
+arm,n,correct,accuracy,ci95_lo,ci95_hi,mean_actual_pt,max_actual_pt,mean_infer_ms,mean_ttft_ms,nvml_board_energy_j,peak_vram_mib
+frozen_v2_1B_holdout_Q1_Q4_1000,1000,996,0.996,0.9898,0.9984,925.21,1016,121.17,72.82,15255.022,3328.56
+frozen_v2_1B_dev190,190,177,0.9316,0.8865,0.9596,908.65,1006,109.93,65.31,2443.468,3328.56
+frozen_v2_1B_holdout_Q5_ABSENT_100,100,100,1.0,0.963,1.0,940.0,940,49.96,23.84,389.235,3328.56
+v3_1B_absent_holdout200_v2,200,200,1.0,0.9812,1.0,72.59,85,50.09,24.21,791.472,3328.56

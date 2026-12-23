@@ -2,15 +2,41 @@
   "schema_version": "1.0.0",
   "directive": "EDT-RESEARCH-CENTER-UX-MODERNIZATION-001",
   "stats": {
-    "zenodo_records": 36,
-    "concept_series": 25,
-    "benchmark_routes": 29,
-    "total_catalog_entries": 39,
+    "zenodo_records": 37,
+    "concept_series": 26,
+    "benchmark_routes": 30,
+    "total_catalog_entries": 40,
     "unique_nlm_records": 8,
     "unique_nlm_families": 6,
     "indexed_historical_versions": 2
   },
   "records": [
+    {
+      "benchmark_id": "EDT-BILI-EXTERNAL-002",
+      "benchmark_route": "benchmarks/edt-bili-external-002/",
+      "zenodo_id": "25440872",
+      "doi": "10.5281/zenodo.25440872",
+      "concept_doi": "10.5281/zenodo.25440871",
+      "zenodo_url": "https://doi.org/10.5281/zenodo.25440872",
+      "title": "The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations",
+      "track": "Memory",
+      "domain": "Persistent Intelligence",
+      "version": "2.0.0",
+      "version_status": "Canonical",
+      "is_canonical": true,
+      "publication_date": "2026-12-23",
+      "creators": [
+        "Ezumba, Seven (0009-0008-4212-1739)",
+        "EDT INC"
+      ],
+      "license": "CC-BY-4.0",
+      "resource_type": "ScholarlyArticle",
+      "nlm_id": null,
+      "nlm_url": null,
+      "nlm_sync_status": null,
+      "summary": "Contemporary language-model deployments commonly assume that expanding the external information domain N accessible to an inference system requires proportionally expanding active model context K and accelerator memory. We formalize Bounded",
+      "preferred_citation": "Ezumba, Seven, & EDT INC (2026). The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations. ExergyNet Research / EDT INC. DOI: 10.5281/zenodo.25440872."
+    },
     {
       "benchmark_id": "EXERGYNET-V5",
       "benchmark_route": "benchmarks/exergynet-v5/",

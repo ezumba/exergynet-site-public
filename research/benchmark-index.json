@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
   "manifest_id": "EDT-RESEARCH-PUBLIC-MANIFEST",
-  "generated_utc": "2026-12-20T06:31:14Z",
+  "generated_utc": "2026-12-23T15:43:28Z",
   "organization": "EDT INC",
-  "total_records": 29,
+  "total_records": 30,
   "domains": [
     {
       "id": "persistent-intelligence",
       "name": "Persistent Intelligence",
       "description": "xLMP, GEN0, GEN1, and bounded persistent-memory architectures",
-      "record_count": 7
+      "record_count": 8
     },
     {
       "id": "computational-efficiency",
@@ -55,6 +55,188 @@
     }
   ],
   "records": [
+    {
+      "benchmark_id": "EDT-BILI-EXTERNAL-002",
+      "parent_benchmark_id": null,
+      "slug": "edt-bili-external-002",
+      "title": "The Law of Cognitive Exergy: Bounded-Context Intelligence Across a Billion-Token Information Domain and Five Accelerator Configurations",
+      "domain": "Persistent Intelligence",
+      "category": "persistent-intelligence",
+      "publication_status": "published",
+      "qualification_status": "verified_with_limitations",
+      "qualification_badge": "BILI 1B -- 5 Accels",
+      "publication_date": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "version": "2.0.0",
+      "version_history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "doi": "10.5281/zenodo.25440872",
+          "status": "CANONICAL",
+          "notes": "1.073B BPE domain + A10G 1,490-prompt run + 5-accelerator matched cohort (NVIDIA T4/A10G/L40S Q8_0, Google Cloud TPU v5e/v6e BF16_XLA)."
+        }
+      ],
+      "public_summary": "Contemporary language-model deployments commonly assume that expanding the external information domain N accessible to an inference system requires proportionally expanding active model context K and accelerator memory. We formalize Bounded Information-Load Intelligence (BILI) and evaluate its empirical scaling over an adversarial domain expanded 129.36x from 8,293,006 to 1,072,766,383 verified tiktoken cl100k_base BPE tokens. Across the five-point scaling ladder, pre-inference staged context K_staged expanded by only 1.024x (+2.4%, 749.78 to 767.77 tokens; OLS alpha_K = 0.0048, 95% CI [-0.0078, 0.0175]), while warm retrieval stayed within 7.23 to 12.03 ms (p50) and 11.40 to 28.91 ms (p95). In complete single-accelerator evaluation on NVIDIA A10G (Gemma-4-E2B-it-Q8_0, 1,490 prompts), positive 1B holdout correctness reached 996/1,000 (0.9960, 95% CI [0.9898, 0.9984]) at 925.21 mean actual prompt tokens alongside 100/100 raw absent-information abstention and 200/200 governed abstention. Across a matched 150-prompt cohort spanning NVIDIA T4, A10G, and L40S (Q8_0) and Google Cloud TPU v5e and TPU v6e Trillium (BF16_XLA via vllm_tpu), all five configurations achieved 60/60 (1.0000) 1B holdout correctness at 924.25 mean prompt tokens, with holdout mean inference latency accelerating 6.50x from 256.75 ms (T4) to 39.51 ms (TPU v6e).",
+      "objective": "Measure whether external information domain expansion from 8.29M to 1.073B verified BPE tokens can maintain bounded active inference context and high accuracy across diverse GPU and Cloud TPU configurations.",
+      "methodology": "Five-point BPE scaling ladder (10M to 1.073B), complete A10G 1,490-prompt Gemma-4-E2B-it-Q8_0 evaluation, isolated v3 absent-information abstention controls, and matched 150-prompt cross-architecture runs across NVIDIA T4/A10G/L40S (Q8_0) and Google Cloud TPU v5e/v6e (BF16_XLA).",
+      "evaluated_systems": [
+        "ExergyNet xLMP + Gemma-4-E2B-it-Q8_0 (NVIDIA T4, A10G, L40S)",
+        "ExergyNet xLMP + google/gemma-4-E2B-it BF16_XLA (Google Cloud TPU v5e, TPU v6e)",
+        "Hybrid RRF BM25+Cosine & TF-IDF Vector Cosine (100M seed=42)"
+      ],
+      "featured": true,
+      "featured_order": 6,
+      "headline_metric": {
+        "value": "1.024x",
+        "unit_label": "Context growth over 129.36x domain",
+        "context": "EDT-BILI-EXTERNAL-002 -- 996/1,000 A10G holdout (925.21 PT); 60/60 across 5 accelerators"
+      },
+      "metrics": [
+        {
+          "label": "Domain vs. Staged Context",
+          "value": "129.36x vs 1.024x",
+          "detail": "8.29M to 1.073B BPE tokens; K_staged 749.78 to 767.77 (alpha_K=0.0048)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "A10G 1B Holdout Correctness",
+          "value": "996/1,000 (99.60%)",
+          "detail": "95% CI [0.9898, 0.9984] at 925.21 mean actual PT; 200/200 v3 absent",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "5-Accelerator 1B Holdout",
+          "value": "60/60 (100.00%)",
+          "detail": "Matched parity across T4, A10G, L40S (Q8_0) and TPU v5e, v6e (BF16_XLA)",
+          "provenance": "MEASURED"
+        },
+        {
+          "label": "TPU v6e Holdout Latency",
+          "value": "39.51 ms",
+          "detail": "6.50x speedup vs T4 (256.75 ms) and 2.11x vs L40S (83.54 ms)",
+          "provenance": "MEASURED"
+        }
+      ],
+      "chart": {
+        "chart_type": "comparison_bar",
+        "title": "Matched 60-Query 1B Holdout Mean Inference Latency",
+        "subtitle": "Lower is better -- Fixed 924.25 mean actual prompt tokens (GPU Q8_0 vs TPU BF16_XLA)",
+        "envelope": "Matched 60-query 1B holdout (50 Q1-Q4 + 10 Q5_ABSENT); Gemma-4-E2B-it",
+        "units": "Milliseconds (ms)",
+        "sample_size": "n = 60 holdout (150 aggregate)",
+        "source_doi": "10.5281/zenodo.25440872",
+        "series": [
+          {
+            "label": "NVIDIA T4 (Turing 16GB, Q8_0)",
+            "value": 256.75,
+            "display_value": "256.75 ms (60/60)",
+            "highlight": false
+          },
+          {
+            "label": "NVIDIA A10G (Ampere 24GB, Q8_0)",
+            "value": 119.44,
+            "display_value": "119.44 ms (60/60)",
+            "highlight": false
+          },
+          {
+            "label": "NVIDIA L40S (Ada 48GB, Q8_0)",
+            "value": 83.54,
+            "display_value": "83.54 ms (60/60)",
+            "highlight": false
+          },
+          {
+            "label": "Google TPU v5e (BF16_XLA)",
+            "value": 73.32,
+            "display_value": "73.32 ms (60/60)",
+            "highlight": false
+          },
+          {
+            "label": "Google TPU v6e Trillium (BF16_XLA)",
+            "value": 39.51,
+            "display_value": "39.51 ms (60/60 -- 6.50x vs T4)",
+            "highlight": true
+          }
+        ]
+      },
+      "experimental_envelope": "8.29M to 1.073B verified cl100k_base BPE tokens; NVIDIA T4/A10G/L40S (Q8_0 GGUF, NVML 50 ms board energy); Google Cloud TPU v5e/v6e (BF16_XLA via vllm_tpu, TPU energy UNAVAILABLE_ON_TPU_GUEST_VM).",
+      "environment": "Local 8-core CPU + Azure T4 + AWS A10G/L40S + GCP TPU v5e/v6e",
+      "limitations": [
+        "Asymptotic scaling as N approaches infinity is not proved; finite observations up to 1.073B BPE tokens support near-constant context over the tested regime only.",
+        "Frozen v2 failed the strict empty-context retrieval gate on Q5_ABSENT (0/100; 0 target-entity leaks; 999/1,100 = 0.9082 overall retrieval), remediated separately in isolated v3 (200/200 governed abstention on A10G; 19/20 raw on T4/L40S).",
+        "NVIDIA GPUs executed Gemma-4-E2B-it-Q8_0 GGUF while Google Cloud TPUs executed BF16_XLA via vllm_tpu 0.35.0; precision differences are preserved.",
+        "NVML 50 ms trapezoidal energy covers GPU board power over per-query HTTP windows only (excludes CPU/RAM/NVMe/PSU/idle); TPU energy is UNAVAILABLE_ON_TPU_GUEST_VM.",
+        "TPU v7 Ironwood is NOT_LISTED_BLOCKED across 87 GCP locations; L4/A100/H100/B200/Rubin remain unexecuted; multi-seed replications are internal only; external replication is pending; 10B break-point testing remains unexecuted."
+      ],
+      "publications": [
+        {
+          "type": "zenodo",
+          "label": "Zenodo Record (10.5281/zenodo.25440872)",
+          "doi": "10.5281/zenodo.25440872",
+          "concept_doi": "10.5281/zenodo.25440871",
+          "url": "https://doi.org/10.5281/zenodo.25440872"
+        },
+        {
+          "type": "datacite",
+          "label": "DataCite DOI Metadata",
+          "doi": "10.5281/zenodo.25440872",
+          "url": "https://commons.datacite.org/doi.org/10.5281/zenodo.25440872"
+        },
+        {
+          "type": "github",
+          "label": "GitHub Package",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/publications/BILI-1B-2026"
+        },
+        {
+          "type": "huggingface",
+          "label": "Hugging Face Dataset",
+          "url": "https://huggingface.co/datasets/exergynet/ExergyNet-BILI-1B-Cross-Architecture"
+        },
+        {
+          "type": "exergynet_report",
+          "label": "BILI Research Page",
+          "url": "https://exergynet.org/research/bili/"
+        }
+      ],
+      "approved_public_artifacts": [
+        {
+          "label": "Full 16-Section Manuscript PDF",
+          "url": "https://exergynet.org/research/bili/assets/EDT_BILI_EXTERNAL_POSITION_PAPER_V2.pdf",
+          "kind": "pdf"
+        },
+        {
+          "label": "2-Page Institutional Brief PDF",
+          "url": "https://exergynet.org/research/bili/assets/EDT_BILI_RESEARCH_BRIEF_V2.pdf",
+          "kind": "pdf"
+        },
+        {
+          "label": "GitHub Publication Package",
+          "url": "https://github.com/ezumba/exergynet-research/tree/main/publications/BILI-1B-2026",
+          "kind": "markdown"
+        },
+        {
+          "label": "Hugging Face Dataset",
+          "url": "https://huggingface.co/datasets/exergynet/ExergyNet-BILI-1B-Cross-Architecture",
+          "kind": "dataset"
+        }
+      ],
+      "canonical_url": "https://exergynet.org/benchmarks/edt-bili-external-002",
+      "relative_url": "benchmarks/edt-bili-external-002/",
+      "legacy_url": "research/bili/",
+      "schema_org_type": "ScholarlyArticle",
+      "disclosure_gate": {
+        "order_m_cleared": true,
+        "publication_authorized": true
+      },
+      "creators": [
+        {
+          "name": "Ezumba, Seven",
+          "name_type": "Personal",
+          "affiliation": "ExergyNet Research, EDT INC, Indianapolis, IN, USA",
+          "orcid": "0009-0008-4212-1739"
+        }
+      ]
+    },
     {
       "benchmark_id": "EDT-BENCH-009",
       "parent_benchmark_id": null,

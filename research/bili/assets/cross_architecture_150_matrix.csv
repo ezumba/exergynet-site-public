@@ -1,0 +1,6 @@
+accelerator,precision,agg_n,agg_correct,agg_acc,agg_ci95_lo,agg_ci95_hi,holdout_n,holdout_correct,holdout_acc,holdout_ci95_lo,holdout_ci95_hi,holdout_mean_pt,holdout_mean_infer_ms,holdout_energy_j,energy_scope,peak_vram_mib,v3_absent_20
+NVIDIA Tesla T4 (Turing 16GB),Q8_0_GGUF,150,141,0.94,0.8899,0.9681,60,60,1.0,0.9398,1.0,924.25,256.75,777.838,NVML_GPU_BOARD_ONLY,8874.19,19/20
+NVIDIA A10G (Ampere 24GB),Q8_0_GGUF,150,142,0.9467,0.8983,0.9727,60,60,1.0,0.9398,1.0,924.25,119.44,907.717,NVML_GPU_BOARD_ONLY,3328.56,20/20
+NVIDIA L40S (Ada 48GB),Q8_0_GGUF,150,141,0.94,0.8899,0.9681,60,60,1.0,0.9398,1.0,924.25,83.54,524.478,NVML_GPU_BOARD_ONLY,3698.69,19/20
+Google TPU v5e (v5litepod-1),BF16_XLA,150,142,0.9467,0.8983,0.9727,60,60,1.0,0.9398,1.0,924.25,73.32,,UNAVAILABLE_ON_TPU_GUEST_VM,,20/20
+Google TPU v6e (v6e-1 Trillium),BF16_XLA,150,142,0.9467,0.8983,0.9727,60,60,1.0,0.9398,1.0,924.25,39.51,,UNAVAILABLE_ON_TPU_GUEST_VM,,20/20

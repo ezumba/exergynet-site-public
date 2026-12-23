@@ -2,6 +2,18 @@
 
 /* ─── Search index ──────────────────────────────────────────────────────────── */
 const SEARCH_INDEX = [
+  {
+    title: 'BILI: The Law of Cognitive Exergy (1.073B Tokens, Five Accelerators)',
+    description: '1.073B BPE domain at 925.21 mean prompt tokens (99.60% A10G holdout) and 60/60 parity across NVIDIA T4/A10G/L40S and Google Cloud TPU v5e/v6e (DOI 10.5281/zenodo.25440872).',
+    url: 'research/bili/',
+    keywords: 'BILI Cognitive Exergy 1.073B billion tokens TPU v6e v5e L40S A10G T4 xLMP 25440872',
+  },
+  {
+    title: 'EDT-BILI-EXTERNAL-002 Benchmark Record',
+    description: 'Consolidated scaling ladder, A10G 1,490-prompt evaluation, and 5-accelerator matched holdout matrix.',
+    url: 'benchmarks/edt-bili-external-002/',
+    keywords: 'EDT-BILI-EXTERNAL-002 benchmark 1B scaling TPU GPU 25440872',
+  },
   {"title": "EXDF converter, viewer and validator", "intent": "EXDF Universal", "description": "Convert PDF, DOCX and Markdown to and from portable EXDF. Open and check supported documents in your browser, without an account.", "keywords": "EXDF Convert", "url": "/convert/"},
   {"title": "PDF to EXDF converter", "intent": "PDF to EXDF", "description": "Make a portable EXDF document from the readable text on up to 40 PDF pages. Keep an exact source copy inside the package if you choose.", "keywords": "EXDF PDF to EXDF", "url": "/convert/pdf-to-exdf/"},
   {"title": "EXDF to PDF converter", "intent": "EXDF to PDF", "description": "Turn a supported EXDF file into a printable PDF. Inspect the result before sharing it. Your document stays in this browser.", "keywords": "EXDF EXDF to PDF", "url": "/convert/exdf-to-pdf/"},

@@ -197,4 +197,6 @@
   <url><loc>https://exergynet.org/exdf/developers/</loc></url>
   <url><loc>https://exergynet.org/exdf/standard/</loc></url>
   <url><loc>https://exergynet.org/exdf/enterprise/</loc></url>
+  <url><loc>https://exergynet.org/research/bili/</loc><lastmod>2026-12-23</lastmod><priority>0.90</priority></url>
+  <url><loc>https://exergynet.org/benchmarks/edt-bili-external-002/</loc><lastmod>2026-12-23</lastmod><priority>0.85</priority></url>
 </urlset>
